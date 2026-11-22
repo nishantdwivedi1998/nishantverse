@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python automation for engineering data analysis · NishantVerse</title>
+  <meta name="description" content="Sample overview: Python automation for engineering data analysis — generic educational starter content on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/article-python-automation.html">
+  <meta property="og:title" content="Python automation for engineering data analysis · NishantVerse">
+  <meta property="og:description" content="Sample overview: Python automation for engineering data analysis — generic educational starter content on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/article-python-automation.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
+  <meta property="og:image:alt" content="Nishant Dwivedi sitting at a table, looking at a smartphone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <article class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">Programming · Sample overview</p>
+        <h1>Python automation for engineering data analysis</h1>
+        <p class="note"><strong>Sample overview.</strong> This is generic educational starter content for the first version of the site. It is not a personal case study, and it should be reviewed, rewritten in Nishant's own words, and updated as the library grows.</p>
+        <h2>The problem</h2>
+        <p>Engineering work often produces tables of measurements: a timestamp, a device id, a reading, a pass/fail flag. Doing the same summary by hand in a spreadsheet is slow and easy to get wrong. A short Python script can read the file, clean it, and print a result you can check.</p>
+        <h2>A simple explanation</h2>
+        
+        <p>A reliable first script does very little: it opens a file, checks the column names, converts text to numbers where needed, drops empty rows, and computes a few summary statistics. Only after that should you add plots or more complicated rules.</p>
+        <p>The example below uses Python's built-in <code>csv</code> module so you can run it without extra packages. In a later note, the same idea can be shown with Pandas. The column names are generic. This is not based on any private or company dataset.</p>
+        
+        <h2>An example</h2>
+        
+        <pre><button class="copy-btn" type="button" data-copy="#ex-auto">Copy</button><code id="ex-auto">import csv
+from collections import defaultdict
+from statistics import mean
+
+path = "measurements.csv"  # your own public file
+groups = defaultdict(list)
+
+with open(path, newline="", encoding="utf-8") as handle:
+    reader = csv.DictReader(handle)
+    required = {"group", "value"}
+    if not required.issubset(reader.fieldnames or []):
+        raise SystemExit(f"Expected columns {required}, got {reader.fieldnames}")
+    for row in reader:
+        label = row["group"].strip()
+        raw = row["value"].strip()
+        if not label or not raw:
+            continue
+        groups[label].append(float(raw))
+
+for label in sorted(groups):
+    values = groups[label]
+    print(f"{label}: n={len(values)} mean={mean(values):.3f} min={min(values):.3f} max={max(values):.3f}")
+</code></pre>
+        <p>A matching CSV might look like this:</p>
+        <pre><code>group,value
+unit-a,1.02
+unit-a,0.99
+unit-b,1.15
+unit-b,1.11
+</code></pre>
+        
+        <h2>Practical use</h2>
+        <p>Use a script like this for lab notes, public benchmark tables, or personal practice data. Keep confidential measurements out of shared repositories. Add tests for empty files and bad numbers before you rely on the output.</p>
+        <div class="takeaways">
+          <h2>Key takeaways</h2>
+          <ul><li>Start with reading, cleaning and a few checks, then add analysis.</li><li>Make column names and units explicit.</li><li>Generic public examples are enough to learn the pattern.</li><li>Never commit private or confidential data to a public project.</li></ul>
+        </div>
+        <h2>References and further reading</h2>
+        <ul><li>Python documentation for the csv module and the statistics library.</li><li>Pandas documentation, if you later move the same workflow to DataFrame objects.</li></ul>
+        <p>More copyable starter code is on the <a href="programming.html">Programming</a> page.</p>
+        <p class="muted">Format used here: problem, simple explanation, example, practical use, key takeaways and references. This overview should be updated when the underlying tools or terms change.</p>
+      </div>
+    </article>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">Knowledge library</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+            <a href="glossary.html">Tech glossary</a>
+            <a href="articles.html">Sample overviews</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">News &amp; insights</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

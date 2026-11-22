@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSD Architecture Explained · NishantVerse</title>
+  <meta name="description" content="Sample overview: SSD Architecture Explained — generic educational starter content on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/article-ssd-architecture.html">
+  <meta property="og:title" content="SSD Architecture Explained · NishantVerse">
+  <meta property="og:description" content="Sample overview: SSD Architecture Explained — generic educational starter content on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/article-ssd-architecture.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
+  <meta property="og:image:alt" content="Nishant Dwivedi sitting at a table, looking at a smartphone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <article class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">SSD &amp; Storage · Sample overview</p>
+        <h1>SSD Architecture Explained</h1>
+        <p class="note"><strong>Sample overview.</strong> This is generic educational starter content for the first version of the site. It is not a personal case study, and it should be reviewed, rewritten in Nishant's own words, and updated as the library grows.</p>
+        <h2>The problem</h2>
+        <p>A solid-state drive looks to a computer like a fast disk: a place to read and write blocks of data. Inside, the storage medium behaves very differently from a hard-disk platter. Understanding the main blocks of an SSD makes later topics such as endurance and reliability much easier to follow.</p>
+        <h2>A simple explanation</h2>
+        
+        <p>A typical NAND SSD has a host interface, a controller, firmware, and one or more NAND flash packages. The host connection may be NVMe over PCIe, or in older or simpler products another interface. The controller is a specialised computer: it moves data, runs error correction, and manages the flash.</p>
+        <p>NAND flash is written in pages and erased in larger blocks. You cannot usually overwrite a page in place the way you might overwrite a hard-disk sector. Firmware, often including a flash translation layer (FTL), keeps a map from the addresses the host uses to the current physical locations on flash. It also performs garbage collection and wear leveling.</p>
+        <p>Many drives include DRAM or another form of cache to hold mapping information or speeding up bursts of work. Some designs are DRAM-less and use other methods. There is also over-provisioning: some capacity is reserved for the controller rather than advertised to the user. The exact mix of features varies by product class.</p>
+        
+        <h2>An example</h2>
+        
+        <p>Suppose the host writes to the same logical address twice. The SSD does not have to put the second write on the same physical page. It can write a new page, update its map, and later erase the old page as part of a larger block once the old data is no longer needed. That is why write amplification and wear become important in storage engineering.</p>
+        
+        <h2>Practical use</h2>
+        <p>This public-level model is enough to read product briefs, follow discussions of TBW or SMART attributes, and understand why a drive's behaviour under random writes can differ from sequential writes. Detailed controller designs and vendor test flows are out of scope here.</p>
+        <div class="takeaways">
+          <h2>Key takeaways</h2>
+          <ul><li>An SSD is a system: interface, controller, firmware and NAND, not just a stack of memory chips.</li><li>Flash is written and erased in units that do not match a simple in-place disk model.</li><li>The FTL hides much of that complexity from the host.</li><li>Cache, over-provisioning and firmware policy all affect performance and endurance.</li></ul>
+        </div>
+        <h2>References and further reading</h2>
+        <ul><li>Open NAND Flash Interface (ONFI) and similar public interface specifications, for how hosts and NAND devices communicate at a high level.</li><li>NVM Express (NVMe) public specifications, for a widely used host interface to SSDs.</li><li>Manufacturer public datasheets and white papers, used only as high-level product descriptions.</li></ul>
+        <p>See also: <a href="article-nand-reliability.html">Understanding NAND Flash and SSD reliability</a>.</p>
+        <p class="muted">Format used here: problem, simple explanation, example, practical use, key takeaways and references. This overview should be updated when the underlying tools or terms change.</p>
+      </div>
+    </article>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">Knowledge library</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+            <a href="glossary.html">Tech glossary</a>
+            <a href="articles.html">Sample overviews</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">News &amp; insights</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

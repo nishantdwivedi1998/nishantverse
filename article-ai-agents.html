@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How AI Agents Work · NishantVerse</title>
+  <meta name="description" content="Sample overview: How AI Agents Work — generic educational starter content on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/article-ai-agents.html">
+  <meta property="og:title" content="How AI Agents Work · NishantVerse">
+  <meta property="og:description" content="Sample overview: How AI Agents Work — generic educational starter content on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/article-ai-agents.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
+  <meta property="og:image:alt" content="Nishant Dwivedi sitting at a table, looking at a smartphone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <article class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">AI &amp; ML · Sample overview</p>
+        <h1>How AI Agents Work</h1>
+        <p class="note"><strong>Sample overview.</strong> This is generic educational starter content for the first version of the site. It is not a personal case study, and it should be reviewed, rewritten in Nishant's own words, and updated as the library grows.</p>
+        <h2>The problem</h2>
+        <p>A chat model answers one prompt at a time. Many real tasks need more than that: look something up, run a calculation, edit a file, check the result, and try again. “AI agents” are a name for systems that try to do this in a loop, using tools.</p>
+        <h2>A simple explanation</h2>
+        
+        <p>At a simple level, an agent is a model plus a set of tools plus a control loop. The model is asked to decide the next step. If it wants a tool, the program runs that tool and returns the result. The model then continues until it produces a final answer or hits a limit, such as a maximum number of steps.</p>
+        <p>Tools might include a web search, a calculator, a code runner, or a retrieval step like RAG. Memory can be as small as the current conversation, or a longer store of notes. Frameworks can help with this wiring, but the idea does not depend on one library.</p>
+        <p>Agents fail in familiar ways. They may call the wrong tool, trust a bad result, loop, or take an action you did not intend. For that reason, permissions, timeouts and human review matter as much as the prompt.</p>
+        
+        <h2>An example</h2>
+        
+        <p>Suppose you ask, “What is 17 times the number of days in September, and then summarise a short public article about CMOS.” A simple agent might call a calculator first, then a retrieval or fetch tool, then write a summary that includes the number. A chatbot with no tools would have to rely only on the text in its context window.</p>
+        
+        <h2>Practical use</h2>
+        <p>Agents are useful when a task naturally breaks into look-up, action and checking. They are a poorer fit when you only need a single, well-specified model call, or when the tools could change something important without supervision. A later learning assistant on this site, if built, should stay limited to public published content and safe actions.</p>
+        <div class="takeaways">
+          <h2>Key takeaways</h2>
+          <ul><li>An agent is usually a loop: plan, use a tool, observe, repeat.</li><li>Tool quality and permissions matter as much as model quality.</li><li>RAG can be one tool among others, not a competing idea.</li><li>Limits and review reduce the damage from loops or bad tool use.</li></ul>
+        </div>
+        <h2>References and further reading</h2>
+        <ul><li>Public documentation and research on tool-using language models and function calling.</li><li>Lewis, P. et al. “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.” NeurIPS, 2020, for the retrieval step that some agents use.</li></ul>
+        <p>See also: <a href="article-rag.html">What is RAG?</a>.</p>
+        <p class="muted">Format used here: problem, simple explanation, example, practical use, key takeaways and references. This overview should be updated when the underlying tools or terms change.</p>
+      </div>
+    </article>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">Knowledge library</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+            <a href="glossary.html">Tech glossary</a>
+            <a href="articles.html">Sample overviews</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">News &amp; insights</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

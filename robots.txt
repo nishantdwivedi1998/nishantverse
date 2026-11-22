@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nishantdwivedi1998.github.io/nishantverse/sitemap.txt

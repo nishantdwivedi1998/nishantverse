@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding NAND Flash and SSD reliability · NishantVerse</title>
+  <meta name="description" content="Sample overview: Understanding NAND Flash and SSD reliability — generic educational starter content on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/article-nand-reliability.html">
+  <meta property="og:title" content="Understanding NAND Flash and SSD reliability · NishantVerse">
+  <meta property="og:description" content="Sample overview: Understanding NAND Flash and SSD reliability — generic educational starter content on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/article-nand-reliability.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
+  <meta property="og:image:alt" content="Nishant Dwivedi sitting at a table, looking at a smartphone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <article class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">SSD &amp; Storage · Sample overview</p>
+        <h1>Understanding NAND Flash and SSD reliability</h1>
+        <p class="note"><strong>Sample overview.</strong> This is generic educational starter content for the first version of the site. It is not a personal case study, and it should be reviewed, rewritten in Nishant's own words, and updated as the library grows.</p>
+        <h2>The problem</h2>
+        <p>Flash memory does not last forever in the way a casual user might hope. Each program/erase cycle stresses the device, stored charge can leak over time, and errors become more likely as a part ages or runs hot. Reliability engineering is about understanding those limits and designing around them.</p>
+        <h2>A simple explanation</h2>
+        
+        <p>NAND flash stores data as charge. Programming and erasing move that charge through an insulator, which gradually wears the cell. Data retention can also change with temperature, time and how worn the cell already is. Controllers use error-correcting codes, wear leveling, spare area and, in many designs, periodic management work to keep user data readable.</p>
+        <p>Public product materials often mention figures such as TBW (terabytes written), sometimes MTTF, and UBER. These are specification or statistical figures, not a guarantee for one drive in one machine. SMART attributes can expose usage and health-related signals so a host can watch a drive over time.</p>
+        <p>Vendors and customers also run qualification tests. Names such as RDT, PCT, EST and XRDT appear in industry discussions of those programs. The exact procedure, duration and pass criteria are product- and company-specific. This overview stays with public concepts: endurance, retention, error rates, temperature and power-cycle behaviour. It does not describe any internal test flow or confidential data.</p>
+        
+        <h2>An example</h2>
+        
+        <p>If a client SSD is rated for a certain TBW and a user writes far less than that over the warranty period, endurance may not be the first concern. In a write-heavy logging system, the same rating could be reached much sooner. In both cases, temperature and power-loss behaviour still matter. The right question is not only “how large is the drive?” but “what does the workload do to the flash?”</p>
+        
+        <h2>Practical use</h2>
+        <p>These ideas help when you compare public datasheets, think about workload fit, or follow a reliability discussion at a high level. They are also a foundation for later tutorials, which should remain equally careful not to include confidential methods or results.</p>
+        <div class="takeaways">
+          <h2>Key takeaways</h2>
+          <ul><li>NAND wears with program/erase use and can lose charge over time.</li><li>Controllers and firmware are part of reliability, not just the raw memory.</li><li>TBW, MTTF, UBER and SMART figures need to be read as specifications or signals, not as folklore.</li><li>Detailed vendor qualification procedures are out of scope unless a public, non-confidential source is being explained.</li></ul>
+        </div>
+        <h2>References and further reading</h2>
+        <ul><li>JEDEC publications on flash and solid-state drive reliability, for public industry terminology and test families.</li><li>Public NVMe and SMART reference material for host-visible status and health reporting.</li><li>Vendor public datasheets for the definition of advertised metrics such as TBW, read only as public specifications.</li></ul>
+        <p>See also: <a href="article-ssd-architecture.html">SSD Architecture Explained</a>.</p>
+        <p class="muted">Format used here: problem, simple explanation, example, practical use, key takeaways and references. This overview should be updated when the underlying tools or terms change.</p>
+      </div>
+    </article>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">Knowledge library</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+            <a href="glossary.html">Tech glossary</a>
+            <a href="articles.html">Sample overviews</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">News &amp; insights</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>
