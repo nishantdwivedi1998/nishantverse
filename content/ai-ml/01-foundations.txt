@@ -1,0 +1,126 @@
+# Foundations
+> What AI and ML actually mean, and the small amount of math that makes everything else click.
+
+## lesson: What is AI, ML and deep learning? | what-is-ai
+These three words get mixed up all the time, so let me separate them first.
+
+- **Artificial intelligence (AI):** the broad goal of making computers do tasks that normally need human intelligence — understanding language, recognizing images, planning, reasoning.
+- **Machine learning (ML):** a way to build AI where the computer **learns patterns from data** instead of following hand-written rules.
+- **Deep learning (DL):** a kind of ML that uses large **neural networks** with many layers.
+
+Think of nested circles: deep learning is inside machine learning, which is inside AI.
+
+### Rules vs learning
+
+Say I want to detect spam emails.
+
+- **Old way (rules):** "If the email contains 'free money', mark it spam." I would need thousands of rules, and spammers would just change words.
+- **ML way:** show the computer thousands of emails labelled "spam" and "not spam". It learns which patterns matter by itself, and it can be retrained when spammers change tactics.
+
+### Three main types of ML
+
+| Type | Data | Example |
+| --- | --- | --- |
+| **Supervised learning** | inputs with correct answers (labels) | predict house prices, classify images |
+| **Unsupervised learning** | inputs without labels | group customers, find anomalies |
+| **Reinforcement learning** | an agent gets rewards from an environment | game-playing AI, robot control |
+
+Modern large language models mix these. They are first trained on huge amounts of text by predicting the next word (**self-supervised** learning, where the labels come from the data itself), then fine-tuned with human feedback (which uses ideas from reinforcement learning).
+
+### Training vs inference
+
+- **Training:** the model learns from data. This is expensive and done occasionally.
+- **Inference:** using the trained model to make predictions. This happens every time you ask a chatbot something, so at scale it needs a huge amount of compute too.
+
+### A quick history
+
+- 1950s: the term "artificial intelligence" is coined; the perceptron is invented.
+- 1980s–90s: backpropagation popularized; classic ML methods like SVMs.
+- 2012: a deep neural network (AlexNet) wins the ImageNet competition by a large margin using GPUs — the deep learning boom begins.
+- 2017: the **transformer** architecture is introduced ("Attention Is All You Need").
+- 2022 onwards: ChatGPT and other chatbots bring LLMs to everyone.
+
+@takeaways
+- AI is the broad goal; ML learns from data; deep learning uses deep neural networks.
+- Supervised, unsupervised and reinforcement learning are the three main types.
+- Training builds the model; inference uses it.
+- GPUs and the 2017 transformer paper were turning points.
+
+@quiz
+? Which statement is correct?
++ Deep learning is a subset of machine learning, which is a subset of AI
+- AI is a subset of deep learning
+- They are three unrelated fields
+= Think of nested circles.
+? Grouping customers without any labels is an example of:
+- Supervised learning
++ Unsupervised learning
+- Reinforcement learning
+= With no labels, the algorithm finds structure by itself (clustering).
+? What is inference?
+- Collecting data
++ Using a trained model to make predictions
+- Buying GPUs
+= Inference happens every time a deployed model answers a request.
+
+## lesson: The math you actually need | ml-math
+I was scared of the math in ML at first. The good news: you need only a few ideas to understand most of it. Here they are, in plain language.
+
+### 1. Vectors and matrices (linear algebra)
+
+- A **vector** is a list of numbers. A house could be the vector [area, bedrooms, age] = [1200, 3, 10].
+- A **matrix** is a table of numbers. A dataset of 1,000 houses is a 1000 × 3 matrix.
+- **Matrix multiplication** combines inputs with weights. Almost all of deep learning is giant matrix multiplications — which is exactly why GPUs (good at parallel multiply-adds) are so important.
+- The **dot product** of two vectors measures how similar they are. Attention in transformers uses dot products.
+
+```python
+import numpy as np
+x = np.array([1200, 3, 10])        # one house
+w = np.array([0.5, 20.0, -1.0])    # learned weights
+price = x @ w                       # dot product = 600 + 60 - 10 = 650
+```
+
+### 2. Derivatives and gradients (calculus)
+
+A **derivative** tells you how much the output changes if you nudge the input a little. A **gradient** is the same idea for many inputs at once: a vector pointing in the direction where the function increases fastest.
+
+Why it matters: training a model means **minimizing a loss** (the error). The gradient tells us which way to change each weight to reduce the loss. That's **gradient descent** — our next chapter.
+
+### 3. Probability and statistics
+
+- **Probability** describes uncertainty. A classifier might say "spam with probability 0.93".
+- **Mean, variance and standard deviation** describe data.
+- **Distributions** (like the normal distribution) describe how values spread.
+- **Bayes' rule** updates beliefs with new evidence.
+- LLMs produce a **probability distribution over the next token** and then sample from it.
+
+### 4. A tiny bit of optimization
+
+Training = finding the weights that make the loss as small as possible. Most methods are versions of "take a small step downhill, repeat".
+
+### How much math do you need?
+
+To *use* ML tools well: the intuition above is enough. To *research* new methods: go deeper into linear algebra, calculus, probability and optimization. Great free resource: 3Blue1Brown's "Essence of linear algebra" and "Essence of calculus" series.
+
+@takeaways
+- Vectors and matrices hold data and weights; deep learning is mostly matrix multiplication.
+- Gradients show how to change weights to reduce the loss.
+- Probability expresses uncertainty; LLMs output a probability over next tokens.
+- Training is optimization: repeatedly stepping downhill on the loss.
+
+@quiz
+? Why are GPUs so useful for deep learning?
++ Deep learning is dominated by matrix multiplications, which GPUs do in parallel
+- GPUs have more storage than SSDs
+- GPUs run Python faster than any CPU in all cases
+= Thousands of parallel multiply-add units match the workload well.
+? What does a gradient tell you?
+- The size of the dataset
++ The direction in which a function increases fastest
+- The colour of a graph
+= We move opposite to the gradient to reduce the loss.
+? What is the dot product of [1, 2] and [3, 4]?
+- 10
++ 11
+- 24
+= 1×3 + 2×4 = 11.

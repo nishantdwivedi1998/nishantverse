@@ -1,0 +1,65 @@
+# AI hardware: where AI meets VLSI
+> GPUs, TPUs, NPUs, HBM and advanced packaging — the chips behind the AI boom.
+
+## lesson: GPUs, TPUs and AI accelerators | ai-hardware
+This is my favourite topic because it connects both worlds I care about. Every AI breakthrough sits on top of chips, memory and packaging. And AI's hunger for compute is now one of the biggest drivers of the whole semiconductor industry.
+
+### Why CPUs aren't enough
+
+CPUs are great at complex, branching tasks with a few powerful cores. Neural networks need **billions of simple multiply-add operations**, done in parallel. That needs a different design.
+
+### GPUs
+
+GPUs started in graphics, which is also massively parallel. Modern data-centre GPUs add **tensor cores** — special units for matrix multiplications in low-precision formats (FP16, BF16, FP8, FP4). NVIDIA's CUDA software ecosystem is a big reason it leads the market. AMD (Instinct series with ROCm software) and Intel also build data-centre GPUs and accelerators.
+
+At GTC in March 2026, NVIDIA presented its **Vera Rubin** platform as the next generation for AI data centres ([NVIDIA](https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform)).
+
+### TPUs and custom accelerators (ASICs)
+
+- **Google TPU:** built around a **systolic array** — a grid of multiply-accumulate units where data flows rhythmically from cell to cell, reusing each value many times.
+- Cloud companies build their own AI chips (for example AWS Trainium/Inferentia, Microsoft Maia, Meta MTIA).
+- Startups explore other designs: wafer-scale engines, dataflow architectures, and in-memory computing.
+
+### NPUs at the edge
+
+Phones and laptops now include **NPUs** (neural processing units) to run AI locally — for photos, speech, translation and small language models — with low power and better privacy. For example, Intel's Core Ultra Series 3 (Panther Lake), launched at CES in January 2026 as the first products on Intel 18A, includes an NPU ([Intel](https://www.intc.com/news-events/press-releases/detail/1757/ces-2026-intel-core-ultra-series-3-debuts-as-first-built)).
+
+### The real bottleneck: memory and data movement
+
+Moving data often costs more energy and time than computing on it. That's why AI chips care so much about:
+
+- **HBM:** stacked DRAM right next to the processor — see [DRAM and HBM](@vlsi/dram-hbm).
+- **Large on-chip SRAM.**
+- **Advanced packaging** like CoWoS — see [chiplets and 2.5D](@vlsi/chiplets-2-5d).
+- **Fast interconnects** between chips: NVLink, PCIe, Ethernet/InfiniBand, and optical links.
+
+### Numbers formats matter
+
+Going from FP32 to BF16 to FP8 to FP4 halves memory and roughly doubles throughput each time, if accuracy holds. Hardware and model designers now co-design these formats.
+
+### Power is the new limit
+
+Large AI data centres need enormous amounts of electricity and cooling (liquid cooling is now common). Performance per watt is often the key metric, not just raw speed.
+
+@takeaways
+- AI needs massive parallel matrix math; GPUs with tensor cores lead, with CUDA as a key advantage.
+- TPUs use systolic arrays; cloud companies build custom AI ASICs; NPUs run AI on devices.
+- Memory bandwidth (HBM, SRAM) and data movement are often the real bottlenecks.
+- Low-precision formats, advanced packaging, interconnects and power efficiency define AI hardware.
+
+@quiz
+? What is a systolic array?
++ A grid of multiply-accumulate units where data flows through and gets reused
+- A type of SSD
+- A cooling system
+= Google's TPUs are built around systolic arrays.
+? Why is HBM so important for AI chips?
+- It is the cheapest memory
++ It provides very high memory bandwidth close to the processor
+- It replaces the GPU
+= Models need to move huge amounts of data every second.
+? What does an NPU in a laptop do?
++ Runs AI tasks locally with low power
+- Stores files
+- Charges the battery
+= NPUs handle on-device AI efficiently.

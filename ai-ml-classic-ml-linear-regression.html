@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linear regression and gradient descent · NishantVerse</title>
+  <meta name="description" content="Linear regression and gradient descent — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-classic-ml-linear-regression.html">
+  <meta property="og:title" content="Linear regression and gradient descent · NishantVerse">
+  <meta property="og:description" content="Linear regression and gradient descent — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-classic-ml-linear-regression.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>AI &amp; Machine Learning</span><span class="toc-progress" data-course-progress="ai-ml"></span></summary>
+          <a class="toc-overview" href="ai-ml.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations</span><ol class="toc-lessons"><li><a href="ai-ml-foundations-what-is-ai.html" data-lesson="ai-ml/what-is-ai">What is AI, ML and deep learning?</a></li><li><a href="ai-ml-foundations-ml-math.html" data-lesson="ai-ml/ml-math">The math you actually need</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Classic machine learning</span><ol class="toc-lessons"><li><a href="ai-ml-classic-ml-linear-regression.html" data-lesson="ai-ml/linear-regression" aria-current="page" class="is-current">Linear regression and gradient descent</a></li><li><a href="ai-ml-classic-ml-classification-trees.html" data-lesson="ai-ml/classification-trees">Classification, trees and ensembles</a></li><li><a href="ai-ml-classic-ml-clustering.html" data-lesson="ai-ml/clustering">Clustering and dimensionality reduction</a></li><li><a href="ai-ml-classic-ml-model-evaluation.html" data-lesson="ai-ml/model-evaluation">Evaluating models: overfitting and metrics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Deep learning</span><ol class="toc-lessons"><li><a href="ai-ml-deep-learning-neural-networks.html" data-lesson="ai-ml/neural-networks">Neural networks from scratch</a></li><li><a href="ai-ml-deep-learning-backpropagation.html" data-lesson="ai-ml/backpropagation">Training: loss, backpropagation and optimizers</a></li><li><a href="ai-ml-deep-learning-cnn-rnn.html" data-lesson="ai-ml/cnn-rnn">CNNs and RNNs: images and sequences</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Transformers and large language models</span><ol class="toc-lessons"><li><a href="ai-ml-transformers-llms-transformers-attention.html" data-lesson="ai-ml/transformers-attention">Attention and the transformer</a></li><li><a href="ai-ml-transformers-llms-how-llms-are-trained.html" data-lesson="ai-ml/how-llms-are-trained">How LLMs are trained</a></li><li><a href="ai-ml-transformers-llms-using-llms.html" data-lesson="ai-ml/using-llms">Using LLMs: prompting, RAG and agents</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>MLOps: from notebook to production</span><ol class="toc-lessons"><li><a href="ai-ml-mlops-ml-lifecycle.html" data-lesson="ai-ml/ml-lifecycle">The ML project lifecycle</a></li><li><a href="ai-ml-mlops-deployment-monitoring.html" data-lesson="ai-ml/deployment-monitoring">Deployment and monitoring</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>AI hardware: where AI meets VLSI</span><ol class="toc-lessons"><li><a href="ai-ml-ai-hardware-ai-hardware.html" data-lesson="ai-ml/ai-hardware">GPUs, TPUs and AI accelerators</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>The latest in AI, and using it responsibly</span><ol class="toc-lessons"><li><a href="ai-ml-latest-ai-latest-ai.html" data-lesson="ai-ml/latest-ai">What&#x27;s new in AI (late 2026)</a></li><li><a href="ai-ml-latest-ai-responsible-ai.html" data-lesson="ai-ml/responsible-ai">Responsible AI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ai-ml/linear-regression" data-course="ai-ml">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ai-ml.html">AI &amp; Machine Learning</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Classic machine learning · Lesson 1</p>
+        <h1>Linear regression and gradient descent</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Linear regression was the first ML model I really understood, and it teaches almost every core idea: a model, a loss, and an optimizer.</p>
+<figure class="figure figure-light"><img src="assets/img/linear-regression.png" width="900" height="900" loading="lazy" decoding="async" alt="Linear regression fits a straight line through data points. The vertical lines (residuals) are the errors the model tries to make small."><figcaption>Linear regression fits a straight line through data points. The vertical lines (residuals) are the errors the model tries to make small.<span class="credit">Image: Justinkunimune · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener noreferrer">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Linear_regression_residuals.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="the-model">The model</h3>
+<p>Predict a number y from an input x with a straight line:</p>
+<p>y = w·x + b</p>
+<ul><li>w (weight) is the slope; b (bias) is the intercept.</li><li>With many inputs: y = w₁x₁ + w₂x₂ + … + b.</li></ul>
+<h3 id="the-loss">The loss</h3>
+<p>How wrong is the line? A common choice is <strong>mean squared error (MSE)</strong>: average of (prediction − actual)². Squaring makes big errors count more and keeps everything positive.</p>
+<h3 id="gradient-descent">Gradient descent</h3>
+<ol><li>Start with random w and b.</li><li>Compute the loss.</li><li>Compute the gradient — how the loss changes with w and b.</li><li>Move w and b a small step <strong>against</strong> the gradient. The step size is the <strong>learning rate</strong>.</li><li>Repeat until the loss stops improving.</li></ol>
+<figure class="figure figure-light"><img src="assets/img/gradient-descent.png" width="900" height="965" loading="lazy" decoding="async" alt="Gradient descent on a loss surface: each step moves downhill toward the minimum. (This drawing compares plain steps with &quot;momentum&quot;, a popular improvement.)"><figcaption>Gradient descent on a loss surface: each step moves downhill toward the minimum. (This drawing compares plain steps with &quot;momentum&quot;, a popular improvement.)<span class="credit">Image: Babayaga94 · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener noreferrer">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Gradient_descent_with_momentum.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<p>Learning rate too big → you overshoot and bounce around. Too small → training takes forever.</p>
+<h3 id="try-it-in-python">Try it in Python</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>import numpy as np
+x = np.array([1, 2, 3, 4, 5], dtype=float)
+y = np.array([3, 5, 7, 9, 11], dtype=float)   # true line: y = 2x + 1
+w, b, lr = 0.0, 0.0, 0.02
+for step in range(2000):
+    pred = w * x + b
+    err = pred - y
+    w -= lr * (2 * err * x).mean()   # gradient of MSE w.r.t. w
+    b -= lr * (2 * err).mean()       # gradient of MSE w.r.t. b
+print(round(w, 2), round(b, 2))      # close to 2.0 and 1.0</code></pre>
+<h3 id="logistic-regression">Logistic regression</h3>
+<p>For yes/no questions (spam or not), we pass the linear output through a <strong>sigmoid</strong> function that squeezes it between 0 and 1, so it can be read as a probability. Despite its name, logistic regression is a <strong>classification</strong> model.</p>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="IHZwWFHWa-w" aria-label="Play video: Gradient descent, how neural networks learn"><img src="https://i.ytimg.com/vi/IHZwWFHWa-w/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> Gradient descent, how neural networks learn — 3Blue1Brown. <a href="https://www.youtube.com/watch?v=IHZwWFHWa-w" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Linear regression fits y = w·x + b by minimizing mean squared error.</li><li>Gradient descent repeatedly steps weights against the gradient of the loss.</li><li>The learning rate controls step size: too big overshoots, too small is slow.</li><li>Logistic regression uses a sigmoid to output probabilities for classification.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does the learning rate control?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">The size of each step taken during gradient descent</button></li><li><button type="button" class="quiz-opt" data-correct="0">The number of data points</button></li><li><button type="button" class="quiz-opt" data-correct="0">The model&#x27;s final accuracy directly</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The size of each step taken during gradient descent. It scales how far weights move on each update.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why is error squared in MSE?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">To make the loss negative</button></li><li><button type="button" class="quiz-opt" data-correct="1">To keep errors positive and penalize large errors more</button></li><li><button type="button" class="quiz-opt" data-correct="0">Because it is faster to type</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> To keep errors positive and penalize large errors more. Squaring removes the sign and emphasizes big mistakes.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Logistic regression is used for:</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Predicting continuous numbers only</button></li><li><button type="button" class="quiz-opt" data-correct="1">Classification, outputting probabilities</button></li><li><button type="button" class="quiz-opt" data-correct="0">Clustering without labels</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Classification, outputting probabilities. The sigmoid output is a probability between 0 and 1.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ai-ml/linear-regression">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ai-ml-foundations-ml-math.html"><small>← Previous</small>The math you actually need</a><a class="pager-next" href="ai-ml-classic-ml-classification-trees.html"><small>Next →</small>Classification, trees and ensembles</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

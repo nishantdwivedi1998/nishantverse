@@ -1,0 +1,240 @@
+# Functional verification
+> Why verification is the biggest job in chip design, and how testbenches, UVM and formal methods work.
+
+## lesson: Why verification is so hard | why-verification
+A surprising fact I learned early: in many chip projects, **verification takes more engineers and more time than design**. Industry surveys (for example the Wilson Research Group functional verification studies) have consistently found that a large share of project time goes into verification. There is a simple reason.
+
+### The state space explosion
+
+A design with just 100 flip-flops has 2¹⁰⁰ possible states. That is more than the number of grains of sand on Earth by a huge margin. Real chips have millions of flip-flops. You can never test every state. Verification is the art of testing the **right** states smartly.
+
+### Bugs are expensive after tapeout
+
+- Bug found in RTL simulation: fix in minutes or hours.
+- Bug found after tapeout: new masks, months of delay, maybe millions of dollars.
+- Bug found in customers' hands: recalls, reputation damage.
+
+A famous example is the 1994 Intel Pentium FDIV bug, a floating-point division error that led to a large replacement programme. It is one reason the industry invested heavily in formal verification.
+
+### The verification plan
+
+Every verification effort starts with a **verification plan (vPlan)**:
+
+1. List every feature from the spec.
+2. Decide how each will be checked: simulation, formal, emulation or post-silicon.
+3. Define **coverage goals** so we know when we are "done".
+
+### Types of verification
+
+- **Simulation** (most common): run tests on a software model of the RTL.
+- **Formal verification:** mathematically prove properties.
+- **Emulation and FPGA prototyping:** run the design on special hardware, thousands of times faster, so you can boot software before silicon.
+- **Gate-level simulation:** check the netlist, especially resets and timing-related behaviour.
+- **Low-power verification:** check power intent (UPF files) — isolation, retention, level shifters.
+
+@takeaways
+- Verification often takes more effort than design because the state space is enormous.
+- Bugs found after tapeout are extremely expensive.
+- A verification plan lists features, methods and coverage goals.
+- Simulation, formal, emulation and gate-level checks work together.
+
+@quiz
+? Why can't we simulate every possible state of a chip?
+- Simulators are not allowed to
++ The number of states grows exponentially with flip-flops
+- Chips have no states
+= Even 100 flip-flops give 2^100 states, so smart selection is needed.
+? What is emulation used for?
++ Running the design very fast on special hardware, e.g. to boot software before silicon
+- Writing RTL automatically
+- Etching wafers
+= Emulators like Palladium, ZeBu or Veloce run far faster than simulators.
+? What does a verification plan define?
+- The chip's price
++ Features to verify, methods and coverage goals
+- The package type
+= The plan tells the team what "done" means.
+
+## lesson: Testbenches, checkers and coverage | testbench-coverage
+A testbench is the "lab" around your design in simulation. Over time, testbenches grew from simple scripts to full software systems. Here are the main parts.
+
+!svg verif-tb | A layered testbench: stimulus goes in through a driver, a monitor watches outputs, and a scoreboard compares them with a reference model.
+
+### Parts of a modern testbench
+
+- **Stimulus generator / sequence:** creates transactions (for example, "write 0xAB to address 0x10").
+- **Driver:** converts transactions into pin-level wiggles on the DUT's interface.
+- **Monitor:** watches DUT pins and converts activity back into transactions.
+- **Reference model:** a simple model (often C, C++ or SystemVerilog) that predicts the correct output.
+- **Scoreboard:** compares DUT output with the reference model and flags mismatches.
+- **Assertions:** small checks inside or near the RTL that fire immediately when a rule is broken.
+
+### Directed vs random
+
+- **Directed tests:** you write exactly what happens. Good for basic features and specific corner cases.
+- **Constrained random tests:** the testbench randomizes inputs within legal rules. Run thousands of seeds overnight. Great for finding bugs nobody imagined.
+
+### Coverage: how do we know we are done?
+
+- **Code coverage** (automatic): line, branch, toggle, FSM coverage. Tells you which RTL code was exercised.
+- **Functional coverage** (written by you): did we test every packet size? Every FIFO full/empty case? Back-to-back requests?
+
+100% code coverage does not mean bug-free. It only means every line ran at least once, not that it was checked correctly. Good teams use both kinds plus a strong checking strategy.
+
+### Regression
+
+A **regression** is the full set of tests run again and again (often nightly) to make sure new changes did not break old features. Pass rate and coverage trends are tracked on dashboards.
+
+@takeaways
+- Testbenches have sequences, drivers, monitors, reference models and scoreboards.
+- Constrained random testing finds unexpected bugs; directed tests target known cases.
+- Code coverage is automatic; functional coverage is defined from the spec.
+- Regressions run all tests repeatedly to catch new breakages.
+
+@quiz
+? What does the scoreboard do?
++ Compares the DUT's outputs with expected results from a reference model
+- Drives clock signals
+- Counts the number of engineers
+= Mismatches in the scoreboard point to bugs.
+? Does 100% code coverage mean the design is bug-free?
+- Yes
++ No, it only shows code was exercised, not that results were correctly checked
+- Only for small designs
+= You also need functional coverage and good checkers.
+? What is a regression?
+- A type of ML model only
++ A full suite of tests run repeatedly to catch new breakages
+- A broken simulator
+= In verification, regression means re-running the test suite often.
+
+## lesson: UVM in simple words | uvm
+**UVM (Universal Verification Methodology)** is a standard library and set of rules for building SystemVerilog testbenches. It is maintained by Accellera and standardized as IEEE 1800.2. If you apply for design verification roles, UVM will come up in almost every interview.
+
+### Why UVM exists
+
+Before UVM, every company built testbenches its own way. Reusing a testbench across projects or buying verification IP was painful. UVM gives everyone the same building blocks and structure.
+
+### The main pieces
+
+| UVM class | Role |
+| --- | --- |
+| `uvm_sequence_item` | One transaction (e.g., a bus read) |
+| `uvm_sequence` | Generates a stream of transactions |
+| `uvm_sequencer` | Passes items from sequences to the driver |
+| `uvm_driver` | Drives transactions onto the DUT pins |
+| `uvm_monitor` | Observes pins and rebuilds transactions |
+| `uvm_agent` | Groups sequencer, driver and monitor for one interface |
+| `uvm_scoreboard` | Checks results |
+| `uvm_env` | Holds agents and scoreboards |
+| `uvm_test` | Top level; configures env and picks sequences |
+
+### Key concepts
+
+- **Phases:** build, connect, run, report... Every component goes through the same phases in order, so start-up is predictable.
+- **Factory:** create objects through the factory so a test can **override** a class (e.g., swap in an error-injecting driver) without editing the env.
+- **config_db:** a central place to pass settings and virtual interfaces down the hierarchy.
+- **TLM ports:** components talk using transaction-level ports (like analysis ports from monitor to scoreboard).
+- **Objections:** tell the simulator when the test is done.
+
+### A tiny sequence item
+
+```systemverilog
+class bus_item extends uvm_sequence_item;
+    rand bit [31:0] addr;
+    rand bit [31:0] data;
+    rand bit        write;
+    constraint aligned_c { addr[1:0] == 2'b00; }
+    `uvm_object_utils(bus_item)
+    function new(string name = "bus_item"); super.new(name); endfunction
+endclass
+```
+
+### Learning tip
+
+Don't try to memorize every class. Build one small agent for a simple interface (like a FIFO or APB bus), with a scoreboard, and run it on EDA Playground. You will learn more in a weekend than from weeks of reading.
+
+@takeaways
+- UVM is a standard SystemVerilog library (IEEE 1800.2) for reusable testbenches.
+- Agents contain a sequencer, driver and monitor for one interface.
+- The factory allows overriding classes; config_db passes settings down the hierarchy.
+- Phases and objections make simulation start-up and end predictable.
+
+@quiz
+? What does a UVM agent usually contain?
++ A sequencer, a driver and a monitor
+- Only the DUT
+- A synthesis script
+= An agent packages everything needed for one interface.
+? What is the UVM factory used for?
+- Manufacturing chips
++ Creating objects in a way that lets tests override classes without editing code
+- Generating waveforms
+= Overrides make testbenches flexible and reusable.
+? Which component converts DUT pin activity back into transactions?
+- Driver
++ Monitor
+- Sequencer
+= The monitor only observes; the driver is the one that drives pins.
+
+## lesson: Formal verification and emulation | formal-emulation
+Simulation can show bugs exist, but it can never prove they don't. **Formal verification** can — for the properties you write. And **emulation** lets us run real software long before chips exist.
+
+### Formal property verification
+
+Instead of running test patterns, a formal tool takes your RTL and your assertions and **mathematically explores all possible input sequences** (within limits). The result is either:
+
+- **Proven:** the property holds for every possible input.
+- **Counterexample (CEX):** a waveform showing exactly how it fails — very useful for debugging.
+- **Inconclusive / bounded:** proven only up to a certain number of cycles.
+
+Formal is excellent for control logic, arbiters, FIFOs, protocol rules, deadlocks and security properties. It struggles with very large data paths (like big multipliers).
+
+Other formal apps:
+
+- **Equivalence checking** (RTL vs netlist, or RTL vs RTL after changes).
+- **Connectivity checking** (are SoC-level wires connected as the spec says?).
+- **X-propagation, CDC and reset checks.**
+
+Tools: **Cadence Jasper**, **Synopsys VC Formal**, **Siemens Questa Formal**, and open-source **SymbiYosys**.
+
+### Emulation and FPGA prototyping
+
+- **Emulators** (Cadence Palladium, Synopsys ZeBu, Siemens Veloce) are huge special-purpose machines that run the RTL roughly in the MHz range — far faster than simulation's Hz-to-kHz speeds on big designs.
+- **FPGA prototypes** map the design onto FPGAs. They are even faster but take more effort to set up and give less visibility.
+
+With these, teams boot operating systems, run firmware, and test drivers *before* tapeout. This is called **shift-left**: finding problems earlier.
+
+### Where it all fits
+
+| Method | Strength | Weakness |
+| --- | --- | --- |
+| Simulation | full visibility, flexible | slow on big designs |
+| Formal | proofs, finds corner cases | limited design size |
+| Emulation | fast, runs software | expensive, less visibility |
+| Post-silicon | real speed and real physics | hard to debug |
+
+The best teams combine them. Next chapter: what happens when real silicon arrives — [post-silicon validation](@vlsi/silicon-bring-up).
+
+@takeaways
+- Formal verification proves properties for all inputs or gives a counterexample.
+- Formal is great for control logic and protocols; limited on huge data paths.
+- Emulators and FPGA prototypes run designs fast enough to boot software before tapeout.
+- Simulation, formal, emulation and post-silicon validation complement each other.
+
+@quiz
+? What does a formal tool return when a property fails?
+- A coverage report only
++ A counterexample waveform showing how it fails
+- Nothing
+= The counterexample is a ready-made debug trace.
+? Which method is best for proving an arbiter never starves a requester?
++ Formal verification
+- Gate-level simulation only
+- Wafer probe
+= Formal explores all sequences, which suits liveness and fairness properties.
+? What does "shift-left" mean in chip development?
+- Moving the chip left on the wafer
++ Finding problems earlier in the schedule, e.g. booting software on an emulator before silicon
+- Using left-handed tools
+= Earlier detection is cheaper and faster to fix.

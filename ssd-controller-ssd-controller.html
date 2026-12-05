@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside the SSD controller · NishantVerse</title>
+  <meta name="description" content="Inside the SSD controller — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ssd-controller-ssd-controller.html">
+  <meta property="og:title" content="Inside the SSD controller · NishantVerse">
+  <meta property="og:description" content="Inside the SSD controller — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ssd-controller-ssd-controller.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>SSD &amp; Storage Technology</span><span class="toc-progress" data-course-progress="ssd"></span></summary>
+          <a class="toc-overview" href="ssd.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Storage basics</span><ol class="toc-lessons"><li><a href="ssd-storage-basics-hdd-vs-ssd.html" data-lesson="ssd/hdd-vs-ssd">HDD vs SSD and why SSDs won</a></li><li><a href="ssd-storage-basics-ssd-performance.html" data-lesson="ssd/ssd-performance">Performance words: IOPS, throughput, latency</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Inside NAND flash</span><ol class="toc-lessons"><li><a href="ssd-nand-nand-cell.html" data-lesson="ssd/nand-cell">The NAND flash cell</a></li><li><a href="ssd-nand-3d-nand.html" data-lesson="ssd/3d-nand">3D NAND and the layer race</a></li><li><a href="ssd-nand-nand-reliability.html" data-lesson="ssd/nand-reliability">NAND reliability: wear, retention and disturb</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>The SSD controller and firmware</span><ol class="toc-lessons"><li><a href="ssd-controller-ssd-controller.html" data-lesson="ssd/ssd-controller" aria-current="page" class="is-current">Inside the SSD controller</a></li><li><a href="ssd-controller-ftl.html" data-lesson="ssd/ftl">The flash translation layer (FTL)</a></li><li><a href="ssd-controller-ssd-ecc.html" data-lesson="ssd/ssd-ecc">Error correction (ECC) in SSDs</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Interfaces: SATA, PCIe, NVMe and beyond</span><ol class="toc-lessons"><li><a href="ssd-interfaces-pcie-nvme.html" data-lesson="ssd/pcie-nvme">PCIe and NVMe explained</a></li><li><a href="ssd-interfaces-form-factors-cxl.html" data-lesson="ssd/form-factors-cxl">Form factors and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>SSD validation and reliability</span><ol class="toc-lessons"><li><a href="ssd-validation-ssd-validation.html" data-lesson="ssd/ssd-validation">How SSDs are validated</a></li><li><a href="ssd-validation-fio-benchmarking.html" data-lesson="ssd/fio-benchmarking">Benchmarking with fio</a></li><li><a href="ssd-validation-ssd-reliability-metrics.html" data-lesson="ssd/ssd-reliability-metrics">Reliability metrics: TBW, DWPD, MTBF</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ssd/ssd-controller" data-course="ssd">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ssd.html">SSD &amp; Storage Technology</a> / <span>Chapter 3</span></nav>
+        <p class="section-kicker">Chapter 3: The SSD controller and firmware · Lesson 1</p>
+        <h1>Inside the SSD controller</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>The <strong>controller</strong> is an SoC (system-on-chip) that sits between the host and the flash. Two SSDs with the same NAND can perform very differently because of their controller and firmware.</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 760 280" role="img" aria-label="Inside an SSD: host interface, controller, DRAM and NAND channels" xmlns="http://www.w3.org/2000/svg"><title>Inside an SSD: host interface, controller, DRAM and NAND channels</title><style>.b{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}.a{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}.w{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}.t{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}.s{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}.h{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}.l{stroke:#9dc5ff;stroke-width:1.5;fill:none}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><rect class="w" x="20" y="110" width="110" height="60" rx="10"/><text class="h" x="75" y="137" text-anchor="middle">Host</text><text class="s" x="75" y="155" text-anchor="middle">PC / server</text><path class="l" d="M130 140 H198" marker-end="url(#ar)"/><text class="s" x="165" y="130" text-anchor="middle">NVMe/PCIe</text><rect class="a" x="200" y="60" width="230" height="160" rx="12"/><text class="h" x="315" y="85" text-anchor="middle">Controller</text><text class="t" x="215" y="112">• Host interface</text><text class="t" x="215" y="134">• CPU cores + firmware (FTL)</text><text class="t" x="215" y="156">• ECC engine (LDPC)</text><text class="t" x="215" y="178">• NAND interface</text><text class="t" x="215" y="200">• Encryption, power mgmt</text><rect class="b" x="250" y="235" width="130" height="34" rx="8"/><text class="t" x="315" y="257" text-anchor="middle">DRAM (map cache)</text><path class="l" d="M315 220 V233"/><path class="l" d="M430 80 H498" marker-end="url(#ar)"/><text class="s" x="465" y="74" text-anchor="middle">CH0</text><rect class="b" x="500" y="62" width="54" height="34" rx="6"/><text class="s" x="527" y="83" text-anchor="middle">NAND</text><rect class="b" x="562" y="62" width="54" height="34" rx="6"/><text class="s" x="589" y="83" text-anchor="middle">NAND</text><rect class="b" x="624" y="62" width="54" height="34" rx="6"/><text class="s" x="651" y="83" text-anchor="middle">NAND</text><rect class="b" x="686" y="62" width="54" height="34" rx="6"/><text class="s" x="713" y="83" text-anchor="middle">NAND</text><path class="l" d="M430 125 H498" marker-end="url(#ar)"/><text class="s" x="465" y="119" text-anchor="middle">CH1</text><rect class="b" x="500" y="107" width="54" height="34" rx="6"/><text class="s" x="527" y="128" text-anchor="middle">NAND</text><rect class="b" x="562" y="107" width="54" height="34" rx="6"/><text class="s" x="589" y="128" text-anchor="middle">NAND</text><rect class="b" x="624" y="107" width="54" height="34" rx="6"/><text class="s" x="651" y="128" text-anchor="middle">NAND</text><rect class="b" x="686" y="107" width="54" height="34" rx="6"/><text class="s" x="713" y="128" text-anchor="middle">NAND</text><path class="l" d="M430 170 H498" marker-end="url(#ar)"/><text class="s" x="465" y="164" text-anchor="middle">CH2</text><rect class="b" x="500" y="152" width="54" height="34" rx="6"/><text class="s" x="527" y="173" text-anchor="middle">NAND</text><rect class="b" x="562" y="152" width="54" height="34" rx="6"/><text class="s" x="589" y="173" text-anchor="middle">NAND</text><rect class="b" x="624" y="152" width="54" height="34" rx="6"/><text class="s" x="651" y="173" text-anchor="middle">NAND</text><rect class="b" x="686" y="152" width="54" height="34" rx="6"/><text class="s" x="713" y="173" text-anchor="middle">NAND</text><path class="l" d="M430 215 H498" marker-end="url(#ar)"/><text class="s" x="465" y="209" text-anchor="middle">CH3</text><rect class="b" x="500" y="197" width="54" height="34" rx="6"/><text class="s" x="527" y="218" text-anchor="middle">NAND</text><rect class="b" x="562" y="197" width="54" height="34" rx="6"/><text class="s" x="589" y="218" text-anchor="middle">NAND</text><rect class="b" x="624" y="197" width="54" height="34" rx="6"/><text class="s" x="651" y="218" text-anchor="middle">NAND</text><rect class="b" x="686" y="197" width="54" height="34" rx="6"/><text class="s" x="713" y="218" text-anchor="middle">NAND</text></svg><figcaption>The main blocks: host interface, processor cores running firmware, DRAM/buffer, ECC engine, and flash channels to many NAND dies.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<h3 id="main-hardware-blocks">Main hardware blocks</h3>
+<ul><li><strong>Host interface:</strong> PCIe PHY and NVMe logic (or SATA/UFS in other products).</li><li><strong>CPU cores:</strong> usually several embedded cores (often Arm) running the firmware.</li><li><strong>DRAM controller:</strong> many SSDs have a DRAM chip to hold the mapping table. <strong>DRAM-less</strong> designs use a small on-chip SRAM plus <strong>HMB</strong> (host memory buffer — borrowing a little of the computer&#x27;s RAM over NVMe).</li><li><strong>ECC engine:</strong> hardware LDPC encoder/decoder for speed.</li><li><strong>Flash interface:</strong> multiple <strong>channels</strong>, each connected to several NAND dies, using standards like ONFI or Toggle at high data rates.</li><li><strong>Security:</strong> AES encryption engine, secure boot, key management.</li><li><strong>Power management:</strong> low-power states for laptops.</li></ul>
+<h3 id="parallelism-is-everything">Parallelism is everything</h3>
+<p>One NAND die is relatively slow. An SSD gets its speed by spreading work across <strong>channels × dies × planes</strong>. For example, 8 channels × 4 dies × 4 planes means 128 operations can proceed at once. The firmware&#x27;s scheduler keeps them all busy.</p>
+<h3 id="firmware">Firmware</h3>
+<p>The firmware is a large embedded software project: command handling, the FTL, garbage collection, wear leveling, error recovery, power-loss handling, thermal throttling, telemetry and logs. Firmware updates can change performance and fix bugs in the field.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>The controller SoC links the host interface to many NAND dies.</li><li>Key blocks: host interface, CPU cores, DRAM/HMB, ECC engine, flash channels, security.</li><li>Performance comes from parallel work across channels, dies and planes.</li><li>Firmware implements the FTL, error recovery, power-loss protection and more.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is HMB used for in DRAM-less SSDs?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Borrowing a small part of the host&#x27;s memory for mapping data</button></li><li><button type="button" class="quiz-opt" data-correct="0">Heating the memory</button></li><li><button type="button" class="quiz-opt" data-correct="0">Replacing the NAND</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Borrowing a small part of the host&#x27;s memory for mapping data. Host Memory Buffer is an NVMe feature.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> How does an SSD reach high speed if one NAND die is slow?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">By spinning faster</button></li><li><button type="button" class="quiz-opt" data-correct="1">By running operations in parallel across many channels, dies and planes</button></li><li><button type="button" class="quiz-opt" data-correct="0">By using bigger cables</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> By running operations in parallel across many channels, dies and planes. Parallelism multiplies performance.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Which hardware block corrects bit errors from flash?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The PCIe PHY</button></li><li><button type="button" class="quiz-opt" data-correct="1">The ECC (LDPC) engine</button></li><li><button type="button" class="quiz-opt" data-correct="0">The power connector</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The ECC (LDPC) engine. Hardware ECC is needed for speed.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ssd/ssd-controller">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ssd-nand-nand-reliability.html"><small>← Previous</small>NAND reliability: wear, retention and disturb</a><a class="pager-next" href="ssd-controller-ftl.html"><small>Next →</small>The flash translation layer (FTL)</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

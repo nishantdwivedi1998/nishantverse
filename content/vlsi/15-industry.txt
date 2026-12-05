@@ -1,0 +1,174 @@
+# The chip industry and careers
+> How the semiconductor value chain works, India's growing role, and the many career paths in VLSI.
+
+## lesson: The semiconductor value chain | value-chain
+When I started, I thought "chip company" meant one type of company. In reality, the industry is a long chain, and almost no company does every step itself.
+
+!svg industry-chain | The main players in the semiconductor value chain.
+
+### The main business models
+
+| Type | What they do | Examples |
+| --- | --- | --- |
+| **Fabless** | design chips, outsource manufacturing | NVIDIA, AMD, Qualcomm, MediaTek, Broadcom |
+| **Foundry** | manufacture chips for others | TSMC, Samsung Foundry, GlobalFoundries, UMC, SMIC, Intel Foundry |
+| **IDM** (integrated device manufacturer) | design and manufacture their own chips | Intel, Samsung, Texas Instruments, Infineon, memory makers |
+| **IP vendors** | sell reusable design blocks | Arm, Synopsys, Cadence, Imagination |
+| **EDA** | design software | Synopsys, Cadence, Siemens EDA |
+| **Equipment** | fab machines | ASML, Applied Materials, Lam Research, Tokyo Electron, KLA |
+| **Materials** | wafers, chemicals, gases, photoresists | Shin-Etsu, SUMCO, JSR and many more |
+| **OSAT** | assembly, packaging and test | ASE, Amkor, JCET |
+
+### Why the chain is global
+
+- Designing leading-edge chips needs huge engineering teams (strong in the US, India, Taiwan, Israel and Europe).
+- Leading-edge manufacturing is concentrated in Taiwan and South Korea, with the US, Japan and Europe building more.
+- Lithography equipment comes mainly from the Netherlands (ASML), with Japan strong in materials and other tools.
+- Assembly and test are concentrated in Asia.
+
+Because of this concentration, governments now treat chips as strategic. Programs like the US CHIPS Act, the European Chips Act and the India Semiconductor Mission aim to build more local capacity.
+
+### Market segments
+
+Chips go into computing and data centres (now strongly driven by AI), smartphones, automotive, industrial, consumer electronics and communications. Memory (DRAM and NAND) is a large, cyclical part of the market: prices swing between shortage and oversupply.
+
+@takeaways
+- Fabless companies design; foundries manufacture; IDMs do both.
+- IP, EDA, equipment, materials and OSAT companies complete the chain.
+- Manufacturing and tools are concentrated in a few regions, so chips are strategic.
+- AI and data centres are now a major driver of the chip market.
+
+@quiz
+? What does a fabless company do?
++ Designs chips and outsources manufacturing to foundries
+- Only makes wafers
+- Only does packaging
+= Fabless companies rely on foundries like TSMC.
+? Which company is the only supplier of EUV lithography machines?
+- KLA
++ ASML
+- Amkor
+= ASML, based in the Netherlands, builds all EUV scanners.
+? What is an IDM?
+- A software tool
++ A company that both designs and manufactures its own chips
+- A type of memory
+= Integrated device manufacturers own their fabs.
+
+## lesson: India's semiconductor journey | india-semiconductors
+India has been a design powerhouse for decades: many global chip companies have large design and verification teams here. What's new is the push to also **manufacture and package** chips in India.
+
+### Design strength
+
+Thousands of engineers in Bengaluru, Hyderabad, Noida, Pune, Chennai and other cities work on chip architecture, RTL, verification, physical design, analog, validation and software. A large share of the world's chip design work involves teams in India.
+
+### India Semiconductor Mission (ISM)
+
+The government launched the **India Semiconductor Mission** in 2021 with incentives for fabs, display fabs, compound semiconductors and **ATMP/OSAT** (assembly, testing, marking and packaging) units. There is also a **Design Linked Incentive (DLI)** scheme for domestic chip design startups.
+
+### Key projects (public reports)
+
+- **Tata Electronics and PSMC** are building India's first large commercial fab at **Dholera, Gujarat**. In November 2026, minister Ashwini Vaishnaw was reported saying commercial operations are expected around mid-2028 ([Financial Express](https://www.financialexpress.com/business/industry-equipment-to-make-up-about-half-of-tata-electronics-11-bn-chip-fab-cost-4387298/)).
+- Several assembly and test (OSAT/ATMP) plants have been approved in states including Gujarat and Assam.
+- In November 2026, *The Hindu* reported plans for Andhra Pradesh's first semiconductor (OSAT) plant near Visakhapatnam, with an investment of ₹2,387 crore ([The Hindu](https://www.thehindu.com/news/cities/Visakhapatnam/andhras-first-semiconductor-plant-to-come-up-near-visakhapatnam-with-2387-crore-investment/article71714814.ece)).
+- At **SEMICON India 2025** (September 2025), the **Vikram 3201** — a 32-bit space-grade processor developed by ISRO's Vikram Sarabhai Space Centre and fabricated at the Semi-Conductor Laboratory (SCL), Mohali — was presented as an indigenous processor for space use ([Business Standard](https://www.business-standard.com/industry/news/vikram-32-bit-processor-semicon-2025-isro-scl-india-space-chip-125090200458_1.html)).
+
+### What it means for students
+
+- More roles in **fab process, equipment, yield, quality, packaging and test** in India, not just design.
+- Growing demand for engineers who understand the whole chain.
+- Government-backed training programmes and the open-source EDA ecosystem make it easier to start.
+
+!note Project timelines change. Always check the latest official announcements before quoting dates.
+
+@takeaways
+- India is a long-time global chip design hub.
+- The India Semiconductor Mission supports fabs, OSAT/ATMP units and design startups.
+- Tata–PSMC's Dholera fab is expected to begin commercial operations around mid-2028 (reported Nov 2026).
+- Vikram 3201 is an indigenous 32-bit space processor presented at SEMICON India 2025.
+
+@quiz
+? Where is the Tata Electronics fab being built?
+- Bengaluru
++ Dholera, Gujarat
+- Mohali
+= Tata Electronics is building it with Taiwan's PSMC as technology partner.
+? What does ATMP stand for?
++ Assembly, testing, marking and packaging
+- Advanced transistor manufacturing process
+- Automatic test metal plating
+= ATMP is roughly the same as OSAT work.
+? What is Vikram 3201?
+- A smartphone
++ An indigenous 32-bit processor for space applications
+- A lithography machine
+= It was developed by ISRO and fabricated at SCL Mohali.
+
+## lesson: Career paths in VLSI | vlsi-careers
+"I want to get into VLSI" is a very common thing to hear. But VLSI is not one job. Here is a map of roles, what they do, and what to learn. Pick one area to go deep in, but understand the basics of the others.
+
+### Design and verification roles
+
+| Role | What you do | Core skills |
+| --- | --- | --- |
+| **Architect** | define performance, features, block diagrams | computer architecture, modelling |
+| **RTL design** | write and own RTL blocks | Verilog/SV, digital design, timing basics |
+| **Design verification (DV)** | build testbenches, find bugs | SystemVerilog, UVM, coverage, debugging |
+| **Formal verification** | prove properties | SVA, logic, formal tools |
+| **DFT** | scan, BIST, ATPG | test concepts, scripting |
+| **Physical design** | floorplan to signoff | PnR tools, STA, TCL |
+| **STA / timing** | timing closure and constraints | SDC, STA concepts |
+| **Analog / mixed-signal** | ADCs, PLLs, SerDes, power | circuit theory, SPICE, layout awareness |
+| **Layout** | draw analog/custom layouts | Virtuoso, DRC/LVS |
+| **CAD / flow** | build and maintain tool flows | Python, TCL, EDA tools |
+
+### Silicon and manufacturing roles
+
+| Role | What you do |
+| --- | --- |
+| **Post-silicon validation** | bring-up, functional and electrical validation in the lab |
+| **Product / test engineering** | test programs, ATE, yield and binning |
+| **Process / integration engineering** | own fab process steps and how they fit together |
+| **Yield engineering** | find root causes of yield loss using data |
+| **Quality and reliability** | qualification, failure analysis, customer quality |
+| **Packaging engineering** | package design, assembly processes, thermal |
+| **Equipment engineering** | keep fab tools running and improve them |
+
+### Skills that help everywhere
+
+- Strong digital electronics and basic device physics.
+- **Scripting:** Python, TCL, Bash.
+- Linux comfort and Git.
+- Data analysis (statistics, Pandas, SQL) — especially for validation, yield and quality roles.
+- Clear communication and documentation.
+
+### How I would start
+
+1. Finish the basics in this course (chapters 1–4).
+2. Pick a track: design/verification, physical design, analog, or silicon/manufacturing.
+3. Build 2–3 projects (e.g., a UART or FIFO with a UVM testbench, an OpenLane run, or a Python data analysis on public wafer-map data).
+4. Put them on GitHub with a clear README.
+5. Practise interview questions: see the [interview course](@interviews/vlsi-questions).
+
+@takeaways
+- VLSI has many roles: architecture, RTL, verification, DFT, PD, analog, validation, test, process, yield, quality and packaging.
+- Each role has its own core tools and skills.
+- Python/TCL scripting, Linux, Git and data analysis help in almost every role.
+- Build small, real projects and show them on GitHub.
+
+@quiz
+? Which role focuses on finding bugs in RTL using testbenches?
+- Physical design
++ Design verification
+- Packaging engineering
+= DV engineers build testbenches and coverage to find bugs before tapeout.
+? Which skill is useful in almost every VLSI role?
++ Scripting with Python or TCL
+- Knowing only one EDA tool's GUI
+- Painting
+= Automation and data handling show up everywhere.
+? What is a good first project for a verification learner?
+- Building a fab
++ A FIFO or UART with a UVM testbench and coverage
+- Writing a mobile game
+= Small, complete projects show real skills.

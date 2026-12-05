@@ -1,0 +1,365 @@
+# Nanofabrication: how chips are made
+> From sand to patterned wafers: crystal growth, cleanrooms, lithography, etch, deposition, doping and CMP.
+
+## lesson: From sand to silicon wafers | wafer-making
+Every chip starts its life as ordinary sand. That still amazes me. Here is how sand becomes the mirror-smooth wafer that a fab works on.
+
+### Step 1: purify the silicon
+
+Quartz sand (silicon dioxide) is reduced in a furnace with carbon to make **metallurgical-grade silicon** (about 98–99% pure). That is not nearly pure enough. It is converted into a gas (trichlorosilane), distilled, and turned back into solid **polysilicon** that is extremely pure — often described as "eleven nines" (99.999999999%) for electronic grade.
+
+### Step 2: grow a single crystal (Czochralski method)
+
+!img czochralski | The Czochralski process: a seed crystal is dipped into molten silicon and slowly pulled up while rotating, growing one large single crystal.
+
+The polysilicon is melted in a quartz crucible at about 1,400 °C. A small **seed crystal** touches the melt and is pulled upward very slowly while rotating. Silicon atoms freeze onto the seed in the same crystal orientation, forming a long cylinder called an **ingot** or **boule**. A small amount of dopant can be added to the melt to make the whole crystal lightly p-type or n-type.
+
+### Step 3: slice and polish
+
+- The ingot is ground to an exact diameter and a notch is cut to mark crystal orientation.
+- A **wire saw** slices it into thin wafers (about 0.775 mm thick for 300 mm wafers).
+- Wafers are lapped, etched and **polished** until they are flatter than almost anything else humans make.
+- Some wafers get an extra **epitaxial** layer (a thin, perfect crystal layer grown on top), or are made as **SOI** (silicon-on-insulator).
+
+!img silicon-wafer | A researcher holding a silicon wafer. Hundreds of chips can be made on one wafer.
+
+### Wafer sizes
+
+| Diameter | Common use today |
+| --- | --- |
+| 150 mm (6") | power, MEMS, older fabs |
+| 200 mm (8") | analog, power, sensors, mature nodes |
+| 300 mm (12") | leading-edge logic, DRAM, NAND |
+
+A 300 mm wafer has about 2.25 times the area of a 200 mm wafer, so many more chips fit. 450 mm was explored, but the industry did not move to it.
+
+@takeaways
+- Sand is purified into ultra-pure polysilicon.
+- The Czochralski method pulls a single-crystal silicon ingot from molten silicon.
+- Ingots are sliced into wafers and polished extremely flat.
+- 300 mm wafers are standard for leading-edge chips; 200 mm still matters for analog and power.
+
+@quiz
+? What does the Czochralski method produce?
++ A large single-crystal silicon ingot
+- A finished chip
+- A photomask
+= A rotating seed is slowly pulled from molten silicon to grow one big crystal.
+? What wafer size is standard for leading-edge logic and memory?
+- 100 mm
+- 200 mm
++ 300 mm
+= Advanced fabs use 300 mm wafers.
+? Why are wafers polished so flat?
++ Because lithography needs an extremely flat surface to focus tiny patterns
+- To make them shiny for marketing
+- Because rough wafers are heavier
+= Even tiny height variations can blur patterns.
+
+## lesson: The cleanroom and the fab loop | fab-loop
+A modern fab is one of the most complex factories ever built. The core idea, though, is a **loop**: add a layer, pattern it, remove what we don't want, clean, measure — and repeat, hundreds of times.
+
+!img cleanroom | Inside a semiconductor cleanroom. Workers wear full "bunny suits" so that skin, hair and clothing particles don't land on wafers.
+
+### Why cleanrooms
+
+A dust particle can be thousands of times bigger than a transistor. One particle on the wrong spot can kill a chip. Cleanrooms filter the air constantly and are rated by how many particles are allowed per cubic metre (ISO classes). The most critical areas are cleaner than a hospital operating theatre by a huge factor. Modern 300 mm fabs also move wafers inside sealed boxes called **FOUPs**, carried by overhead robots, so wafers rarely meet open air.
+
+### The fab loop
+
+!svg fab-loop | The basic fab loop. A modern chip goes around it many times — one round for each layer.
+
+1. **Deposit** a thin film (oxide, nitride, metal, polysilicon...).
+2. **Coat** with photoresist.
+3. **Expose** the pattern with lithography.
+4. **Develop** the resist.
+5. **Etch** away the film where it is not protected.
+6. **Strip** the resist and **clean**.
+7. **Implant** or **anneal** if needed.
+8. **Polish (CMP)** to flatten.
+9. **Measure and inspect** (metrology).
+
+### Some numbers to feel the scale
+
+- A leading-edge chip can need **1,000+ process steps** and 60–80+ mask layers.
+- The cycle time from bare wafer to finished wafer is often **two to four months** at advanced nodes.
+- A leading-edge fab costs **tens of billions of dollars**.
+
+!video dX9CGRZwD-w | How are Microchips Made? | Branch Education
+
+### Front-end vs back-end of line
+
+- **FEOL (front-end-of-line):** building the transistors in the silicon.
+- **MOL (middle-of-line):** tiny contacts connecting transistors to wires.
+- **BEOL (back-end-of-line):** the stack of copper wiring layers on top.
+
+We go deeper in [FEOL and BEOL](@vlsi/feol-beol).
+
+@takeaways
+- Fabs use cleanrooms and sealed FOUPs because tiny particles can kill chips.
+- Chips are built by repeating a loop: deposit, pattern, etch, clean, implant, polish, measure.
+- Advanced chips need 1,000+ steps and months of cycle time.
+- FEOL builds transistors; BEOL builds the wiring layers.
+
+@quiz
+? What is a FOUP?
++ A sealed box that carries wafers between tools
+- A type of transistor
+- A lithography light source
+= FOUPs keep wafers in a clean micro-environment.
+? Which step removes material not protected by the resist?
+- Deposition
++ Etch
+- Annealing
+= Etch transfers the resist pattern into the layer below.
+? BEOL refers to:
+- Building transistors
++ Building the metal wiring layers on top of transistors
+- Packaging the chip
+= Back-end-of-line is the interconnect stack.
+
+## lesson: Lithography: DUV, EUV and High-NA | lithography
+**Lithography** is printing with light. It decides how small we can make things, so it is the heart of the fab — and its most expensive tool.
+
+!svg litho-steps | Lithography in five steps: coat resist, expose through a mask, develop, etch, strip.
+
+### The basic process
+
+1. Spin-coat the wafer with a light-sensitive **photoresist**.
+2. Shine light through a **photomask** (reticle). Lenses shrink the image (typically by 4×) onto the wafer.
+3. **Develop**: exposed (or unexposed) resist washes away.
+4. Etch or implant through the openings.
+5. Strip the remaining resist.
+
+A **scanner** exposes one field, steps to the next and repeats across the whole wafer, with alignment accuracy of a few nanometres between layers (this is called **overlay**).
+
+### Why wavelength matters
+
+The smallest printable feature roughly follows the **Rayleigh equation**:
+
+Resolution ≈ k₁ × λ / NA
+
+- λ = wavelength of light (smaller is better)
+- NA = numerical aperture of the optics (bigger is better)
+- k₁ = a process factor (tricks make it smaller)
+
+### The generations
+
+| Technology | Wavelength | Notes |
+| --- | --- | --- |
+| DUV ArF dry | 193 nm | workhorse for many layers |
+| DUV ArF immersion | 193 nm (in water) | water raises NA to ~1.35; with multi-patterning reached 7 nm-class |
+| **EUV** | **13.5 nm** | NA 0.33; used since around 7/5 nm for critical layers |
+| **High-NA EUV** | 13.5 nm | NA 0.55; for the 2 nm-class and beyond |
+
+Before EUV, fabs used **multi-patterning** — splitting one dense layer into two, three or four exposures. It works but adds cost, steps and error risk.
+
+### EUV: the most complex machine
+
+EUV light is absorbed by almost everything, even air, so the whole system is in vacuum and uses **mirrors** instead of lenses. The light is made by hitting tiny droplets of molten tin with a powerful laser, tens of thousands of times per second, creating a plasma that emits 13.5 nm light. ASML in the Netherlands is the only company that makes EUV scanners.
+
+!img euv-tool | An early extreme ultraviolet (EUV) lithography tool at a US national laboratory.
+
+!video MiUHjLxm3V0 | The Closest Thing We Have to Alien Technology (EUV lithography) | Veritasium
+
+### High-NA EUV: the latest step
+
+High-NA EUV raises NA from 0.33 to 0.55, allowing finer patterns in a single exposure. Some recent milestones:
+
+- July 2025: ASML confirmed shipment of the first EXE:5200B High-NA system ([TrendForce](https://www.trendforce.com/news/2025/07/17/news-asml-confirms-first-high-na-euv-exe5200-shipment-reportedly-prepping-for-intels-14a-in-2027/)).
+- September 2025: SK hynix announced installing the industry's first High-NA EUV system for mass production at its M16 fab in Korea ([SK hynix](https://news.skhynix.com/en/sk-hynix-introduces-industrys-first-commercial-high-na-euv/)).
+- March 2026: imec received an EXE:5200 for its research pilot line ([imec via PR Newswire](https://www.prnewswire.com/news-releases/imec-receives-the-worlds-most-advanced-high-na-euv-system-302717767.html)).
+- September 2026: reports said 10 High-NA systems were running at four customers ([TrendForce](https://www.trendforce.com/news/2026/09/01/news-asml-advances-high-na-euv-toward-high-volume-manufacturing-as-10-systems-reportedly-go-live-at-4-customers/)).
+
+These machines cost several hundred million dollars each, so fabs use them only where they save the most steps.
+
+@takeaways
+- Lithography prints patterns using light, resist and masks; overlay accuracy is a few nm.
+- Resolution ≈ k₁ × λ / NA: shorter wavelength and higher NA print smaller features.
+- EUV uses 13.5 nm light, mirrors and vacuum; ASML is the only supplier.
+- High-NA EUV (NA 0.55) began shipping in 2025 and is moving towards high-volume use.
+
+@quiz
+? What wavelength does EUV lithography use?
+- 193 nm
++ 13.5 nm
+- 365 nm
+= EUV's 13.5 nm is about 14 times shorter than DUV's 193 nm.
+? In the Rayleigh equation, increasing NA:
++ Improves (reduces) the smallest printable feature
+- Makes features bigger
+- Has no effect
+= Higher numerical aperture means finer resolution.
+? Why does EUV use mirrors instead of lenses?
+- Mirrors are cheaper
++ EUV light is absorbed by almost all materials, including glass
+- Lenses are too heavy
+= Even air absorbs EUV, so the system runs in vacuum with special multilayer mirrors.
+
+## lesson: Etch and deposition | etch-deposition
+Lithography only draws the pattern in resist. To actually build structures, we need two opposite skills: **adding** thin films (deposition) and **removing** material precisely (etch).
+
+### Deposition: adding layers
+
+| Method | How it works | Typical use |
+| --- | --- | --- |
+| **Thermal oxidation** | grow SiO₂ by heating silicon in oxygen/steam | high-quality oxides |
+| **CVD** (chemical vapour deposition) | gases react on the hot wafer surface | oxides, nitrides, polysilicon, tungsten |
+| **PECVD** | CVD helped by plasma, at lower temperature | dielectrics in BEOL |
+| **ALD** (atomic layer deposition) | one atomic layer at a time, in cycles | high-k gate dielectrics, very thin conformal films |
+| **PVD / sputtering** | knock atoms off a target onto the wafer | metal barriers and seed layers |
+| **Electroplating (ECD)** | grow metal from a liquid using current | copper wiring |
+| **Epitaxy** | grow a perfect crystal layer | SiGe, source/drain regions, nanosheet stacks |
+
+**ALD** became very important at advanced nodes because it can coat complex 3D shapes (like fins and nanosheets) with films just a few atoms thick and perfectly even.
+
+### Etch: removing material
+
+- **Wet etch:** liquids dissolve material. Simple and cheap but goes in all directions (**isotropic**), so it undercuts the mask.
+- **Dry etch (plasma / RIE):** ions and reactive gases etch mostly **downward** (**anisotropic**), making straight vertical walls. This is used for all fine patterns.
+- **ALE (atomic layer etch):** removes material one atomic layer at a time for extreme precision.
+
+Key etch terms:
+
+- **Selectivity:** how much faster you etch the target material than the mask or layer underneath.
+- **Aspect ratio:** depth divided by width. 3D NAND needs extremely deep, narrow holes through hundreds of layers — one of the hardest etches in the industry.
+
+### Putting it together: a simple example
+
+To make a metal line: deposit an insulator → litho → etch a trench → deposit a barrier and copper seed (PVD) → electroplate copper → polish away the extra with CMP. This is the **damascene** process, used for copper wiring since the late 1990s.
+
+@takeaways
+- Deposition adds thin films: oxidation, CVD, PECVD, ALD, PVD, electroplating and epitaxy.
+- ALD gives atom-thin, uniform films on 3D shapes.
+- Dry plasma etch is anisotropic and used for fine patterns; wet etch is isotropic.
+- Copper wires are made with the damascene process: etch trench, fill copper, polish.
+
+@quiz
+? Which deposition method builds films one atomic layer at a time?
+- PVD
++ ALD
+- Electroplating
+= Atomic layer deposition uses self-limiting surface reactions in cycles.
+? What does anisotropic etch mean?
++ It etches mainly in one direction, giving vertical walls
+- It etches equally in all directions
+- It adds material
+= Plasma etch is anisotropic, which allows tiny, sharp features.
+? What is etch selectivity?
+- The colour of the etched film
++ How much faster the target material etches compared with other materials
+- The number of etch tools in the fab
+= High selectivity protects the mask and the layer below.
+
+## lesson: Doping, annealing and CMP | doping-cmp
+Three more process families complete the toolkit: putting dopants in, healing the crystal with heat, and making every layer perfectly flat.
+
+### Ion implantation
+
+As we saw in [doping](@vlsi/doping), dopant atoms are ionized, accelerated and shot into the wafer. Engineers control:
+
+- **Dose:** how many atoms per cm² (how heavily doped).
+- **Energy:** how deep they go.
+- **Angle and species:** boron, phosphorus, arsenic and others.
+
+Implants create the wells, source/drain regions and threshold-voltage adjustments. Resist or hard masks block areas that should not be implanted.
+
+### Annealing
+
+Implantation damages the crystal and leaves dopants in the wrong spots. Heating fixes this:
+
+- **Rapid thermal anneal (RTA):** seconds at high temperature.
+- **Spike and laser anneals:** extremely short heating, so dopants activate without spreading too far.
+
+At advanced nodes, the **thermal budget** (how much heat a wafer sees) is carefully limited, because heat also moves dopants and can damage other layers.
+
+### CMP: chemical mechanical planarization
+
+After depositing and etching many layers, the surface gets bumpy. Lithography needs a flat surface to focus. **CMP** polishes the wafer using a rotating pad and a chemical **slurry** with tiny abrasive particles — part chemistry, part sanding.
+
+!img cmp-compare | Layers built without CMP (left, labelled "Ohne CMP" — German for "without CMP") stay bumpy; with CMP (right, "Mit CMP") each level is flat. The labels are in German in the original drawing.
+
+CMP is used for:
+
+- **STI (shallow trench isolation):** polish oxide to leave isolation trenches between transistors.
+- **Copper damascene:** remove extra copper so only lines in trenches remain.
+- **Tungsten contacts** and dielectric layers.
+
+CMP problems include **dishing** (wide copper lines get scooped out) and **erosion**. That is why designers must follow **metal density rules** and why "dummy fill" shapes are added to layouts.
+
+@takeaways
+- Ion implantation controls dopant dose, depth and location.
+- Annealing repairs damage and activates dopants within a tight thermal budget.
+- CMP flattens each layer using a pad and chemical slurry.
+- Density rules and dummy fill in layout exist partly because of CMP.
+
+@quiz
+? In ion implantation, what mainly controls how deep the dopants go?
+- The dose
++ The ion energy
+- The wafer colour
+= Higher energy ions travel deeper into the silicon.
+? What does CMP stand for?
++ Chemical mechanical planarization (or polishing)
+- Central memory processor
+- Copper metal plating
+= It combines chemical reactions and mechanical polishing.
+? Why are dummy fill shapes added to layouts?
+- To make chips look busy
++ To keep metal density even so CMP polishes uniformly
+- To store extra data
+= Uneven density causes dishing and erosion.
+
+## lesson: FEOL and BEOL: building a chip layer by layer | feol-beol
+Now let us put all the process steps together and build a chip from the bottom up, in a simplified way.
+
+### FEOL: making transistors
+
+1. **Isolation (STI):** etch shallow trenches and fill them with oxide so neighbouring transistors don't talk to each other.
+2. **Wells:** implant n-wells and p-wells for pMOS and nMOS.
+3. **Fins or nanosheets:** pattern fins (FinFET) or grow and pattern Si/SiGe stacks (nanosheets).
+4. **Gate:** today usually a **high-k metal gate (HKMG)**. A temporary "dummy" polysilicon gate is formed first, then later replaced by the real metal gate (**replacement metal gate** process).
+5. **Spacers:** thin insulating walls on the sides of the gate.
+6. **Source/drain:** often grown by epitaxy (SiGe for pMOS to add strain and speed up holes).
+7. **Silicide/contacts:** low-resistance connections to the transistor.
+
+### MOL: middle-of-line
+
+Tiny contacts and local interconnects connect the gate and source/drain to the first metal layer. At advanced nodes, contact resistance has become a big performance limiter.
+
+### BEOL: the wiring skyscraper
+
+On top, 10 to 20 layers of copper wires are built with the damascene process, separated by **low-k dielectrics** (insulators that reduce capacitance between wires). Vias connect the layers.
+
+- Lower metals (M0, M1, M2): very thin and dense; this is where EUV is often used.
+- Upper metals: thicker, for long signals, clocks and power.
+- At the smallest pitches, copper's resistance rises sharply, so materials like **ruthenium** and **molybdenum** are being studied.
+
+### Backside power: a new chapter
+
+Traditionally, power and signals share the front-side wiring. **Backside power delivery** flips this: the wafer is thinned and power is delivered from the back, directly to the transistors. This frees the front for signals and reduces IR drop. Intel's 18A uses PowerVia, and TSMC's A16 plans a backside power scheme (Super Power Rail).
+
+!img die-shot | A processor die photo. The different blocks (cores, cache, I/O) are visible as regions with different textures.
+
+@takeaways
+- FEOL builds transistors: isolation, wells, fins/nanosheets, high-k metal gates, source/drain.
+- MOL connects transistors to the first metal layers.
+- BEOL builds 10–20 copper wiring layers with low-k insulators.
+- Backside power delivery moves power wiring to the back of the wafer.
+
+@quiz
+? What is STI used for?
++ Isolating neighbouring transistors with oxide-filled trenches
+- Connecting metal layers
+- Testing chips
+= Shallow trench isolation stops leakage between devices.
+? Why are low-k dielectrics used in BEOL?
+- To make wires thicker
++ To reduce capacitance between wires, which improves speed and power
+- To conduct electricity
+= Lower capacitance means faster, lower-power interconnects.
+? What does backside power delivery do?
+- Puts the battery on the back of the phone
++ Routes power through the back of the wafer, freeing front-side wiring for signals
+- Removes the need for power
+= It reduces congestion and IR drop.

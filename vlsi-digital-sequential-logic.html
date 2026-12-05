@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flip-flops, clocks and state machines · NishantVerse</title>
+  <meta name="description" content="Flip-flops, clocks and state machines — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/vlsi-digital-sequential-logic.html">
+  <meta property="og:title" content="Flip-flops, clocks and state machines · NishantVerse">
+  <meta property="og:description" content="Flip-flops, clocks and state machines — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/vlsi-digital-sequential-logic.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>VLSI &amp; Semiconductors</span><span class="toc-progress" data-course-progress="vlsi"></span></summary>
+          <a class="toc-overview" href="vlsi.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Semiconductor basics</span><ol class="toc-lessons"><li><a href="vlsi-basics-what-is-a-semiconductor.html" data-lesson="vlsi/what-is-a-semiconductor">What is a semiconductor?</a></li><li><a href="vlsi-basics-doping.html" data-lesson="vlsi/doping">Doping, n-type and p-type</a></li><li><a href="vlsi-basics-moores-law.html" data-lesson="vlsi/moores-law">Moore&#x27;s law and why chips keep shrinking</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Devices: from diodes to nanosheets</span><ol class="toc-lessons"><li><a href="vlsi-devices-pn-junction.html" data-lesson="vlsi/pn-junction">The PN junction diode</a></li><li><a href="vlsi-devices-mosfet.html" data-lesson="vlsi/mosfet">How a MOSFET works</a></li><li><a href="vlsi-devices-finfet-gaa-cfet.html" data-lesson="vlsi/finfet-gaa-cfet">FinFET, nanosheets and CFET</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Digital logic and CMOS</span><ol class="toc-lessons"><li><a href="vlsi-digital-boolean-logic.html" data-lesson="vlsi/boolean-logic">Binary, Boolean logic and gates</a></li><li><a href="vlsi-digital-cmos-gates.html" data-lesson="vlsi/cmos-gates">CMOS inverter and logic gates</a></li><li><a href="vlsi-digital-sequential-logic.html" data-lesson="vlsi/sequential-logic" aria-current="page" class="is-current">Flip-flops, clocks and state machines</a></li><li><a href="vlsi-digital-power-and-timing.html" data-lesson="vlsi/power-and-timing">Power, delay and timing basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>RTL design and HDLs</span><ol class="toc-lessons"><li><a href="vlsi-rtl-what-is-rtl.html" data-lesson="vlsi/what-is-rtl">What is RTL?</a></li><li><a href="vlsi-rtl-verilog-basics.html" data-lesson="vlsi/verilog-basics">Verilog basics with examples</a></li><li><a href="vlsi-rtl-systemverilog.html" data-lesson="vlsi/systemverilog">SystemVerilog for design and verification</a></li><li><a href="vlsi-rtl-simulation-tools.html" data-lesson="vlsi/simulation-tools">Simulation and free open-source tools</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>The ASIC design flow</span><ol class="toc-lessons"><li><a href="vlsi-asic-flow-asic-flow-overview.html" data-lesson="vlsi/asic-flow-overview">The big picture of chip design</a></li><li><a href="vlsi-asic-flow-synthesis.html" data-lesson="vlsi/synthesis">Logic synthesis</a></li><li><a href="vlsi-asic-flow-sta.html" data-lesson="vlsi/sta">Static timing analysis (STA)</a></li><li><a href="vlsi-asic-flow-dft.html" data-lesson="vlsi/dft">Design for test (DFT)</a></li><li><a href="vlsi-asic-flow-physical-design.html" data-lesson="vlsi/physical-design">Physical design: floorplan to routing</a></li><li><a href="vlsi-asic-flow-signoff-tapeout.html" data-lesson="vlsi/signoff-tapeout">Signoff and tapeout</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Functional verification</span><ol class="toc-lessons"><li><a href="vlsi-verification-why-verification.html" data-lesson="vlsi/why-verification">Why verification is so hard</a></li><li><a href="vlsi-verification-testbench-coverage.html" data-lesson="vlsi/testbench-coverage">Testbenches, checkers and coverage</a></li><li><a href="vlsi-verification-uvm.html" data-lesson="vlsi/uvm">UVM in simple words</a></li><li><a href="vlsi-verification-formal-emulation.html" data-lesson="vlsi/formal-emulation">Formal verification and emulation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Post-silicon validation</span><ol class="toc-lessons"><li><a href="vlsi-post-silicon-silicon-bring-up.html" data-lesson="vlsi/silicon-bring-up">Silicon bring-up: the first days</a></li><li><a href="vlsi-post-silicon-validation-types.html" data-lesson="vlsi/validation-types">Types of validation and lab tools</a></li><li><a href="vlsi-post-silicon-debug-characterization.html" data-lesson="vlsi/debug-characterization">Debug, characterization and shmoo plots</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Analog and mixed-signal</span><ol class="toc-lessons"><li><a href="vlsi-analog-analog-basics.html" data-lesson="vlsi/analog-basics">Analog circuit basics</a></li><li><a href="vlsi-analog-adc-dac.html" data-lesson="vlsi/adc-dac">ADCs and DACs</a></li><li><a href="vlsi-analog-pll-serdes.html" data-lesson="vlsi/pll-serdes">PLLs, SerDes and high-speed I/O</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Memory technologies</span><ol class="toc-lessons"><li><a href="vlsi-memory-memory-hierarchy.html" data-lesson="vlsi/memory-hierarchy">The memory hierarchy</a></li><li><a href="vlsi-memory-sram.html" data-lesson="vlsi/sram">SRAM: fast on-chip memory</a></li><li><a href="vlsi-memory-dram-hbm.html" data-lesson="vlsi/dram-hbm">DRAM and HBM</a></li><li><a href="vlsi-memory-nand-emerging.html" data-lesson="vlsi/nand-emerging">NAND flash and emerging memories</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>Nanofabrication: how chips are made</span><ol class="toc-lessons"><li><a href="vlsi-nanofab-wafer-making.html" data-lesson="vlsi/wafer-making">From sand to silicon wafers</a></li><li><a href="vlsi-nanofab-fab-loop.html" data-lesson="vlsi/fab-loop">The cleanroom and the fab loop</a></li><li><a href="vlsi-nanofab-lithography.html" data-lesson="vlsi/lithography">Lithography: DUV, EUV and High-NA</a></li><li><a href="vlsi-nanofab-etch-deposition.html" data-lesson="vlsi/etch-deposition">Etch and deposition</a></li><li><a href="vlsi-nanofab-doping-cmp.html" data-lesson="vlsi/doping-cmp">Doping, annealing and CMP</a></li><li><a href="vlsi-nanofab-feol-beol.html" data-lesson="vlsi/feol-beol">FEOL and BEOL: building a chip layer by layer</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Yield, metrology and quality</span><ol class="toc-lessons"><li><a href="vlsi-yield-metrology.html" data-lesson="vlsi/metrology">Metrology and inspection</a></li><li><a href="vlsi-yield-yield.html" data-lesson="vlsi/yield">Yield: why some chips fail</a></li><li><a href="vlsi-yield-disposition-spc.html" data-lesson="vlsi/disposition-spc">Wafer sort, lot disposition and SPC</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Packaging and chiplets</span><ol class="toc-lessons"><li><a href="vlsi-packaging-packaging-basics.html" data-lesson="vlsi/packaging-basics">Packaging basics</a></li><li><a href="vlsi-packaging-chiplets-2-5d.html" data-lesson="vlsi/chiplets-2-5d">Chiplets, 2.5D and CoWoS</a></li><li><a href="vlsi-packaging-3d-hybrid-bonding.html" data-lesson="vlsi/3d-hybrid-bonding">3D stacking and hybrid bonding</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>EDA tools and scripting</span><ol class="toc-lessons"><li><a href="vlsi-eda-eda-landscape.html" data-lesson="vlsi/eda-landscape">The EDA landscape</a></li><li><a href="vlsi-eda-eda-scripting.html" data-lesson="vlsi/eda-scripting">TCL and Python for chip engineers</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Quantum computing</span><ol class="toc-lessons"><li><a href="vlsi-quantum-bits-vs-qubits.html" data-lesson="vlsi/bits-vs-qubits">Bits vs qubits</a></li><li><a href="vlsi-quantum-quantum-gates.html" data-lesson="vlsi/quantum-gates">Quantum gates and a first circuit</a></li><li><a href="vlsi-quantum-quantum-hardware.html" data-lesson="vlsi/quantum-hardware">Quantum hardware: how qubits are built</a></li><li><a href="vlsi-quantum-quantum-today.html" data-lesson="vlsi/quantum-today">Error correction and where quantum stands today</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">15</span>The chip industry and careers</span><ol class="toc-lessons"><li><a href="vlsi-industry-value-chain.html" data-lesson="vlsi/value-chain">The semiconductor value chain</a></li><li><a href="vlsi-industry-india-semiconductors.html" data-lesson="vlsi/india-semiconductors">India&#x27;s semiconductor journey</a></li><li><a href="vlsi-industry-vlsi-careers.html" data-lesson="vlsi/vlsi-careers">Career paths in VLSI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="vlsi/sequential-logic" data-course="vlsi">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="vlsi.html">VLSI &amp; Semiconductors</a> / <span>Chapter 3</span></nav>
+        <p class="section-kicker">Chapter 3: Digital logic and CMOS · Lesson 3</p>
+        <h1>Flip-flops, clocks and state machines</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Gates alone react instantly to their inputs. That is <strong>combinational</strong> logic. But a computer must <em>remember</em> things: the current instruction, a counter value, a state. Circuits with memory are called <strong>sequential</strong> logic, and the heart of them is the clock.</p>
+<h3 id="latches-and-flip-flops">Latches and flip-flops</h3>
+<ul><li>A <strong>latch</strong> is transparent while its enable is high: output follows input. When enable goes low, it holds the last value.</li><li>A <strong>D flip-flop</strong> captures its input only at a clock <strong>edge</strong> (usually the rising edge) and holds it until the next edge. It is the standard memory element in digital design.</li></ul>
+<p>Two timing words you must know:</p>
+<ul><li><strong>Setup time:</strong> the data must be stable <em>before</em> the clock edge for this long.</li><li><strong>Hold time:</strong> the data must stay stable <em>after</em> the clock edge for this long.</li></ul>
+<p>If you break these, the flip-flop can go <strong>metastable</strong> — stuck in between 0 and 1 for a while. This is why signals crossing between different clock domains need <strong>synchronizers</strong> (usually two flip-flops in a row) or FIFOs.</p>
+<h3 id="registers-counters-and-shift-registers">Registers, counters and shift registers</h3>
+<p>Put several flip-flops side by side and you get a <strong>register</strong>. Add an adder feeding back and you have a <strong>counter</strong>. Chain them in a row and you have a <strong>shift register</strong> — the same idea used later for scan chains in testing.</p>
+<h3 id="finite-state-machines">Finite state machines</h3>
+<p>A <strong>finite state machine (FSM)</strong> is a design pattern for control logic. It has a set of states, and on each clock edge it moves to the next state based on inputs. Traffic lights, UART receivers and bus protocols are often FSMs.</p>
+<ul><li><strong>Moore machine:</strong> outputs depend only on the current state.</li><li><strong>Mealy machine:</strong> outputs depend on state <em>and</em> inputs (often faster, but can glitch).</li></ul>
+<h3 id="synchronous-design">Synchronous design</h3>
+<p>Almost all chips use <strong>synchronous design</strong>: everything is clocked by a common clock (or a few clocks), and combinational logic sits between flip-flops. The longest path between two flip-flops sets the maximum clock frequency. That idea leads straight into timing analysis, which we will meet in the ASIC flow chapter.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Sequential logic remembers state; the D flip-flop captures data on a clock edge.</li><li>Setup and hold times must be respected, or the flip-flop can become metastable.</li><li>Clock domain crossings need synchronizers or FIFOs.</li><li>FSMs (Moore and Mealy) are the standard way to design control logic.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does a D flip-flop do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Changes its output whenever the input changes</button></li><li><button type="button" class="quiz-opt" data-correct="1">Captures its input at the clock edge and holds it until the next edge</button></li><li><button type="button" class="quiz-opt" data-correct="0">Generates the clock</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Captures its input at the clock edge and holds it until the next edge. It is edge-triggered storage, the basic memory element of synchronous design.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What is setup time?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">How long data must be stable before the clock edge</button></li><li><button type="button" class="quiz-opt" data-correct="0">How long it takes to power on a chip</button></li><li><button type="button" class="quiz-opt" data-correct="0">How long the clock stays high</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> How long data must be stable before the clock edge. Violating setup time means the flip-flop may capture the wrong value.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> In a Moore state machine, the outputs depend on:</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Only the current state</button></li><li><button type="button" class="quiz-opt" data-correct="0">Only the inputs</button></li><li><button type="button" class="quiz-opt" data-correct="0">The temperature</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Only the current state. Mealy machines also use the inputs; Moore machines use only the state.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="vlsi/sequential-logic">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="vlsi-digital-cmos-gates.html"><small>← Previous</small>CMOS inverter and logic gates</a><a class="pager-next" href="vlsi-digital-power-and-timing.html"><small>Next →</small>Power, delay and timing basics</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

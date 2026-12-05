@@ -1,0 +1,123 @@
+# Interfaces: SATA, PCIe, NVMe and beyond
+> How SSDs talk to computers, the form factors, and new interfaces like CXL.
+
+## lesson: PCIe and NVMe explained | pcie-nvme
+Early SSDs used **SATA**, an interface designed for hard disks. It became the bottleneck almost immediately. **NVMe over PCIe** was designed for flash from the start.
+
+### SATA and AHCI
+
+- SATA III tops out at 6 Gb/s (about 550–600 MB/s real).
+- The AHCI command model has **one queue of 32 commands** — fine for a disk with one head, wasteful for flash with huge parallelism.
+
+### PCIe: the highway
+
+PCIe (Peripheral Component Interconnect Express) is a high-speed serial bus used inside every PC and server. It's built from **lanes**; SSDs typically use x4.
+
+| Generation | Per-lane rate | ~x4 bandwidth (one direction) |
+| --- | --- | --- |
+| PCIe 3.0 | 8 GT/s | ~3.9 GB/s |
+| PCIe 4.0 | 16 GT/s | ~7.9 GB/s |
+| PCIe 5.0 | 32 GT/s | ~15.8 GB/s |
+| PCIe 6.0 | 64 GT/s (PAM4) | ~30 GB/s |
+| PCIe 7.0 | 128 GT/s (PAM4) | ~60 GB/s |
+
+Each generation doubles the rate. PCI-SIG released the PCIe 7.0 specification in June 2025 ([PCI-SIG via HPCwire](https://www.hpcwire.com/off-the-wire/pci-sig-releases-pcie-7-0-specification-to-support-bandwidth-demands-of-ai-at-128-0-gt-s/)). For the physical layer — SerDes, PAM4 and eye diagrams — see [PLLs and SerDes](@vlsi/pll-serdes).
+
+### NVMe: the language
+
+NVMe (Non-Volatile Memory Express) is the command protocol on top of PCIe.
+
+- Up to **64K queues**, each up to **64K commands**. Each CPU core can have its own queue — no locking, very low overhead.
+- **Submission queues (SQ)** and **completion queues (CQ)** live in host memory. The host writes a command, rings a **doorbell** register, and the SSD fetches it; when done, the SSD posts a completion and usually raises an interrupt.
+- Simple, efficient command set: Read, Write, Flush, Dataset Management (TRIM), and admin commands like Identify and Get Log Page.
+
+### Useful NVMe features
+
+- **Namespaces:** split one SSD into several logical drives.
+- **SMART / health log:** temperature, percentage used, media errors, and more.
+- **Power states** and APST for laptops.
+- **ZNS (zoned namespaces)** and **FDP (flexible data placement):** let the host help decide where data goes, reducing write amplification.
+- **NVMe-oF:** NVMe over fabrics (Ethernet, RDMA, TCP, Fibre Channel) to access remote SSDs almost like local ones.
+
+```bash
+# Linux: look at an NVMe drive (nvme-cli package)
+sudo nvme list
+sudo nvme smart-log /dev/nvme0
+sudo nvme id-ctrl /dev/nvme0 | head
+```
+
+@takeaways
+- SATA/AHCI has one 32-command queue and ~600 MB/s, too slow for flash.
+- PCIe doubles per-lane speed each generation; PCIe 7.0 (2025) reaches 128 GT/s.
+- NVMe uses many deep submission/completion queues with doorbells for low overhead.
+- Namespaces, SMART logs, ZNS/FDP and NVMe-oF extend NVMe.
+
+@quiz
+? How many commands can a single AHCI (SATA) queue hold?
++ 32
+- 64K
+- 1
+= NVMe raised this to up to 64K queues × 64K commands.
+? What does the host do after placing a command in an NVMe submission queue?
+- Waits for the user
++ Writes to a doorbell register to notify the SSD
+- Sends an email
+= The doorbell tells the controller new commands are available.
+? What is the per-lane rate of PCIe 7.0?
+- 16 GT/s
+- 32 GT/s
++ 128 GT/s
+= Released by PCI-SIG in June 2025.
+
+## lesson: Form factors and CXL | form-factors-cxl
+SSDs come in many shapes. And a new interface, CXL, is changing how memory and storage connect in data centres.
+
+!img nvme-m2 | An M.2 NVMe SSD: controller and NAND packages on a small, gum-stick-sized board.
+
+### Common form factors
+
+| Form factor | Where | Notes |
+| --- | --- | --- |
+| **2.5-inch** | older laptops, desktops, servers | SATA or SAS; same size as laptop HDDs |
+| **M.2** (2230, 2242, 2280) | laptops, desktops, consoles | numbers = width × length in mm; SATA or NVMe |
+| **U.2 / U.3** | servers | 2.5-inch NVMe with hot-swap |
+| **EDSFF E1.S / E1.L / E3.S** | data centres | designed for density, cooling and hot-swap |
+| **BGA SSD** | thin laptops, embedded | the whole SSD in one chip package |
+| **UFS** | phones | mobile flash standard |
+
+### CXL: Compute Express Link
+
+**CXL** runs over the PCIe physical layer but adds **cache-coherent** protocols, so CPUs and devices can share memory more directly. Three protocols:
+
+- **CXL.io:** basically PCIe.
+- **CXL.cache:** devices can cache host memory coherently.
+- **CXL.mem:** the host can use device-attached memory as if it were normal RAM.
+
+Why it matters:
+
+- **Memory expansion:** add DRAM capacity to servers through CXL modules, very useful for AI and databases.
+- **Memory pooling:** share a pool of memory between several servers.
+- Blurs the line between memory and storage: research explores CXL-attached devices that mix DRAM and flash.
+
+@takeaways
+- M.2 is common in PCs; U.2/U.3 and EDSFF (E1.S, E3.S) are common in servers.
+- M.2 size codes like 2280 mean 22 mm wide and 80 mm long.
+- CXL runs on PCIe and adds coherent memory protocols (CXL.io, .cache, .mem).
+- CXL enables memory expansion and pooling in data centres.
+
+@quiz
+? What does "2280" mean for an M.2 SSD?
++ 22 mm wide and 80 mm long
+- 2280 GB capacity
+- Released in 2280
+= The digits encode width and length in millimetres.
+? Which CXL protocol lets a host use device memory like normal RAM?
+- CXL.io
++ CXL.mem
+- CXL.disk
+= CXL.mem supports memory expansion.
+? Which form factor family is designed for data-centre density and cooling?
+- 3.5-inch floppy
++ EDSFF (E1.S, E3.S)
+- SD card
+= EDSFF was designed for modern servers.

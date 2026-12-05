@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essential algorithms and patterns · NishantVerse</title>
+  <meta name="description" content="Essential algorithms and patterns — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/programming-dsa-algorithms-patterns.html">
+  <meta property="og:title" content="Essential algorithms and patterns · NishantVerse">
+  <meta property="og:description" content="Essential algorithms and patterns — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/programming-dsa-algorithms-patterns.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Programming for Engineers</span><span class="toc-progress" data-course-progress="programming"></span></summary>
+          <a class="toc-overview" href="programming.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Python</span><ol class="toc-lessons"><li><a href="programming-python-python-basics.html" data-lesson="programming/python-basics">Python basics</a></li><li><a href="programming-python-numpy-pandas.html" data-lesson="programming/numpy-pandas">NumPy, Pandas and plotting</a></li><li><a href="programming-python-python-automation.html" data-lesson="programming/python-automation">Automating everyday tasks with Python</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>C and C++</span><ol class="toc-lessons"><li><a href="programming-c-cpp-c-essentials.html" data-lesson="programming/c-essentials">C essentials: memory and pointers</a></li><li><a href="programming-c-cpp-modern-cpp.html" data-lesson="programming/modern-cpp">Modern C++ basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Linux and scripting</span><ol class="toc-lessons"><li><a href="programming-linux-scripting-linux-bash.html" data-lesson="programming/linux-bash">Linux command line and Bash</a></li><li><a href="programming-linux-scripting-tcl-perl.html" data-lesson="programming/tcl-perl">TCL and Perl in hardware teams</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Git and version control</span><ol class="toc-lessons"><li><a href="programming-git-git-basics.html" data-lesson="programming/git-basics">Git basics</a></li><li><a href="programming-git-git-collaboration.html" data-lesson="programming/git-collaboration">Branches, GitHub and collaboration</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Data structures and algorithms</span><ol class="toc-lessons"><li><a href="programming-dsa-big-o-structures.html" data-lesson="programming/big-o-structures">Big-O and core data structures</a></li><li><a href="programming-dsa-algorithms-patterns.html" data-lesson="programming/algorithms-patterns" aria-current="page" class="is-current">Essential algorithms and patterns</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="programming/algorithms-patterns" data-course="programming">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="programming.html">Programming for Engineers</a> / <span>Chapter 5</span></nav>
+        <p class="section-kicker">Chapter 5: Data structures and algorithms · Lesson 2</p>
+        <h1>Essential algorithms and patterns</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>You don&#x27;t need to memorize hundreds of problems. Learn a handful of <strong>patterns</strong>, and most interview questions become variations of them.</p>
+<h3 id="sorting-and-searching">Sorting and searching</h3>
+<ul><li>Python&#x27;s <code>sorted()</code> is O(n log n). Know the ideas behind <strong>merge sort</strong> (divide, sort halves, merge) and <strong>quick sort</strong> (pick a pivot, partition).</li><li><strong>Binary search</strong> on sorted data:</li></ul>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def binary_search(a, target):
+    lo, hi = 0, len(a) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == target:
+            return mid
+        if a[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1</code></pre>
+<h3 id="common-patterns">Common patterns</h3>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Use it when</th><th>Example</th></tr></thead><tbody><tr><td><strong>Two pointers</strong></td><td>sorted arrays, pairs</td><td>find two numbers that sum to a target</td></tr><tr><td><strong>Sliding window</strong></td><td>subarrays/substrings</td><td>longest substring without repeats</td></tr><tr><td><strong>Hash map counting</strong></td><td>frequencies, lookups</td><td>first non-repeating character</td></tr><tr><td><strong>BFS / DFS</strong></td><td>graphs, grids, trees</td><td>shortest path in a grid, count islands</td></tr><tr><td><strong>Recursion / backtracking</strong></td><td>try choices</td><td>permutations, subsets</td></tr><tr><td><strong>Dynamic programming</strong></td><td>overlapping subproblems</td><td>climbing stairs, knapsack, edit distance</td></tr><tr><td><strong>Heap</strong></td><td>top-k, scheduling</td><td>k largest values</td></tr></tbody></table></div>
+<h3 id="dynamic-programming-in-one-example">Dynamic programming in one example</h3>
+<p>Number of ways to climb n stairs taking 1 or 2 steps:</p>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def climb(n):
+    a, b = 1, 1          # ways to reach step 0 and step 1
+    for _ in range(n - 1):
+        a, b = b, a + b
+    return b if n &gt; 0 else 1</code></pre>
+<p>The idea: the answer for step n depends on steps n−1 and n−2. Store small answers instead of recomputing them.</p>
+<h3 id="bit-manipulation-popular-for-hardware-roles">Bit manipulation (popular for hardware roles)</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def count_ones(x):
+    c = 0
+    while x:
+        x &amp;= x - 1       # clears the lowest set bit
+        c += 1
+    return c
+
+def is_power_of_two(x):
+    return x &gt; 0 and (x &amp; (x - 1)) == 0</code></pre>
+<h3 id="how-to-practise">How to practise</h3>
+<ul><li>2–3 problems a day, grouped by pattern.</li><li>Say your approach out loud before coding, then state the Big-O.</li><li>Test edge cases: empty input, one element, duplicates, negative numbers.</li></ul>
+<p>More in the <a href="interviews-coding-design-coding-rounds.html">coding interview lesson</a>.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Know O(n log n) sorting ideas and binary search.</li><li>Learn patterns: two pointers, sliding window, hash maps, BFS/DFS, backtracking, DP, heaps.</li><li>Dynamic programming stores answers to smaller subproblems.</li><li>Bit tricks like x &amp; (x − 1) are common in hardware-flavoured interviews.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does x &amp; (x - 1) do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Clears the lowest set bit of x</button></li><li><button type="button" class="quiz-opt" data-correct="0">Doubles x</button></li><li><button type="button" class="quiz-opt" data-correct="0">Sets all bits to 1</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Clears the lowest set bit of x. It&#x27;s the core of fast bit counting and power-of-two checks.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which pattern fits &quot;find the shortest path in a grid&quot;?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Sorting</button></li><li><button type="button" class="quiz-opt" data-correct="1">BFS (breadth-first search)</button></li><li><button type="button" class="quiz-opt" data-correct="0">Bit manipulation</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> BFS (breadth-first search). BFS explores level by level, giving shortest paths in unweighted grids.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What is the key idea of dynamic programming?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Reuse answers to overlapping smaller subproblems instead of recomputing</button></li><li><button type="button" class="quiz-opt" data-correct="0">Always use recursion with no memory</button></li><li><button type="button" class="quiz-opt" data-correct="0">Pick random answers</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Reuse answers to overlapping smaller subproblems instead of recomputing. Store and reuse results.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="programming/algorithms-patterns">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="programming-dsa-big-o-structures.html"><small>← Previous</small>Big-O and core data structures</a><span class="pager-next is-empty"></span></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

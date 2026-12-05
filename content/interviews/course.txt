@@ -1,0 +1,10 @@
+title: Interview Preparation
+icon: interview
+kicker: Course · Career
+level: For students and early-career engineers
+blurb: A practical plan, resume tips, real technical questions with answers for VLSI, validation and AI/ML, coding rounds, and HR answers using STAR.
+Interviews can feel scarier than exams. Exams test what you know; interviews also test how you think and explain. The good news: interview preparation is a skill, and like any skill, it improves with a plan and practice.
+
+This course gives you that plan. It starts with how to prepare and how to write a resume that gets shortlisted, then covers technical questions (with short answers) for VLSI design, verification and validation, and AI/ML, then coding rounds, a bit of system design, and finally HR and behavioural questions.
+
+!tip Don't memorize answers word for word. Understand them well enough to explain in your own words, with an example from your own projects.

@@ -2,6 +2,11 @@
 """Build the NishantVerse static site from the planning-guide structure."""
 from pathlib import Path
 
+import json
+import sys
+import courses as course_engine
+from diagrams import DIAGRAMS
+
 ROOT = Path(__file__).parent
 SITE_NAME = "NishantVerse"
 WORDMARK = "NISHANT.DEV"
@@ -21,17 +26,46 @@ INTRO = (
 FULL_NAME = "Nishant Dwivedi"
 LINKEDIN = "https://www.linkedin.com/in/nishant-dwivedi-4a2036184"
 LOCATION = "Hyderabad, Telangana, India"
-PHOTO_PORTRAIT = "assets/nishant-portrait.jpg"
-PHOTO_LANDSCAPE = "assets/nishant.jpg"
-PHOTO_ALT = "Nishant Dwivedi sitting at a table, looking at a smartphone"
+PHOTO_WEBP = "assets/nishant-avatar.webp"
+PHOTO_JPG = "assets/nishant-avatar.jpg"
+OG_IMAGE = "assets/og-image.jpg"
+PHOTO_ALT = "Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone"
+
+
+def portrait_html(eager=True):
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<figure class="portrait"><picture><source srcset="assets/nishant-avatar-sm.webp 320w, {PHOTO_WEBP} 720w" sizes="(max-width: 860px) 80vw, 26rem" type="image/webp">'
+            f'<img src="{PHOTO_JPG}" srcset="assets/nishant-avatar-sm.jpg 320w, {PHOTO_JPG} 720w" sizes="(max-width: 860px) 80vw, 26rem" width="720" height="720" {load} decoding="async" alt="{esc(PHOTO_ALT)}"></picture></figure>')
 
 NAV = [
     ("Home", "index.html"),
-    ("Explore", "explore.html"),
-    ("About", "about.html"),
+    ("Courses", "explore.html"),
+    ("News", "news.html"),
+    ("Glossary", "glossary.html"),
+    ("Search", "search.html"),
     ("Projects", "projects.html"),
+    ("About", "about.html"),
     ("Contact", "contact.html"),
 ]
+
+# Filled in by main() after the course engine runs.
+COURSES = []
+RESOLVE = None
+SEARCH = []
+STATS = {}
+
+
+def lesson_link(lesson_id, label=None):
+    """Return an <a> tag to a lesson by its course/slug id (fails the build if missing)."""
+    if lesson_id not in LESSON_TITLES:
+        raise KeyError(f"Broken lesson link: {lesson_id}")
+    href = RESOLVE(lesson_id)
+    title = label or LESSON_TITLES.get(lesson_id, lesson_id)
+    return f'<a href="{href}">{esc(title)}</a>'
+
+
+LESSON_TITLES = {}
+LESSON_COURSE = {}
 
 ICON = {
     "ai": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="7" r="1.4"/><circle cx="19" cy="7" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/><path d="M10.3 11 6.2 7.9M13.7 11l4.1-3.1M10.5 13.2 6.8 17M13.5 13.2l3.7 3.8"/></svg>',
@@ -125,11 +159,15 @@ def page(filename, title, active, body, description, extra_head=""):
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{BASE}/{PHOTO_LANDSCAPE}">
+  <meta property="og:image" content="{BASE}/{OG_IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{esc(PHOTO_ALT)}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{BASE}/{PHOTO_LANDSCAPE}">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="twitter:image" content="{BASE}/{OG_IMAGE}">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -168,16 +206,20 @@ def page(filename, title, active, body, description, extra_head=""):
             <p>{esc(ALT_TAGLINE)}</p>
           </div>
           <div class="footer-links">
-            <a href="explore.html">Knowledge library</a>
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
             <a href="roadmaps.html">Learning roadmaps</a>
-            <a href="glossary.html">Tech glossary</a>
-            <a href="articles.html">Sample overviews</a>
           </div>
           <div class="footer-links">
             <a href="about.html">About</a>
             <a href="projects.html">Projects</a>
             <a href="contact.html">Contact</a>
-            <a href="news.html">News &amp; insights</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
             <a href="{LINKEDIN}" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
@@ -213,14 +255,7 @@ ARTICLES = [
 
 
 def build_home():
-    topics = [
-        card("ai-ml.html", "ai", "AI &amp; ML", "LLMs, RAG, agents and practical AI tools."),
-        card("vlsi.html", "vlsi", "VLSI", "Chips, CMOS, design and device fundamentals."),
-        card("programming.html", "code", "Programming", "Python, C/C++, SQL and practical scripts."),
-        card("interviews.html", "interview", "Interviews", "Questions, preparation notes and starter practice."),
-        card("ssd.html", "ssd", "SSD &amp; Storage", "Architecture, NAND flash and reliability concepts."),
-        card("future.html", "future", "Future Tech", "Quantum, AI hardware, robotics and advanced semiconductors."),
-    ]
+    topics = [course_card(c) for c in COURSES]
     articles = "\n".join(
         f'''<a class="card article-card" href="{href}">
           <div class="meta"><span class="badge badge-sample">Sample overview</span> · {cat}</div>
@@ -243,25 +278,23 @@ def build_home():
             <span class="chip">SSD &amp; Storage</span>
           </div>
           <div class="actions">
-            <a class="btn btn-primary" href="explore.html">Explore knowledge</a>
+            <a class="btn btn-primary" href="explore.html">Start learning</a>
             <a class="btn btn-ghost" href="about.html">About me</a>
             <a class="btn btn-ghost" href="{LINKEDIN}" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
-        <figure class="portrait">
-          <img src="{PHOTO_PORTRAIT}" width="676" height="845" alt="{esc(PHOTO_ALT)}">
-        </figure>
+        {portrait_html()}
       </div>
     </section>
     <section class="section">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Library</p>
-            <h2>Explore knowledge</h2>
-            <p class="muted">Start with these core topics. Each section will grow as new notes and tutorials are added.</p>
+            <p class="section-kicker">Courses</p>
+            <h2>Learn step by step</h2>
+            <p class="muted">Six free courses, each split into chapters and short lessons with diagrams, videos, key takeaways and a quick quiz. Your progress is saved in your own browser.</p>
           </div>
-          <a class="btn btn-ghost" href="explore.html">View all sections</a>
+          <a class="btn btn-ghost" href="explore.html">All courses</a>
         </div>
         <div class="grid grid-6">{''.join(topics)}</div>
       </div>
@@ -270,13 +303,13 @@ def build_home():
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Reading</p>
-            <h2>Latest articles</h2>
-            <p class="muted">Starter overviews for the first library topics. Fuller original tutorials will replace these over time.</p>
+            <p class="section-kicker">What's new</p>
+            <h2>Latest tech news</h2>
+            <p class="muted">Short, dated notes on chips, memory, AI and quantum, each with a link to the original source.</p>
           </div>
-          <a class="btn btn-ghost" href="articles.html">All sample overviews</a>
+          <a class="btn btn-ghost" href="news.html">All news</a>
         </div>
-        <div class="grid grid-2">{articles}</div>
+        <div class="grid grid-3">{latest_news_cards(3)}</div>
       </div>
     </section>
     <section class="section">
@@ -313,14 +346,11 @@ def build_home():
           <div>
             <p class="section-kicker">Learn</p>
             <h2>Learning roadmaps</h2>
-            <p class="muted">Two starter maps are ready. The others will be written as the library expands.</p>
+            <p class="muted">Not sure where to start? Pick a goal and follow the lessons in order.</p>
           </div>
           <a class="btn btn-ghost" href="roadmaps.html">All roadmaps</a>
         </div>
-        <div class="grid grid-2">
-          {card("roadmap-aiml.html", "map", "AI/ML engineer roadmap", "A sample path from Python and math toward models, RAG systems and applied projects.", ("Sample", "badge-sample"))}
-          {card("article-vlsi-roadmap.html", "vlsi", "VLSI career roadmap", "A beginner-friendly sample path through devices, digital design, verification and physical design.", ("Sample", "badge-sample"))}
-        </div>
+        <div class="grid grid-3">{"".join(card(r["file"], r["icon"], esc(r["title"]), esc(r["blurb"])) for r in ROADMAPS[:3])}</div>
       </div>
     </section>
     <section class="section">
@@ -340,9 +370,10 @@ def build_home():
             </div>
           </div>
           <div class="placeholder">
-            <span class="badge badge-soon">Later features</span>
-            <h3>Interactive tools</h3>
-            <p>An AI learning assistant, interview simulator, roadmap generator, resume builder and newsletter are planned after the core library is in place. This first version already includes a glossary, copyable code examples and starter interview questions.</p>
+            <span class="badge badge-live">Study tools</span>
+            <h3>Built for learning</h3>
+            <p>Every lesson has a reading time, key takeaways and a quick self-check quiz. Mark lessons complete to track progress (saved only in your browser), search the whole site, and look up {len(GLOSSARY_ALL)} terms in the glossary.</p>
+            <div class="actions"><a class="btn btn-ghost" href="search.html">Search the site</a><a class="btn btn-ghost" href="glossary.html">Open glossary</a></div>
           </div>
         </div>
       </div>
@@ -352,28 +383,36 @@ def build_home():
          "NishantVerse is a personal knowledge hub for AI/ML, VLSI, semiconductors, interview preparation and emerging technology.")
 
 
+def course_card(c):
+    mins = sum(course_engine.minutes(le) for le in c["lessons"])
+    return f'''<a class="card course-card" href="{c['slug']}.html">
+        <div class="icon">{ICON[c['icon']]}</div>
+        <h3>{esc(c['title'])}</h3>
+        <p>{esc(c['blurb'])}</p>
+        <div class="course-card-meta"><span>{len(c['chapters'])} chapters</span><span>{len(c['lessons'])} lessons</span><span>~{round(mins/60, 1)} h</span></div>
+        <div class="progress-line small" data-course-bar="{c['slug']}" data-total="{len(c['lessons'])}"><span></span></div>
+      </a>'''
+
+
 def build_explore():
-    sections = [
-        ("ai-ml.html", "ai", "AI &amp; Machine Learning", "Generative AI, RAG, agents, prompt engineering and vector databases."),
-        ("vlsi.html", "vlsi", "VLSI &amp; Semiconductor", "CMOS, devices, FinFET and GAAFET, RTL, physical design and fabrication."),
-        ("ssd.html", "ssd", "SSD &amp; Storage Technology", "SSD architecture, NAND flash, reliability ideas and public endurance metrics."),
-        ("programming.html", "code", "Programming &amp; Development", "Python, C/C++, data structures, SQL, Git and automation."),
-        ("interviews.html", "interview", "Interview Preparation", "Starter questions, preparation notes and a placeholder for later interview experiences."),
-        ("future.html", "future", "Future Technologies", "Quantum computing, neuromorphic and in-memory computing, AI chips and robotics."),
-        ("roadmaps.html", "map", "Learning Roadmaps", "Sample career maps and a placeholder list of free learning resources."),
-        ("about.html", "user", "My Journey", "About Nishant, with placeholders for education, experience and certifications."),
-        ("projects.html", "proj", "Projects &amp; Research", "A gallery ready for apps, automation work, case studies and GitHub demos."),
-        ("news.html", "news", "Tech News &amp; Insights", "A home for weekly notes and analysis once original updates are written."),
-        ("glossary.html", "book", "Tech Glossary", "Plain-language definitions of terms used across the library."),
-        ("articles.html", "book", "Sample overviews", "The first set of generic starter articles for the knowledge library."),
+    total_lessons = sum(len(c["lessons"]) for c in COURSES)
+    total_ch = sum(len(c["chapters"]) for c in COURSES)
+    cards = "".join(course_card(c) for c in COURSES)
+    more = [
+        ("roadmaps.html", "map", "Learning roadmaps", "Step-by-step paths for VLSI design, verification, validation, storage and AI/ML."),
+        ("news.html", "news", "Tech news", "Dated, sourced notes on semiconductors, memory, AI and quantum."),
+        ("glossary.html", "book", "Tech glossary", f"{len(GLOSSARY_ALL)} terms explained in plain language, linked to lessons."),
+        ("articles.html", "book", "Short articles", "Quick standalone overviews on RAG, SSDs, FinFETs, agents and more."),
+        ("search.html", "book", "Search", "Find any lesson, heading or topic across the site."),
+        ("projects.html", "proj", "Projects", "Projects and research work."),
     ]
-    cards = "".join(card(h, i, t, d) for h, i, t, d in sections)
+    extra = "".join(card(h, i, t, d) for h, i, t, d in more)
     body = f"""
     <section class="page-hero">
       <div class="wrap">
-        <p class="section-kicker">Explore</p>
-        <h1>Knowledge library</h1>
-        <p class="lede">Browse the main sections of {SITE_NAME}. The structure follows the planning guide; the content will deepen as new tutorials, notes and projects are added.</p>
+        <p class="section-kicker">Courses</p>
+        <h1>Learn technology, one lesson at a time</h1>
+        <p class="lede">{len(COURSES)} free courses · {total_ch} chapters · {total_lessons} lessons. Each lesson is short, written in simple words, and ends with key takeaways and a quick quiz. Start anywhere, or follow a <a href="roadmaps.html">roadmap</a>.</p>
       </div>
     </section>
     <section class="section">
@@ -381,18 +420,22 @@ def build_explore():
         <div class="grid grid-3">{cards}</div>
       </div>
     </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">More to explore</p><h2>Study tools and extras</h2></div></div>
+        <div class="grid grid-3">{extra}</div>
+      </div>
+    </section>
     """
-    page("explore.html", "Explore", "Explore", body,
-         "Explore the NishantVerse knowledge library: AI/ML, VLSI, SSD storage, programming, interviews and future technology.")
+    page("explore.html", "Courses", "Courses", body,
+         "Free NishantVerse courses on VLSI and semiconductors, AI/ML, SSD storage, programming, interview preparation and future technology.")
 
 
 def build_about():
     body = f"""
     <section class="page-hero">
       <div class="wrap about-layout">
-        <figure class="portrait">
-          <img src="{PHOTO_PORTRAIT}" width="676" height="845" alt="{esc(PHOTO_ALT)}">
-        </figure>
+        {portrait_html()}
         <div class="prose">
           <p class="section-kicker">My Journey</p>
           <h1>About {esc(FULL_NAME)}</h1>
@@ -573,234 +616,129 @@ def related_articles(slugs):
     return f'<div class="section-head" style="margin-top:2rem"><div><h2>Sample overviews</h2></div></div><div class="grid grid-2">{cards}</div>'
 
 
-def build_sections():
-    section_page(
-        "ai-ml.html", "Explore", "Knowledge library", "AI &amp; Machine Learning",
-        "Notes and tutorials on modern AI systems, from language models to retrieval and agents.",
-        [
-            ("Generative AI and LLMs", "How large language models generate text, where they are strong, and where they fail."),
-            ("RAG, LangChain and AI Agents", "Connecting models to documents and tools so they can answer with more context."),
-            ("Prompt Engineering", "Clear instructions, examples and constraints that make model outputs more reliable."),
-            ("OpenAI API and Claude API", "Public API patterns for calling models, not vendor-specific secrets."),
-            ("Vector databases such as Qdrant and ChromaDB", "Storing embeddings so related text can be retrieved quickly."),
-            ("AI automation projects", "Practical workflows that use models to draft, classify, summarise or route work."),
-        ],
-        related_articles(["article-rag.html", "article-ai-agents.html", "article-aiml-interview.html"]),
-        "AI and machine learning notes on NishantVerse, including LLMs, RAG, agents and prompt engineering.",
-    )
-    section_page(
-        "vlsi.html", "Explore", "Knowledge library", "VLSI &amp; Semiconductor",
-        "A public-level library for semiconductor devices, digital design and chip-making ideas.",
-        [
-            ("CMOS technology", "Complementary MOS circuits and why they became the backbone of digital chips."),
-            ("MOSFET and device physics", "How a field-effect transistor switches, and which device parameters matter."),
-            ("FinFET and GAAFET", "The move from planar transistors to fin and gate-all-around devices."),
-            ("RTL design and verification", "Describing hardware in code and checking that it matches the intended behaviour."),
-            ("Physical design and DFT", "Placing and routing a design, and adding test structures so chips can be screened."),
-            ("SRAM, DRAM and NAND Flash", "The basic differences between these memory families."),
-            ("Fabrication, lithography and etching", "A high-level view of how patterns are printed and transferred onto a wafer."),
-        ],
-        related_articles(["article-cmos-finfet-gaafet.html", "article-vlsi-roadmap.html"]),
-        "VLSI and semiconductor overviews covering CMOS, FinFET, GAAFET, RTL, memory and fabrication.",
-    )
-    extra_ssd = """
-        <p class="note"><strong>Public concepts only.</strong> Reliability testing is discussed at a general, public level.
-        This site will not publish confidential company procedures, internal test data, proprietary documents, customer information or unreleased product details.</p>
-    """ + related_articles(["article-ssd-architecture.html", "article-nand-reliability.html"])
-    section_page(
-        "ssd.html", "Explore", "Knowledge library", "SSD &amp; Storage Technology",
-        "How solid-state drives are organised, how NAND flash wears, and which public metrics describe reliability.",
-        [
-            ("SSD architecture and NAND Flash", "Controller, firmware, channels and the flash that actually stores the bits."),
-            ("SSD reliability testing", "Public ideas such as endurance, data retention, temperature stress and power-cycle behaviour."),
-            ("RDT, PCT, EST and XRDT", "Examples of qualification-test names used in the industry. Exact procedures vary by vendor and will be covered only when a public, non-confidential explanation is ready."),
-            ("SMART attributes", "Health and usage signals a drive can report to a host."),
-            ("TBW, MTTF, UBER and wear leveling", "Common public metrics and the firmware idea of spreading writes across flash."),
-            ("Enterprise SSD versus client SSD", "Different workloads, endurance targets and feature sets."),
-        ],
-        extra_ssd,
-        "SSD and storage overviews covering architecture, NAND flash and public reliability metrics.",
-    )
-    playground = '''
-      <div class="section-head" style="margin-top:2rem"><div><h2>Code playground</h2><p class="muted">Copyable starter examples. A fuller in-browser runner can be added later.</p></div></div>
-      <pre><button class="copy-btn" type="button" data-copy="#ex-mean">Copy</button><code id="ex-mean"># Sample snippet: summarise a numeric column in a CSV file.
-# This uses generic column names only. It is not based on any private dataset.
-
-import csv
-from statistics import mean, median
-
-path = "measurements.csv"  # replace with your own public file
-values = []
-
-with open(path, newline="", encoding="utf-8") as handle:
-    reader = csv.DictReader(handle)
-    for row in reader:
-        raw = row.get("value", "").strip()
-        if raw:
-            values.append(float(raw))
-
-if values:
-    print(f"count={len(values)}")
-    print(f"mean={mean(values):.3f}")
-    print(f"median={median(values):.3f}")
-else:
-    print("No numeric values found.")
-</code></pre>
-    ''' + related_articles(["article-python-automation.html"])
-    section_page(
-        "programming.html", "Explore", "Knowledge library", "Programming &amp; Development",
-        "Practical programming notes, with Python as the main starting language and room for C, C++ and SQL.",
-        [
-            ("Python from beginner to advanced", "Syntax, data structures, packaging, testing and the libraries used in analysis and automation."),
-            ("C and C++", "Lower-level languages often used close to hardware, embedded systems and performance-critical code."),
-            ("Data structures and algorithms", "The core patterns that show up in interviews and in real engineering work."),
-            ("SQL, Pandas and NumPy", "Tables, queries and numerical analysis in Python."),
-            ("Git and GitHub", "Version control, clear commits and public repositories."),
-            ("Automation scripts and practical projects", "Small programs that read files, clean data and produce a useful report."),
-        ],
-        playground,
-        "Programming notes on Python, C/C++, data structures, SQL and automation, with copyable sample code.",
-    )
-    questions = """
-    <div class="section-head" style="margin-top:2rem"><div><h2>Starter questions</h2><p class="muted">Sample practice only. Answers are short overviews, not model interview scripts.</p></div></div>
-    <h3>AI / ML</h3>
-    <details class="qa"><summary>What is the difference between training and inference?</summary><div class="qa-body">Training estimates model parameters from data. Inference uses a trained model to produce an output for a new input. In production, most users interact with inference; training is usually slower, more expensive and happens less often.</div></details>
-    <details class="qa"><summary>What problem does RAG try to solve?</summary><div class="qa-body">A standalone language model can only use what it learned during training, plus the text in the prompt. Retrieval-augmented generation first fetches relevant documents and then asks the model to answer with that context, which can reduce outdated or unsupported answers.</div></details>
-    <h3>VLSI</h3>
-    <details class="qa"><summary>Why are CMOS circuits popular in digital logic?</summary><div class="qa-body">CMOS uses complementary n-type and p-type transistors so that, in a steady logic state, there is very little static current. That combination of lower static power and good noise margins helped CMOS become the standard style for most digital chips.</div></details>
-    <details class="qa"><summary>What is the difference between SRAM and DRAM?</summary><div class="qa-body">SRAM typically stores a bit in a latch-like cell and can be fast, but it takes more area. DRAM stores a bit as charge on a capacitor, so it can be denser, but it needs periodic refresh and is usually organised differently from SRAM caches.</div></details>
-    <h3>Python</h3>
-    <details class="qa"><summary>When would you use a dictionary instead of a list?</summary><div class="qa-body">A list is a sequence, useful when order and position matter. A dictionary maps keys to values and is a better fit when you want fast lookup by name, id or another unique key.</div></details>
-    <h3>System design</h3>
-    <details class="qa"><summary>What should you clarify first in a system-design question?</summary><div class="qa-body">Start with the goal, the users, the scale, and the constraints: roughly how much data, how many requests, how fresh the answers must be, and what can fail. A clear problem definition matters more than jumping to a fashionable tool.</div></details>
-    <h3>HR / behavioural</h3>
-    <details class="qa"><summary>How can you structure a “tell me about a challenge” answer?</summary><div class="qa-body">A simple pattern is: context, the task, what you did, the result, and what you learned. Keep it truthful, specific and focused on your own actions, without sharing confidential details.</div></details>
-    <div class="placeholder" style="margin-top:1.2rem">
-      <span class="badge badge-placeholder">Placeholder</span>
-      <h3>Company-wise interview experiences</h3>
-      <p>First-person interview write-ups can be added here later. None have been published yet.</p>
-    </div>
-    <div class="placeholder" style="margin-top:1rem">
-      <span class="badge badge-placeholder">Placeholder</span>
-      <h3>Resume and LinkedIn guidance</h3>
-      <p>A later note can cover how to present skills and projects clearly. A resume builder is planned after the core library, not in this first version.</p>
-    </div>
-    """ + related_articles(["article-aiml-interview.html"])
-    section_page(
-        "interviews.html", "Explore", "Knowledge library", "Interview Preparation",
-        "Starter questions and preparation notes for AI/ML, VLSI, Python, system design and behavioural interviews.",
-        [
-            ("AI/ML interview questions", "Concepts, trade-offs and how you would explain a project you actually built."),
-            ("VLSI interview questions", "Devices, digital design, verification and clearly scoped basics."),
-            ("Python coding questions", "Readable code, data structures and testable solutions."),
-            ("System design", "Requirements, scale, data flow and failure cases."),
-            ("HR interview preparation", "Clear stories about work, teamwork and what you want to learn next."),
-            ("Company-wise interview experiences", "To be added as original, non-confidential write-ups."),
-            ("Resume and LinkedIn guidance", "To be added once a public guide is written."),
-        ],
-        questions,
-        "Interview preparation on NishantVerse, with starter questions for AI/ML, VLSI, Python and system design.",
-    )
-    section_page(
-        "future.html", "Explore", "Knowledge library", "Future Technologies",
-        "Short introductions to emerging areas that sit around computing, chips and intelligent systems.",
-        [
-            ("Quantum computing", "Computation that uses quantum states, still limited in practice and often problem-specific."),
-            ("Neuromorphic computing", "Hardware inspired by biological neural systems, often event-driven and power-efficient in aim."),
-            ("In-memory computing", "Reducing data movement by performing some computation closer to, or inside, memory arrays."),
-            ("AI hardware and AI chips", "Accelerators designed for matrix-heavy machine-learning workloads."),
-            ("Robotics and autonomous systems", "Sensing, planning and control in the physical world."),
-            ("Brain-computer interfaces", "Systems that read or stimulate neural signals, with important safety and ethics questions."),
-            ("Advanced semiconductor technologies", "New devices, packaging and materials that may extend or complement current scaling."),
-        ],
-        "",
-        "Emerging technology notes on quantum computing, neuromorphic hardware, AI chips, robotics and advanced semiconductors.",
-    )
+ROADMAPS = [
+    {"file": "roadmap-vlsi-design.html", "icon": "vlsi", "title": "Digital design and physical design",
+     "blurb": "From semiconductor basics to RTL, synthesis, timing and place-and-route.",
+     "steps": [("Understand the physics", ["vlsi/what-is-a-semiconductor", "vlsi/doping", "vlsi/mosfet", "vlsi/finfet-gaa-cfet"]),
+               ("Master digital logic", ["vlsi/boolean-logic", "vlsi/cmos-gates", "vlsi/sequential-logic", "vlsi/power-and-timing"]),
+               ("Write RTL", ["vlsi/what-is-rtl", "vlsi/verilog-basics", "vlsi/systemverilog", "vlsi/simulation-tools"]),
+               ("Learn the ASIC flow", ["vlsi/asic-flow-overview", "vlsi/synthesis", "vlsi/sta", "vlsi/physical-design", "vlsi/signoff-tapeout"]),
+               ("Automate and practise", ["vlsi/eda-scripting", "programming/linux-bash", "interviews/vlsi-questions"])]},
+    {"file": "roadmap-verification.html", "icon": "vlsi", "title": "Design verification (DV)",
+     "blurb": "SystemVerilog, testbenches, coverage, UVM and formal — the path to DV roles.",
+     "steps": [("Digital basics", ["vlsi/boolean-logic", "vlsi/sequential-logic", "vlsi/verilog-basics"]),
+               ("Verification thinking", ["vlsi/why-verification", "vlsi/testbench-coverage"]),
+               ("SystemVerilog and UVM", ["vlsi/systemverilog", "vlsi/uvm", "programming/modern-cpp"]),
+               ("Beyond simulation", ["vlsi/formal-emulation", "vlsi/dft"]),
+               ("Prepare for interviews", ["interviews/dv-validation-questions", "interviews/coding-rounds"])]},
+    {"file": "roadmap-validation.html", "icon": "proj", "title": "Post-silicon validation and product engineering",
+     "blurb": "Bring-up, lab tools, Python automation, data analysis and yield.",
+     "steps": [("Know the chip", ["vlsi/asic-flow-overview", "vlsi/pll-serdes", "vlsi/memory-hierarchy"]),
+               ("Validation core", ["vlsi/silicon-bring-up", "vlsi/validation-types", "vlsi/debug-characterization"]),
+               ("Automation and data", ["programming/python-basics", "programming/numpy-pandas", "programming/python-automation"]),
+               ("Manufacturing and quality", ["vlsi/yield", "vlsi/disposition-spc", "vlsi/metrology"]),
+               ("Prepare for interviews", ["interviews/dv-validation-questions", "interviews/hr-star"])]},
+    {"file": "roadmap-storage.html", "icon": "ssd", "title": "SSD and storage engineering",
+     "blurb": "NAND physics, controllers and FTL, NVMe and validation.",
+     "steps": [("Basics", ["ssd/hdd-vs-ssd", "ssd/ssd-performance", "vlsi/memory-hierarchy"]),
+               ("Flash memory", ["ssd/nand-cell", "ssd/3d-nand", "ssd/nand-reliability"]),
+               ("Controller and firmware", ["ssd/ssd-controller", "ssd/ftl", "ssd/ssd-ecc", "programming/c-essentials"]),
+               ("Interfaces", ["ssd/pcie-nvme", "ssd/form-factors-cxl"]),
+               ("Validation", ["ssd/ssd-validation", "ssd/fio-benchmarking", "ssd/ssd-reliability-metrics"])]},
+    {"file": "roadmap-aiml.html", "icon": "ai", "title": "AI/ML engineer",
+     "blurb": "Python and math, classic ML, deep learning, LLMs and MLOps.",
+     "steps": [("Foundations", ["programming/python-basics", "programming/numpy-pandas", "ai-ml/what-is-ai", "ai-ml/ml-math"]),
+               ("Classic ML", ["ai-ml/linear-regression", "ai-ml/classification-trees", "ai-ml/clustering", "ai-ml/model-evaluation"]),
+               ("Deep learning", ["ai-ml/neural-networks", "ai-ml/backpropagation", "ai-ml/cnn-rnn"]),
+               ("Transformers and LLMs", ["ai-ml/transformers-attention", "ai-ml/how-llms-are-trained", "ai-ml/using-llms"]),
+               ("Production and hardware", ["ai-ml/ml-lifecycle", "ai-ml/deployment-monitoring", "ai-ml/ai-hardware", "ai-ml/responsible-ai"]),
+               ("Interview ready", ["interviews/ai-ml-questions", "programming/algorithms-patterns"])]},
+]
 
 
 def build_roadmaps():
-    extra = """
-    <section class="section">
-      <div class="wrap">
-        <div class="grid grid-2">
-          <a class="card" href="roadmap-aiml.html">
-            <div class="meta"><span class="badge badge-sample">Sample roadmap</span></div>
-            <div class="icon">""" + ICON["map"] + """</div>
-            <h3>AI/ML engineer roadmap</h3>
-            <p>A starting map from programming and math toward applied machine-learning work.</p>
-          </a>
-          <a class="card" href="article-vlsi-roadmap.html">
-            <div class="meta"><span class="badge badge-sample">Sample roadmap</span></div>
-            <div class="icon">""" + ICON["vlsi"] + """</div>
-            <h3>VLSI career roadmap for beginners</h3>
-            <p>A starting map from electronics foundations toward design, verification or related roles.</p>
-          </a>
-          <div class="placeholder"><span class="badge badge-soon">Coming later</span><h3>Semiconductor career roadmap</h3><p>A broader path covering process, devices, product engineering and related roles can be added here.</p></div>
-          <div class="placeholder"><span class="badge badge-soon">Coming later</span><h3>Python developer roadmap</h3><p>A dedicated software-focused map can sit here, alongside the programming section.</p></div>
-          <div class="placeholder"><span class="badge badge-soon">Coming later</span><h3>Research and PhD abroad roadmap</h3><p>This will remain empty until a careful, experience-based guide is written. No application advice is implied yet.</p></div>
-          <div class="placeholder"><span class="badge badge-placeholder">Placeholder</span><h3>Free courses, books and learning resources</h3><p>A curated list of public resources can be added once each link has been checked for access and licensing.</p></div>
-        </div>
-      </div>
-    </section>
-    """
+    cards = "".join(card(r["file"], r["icon"], esc(r["title"]), esc(r["blurb"])) for r in ROADMAPS)
     body = f"""
     <section class="page-hero">
       <div class="wrap prose">
         <p class="section-kicker">Learning roadmaps</p>
         <h1>Choose a starting path</h1>
-        <p class="lede">These maps are sample starting points, not the only correct path, and not a promise of a particular job or university outcome.</p>
+        <p class="lede">Each roadmap is an ordered list of lessons from the courses on this site. They are suggestions, not the only correct path, and not a promise of any particular job.</p>
       </div>
     </section>
-    {extra}
+    <section class="section"><div class="wrap"><div class="grid grid-3">{cards}{card("article-vlsi-roadmap.html", "book", "VLSI careers: short overview", "A one-page article on VLSI career paths.")}</div></div></section>
     """
-    page("roadmaps.html", "Learning Roadmaps", "Explore", body,
-         "Sample learning roadmaps on NishantVerse for AI/ML and VLSI, with more paths to be added later.")
-
-    steps = [
-        ("Foundations", "Get comfortable with Python, basic statistics, linear algebra ideas such as vectors and matrices, and clear data handling."),
-        ("Classical machine learning", "Learn how to frame a problem, split data, train a simple model, and evaluate it without leaking the test set."),
-        ("Deep learning essentials", "Understand neural networks at a practical level: representations, loss, training, overfitting and why data quality matters."),
-        ("Language models and RAG", "Study how large language models are used in applications, and how retrieval can ground answers in documents."),
-        ("Applied projects", "Build a few small, complete projects with a README, evaluation and limitations. Prefer work you can explain end to end."),
-        ("Engineering habits", "Add testing, version control, basic deployment and a habit of writing down what did not work."),
-    ]
-    step_html = "".join(
-        f'<div class="step"><div class="step-num">{i}</div><div><h3>{t}</h3><p>{d}</p></div></div>'
-        for i, (t, d) in enumerate(steps, 1)
-    )
-    body = f"""
+    page("roadmaps.html", "Learning Roadmaps", "Courses", body,
+         "Step-by-step learning roadmaps on NishantVerse for VLSI design, verification, validation, SSD storage and AI/ML.")
+    for r in ROADMAPS:
+        steps = []
+        for i, (title, ids) in enumerate(r["steps"], 1):
+            links = "".join(f'<li>{lesson_link(x)} <small class="muted">· {esc(LESSON_COURSE[x])}</small></li>' for x in ids)
+            steps.append(f'<div class="step"><div class="step-num">{i}</div><div><h3>{esc(title)}</h3><ul class="roadmap-lessons">{links}</ul></div></div>')
+        n = sum(len(ids) for _, ids in r["steps"])
+        body = f"""
     <section class="page-hero">
       <div class="wrap prose">
-        <p class="section-kicker">Sample roadmap</p>
-        <h1>AI/ML engineer roadmap</h1>
-        <p class="lede">A generic starting map for someone who wants to move toward applied machine-learning work. Adjust the pace to your background.</p>
-        {sample_note("roadmap")}
-        <div class="roadmap">{step_html}</div>
-        <p>Related reading: <a href="article-rag.html">What is RAG?</a>, <a href="article-ai-agents.html">How AI Agents Work</a> and <a href="article-aiml-interview.html">How to prepare for an AI/ML interview</a>.</p>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="roadmaps.html">Roadmaps</a> / <span>{esc(r['title'])}</span></nav>
+        <p class="section-kicker">Roadmap · {n} lessons</p>
+        <h1>{esc(r['title'])}</h1>
+        <p class="lede">{esc(r['blurb'])} Follow the steps in order; each link opens a lesson. Lessons you mark complete get a tick.</p>
+        <div class="roadmap">{''.join(steps)}</div>
       </div>
     </section>
     """
-    page("roadmap-aiml.html", "AI/ML Engineer Roadmap", "Explore", body,
-         "A sample AI/ML engineer learning roadmap covering foundations, models, RAG and applied projects.")
+        page(r["file"], r["title"] + " roadmap", "Courses", body, f"Learning roadmap: {r['title']}. {r['blurb']}")
+
+
+NEWS = json.loads((ROOT / "content" / "news.json").read_text(encoding="utf-8"))
+
+
+def fmt_date(d):
+    import datetime as _dt
+    if len(d) == 7:
+        return _dt.datetime.strptime(d, "%Y-%m").strftime("%B %Y")
+    return _dt.datetime.strptime(d, "%Y-%m-%d").strftime("%-d %B %Y")
+
+
+def news_sorted():
+    return sorted(NEWS["items"], key=lambda n: n["date"], reverse=True)
+
+
+def news_card(n, full=False):
+    srcs = " · ".join(f'<a href="{esc(x["url"])}" rel="noopener noreferrer">{esc(x["name"])}</a>' for x in n["sources"])
+    lesson = f'<p class="news-lesson">Learn more: {lesson_link(n["lesson"])}</p>' if n.get("lesson") and full else ""
+    return (f'<article class="card news-card" data-topic="{esc(n["topic"])}"><div class="meta"><time datetime="{n["date"]}">{fmt_date(n["date"])}</time> · <span class="badge badge-live">{esc(n["topic"])}</span></div>'
+            f'<h3>{esc(n["title"])}</h3><p>{esc(n["summary"])}</p><p class="news-src">Source: {srcs}</p>{lesson}</article>')
+
+
+def latest_news_cards(k):
+    return "".join(news_card(n) for n in news_sorted()[:k])
 
 
 def build_news():
-    body = """
+    items = news_sorted()
+    topics = sorted({n["topic"] for n in items})
+    buttons = '<button type="button" class="chip-btn is-active" data-news-filter="">All</button>' + "".join(
+        f'<button type="button" class="chip-btn" data-news-filter="{esc(t)}">{esc(t)}</button>' for t in topics)
+    cards = "".join(news_card(n, full=True) for n in items)
+    body = f"""
     <section class="page-hero">
       <div class="wrap prose">
-        <p class="section-kicker">Tech News &amp; Insights</p>
-        <h1>Notes and analysis</h1>
-        <p class="lede">This section is reserved for weekly AI updates, semiconductor industry notes, chip-launch explainers, company developments, job-market observations and clearly labelled personal opinions.</p>
-        <div class="placeholder">
-          <span class="badge badge-soon">Coming later</span>
-          <h3>No updates have been published yet</h3>
-          <p>Nothing is shown here until an original note is written. News items will include a date, and opinion will be separated from verified facts.</p>
-        </div>
+        <p class="section-kicker">Tech news</p>
+        <h1>What's happening in chips, memory, AI and quantum</h1>
+        <p class="lede">Short notes on real announcements from 2025–2026. Every item has a date and a link to the original source, and many link to a lesson that explains the background. Last updated {fmt_date(NEWS['updated'])}.</p>
+        <p class="muted">Company plans and timelines are reported as the companies or publications stated them; they can change.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="filter-row" role="group" aria-label="Filter news by topic">{buttons}</div>
+        <div class="grid grid-2 news-grid">{cards}</div>
       </div>
     </section>
     """
-    page("news.html", "Tech News & Insights", "Explore", body,
-         "Tech news and insights from NishantVerse will appear here once original notes are published.")
+    page("news.html", "Tech News", "News", body,
+         "Dated, sourced tech news on semiconductors, lithography, memory, storage, AI and quantum computing, explained simply.")
 
 
 def build_articles_index():
@@ -822,7 +760,7 @@ def build_articles_index():
       </div>
     </section>
     """
-    page("articles.html", "Sample Overviews", "Explore", body,
+    page("articles.html", "Short Articles", "Courses", body,
          "Sample educational overviews on RAG, SSD architecture, CMOS and FinFET, AI agents, NAND reliability and interview preparation.")
 
 
@@ -860,35 +798,85 @@ GLOSSARY = [
 ]
 
 
+GLOSSARY_LINKS = {
+    "LLM": "ai-ml/how-llms-are-trained", "Generative AI": "ai-ml/what-is-ai", "RAG": "ai-ml/using-llms",
+    "Embedding": "ai-ml/transformers-attention", "Vector database": "ai-ml/using-llms", "Prompt engineering": "ai-ml/using-llms",
+    "AI agent": "ai-ml/using-llms", "CMOS": "vlsi/cmos-gates", "MOSFET": "vlsi/mosfet", "FinFET": "vlsi/finfet-gaa-cfet",
+    "GAAFET": "vlsi/finfet-gaa-cfet", "RTL": "vlsi/what-is-rtl", "DFT": "vlsi/dft", "SRAM": "vlsi/sram", "DRAM": "vlsi/dram-hbm",
+    "NAND flash": "ssd/nand-cell", "Lithography": "vlsi/lithography", "Etching": "vlsi/etch-deposition", "SSD": "ssd/hdd-vs-ssd",
+    "FTL": "ssd/ftl", "Wear leveling": "ssd/nand-reliability", "TBW": "ssd/ssd-reliability-metrics", "MTTF": "ssd/ssd-reliability-metrics",
+    "UBER": "ssd/ssd-reliability-metrics", "SMART": "ssd/pcie-nvme", "ECC": "ssd/ssd-ecc", "Over-provisioning": "ssd/ftl",
+    "Git": "programming/git-basics", "Pandas": "programming/numpy-pandas",
+}
+
+
+def load_glossary():
+    terms = {t: (t, e, m, GLOSSARY_LINKS.get(t)) for t, e, m in GLOSSARY}
+    for line in (ROOT / "content" / "glossary.txt").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = [x.strip() for x in line.split(" | ")]
+        assert len(parts) in (3, 4), line
+        t = parts[0]
+        terms[t] = (t, parts[1], parts[2], parts[3] if len(parts) == 4 else None)
+    return sorted(terms.values(), key=lambda x: x[0].lower())
+
+
+GLOSSARY_ALL = load_glossary()
+
+
 def build_glossary():
     items = []
-    for term, expand, meaning in GLOSSARY:
+    letters = []
+    for term, expand, meaning, lid in GLOSSARY_ALL:
         terms = f"{term} {expand} {meaning}"
+        first = term[0].upper() if term[0].isalpha() else "#"
+        anchor = ""
+        if first not in letters:
+            letters.append(first)
+            anchor = f' id="letter-{first}"'
+        more = f' <span class="gl-link">→ {lesson_link(lid, "Lesson: " + LESSON_TITLES[lid])}</span>' if lid else ""
         items.append(
-            f'<div class="glossary-item" data-glossary-item data-terms="{esc(terms)}"><dt>{esc(term)}</dt><dd><em>{esc(expand)}.</em> {esc(meaning)}</dd></div>'
+            f'<div class="glossary-item"{anchor} data-glossary-item data-terms="{esc(terms)}"><dt>{esc(term)}</dt><dd><em>{esc(expand)}.</em> {esc(meaning)}{more}</dd></div>'
         )
+    az = "".join(f'<a href="#letter-{l}">{l}</a>' for l in letters)
     body = f"""
     <section class="page-hero">
       <div class="wrap prose">
         <p class="section-kicker">Tech glossary</p>
         <h1>Terms, explained simply</h1>
-        <p class="lede">Short public-level definitions for words used across the library. These are starting explanations, not complete textbook entries.</p>
+        <p class="lede">{len(GLOSSARY_ALL)} short, plain-language definitions of words used across the courses. Most terms link to the lesson that explains them properly.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
         <label class="muted" for="glossary-search">Search the glossary</label>
         <input class="search" id="glossary-search" data-glossary-search type="search" placeholder="Try RAG, FinFET, TBW or wear leveling">
+        <nav class="az" aria-label="Jump to letter">{az}</nav>
         <div class="glossary">{''.join(items)}</div>
         <p class="muted hidden" data-glossary-empty>No terms match that search.</p>
       </div>
     </section>
     """
-    page("glossary.html", "Tech Glossary", "Explore", body,
+    page("glossary.html", "Tech Glossary", "Glossary", body,
          "A plain-language glossary of AI, VLSI, semiconductor and SSD terms used on NishantVerse.")
 
 
+ARTICLE_LESSONS = {
+    "article-rag.html": ["ai-ml/using-llms", "ai-ml/transformers-attention", "ai-ml/responsible-ai"],
+    "article-ssd-architecture.html": ["ssd/ssd-controller", "ssd/ftl", "ssd/pcie-nvme"],
+    "article-cmos-finfet-gaafet.html": ["vlsi/mosfet", "vlsi/finfet-gaa-cfet", "vlsi/cmos-gates"],
+    "article-ai-agents.html": ["ai-ml/using-llms", "ai-ml/responsible-ai", "ai-ml/latest-ai"],
+    "article-nand-reliability.html": ["ssd/nand-cell", "ssd/nand-reliability", "ssd/ssd-reliability-metrics"],
+    "article-python-automation.html": ["programming/python-automation", "programming/numpy-pandas", "vlsi/disposition-spc"],
+    "article-aiml-interview.html": ["interviews/ai-ml-questions", "interviews/prep-plan", "interviews/resume"],
+    "article-vlsi-roadmap.html": ["vlsi/vlsi-careers", "vlsi/asic-flow-overview", "interviews/vlsi-questions"],
+}
+
+
 def article(filename, title, category, problem, explanation, example, use, takeaways, references, more=""):
+    deeper = "".join(f"<li>{lesson_link(x)} <small class='muted'>· {esc(LESSON_COURSE[x])}</small></li>" for x in ARTICLE_LESSONS.get(filename, []))
+    more = more + (f'<div class="callout callout-tip"><strong>Go deeper:</strong> these lessons cover this topic step by step.<ul>{deeper}</ul></div>' if deeper else "")
     takes = "".join(f"<li>{t}</li>" for t in takeaways)
     refs = "".join(f"<li>{r}</li>" for r in references)
     body = f"""
@@ -916,7 +904,7 @@ def article(filename, title, category, problem, explanation, example, use, takea
       </div>
     </article>
     """
-    page(filename, title, "Explore", body, f"Sample overview: {title} — generic educational starter content on NishantVerse.")
+    page(filename, title, "Courses", body, f"Sample overview: {title} — generic educational starter content on NishantVerse.")
 
 
 def build_article_pages():
@@ -1179,17 +1167,44 @@ unit-b,1.11
     )
 
 
+def build_search():
+    entries = list(SEARCH)
+    for t, e, m, lid in GLOSSARY_ALL:
+        entries.append({"t": f"{t} — {e}", "u": "glossary.html", "c": "Glossary", "h": [], "x": m})
+    for n in NEWS["items"]:
+        entries.append({"t": n["title"], "u": "news.html", "c": f"News · {fmt_date(n['date'])}", "h": [n["topic"]], "x": n["summary"]})
+    for r in ROADMAPS:
+        entries.append({"t": r["title"] + " roadmap", "u": r["file"], "c": "Roadmaps", "h": [x for x, _ in r["steps"]], "x": r["blurb"]})
+    for title, href, cat, desc in ARTICLES:
+        entries.append({"t": title, "u": href, "c": "Articles", "h": [cat], "x": desc})
+    (ROOT / "search-index.json").write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    body = """
+    <section class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">Search</p>
+        <h1>Search NishantVerse</h1>
+        <p class="lede">Search every lesson, glossary term, news item and roadmap.</p>
+        <form class="search-form" role="search" data-site-search-form>
+          <label class="visually-hidden" for="site-search">Search the site</label>
+          <input class="search" id="site-search" type="search" name="q" placeholder="Try: FinFET, UVM, HBM, attention, garbage collection" autocomplete="off" data-site-search>
+        </form>
+        <p class="muted" data-search-status aria-live="polite">Type at least 2 letters.</p>
+        <ol class="search-results" data-search-results></ol>
+        <noscript><p class="muted">Search needs JavaScript. You can browse all <a href="explore.html">courses</a> instead.</p></noscript>
+      </div>
+    </section>
+    """
+    page("search.html", "Search", "Search", body, "Search all NishantVerse lessons, glossary terms, news and roadmaps.")
+
+
 def build_robots():
     (ROOT / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.txt\n",
         encoding="utf-8",
     )
-    paths = [
-        "index.html", "explore.html", "about.html", "projects.html", "contact.html",
-        "ai-ml.html", "vlsi.html", "ssd.html", "programming.html", "interviews.html",
-        "future.html", "roadmaps.html", "roadmap-aiml.html", "news.html",
-        "glossary.html", "articles.html",
-    ] + [a[1] for a in ARTICLES]
+    paths = sorted(p.name for p in ROOT.glob("*.html"))
+    paths.remove("index.html")
+    paths = ["index.html"] + paths
     (ROOT / "sitemap.txt").write_text(
         "\n".join(f"{BASE}/{p if p != 'index.html' else ''}" for p in paths) + "\n",
         encoding="utf-8",
@@ -1197,20 +1212,32 @@ def build_robots():
 
 
 def main():
+    global COURSES, RESOLVE, SEARCH, STATS
+    for old in ROOT.glob("*.html"):
+        old.unlink()  # all pages are generated; start clean so removed pages disappear
+    COURSES, index = course_engine.load_all()
+    for lid, le in index.items():
+        LESSON_TITLES[lid] = le["title"]
+    for c in COURSES:
+        for le in c["lessons"]:
+            LESSON_COURSE[le["id"]] = c["title"]
+    COURSES, index, RESOLVE, SEARCH, STATS = course_engine.build_courses(sys.modules[__name__], DIAGRAMS)
     build_home()
     build_explore()
     build_about()
     build_projects()
     build_contact()
-    build_sections()
     build_roadmaps()
     build_news()
     build_articles_index()
     build_glossary()
     build_article_pages()
+    build_search()
     build_robots()
     html_files = sorted(ROOT.glob("*.html"))
+    lessons = sum(len(c["lessons"]) for c in COURSES)
     print(f"Wrote {len(html_files)} HTML pages in {ROOT}")
+    print(f"Courses: {len(COURSES)}, lessons: {lessons}, images used: {len(STATS['images'])}, videos used: {len(STATS['videos'])}, glossary terms: {len(GLOSSARY_ALL)}, news items: {len(NEWS['items'])}")
 
 
 if __name__ == "__main__":

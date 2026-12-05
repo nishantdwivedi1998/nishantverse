@@ -1,0 +1,111 @@
+# The latest in AI, and using it responsibly
+> What is new in AI right now, and the risks and responsibilities that come with it.
+
+## lesson: What's new in AI (late 2026) | latest-ai
+AI changes almost weekly, so I keep this lesson dated. Everything below has a date and a source link, so you can check it yourself. Last updated: December 2026.
+
+### Recent model releases
+
+- **5 Nov 2026 — OpenAI** introduced **GPT-6 Cyber**, a model focused on cybersecurity work ([OpenAI](https://openai.com/index/introducing-gpt-6-cyber/)).
+- **9 Nov 2026 — Anthropic** released **Claude Fable 5.2** and **Mythos 5.2** ([Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)).
+- **10 Nov 2026 — Google** made **Gemini 4 Carbon** available ([Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/)).
+
+I am only listing what each announcement says at a headline level. For benchmark numbers and features, read the official pages; vendors measure things differently.
+
+### Trends I am watching
+
+- **Reasoning models:** models that spend more compute "thinking" before answering do much better on math, science and coding.
+- **Agents:** models that use tools, browse, write and run code, and complete multi-step tasks. Coding agents are already common in software teams.
+- **Multimodal everything:** text, images, audio and video in one model.
+- **Specialized models:** models tuned for specific domains, such as cybersecurity, science or chip design.
+- **Smaller, efficient models** that run on laptops and phones using NPUs.
+- **AI for science and engineering:** protein design, materials discovery, weather forecasting, and AI assistance inside EDA tools.
+
+### The hardware race behind it
+
+- **NVIDIA Vera Rubin** presented at GTC, March 2026 ([NVIDIA](https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform)).
+- **HBM4** development completed by SK hynix in September 2025, with mass production being readied ([SK hynix](https://news.skhynix.com/en/sk-hynix-completes-worlds-first-hbm4-development-and-readies-mass-production/)).
+- **Advanced nodes:** TSMC's N2 (first nanosheet node) entered volume production in Q4 2025, and Intel 18A products launched in January 2026.
+
+See the [news page](news.html) for more dated updates.
+
+!tip When you read AI news, ask: Who measured this? On what benchmark? Can I try it myself? Is this a research demo or a product?
+
+@takeaways
+- AI news moves fast; always check the date and the official source.
+- Late-2026 releases include GPT-6 Cyber, Claude Fable/Mythos 5.2 and Gemini 4 Carbon.
+- Key trends: reasoning models, agents, multimodality, specialized and efficient models.
+- AI progress depends on chips: GPUs, HBM4 and new process nodes.
+
+@quiz
+? What is a good habit when reading AI news?
++ Check the date, the source and how claims were measured
+- Believe every benchmark number
+- Only read social media summaries
+= Primary sources and dates protect you from hype and outdated info.
+? Which trend describes models using tools and completing multi-step tasks?
+- Quantization
++ Agents
+- Tokenization
+= Agents plan, act with tools, and iterate.
+? Which memory technology is critical for AI accelerators in this period?
+- Floppy disks
++ HBM (e.g., HBM4)
+- Magnetic tape
+= HBM provides the bandwidth AI chips need.
+
+## lesson: Responsible AI | responsible-ai
+Powerful tools need careful use. Responsible AI isn't just a policy topic — engineers make choices every day that affect it.
+
+### Main risks
+
+| Risk | Example |
+| --- | --- |
+| **Hallucination** | a confident but invented citation or number |
+| **Bias and fairness** | a hiring model that disadvantages a group because of biased training data |
+| **Privacy** | personal data leaking from training data or prompts |
+| **Security** | prompt injection — hidden instructions in a web page or document trick an agent |
+| **Misuse** | deepfakes, scams, spam, malicious code |
+| **Over-reliance** | trusting outputs without checking, losing skills |
+| **Copyright** | questions about training data and generated content |
+| **Environmental cost** | energy and water use of large data centres |
+
+### Practical habits
+
+- **Verify** facts, citations and code before using them.
+- **Don't share** confidential, proprietary or personal data with public AI tools. At work, follow your company's AI policy.
+- **Disclose** when content is AI-generated where it matters.
+- **Keep humans in charge** of high-impact decisions (health, hiring, loans, safety).
+- **Test for bias** across different groups in your data.
+- **Guard agents:** least-privilege permissions, approval for risky actions, logs.
+
+### Regulation (high level)
+
+Governments are creating rules. The **EU AI Act** classifies AI systems by risk and adds obligations for high-risk uses and general-purpose models. India has issued advisories and guidelines and is working on its AI governance approach. Rules differ by country and change often, so check the latest official sources.
+
+### My own rule
+
+I use AI as a smart study partner: to explain, quiz me and review my work. But I make sure I understand the answer myself. If I can't explain it without the AI, I haven't learned it yet.
+
+@takeaways
+- Key risks: hallucination, bias, privacy, security (prompt injection), misuse and over-reliance.
+- Verify outputs, protect confidential data, and keep humans in charge of high-impact decisions.
+- Agents need least-privilege permissions and approvals for risky actions.
+- AI rules like the EU AI Act are evolving; check current official sources.
+
+@quiz
+? What is prompt injection?
++ Hidden instructions in content that try to trick an AI system into doing something unintended
+- A way to speed up training
+- A type of vaccine
+= It is a major security issue for agents that read web pages or documents.
+? Which is a good practice when using public AI tools at work?
+- Paste confidential designs to get faster help
++ Follow company policy and avoid sharing confidential or personal data
+- Never check the answers
+= Confidential data may be stored or seen by others.
+? How does the EU AI Act regulate AI?
+- It bans all AI
++ It classifies AI systems by risk level with different obligations
+- It only applies to games
+= Higher-risk uses get stricter requirements.

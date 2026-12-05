@@ -1,0 +1,172 @@
+# Data structures and algorithms
+> The building blocks of efficient code, and how to think about speed with Big-O.
+
+## lesson: Big-O and core data structures | big-o-structures
+Data structures and algorithms (DSA) are how you write code that stays fast as data grows. They're also a big part of coding interviews, even for hardware roles.
+
+### Big-O: how cost grows
+
+Big-O describes how time (or memory) grows with input size n:
+
+| Big-O | Name | Example |
+| --- | --- | --- |
+| O(1) | constant | look up a dict key |
+| O(log n) | logarithmic | binary search |
+| O(n) | linear | scan a list once |
+| O(n log n) | linearithmic | good sorting algorithms |
+| O(n²) | quadratic | compare every pair (nested loops) |
+| O(2ⁿ) | exponential | try every subset |
+
+With n = 1,000,000, the difference between O(n log n) and O(n²) is the difference between a second and many hours.
+
+### Core data structures
+
+| Structure | Good at | Python |
+| --- | --- | --- |
+| **Array / list** | index access O(1), append | `list` |
+| **Linked list** | insert/delete in the middle (with a pointer) | rarely used directly |
+| **Stack** (LIFO) | undo, matching brackets, recursion | `list` with append/pop |
+| **Queue** (FIFO) | tasks in order, BFS | `collections.deque` |
+| **Hash map / set** | lookup by key in O(1) average | `dict`, `set` |
+| **Heap / priority queue** | always get the smallest item fast | `heapq` |
+| **Tree / BST** | sorted data, ranges | — |
+| **Graph** | networks, dependencies, routing | dict of lists |
+
+Hardware connection: a **FIFO** in RTL is a queue; a **CAM** works like a hash lookup; routing in PnR is a huge graph problem.
+
+### Example: two ways to find duplicates
+
+```python
+# O(n²): compare every pair
+def has_dup_slow(xs):
+    for i in range(len(xs)):
+        for j in range(i + 1, len(xs)):
+            if xs[i] == xs[j]:
+                return True
+    return False
+
+# O(n): remember what we've seen
+def has_dup_fast(xs):
+    seen = set()
+    for x in xs:
+        if x in seen:
+            return True
+        seen.add(x)
+    return False
+```
+
+@takeaways
+- Big-O describes how cost grows with input size; O(n²) gets slow fast.
+- Choose structures by operation: lists for indexing, dict/set for lookup, deque for queues, heapq for priorities.
+- Hash sets often turn O(n²) problems into O(n).
+- Hardware design uses the same ideas: FIFOs, CAMs, graphs.
+
+@quiz
+? What is the time complexity of binary search?
+- O(n)
++ O(log n)
+- O(n²)
+= Each step halves the remaining range.
+? Which Python structure gives O(1) average lookup by key?
++ dict
+- list
+- string
+= Dictionaries are hash maps.
+? A stack follows which order?
+- First in, first out
++ Last in, first out
+- Random
+= Like a stack of plates.
+
+## lesson: Essential algorithms and patterns | algorithms-patterns
+You don't need to memorize hundreds of problems. Learn a handful of **patterns**, and most interview questions become variations of them.
+
+### Sorting and searching
+
+- Python's `sorted()` is O(n log n). Know the ideas behind **merge sort** (divide, sort halves, merge) and **quick sort** (pick a pivot, partition).
+- **Binary search** on sorted data:
+
+```python
+def binary_search(a, target):
+    lo, hi = 0, len(a) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == target:
+            return mid
+        if a[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+```
+
+### Common patterns
+
+| Pattern | Use it when | Example |
+| --- | --- | --- |
+| **Two pointers** | sorted arrays, pairs | find two numbers that sum to a target |
+| **Sliding window** | subarrays/substrings | longest substring without repeats |
+| **Hash map counting** | frequencies, lookups | first non-repeating character |
+| **BFS / DFS** | graphs, grids, trees | shortest path in a grid, count islands |
+| **Recursion / backtracking** | try choices | permutations, subsets |
+| **Dynamic programming** | overlapping subproblems | climbing stairs, knapsack, edit distance |
+| **Heap** | top-k, scheduling | k largest values |
+
+### Dynamic programming in one example
+
+Number of ways to climb n stairs taking 1 or 2 steps:
+
+```python
+def climb(n):
+    a, b = 1, 1          # ways to reach step 0 and step 1
+    for _ in range(n - 1):
+        a, b = b, a + b
+    return b if n > 0 else 1
+```
+
+The idea: the answer for step n depends on steps n−1 and n−2. Store small answers instead of recomputing them.
+
+### Bit manipulation (popular for hardware roles)
+
+```python
+def count_ones(x):
+    c = 0
+    while x:
+        x &= x - 1       # clears the lowest set bit
+        c += 1
+    return c
+
+def is_power_of_two(x):
+    return x > 0 and (x & (x - 1)) == 0
+```
+
+### How to practise
+
+- 2–3 problems a day, grouped by pattern.
+- Say your approach out loud before coding, then state the Big-O.
+- Test edge cases: empty input, one element, duplicates, negative numbers.
+
+More in the [coding interview lesson](@interviews/coding-rounds).
+
+@takeaways
+- Know O(n log n) sorting ideas and binary search.
+- Learn patterns: two pointers, sliding window, hash maps, BFS/DFS, backtracking, DP, heaps.
+- Dynamic programming stores answers to smaller subproblems.
+- Bit tricks like x & (x − 1) are common in hardware-flavoured interviews.
+
+@quiz
+? What does x & (x - 1) do?
++ Clears the lowest set bit of x
+- Doubles x
+- Sets all bits to 1
+= It's the core of fast bit counting and power-of-two checks.
+? Which pattern fits "find the shortest path in a grid"?
+- Sorting
++ BFS (breadth-first search)
+- Bit manipulation
+= BFS explores level by level, giving shortest paths in unweighted grids.
+? What is the key idea of dynamic programming?
++ Reuse answers to overlapping smaller subproblems instead of recomputing
+- Always use recursion with no memory
+- Pick random answers
+= Store and reuse results.

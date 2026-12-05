@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big-O and core data structures · NishantVerse</title>
+  <meta name="description" content="Big-O and core data structures — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/programming-dsa-big-o-structures.html">
+  <meta property="og:title" content="Big-O and core data structures · NishantVerse">
+  <meta property="og:description" content="Big-O and core data structures — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/programming-dsa-big-o-structures.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Programming for Engineers</span><span class="toc-progress" data-course-progress="programming"></span></summary>
+          <a class="toc-overview" href="programming.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Python</span><ol class="toc-lessons"><li><a href="programming-python-python-basics.html" data-lesson="programming/python-basics">Python basics</a></li><li><a href="programming-python-numpy-pandas.html" data-lesson="programming/numpy-pandas">NumPy, Pandas and plotting</a></li><li><a href="programming-python-python-automation.html" data-lesson="programming/python-automation">Automating everyday tasks with Python</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>C and C++</span><ol class="toc-lessons"><li><a href="programming-c-cpp-c-essentials.html" data-lesson="programming/c-essentials">C essentials: memory and pointers</a></li><li><a href="programming-c-cpp-modern-cpp.html" data-lesson="programming/modern-cpp">Modern C++ basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Linux and scripting</span><ol class="toc-lessons"><li><a href="programming-linux-scripting-linux-bash.html" data-lesson="programming/linux-bash">Linux command line and Bash</a></li><li><a href="programming-linux-scripting-tcl-perl.html" data-lesson="programming/tcl-perl">TCL and Perl in hardware teams</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Git and version control</span><ol class="toc-lessons"><li><a href="programming-git-git-basics.html" data-lesson="programming/git-basics">Git basics</a></li><li><a href="programming-git-git-collaboration.html" data-lesson="programming/git-collaboration">Branches, GitHub and collaboration</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Data structures and algorithms</span><ol class="toc-lessons"><li><a href="programming-dsa-big-o-structures.html" data-lesson="programming/big-o-structures" aria-current="page" class="is-current">Big-O and core data structures</a></li><li><a href="programming-dsa-algorithms-patterns.html" data-lesson="programming/algorithms-patterns">Essential algorithms and patterns</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="programming/big-o-structures" data-course="programming">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="programming.html">Programming for Engineers</a> / <span>Chapter 5</span></nav>
+        <p class="section-kicker">Chapter 5: Data structures and algorithms · Lesson 1</p>
+        <h1>Big-O and core data structures</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Data structures and algorithms (DSA) are how you write code that stays fast as data grows. They&#x27;re also a big part of coding interviews, even for hardware roles.</p>
+<h3 id="big-o-how-cost-grows">Big-O: how cost grows</h3>
+<p>Big-O describes how time (or memory) grows with input size n:</p>
+<div class="table-wrap"><table><thead><tr><th>Big-O</th><th>Name</th><th>Example</th></tr></thead><tbody><tr><td>O(1)</td><td>constant</td><td>look up a dict key</td></tr><tr><td>O(log n)</td><td>logarithmic</td><td>binary search</td></tr><tr><td>O(n)</td><td>linear</td><td>scan a list once</td></tr><tr><td>O(n log n)</td><td>linearithmic</td><td>good sorting algorithms</td></tr><tr><td>O(n²)</td><td>quadratic</td><td>compare every pair (nested loops)</td></tr><tr><td>O(2ⁿ)</td><td>exponential</td><td>try every subset</td></tr></tbody></table></div>
+<p>With n = 1,000,000, the difference between O(n log n) and O(n²) is the difference between a second and many hours.</p>
+<h3 id="core-data-structures">Core data structures</h3>
+<div class="table-wrap"><table><thead><tr><th>Structure</th><th>Good at</th><th>Python</th></tr></thead><tbody><tr><td><strong>Array / list</strong></td><td>index access O(1), append</td><td><code>list</code></td></tr><tr><td><strong>Linked list</strong></td><td>insert/delete in the middle (with a pointer)</td><td>rarely used directly</td></tr><tr><td><strong>Stack</strong> (LIFO)</td><td>undo, matching brackets, recursion</td><td><code>list</code> with append/pop</td></tr><tr><td><strong>Queue</strong> (FIFO)</td><td>tasks in order, BFS</td><td><code>collections.deque</code></td></tr><tr><td><strong>Hash map / set</strong></td><td>lookup by key in O(1) average</td><td><code>dict</code>, <code>set</code></td></tr><tr><td><strong>Heap / priority queue</strong></td><td>always get the smallest item fast</td><td><code>heapq</code></td></tr><tr><td><strong>Tree / BST</strong></td><td>sorted data, ranges</td><td>—</td></tr><tr><td><strong>Graph</strong></td><td>networks, dependencies, routing</td><td>dict of lists</td></tr></tbody></table></div>
+<p>Hardware connection: a <strong>FIFO</strong> in RTL is a queue; a <strong>CAM</strong> works like a hash lookup; routing in PnR is a huge graph problem.</p>
+<h3 id="example-two-ways-to-find-duplicates">Example: two ways to find duplicates</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code># O(n²): compare every pair
+def has_dup_slow(xs):
+    for i in range(len(xs)):
+        for j in range(i + 1, len(xs)):
+            if xs[i] == xs[j]:
+                return True
+    return False
+
+# O(n): remember what we&#x27;ve seen
+def has_dup_fast(xs):
+    seen = set()
+    for x in xs:
+        if x in seen:
+            return True
+        seen.add(x)
+    return False</code></pre></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Big-O describes how cost grows with input size; O(n²) gets slow fast.</li><li>Choose structures by operation: lists for indexing, dict/set for lookup, deque for queues, heapq for priorities.</li><li>Hash sets often turn O(n²) problems into O(n).</li><li>Hardware design uses the same ideas: FIFOs, CAMs, graphs.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is the time complexity of binary search?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">O(n)</button></li><li><button type="button" class="quiz-opt" data-correct="1">O(log n)</button></li><li><button type="button" class="quiz-opt" data-correct="0">O(n²)</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> O(log n). Each step halves the remaining range.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which Python structure gives O(1) average lookup by key?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">dict</button></li><li><button type="button" class="quiz-opt" data-correct="0">list</button></li><li><button type="button" class="quiz-opt" data-correct="0">string</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> dict. Dictionaries are hash maps.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> A stack follows which order?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">First in, first out</button></li><li><button type="button" class="quiz-opt" data-correct="1">Last in, first out</button></li><li><button type="button" class="quiz-opt" data-correct="0">Random</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Last in, first out. Like a stack of plates.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="programming/big-o-structures">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="programming-git-git-collaboration.html"><small>← Previous</small>Branches, GitHub and collaboration</a><a class="pager-next" href="programming-dsa-algorithms-patterns.html"><small>Next →</small>Essential algorithms and patterns</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

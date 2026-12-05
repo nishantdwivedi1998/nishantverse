@@ -1,0 +1,121 @@
+# Storage basics
+> Why we need storage, how HDDs and SSDs differ, and the key performance words.
+
+## lesson: HDD vs SSD and why SSDs won | hdd-vs-ssd
+If you have ever moved a computer from a hard disk to an SSD, you know it feels like a new machine: boot and app loading get dramatically faster. Here's why.
+
+### Hard disk drives (HDD)
+
+An HDD stores data magnetically on spinning platters. A read/write head on an arm moves to the right track, then waits for the right spot to spin under it.
+
+- **Seek time + rotational delay** = several milliseconds per random access.
+- Great cost per terabyte, so still used for huge archives and cold data in data centres.
+- Moving parts → sensitive to shock, more power, noise.
+
+### Solid-state drives (SSD)
+
+An SSD stores data in **NAND flash** chips. No moving parts.
+
+- Random access in **tens of microseconds** — often 100× faster than HDD for random reads.
+- Massive parallelism: many flash dies work at the same time.
+- Lower power, silent, shock-resistant, small (an M.2 drive is the size of a stick of gum).
+
+| | HDD | SATA SSD | NVMe SSD (PCIe 4.0/5.0) |
+| --- | --- | --- | --- |
+| Sequential read | ~100–250 MB/s | ~550 MB/s | ~7,000–14,000+ MB/s |
+| Random read latency | ~5–10 ms | ~0.1 ms | tens of µs |
+| Moving parts | yes | no | no |
+
+(These are typical, rounded figures; real drives vary.)
+
+!img ssd-internal | Inside a 2.5-inch SATA SSD: the controller, a DRAM chip and NAND flash packages on one circuit board.
+
+### Where SSDs are used
+
+- **Client:** laptops, desktops, game consoles.
+- **Mobile:** phones use **UFS** storage chips — basically an SSD in one package.
+- **Data centre / enterprise:** servers for databases, cloud, and AI training data.
+- **Automotive and industrial:** cars, drones, edge devices — needing wide temperature range and high reliability.
+
+### The trade-offs of flash
+
+Flash is not perfect. It wears out after a limited number of writes, it can't overwrite data in place, and stored charge slowly leaks. The whole job of an SSD controller is to hide these weaknesses. We'll see how in the next chapters.
+
+!video 5Mh3o886qpg | How do SSDs Work? | Branch Education
+
+@takeaways
+- HDDs use spinning magnetic platters; SSDs use NAND flash with no moving parts.
+- SSDs have far lower latency and higher parallelism than HDDs.
+- NVMe SSDs over PCIe are many times faster than SATA SSDs.
+- Flash wears out and can't overwrite in place; the controller hides these limits.
+
+@quiz
+? Why are SSDs much faster than HDDs for random reads?
++ They have no moving parts, so there's no seek or rotational delay
+- They spin faster
+- They use bigger magnets
+= Flash access is electronic and highly parallel.
+? What storage do most smartphones use?
+- Floppy disks
++ UFS flash storage
+- Magnetic tape
+= UFS is a flash-based standard for mobile devices.
+? Which is a weakness of NAND flash that the SSD controller must manage?
+- It is too fast
++ It wears out after many writes and can't overwrite in place
+- It needs to spin
+= Wear and erase-before-write rules shape all SSD firmware.
+
+## lesson: Performance words: IOPS, throughput, latency | ssd-performance
+When you read SSD reviews or datasheets, three words show up everywhere. Here's what they actually mean.
+
+### Throughput (bandwidth)
+
+How many **megabytes per second** can be moved. Matters for big **sequential** transfers: copying videos, loading game assets, AI training data.
+
+### IOPS
+
+**Input/output operations per second.** How many separate small requests (usually 4 KB) the drive can complete each second. Matters for **random** workloads like databases, virtual machines and operating systems.
+
+Throughput ≈ IOPS × block size. For example, 1,000,000 IOPS × 4 KB ≈ 4 GB/s.
+
+### Latency
+
+How long one request takes, in microseconds. For many apps, **tail latency** (the slowest 1% or 0.01% of requests, written as p99 or p99.99) matters more than the average — one slow request can hold up a whole web page or database transaction.
+
+### Queue depth
+
+How many requests are waiting at once. SSDs reach their maximum IOPS only at higher queue depths, because they need many parallel requests to keep all flash dies busy. But many real desktop workloads run at **low queue depth**, so QD1 latency matters a lot for how "snappy" a PC feels.
+
+### Steady state vs fresh-out-of-box
+
+A brand-new empty SSD is very fast. After it fills up and runs for hours, it has to do **garbage collection** in the background, and write performance can drop. Serious testing "preconditions" the drive until it reaches **steady state** before measuring. Standards like the SNIA Performance Test Specification describe this.
+
+### Reading a spec sheet carefully
+
+- "Up to" numbers are best case.
+- Check the block size, queue depth and read/write mix used.
+- Check sustained write speed after the cache fills (see [SLC cache](@ssd/ftl)).
+
+@takeaways
+- Throughput (MB/s) matters for sequential work; IOPS matters for small random requests.
+- Throughput ≈ IOPS × block size.
+- Tail latency (p99, p99.99) often matters more than average latency.
+- Measure at steady state, and read spec-sheet conditions carefully.
+
+@quiz
+? What does IOPS measure?
++ How many I/O operations the drive completes per second
+- The size of the drive in GB
+- The drive's temperature
+= It's the key metric for random small-block workloads.
+? 500,000 IOPS at 4 KB is roughly how much throughput?
+- 20 MB/s
++ 2 GB/s
+- 200 GB/s
+= 500,000 × 4 KB ≈ 2,000,000 KB/s ≈ 2 GB/s.
+? Why is SSD testing done at "steady state"?
+- Because new drives are slower
++ Because performance changes after the drive fills and garbage collection starts
+- To save time
+= Fresh drives give optimistic numbers.

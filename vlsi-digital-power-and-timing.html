@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power, delay and timing basics · NishantVerse</title>
+  <meta name="description" content="Power, delay and timing basics — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/vlsi-digital-power-and-timing.html">
+  <meta property="og:title" content="Power, delay and timing basics · NishantVerse">
+  <meta property="og:description" content="Power, delay and timing basics — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/vlsi-digital-power-and-timing.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>VLSI &amp; Semiconductors</span><span class="toc-progress" data-course-progress="vlsi"></span></summary>
+          <a class="toc-overview" href="vlsi.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Semiconductor basics</span><ol class="toc-lessons"><li><a href="vlsi-basics-what-is-a-semiconductor.html" data-lesson="vlsi/what-is-a-semiconductor">What is a semiconductor?</a></li><li><a href="vlsi-basics-doping.html" data-lesson="vlsi/doping">Doping, n-type and p-type</a></li><li><a href="vlsi-basics-moores-law.html" data-lesson="vlsi/moores-law">Moore&#x27;s law and why chips keep shrinking</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Devices: from diodes to nanosheets</span><ol class="toc-lessons"><li><a href="vlsi-devices-pn-junction.html" data-lesson="vlsi/pn-junction">The PN junction diode</a></li><li><a href="vlsi-devices-mosfet.html" data-lesson="vlsi/mosfet">How a MOSFET works</a></li><li><a href="vlsi-devices-finfet-gaa-cfet.html" data-lesson="vlsi/finfet-gaa-cfet">FinFET, nanosheets and CFET</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Digital logic and CMOS</span><ol class="toc-lessons"><li><a href="vlsi-digital-boolean-logic.html" data-lesson="vlsi/boolean-logic">Binary, Boolean logic and gates</a></li><li><a href="vlsi-digital-cmos-gates.html" data-lesson="vlsi/cmos-gates">CMOS inverter and logic gates</a></li><li><a href="vlsi-digital-sequential-logic.html" data-lesson="vlsi/sequential-logic">Flip-flops, clocks and state machines</a></li><li><a href="vlsi-digital-power-and-timing.html" data-lesson="vlsi/power-and-timing" aria-current="page" class="is-current">Power, delay and timing basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>RTL design and HDLs</span><ol class="toc-lessons"><li><a href="vlsi-rtl-what-is-rtl.html" data-lesson="vlsi/what-is-rtl">What is RTL?</a></li><li><a href="vlsi-rtl-verilog-basics.html" data-lesson="vlsi/verilog-basics">Verilog basics with examples</a></li><li><a href="vlsi-rtl-systemverilog.html" data-lesson="vlsi/systemverilog">SystemVerilog for design and verification</a></li><li><a href="vlsi-rtl-simulation-tools.html" data-lesson="vlsi/simulation-tools">Simulation and free open-source tools</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>The ASIC design flow</span><ol class="toc-lessons"><li><a href="vlsi-asic-flow-asic-flow-overview.html" data-lesson="vlsi/asic-flow-overview">The big picture of chip design</a></li><li><a href="vlsi-asic-flow-synthesis.html" data-lesson="vlsi/synthesis">Logic synthesis</a></li><li><a href="vlsi-asic-flow-sta.html" data-lesson="vlsi/sta">Static timing analysis (STA)</a></li><li><a href="vlsi-asic-flow-dft.html" data-lesson="vlsi/dft">Design for test (DFT)</a></li><li><a href="vlsi-asic-flow-physical-design.html" data-lesson="vlsi/physical-design">Physical design: floorplan to routing</a></li><li><a href="vlsi-asic-flow-signoff-tapeout.html" data-lesson="vlsi/signoff-tapeout">Signoff and tapeout</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Functional verification</span><ol class="toc-lessons"><li><a href="vlsi-verification-why-verification.html" data-lesson="vlsi/why-verification">Why verification is so hard</a></li><li><a href="vlsi-verification-testbench-coverage.html" data-lesson="vlsi/testbench-coverage">Testbenches, checkers and coverage</a></li><li><a href="vlsi-verification-uvm.html" data-lesson="vlsi/uvm">UVM in simple words</a></li><li><a href="vlsi-verification-formal-emulation.html" data-lesson="vlsi/formal-emulation">Formal verification and emulation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Post-silicon validation</span><ol class="toc-lessons"><li><a href="vlsi-post-silicon-silicon-bring-up.html" data-lesson="vlsi/silicon-bring-up">Silicon bring-up: the first days</a></li><li><a href="vlsi-post-silicon-validation-types.html" data-lesson="vlsi/validation-types">Types of validation and lab tools</a></li><li><a href="vlsi-post-silicon-debug-characterization.html" data-lesson="vlsi/debug-characterization">Debug, characterization and shmoo plots</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Analog and mixed-signal</span><ol class="toc-lessons"><li><a href="vlsi-analog-analog-basics.html" data-lesson="vlsi/analog-basics">Analog circuit basics</a></li><li><a href="vlsi-analog-adc-dac.html" data-lesson="vlsi/adc-dac">ADCs and DACs</a></li><li><a href="vlsi-analog-pll-serdes.html" data-lesson="vlsi/pll-serdes">PLLs, SerDes and high-speed I/O</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Memory technologies</span><ol class="toc-lessons"><li><a href="vlsi-memory-memory-hierarchy.html" data-lesson="vlsi/memory-hierarchy">The memory hierarchy</a></li><li><a href="vlsi-memory-sram.html" data-lesson="vlsi/sram">SRAM: fast on-chip memory</a></li><li><a href="vlsi-memory-dram-hbm.html" data-lesson="vlsi/dram-hbm">DRAM and HBM</a></li><li><a href="vlsi-memory-nand-emerging.html" data-lesson="vlsi/nand-emerging">NAND flash and emerging memories</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>Nanofabrication: how chips are made</span><ol class="toc-lessons"><li><a href="vlsi-nanofab-wafer-making.html" data-lesson="vlsi/wafer-making">From sand to silicon wafers</a></li><li><a href="vlsi-nanofab-fab-loop.html" data-lesson="vlsi/fab-loop">The cleanroom and the fab loop</a></li><li><a href="vlsi-nanofab-lithography.html" data-lesson="vlsi/lithography">Lithography: DUV, EUV and High-NA</a></li><li><a href="vlsi-nanofab-etch-deposition.html" data-lesson="vlsi/etch-deposition">Etch and deposition</a></li><li><a href="vlsi-nanofab-doping-cmp.html" data-lesson="vlsi/doping-cmp">Doping, annealing and CMP</a></li><li><a href="vlsi-nanofab-feol-beol.html" data-lesson="vlsi/feol-beol">FEOL and BEOL: building a chip layer by layer</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Yield, metrology and quality</span><ol class="toc-lessons"><li><a href="vlsi-yield-metrology.html" data-lesson="vlsi/metrology">Metrology and inspection</a></li><li><a href="vlsi-yield-yield.html" data-lesson="vlsi/yield">Yield: why some chips fail</a></li><li><a href="vlsi-yield-disposition-spc.html" data-lesson="vlsi/disposition-spc">Wafer sort, lot disposition and SPC</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Packaging and chiplets</span><ol class="toc-lessons"><li><a href="vlsi-packaging-packaging-basics.html" data-lesson="vlsi/packaging-basics">Packaging basics</a></li><li><a href="vlsi-packaging-chiplets-2-5d.html" data-lesson="vlsi/chiplets-2-5d">Chiplets, 2.5D and CoWoS</a></li><li><a href="vlsi-packaging-3d-hybrid-bonding.html" data-lesson="vlsi/3d-hybrid-bonding">3D stacking and hybrid bonding</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>EDA tools and scripting</span><ol class="toc-lessons"><li><a href="vlsi-eda-eda-landscape.html" data-lesson="vlsi/eda-landscape">The EDA landscape</a></li><li><a href="vlsi-eda-eda-scripting.html" data-lesson="vlsi/eda-scripting">TCL and Python for chip engineers</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Quantum computing</span><ol class="toc-lessons"><li><a href="vlsi-quantum-bits-vs-qubits.html" data-lesson="vlsi/bits-vs-qubits">Bits vs qubits</a></li><li><a href="vlsi-quantum-quantum-gates.html" data-lesson="vlsi/quantum-gates">Quantum gates and a first circuit</a></li><li><a href="vlsi-quantum-quantum-hardware.html" data-lesson="vlsi/quantum-hardware">Quantum hardware: how qubits are built</a></li><li><a href="vlsi-quantum-quantum-today.html" data-lesson="vlsi/quantum-today">Error correction and where quantum stands today</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">15</span>The chip industry and careers</span><ol class="toc-lessons"><li><a href="vlsi-industry-value-chain.html" data-lesson="vlsi/value-chain">The semiconductor value chain</a></li><li><a href="vlsi-industry-india-semiconductors.html" data-lesson="vlsi/india-semiconductors">India&#x27;s semiconductor journey</a></li><li><a href="vlsi-industry-vlsi-careers.html" data-lesson="vlsi/vlsi-careers">Career paths in VLSI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="vlsi/power-and-timing" data-course="vlsi">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="vlsi.html">VLSI &amp; Semiconductors</a> / <span>Chapter 3</span></nav>
+        <p class="section-kicker">Chapter 3: Digital logic and CMOS · Lesson 4</p>
+        <h1>Power, delay and timing basics</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Every chip designer lives with three numbers: how fast, how much power, and how big. This is <strong>PPA</strong>. Let me explain where speed and power come from in CMOS, because these ideas show up in every interview.</p>
+<h3 id="where-delay-comes-from">Where delay comes from</h3>
+<p>Each gate has to charge or discharge the capacitance of the wires and gates it drives. More capacitance or weaker transistors → slower. The <strong>critical path</strong> is the slowest path between two flip-flops, and it sets the maximum clock frequency:</p>
+<p>Clock period ≥ clock-to-Q delay + logic delay + wire delay + setup time (plus some margin for clock skew and jitter).</p>
+<p>So a 1 GHz clock means a 1 ns budget for everything on the slowest path.</p>
+<h3 id="where-power-goes">Where power goes</h3>
+<ol><li><strong>Dynamic (switching) power:</strong> P ≈ α · C · V² · f. Here α is how often a node switches, C is capacitance, V is supply voltage and f is clock frequency. The V² term is why lowering voltage is the strongest knob.</li><li><strong>Short-circuit power:</strong> for a brief moment during switching, both pMOS and nMOS are partly on.</li><li><strong>Static (leakage) power:</strong> current that leaks even when idle. It grows as transistors shrink and as temperature rises.</li></ol>
+<h3 id="common-low-power-tricks">Common low-power tricks</h3>
+<ul><li><strong>Clock gating:</strong> stop the clock to blocks that are not doing anything (very common, often inserted automatically).</li><li><strong>Power gating:</strong> cut the supply to idle blocks completely.</li><li><strong>Multi-Vt cells:</strong> use fast, leaky low-Vt cells only on critical paths, and slower, low-leakage high-Vt cells elsewhere.</li><li><strong>DVFS (dynamic voltage and frequency scaling):</strong> lower voltage and frequency when full speed is not needed. Your phone does this constantly.</li></ul>
+<h3 id="pvt-corners">PVT corners</h3>
+<p>A chip must work across <strong>process</strong> variation (some chips come out fast, some slow), <strong>voltage</strong> variation and <strong>temperature</strong> from cold to hot. Designers check timing at many <strong>corners</strong> like &quot;slow-slow, low voltage, hot&quot; and &quot;fast-fast, high voltage, cold&quot;. Validation engineers later test the real silicon at these corners too.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>The critical path between flip-flops sets the maximum clock frequency.</li><li>Dynamic power is roughly α·C·V²·f, so reducing voltage helps the most.</li><li>Leakage is static power that grows with smaller transistors and higher temperature.</li><li>Clock gating, power gating, multi-Vt and DVFS are the main low-power techniques.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Which term in dynamic power has the biggest effect when reduced?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Frequency</button></li><li><button type="button" class="quiz-opt" data-correct="1">Supply voltage, because power scales with V²</button></li><li><button type="button" class="quiz-opt" data-correct="0">Chip colour</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Supply voltage, because power scales with V². Halving voltage cuts dynamic power to about a quarter, if the circuit can still meet timing.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What is the critical path?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">The slowest path between two flip-flops, which limits the clock frequency</button></li><li><button type="button" class="quiz-opt" data-correct="0">The path the wafer takes through the fab</button></li><li><button type="button" class="quiz-opt" data-correct="0">The power supply wire</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The slowest path between two flip-flops, which limits the clock frequency. Timing closure is mostly about fixing the critical paths.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What does clock gating do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Speeds up the clock</button></li><li><button type="button" class="quiz-opt" data-correct="1">Stops the clock to idle logic to save switching power</button></li><li><button type="button" class="quiz-opt" data-correct="0">Removes flip-flops</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Stops the clock to idle logic to save switching power. If a block&#x27;s flip-flops are not clocked, they do not switch, so dynamic power drops.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="vlsi/power-and-timing">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="vlsi-digital-sequential-logic.html"><small>← Previous</small>Flip-flops, clocks and state machines</a><a class="pager-next" href="vlsi-rtl-what-is-rtl.html"><small>Next →</small>What is RTL?</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

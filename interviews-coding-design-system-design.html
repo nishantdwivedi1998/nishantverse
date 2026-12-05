@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System design basics · NishantVerse</title>
+  <meta name="description" content="System design basics — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/interviews-coding-design-system-design.html">
+  <meta property="og:title" content="System design basics · NishantVerse">
+  <meta property="og:description" content="System design basics — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/interviews-coding-design-system-design.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Interview Preparation</span><span class="toc-progress" data-course-progress="interviews"></span></summary>
+          <a class="toc-overview" href="interviews.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Getting ready</span><ol class="toc-lessons"><li><a href="interviews-preparation-prep-plan.html" data-lesson="interviews/prep-plan">A preparation plan that works</a></li><li><a href="interviews-preparation-resume.html" data-lesson="interviews/resume">Writing a resume that gets shortlisted</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Technical questions with answers</span><ol class="toc-lessons"><li><a href="interviews-technical-vlsi-questions.html" data-lesson="interviews/vlsi-questions">VLSI design interview questions</a></li><li><a href="interviews-technical-dv-validation-questions.html" data-lesson="interviews/dv-validation-questions">Verification and validation questions</a></li><li><a href="interviews-technical-ai-ml-questions.html" data-lesson="interviews/ai-ml-questions">AI/ML interview questions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Coding and design rounds</span><ol class="toc-lessons"><li><a href="interviews-coding-design-coding-rounds.html" data-lesson="interviews/coding-rounds">Cracking coding rounds</a></li><li><a href="interviews-coding-design-system-design.html" data-lesson="interviews/system-design" aria-current="page" class="is-current">System design basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>HR and behavioural rounds</span><ol class="toc-lessons"><li><a href="interviews-hr-hr-star.html" data-lesson="interviews/hr-star">HR questions and the STAR method</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="interviews/system-design" data-course="interviews">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="interviews.html">Interview Preparation</a> / <span>Chapter 3</span></nav>
+        <p class="section-kicker">Chapter 3: Coding and design rounds · Lesson 2</p>
+        <h1>System design basics</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>For experienced software and ML roles, you may get a <strong>system design</strong> round. Even for hardware roles, a &quot;design a block&quot; question works the same way: requirements, architecture, trade-offs.</p>
+<h3 id="a-general-framework">A general framework</h3>
+<ol><li><strong>Requirements:</strong> functional (what it does) and non-functional (scale, latency, reliability, cost, power).</li><li><strong>Estimates:</strong> rough numbers — users, requests per second, data size, bandwidth.</li><li><strong>High-level design:</strong> main components and how data flows.</li><li><strong>Deep dive:</strong> one or two critical parts in detail.</li><li><strong>Trade-offs and bottlenecks:</strong> what fails first, how to scale, what you&#x27;d monitor.</li></ol>
+<h3 id="software-example-a-url-shortener-very-common">Software example: a URL shortener (very common)</h3>
+<ul><li>Requirements: create short links, redirect fast, handle many reads.</li><li>Design: API service → database (key → URL) → cache (e.g., Redis) for hot links → load balancer.</li><li>Trade-offs: ID generation (hash vs counter), cache eviction, consistency, analytics.</li></ul>
+<h3 id="ml-system-example-a-defect-image-classifier-for-a-factory">ML system example: a defect-image classifier for a factory</h3>
+<ul><li>Requirements: classify images from inspection tools within seconds; high recall for killer defects.</li><li>Data: labelled images, class imbalance handling, versioned datasets.</li><li>Model: CNN or vision transformer, retrained periodically.</li><li>Serving: batch or near-real-time API close to the tools; human review for low-confidence cases.</li><li>Monitoring: drift when tools or processes change, accuracy on audited samples.</li></ul>
+<h3 id="hardware-example-design-an-arbiter-or-design-a-fifo">Hardware example: &quot;design an arbiter&quot; or &quot;design a FIFO&quot;</h3>
+<ul><li>Requirements: number of requesters, fairness (round-robin vs priority), latency, throughput, clock domains.</li><li>Architecture: request/grant interface, state (last-granted pointer for round-robin), handling of back-pressure.</li><li>Verification thoughts: what assertions and coverage you&#x27;d write (no starvation, one-hot grant).</li></ul>
+<h3 id="tips">Tips</h3>
+<ul><li>Drive the discussion; draw boxes and arrows.</li><li>Say your assumptions out loud.</li><li>There&#x27;s no single right answer — reasoning about trade-offs is what&#x27;s tested.</li></ul></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Follow: requirements → estimates → high-level design → deep dive → trade-offs.</li><li>Software designs balance APIs, databases, caches and scaling.</li><li>ML system designs add data, retraining, serving and drift monitoring.</li><li>Hardware &quot;design a block&quot; questions use the same approach plus verification thinking.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What should come first in a system design answer?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Clarifying functional and non-functional requirements</button></li><li><button type="button" class="quiz-opt" data-correct="0">Choosing a database brand</button></li><li><button type="button" class="quiz-opt" data-correct="0">Writing code</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Clarifying functional and non-functional requirements. Requirements drive every later decision.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> In a round-robin arbiter, what does the state usually remember?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The chip temperature</button></li><li><button type="button" class="quiz-opt" data-correct="1">Which requester was granted last</button></li><li><button type="button" class="quiz-opt" data-correct="0">The number of clock cycles since reset only</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Which requester was granted last. It rotates priority starting after the last grant for fairness.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What is mainly evaluated in system design rounds?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Memorized diagrams</button></li><li><button type="button" class="quiz-opt" data-correct="1">Reasoning about trade-offs and clear communication</button></li><li><button type="button" class="quiz-opt" data-correct="0">Typing speed</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Reasoning about trade-offs and clear communication. Interviewers want to see structured thinking.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="interviews/system-design">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="interviews-coding-design-coding-rounds.html"><small>← Previous</small>Cracking coding rounds</a><a class="pager-next" href="interviews-hr-hr-star.html"><small>Next →</small>HR questions and the STAR method</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

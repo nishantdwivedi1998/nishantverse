@@ -1,0 +1,116 @@
+# MLOps: from notebook to production
+> How real ML systems are built, deployed and kept healthy.
+
+## lesson: The ML project lifecycle | ml-lifecycle
+When I started learning ML, I thought the project was done once a notebook showed a nice accuracy number. In real projects, that's only a small part of the work. The rest is data, deployment and maintenance. That is what **MLOps** is about.
+
+!svg ml-pipeline | The ML lifecycle: data → features → training → evaluation → deployment → monitoring, then back again.
+
+### The steps
+
+1. **Define the problem.** What decision will the model help with? What metric matters (recall? latency? cost)?
+2. **Collect and label data.** Usually the hardest and most important step.
+3. **Clean and explore.** Missing values, outliers, wrong labels, duplicates.
+4. **Feature engineering.** Turn raw data into useful inputs.
+5. **Train and tune.** Try models, tune hyperparameters, track experiments.
+6. **Evaluate honestly** on a held-out test set — and check for bias and edge cases.
+7. **Deploy.** Put the model behind an API, in a batch job, or on a device.
+8. **Monitor.** Watch performance, data drift and system health.
+9. **Retrain** when data changes.
+
+### Data is the biggest lever
+
+"Garbage in, garbage out." Practitioners often say that improving data quality often helps more than switching to a fancier model. This is sometimes called **data-centric AI**.
+
+### Experiment tracking
+
+Keep a record of every run: code version, data version, parameters and metrics. Tools: **MLflow**, **Weights & Biases**, or even a careful spreadsheet. Without this, you can't reproduce your best result.
+
+### Reproducibility
+
+- Fix random seeds.
+- Version your data (DVC or simply dated snapshots) and code (Git).
+- Pin library versions (`requirements.txt` or a lock file).
+- Use containers (Docker) so the environment is the same everywhere.
+
+@takeaways
+- MLOps covers the whole lifecycle, not just training.
+- Data collection and cleaning are usually the biggest effort and the biggest lever.
+- Track experiments and version data and code for reproducibility.
+- Deployment is followed by monitoring and retraining.
+
+@quiz
+? Which is usually the most important lever for improving a model?
++ Better data quality
+- A bigger monitor
+- Renaming variables
+= Clean, representative data often beats a fancier algorithm.
+? Why track experiments?
+- To make training slower
++ To reproduce and compare results reliably
+- Because it is required by Python
+= You need to know exactly which code, data and settings produced a result.
+? What does Docker help with?
++ Making the software environment the same across machines
+- Labelling data automatically
+- Increasing accuracy directly
+= Containers package code with its dependencies.
+
+## lesson: Deployment and monitoring | deployment-monitoring
+A model only creates value when it's used. Deployment brings it to users; monitoring keeps it trustworthy.
+
+### Ways to deploy
+
+| Pattern | Example |
+| --- | --- |
+| **Real-time API** | a web service returns a prediction in milliseconds (FastAPI, Flask, model servers like vLLM or Triton) |
+| **Batch** | score millions of records overnight (e.g., predict which wafers need extra inspection) |
+| **Streaming** | predict on events as they arrive (fraud detection) |
+| **On-device / edge** | run on phones, cameras or microcontrollers (TensorFlow Lite, ONNX Runtime, Core ML) |
+
+### Making inference efficient
+
+- **Quantization** (8-bit, 4-bit) and **pruning** shrink models.
+- **Distillation:** train a small "student" model to copy a big "teacher".
+- **Batching** requests and using GPUs efficiently.
+- For LLMs: KV caching, speculative decoding and optimized serving engines.
+
+### Monitoring: what can go wrong
+
+- **Data drift:** input data changes over time (a new product line, new tool in the fab, new user behaviour).
+- **Concept drift:** the relationship between input and output changes.
+- **Silent failures:** a pipeline sends empty or wrong features, and the model keeps predicting nonsense.
+- **Latency and cost** creep up.
+
+So we monitor input statistics, prediction distributions, real accuracy when labels arrive, and system metrics, with alerts and dashboards.
+
+### CI/CD for ML
+
+Automate tests for code and data (schema checks, value ranges), train and evaluate in pipelines, and only promote models that beat the current one. Keep a rollback plan.
+
+### Responsible deployment
+
+Document what the model is for and its limits (model cards), check fairness across groups, protect privacy, and keep humans in the loop for high-impact decisions.
+
+@takeaways
+- Models are deployed as real-time APIs, batch jobs, streams or on-device.
+- Quantization, pruning, distillation and batching make inference cheaper.
+- Monitor for data drift, concept drift, silent failures, latency and cost.
+- Automate testing and promotion, keep rollbacks, and document limitations.
+
+@quiz
+? What is data drift?
++ A change over time in the input data a model sees
+- A model being copied
+- A type of GPU
+= Drift can quietly reduce accuracy, so it must be monitored.
+? What is model distillation?
+- Deleting half the data
++ Training a small student model to imitate a larger teacher model
+- Cooling a GPU
+= Students are cheaper to run while keeping much of the quality.
+? Which deployment pattern fits scoring millions of records overnight?
+- Real-time API
++ Batch
+- On-device
+= Batch jobs process large datasets on a schedule.

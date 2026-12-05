@@ -1,0 +1,136 @@
+# EDA tools and scripting
+> The software that designs chips, the open-source alternatives, and why TCL and Python matter.
+
+## lesson: The EDA landscape | eda-landscape
+No human can place billions of transistors by hand. **EDA (electronic design automation)** software does it. EDA is a relatively small industry by revenue, but every chip in the world depends on it.
+
+### The big three
+
+| Company | Well-known tools |
+| --- | --- |
+| **Synopsys** | Design Compiler / Fusion Compiler, PrimeTime, VCS, ZeBu, IC Validator |
+| **Cadence** | Genus, Innovus, Tempus, Xcelium, Jasper, Palladium, Virtuoso |
+| **Siemens EDA** (formerly Mentor) | Calibre, Questa, Veloce, Tessent |
+
+Synopsys also completed its acquisition of Ansys in 2025, adding simulation tools like RedHawk for power and thermal analysis.
+
+### Which tool for which step
+
+| Step | Example tools |
+| --- | --- |
+| Simulation | VCS, Xcelium, Questa, Verilator |
+| Formal | Jasper, VC Formal, Questa Formal |
+| Synthesis | Fusion Compiler, Genus, Yosys |
+| DFT / ATPG | Tessent, TestMAX, Modus |
+| Place & route | Innovus, IC Compiler II / Fusion Compiler, OpenROAD |
+| STA | PrimeTime, Tempus, OpenSTA |
+| Physical verification | Calibre, IC Validator, Pegasus, KLayout/Magic (open) |
+| Analog design | Virtuoso, Spectre, ngspice/Xschem (open) |
+
+### Open-source EDA
+
+Open-source chip design has grown a lot:
+
+- **Yosys** (synthesis), **OpenROAD/OpenLane** (RTL-to-GDS flow), **Magic** and **KLayout** (layout), **ngspice** and **Xschem** (analog).
+- Open **PDKs** (process design kits) like **SkyWater SKY130**, **GlobalFoundries GF180MCU** and **IHP SG13G2** let anyone design for real processes.
+- Programs like **TinyTapeout** combine many small designs on one shared chip.
+
+For students, this is the best way to learn the full flow without expensive licences.
+
+### AI in EDA
+
+EDA vendors now use machine learning and AI agents to tune flows, explore design options, predict timing, and help write and debug RTL or testbenches. This is a fast-moving area; expect more automation, but human understanding of the fundamentals is still what makes these tools useful.
+
+@takeaways
+- Synopsys, Cadence and Siemens EDA dominate commercial EDA.
+- Each flow step has dedicated tools (simulation, synthesis, PnR, STA, physical verification).
+- Open-source EDA (Yosys, OpenROAD, KLayout) and open PDKs (SKY130, GF180, IHP) enable learning and real tapeouts.
+- AI/ML is increasingly used inside EDA tools.
+
+@quiz
+? Which tool family is widely known for physical verification (DRC/LVS)?
++ Siemens Calibre
+- Verilator
+- GTKWave
+= Calibre is a long-time industry standard for signoff physical verification.
+? What is a PDK?
+- A programming language
++ A process design kit with the rules, models and libraries for a fab process
+- A type of package
+= PDKs connect designers to a specific manufacturing process.
+? Which is an open-source RTL-to-GDS flow?
+- PrimeTime
++ OpenLane / OpenROAD
+- Palladium
+= OpenLane strings together Yosys, OpenROAD and other open tools.
+
+## lesson: TCL and Python for chip engineers | eda-scripting
+Every EDA tool has a command line, and almost all of them speak **TCL**. Around the tools, engineers use **Python**, **Bash** and sometimes **Perl** to automate everything. Scripting is quietly one of the most valuable skills in VLSI.
+
+### TCL in EDA tools
+
+TCL (Tool Command Language) is simple: commands and arguments separated by spaces.
+
+```tcl
+# Find the 10 worst setup paths and print their slack
+set paths [get_timing_paths -delay_type max -max_paths 10]
+foreach_in_collection p $paths {
+    set ep    [get_object_name [get_attribute $p endpoint]]
+    set slack [get_attribute $p slack]
+    puts "$ep  slack=$slack"
+}
+```
+
+Basic TCL you should know: `set`, `puts`, `if`, `foreach`, `proc`, lists, string operations, and how tools use **collections** (`get_cells`, `get_nets`, `get_pins`).
+
+### Python around the tools
+
+Python is used to:
+
+- Launch and monitor regression jobs.
+- Parse logs and reports (timing, coverage, DRC counts).
+- Build dashboards and plots.
+- Control lab instruments in validation.
+- Analyse fab and test data.
+
+```python
+import re
+violations = []
+with open("timing_report.rpt") as f:
+    for line in f:
+        m = re.search(r"slack \(VIOLATED\)\s+(-?\d+\.\d+)", line)
+        if m:
+            violations.append(float(m.group(1)))
+print(f"{len(violations)} violating paths, worst = {min(violations, default=0):.3f} ns")
+```
+
+### Shell and make
+
+Flows are often glued together with **Bash**, **Makefiles** and job schedulers (like LSF or Slurm) that run thousands of jobs on compute farms.
+
+### My advice
+
+Start small: write a script that parses one report and prints a summary. Then automate something you do every day. See the [Linux and scripting lesson](@programming/linux-bash) for more.
+
+@takeaways
+- Most EDA tools use TCL as their command language.
+- Learn TCL basics and tool collections like get_cells and get_nets.
+- Python automates regressions, report parsing, dashboards and lab work.
+- Bash, Make and job schedulers glue big flows together.
+
+@quiz
+? Which language do most EDA tools use for their command interface?
+- JavaScript
++ TCL
+- Rust
+= TCL has been embedded in EDA tools for decades.
+? What is a common use of Python in chip teams?
++ Parsing reports and logs and automating regressions
+- Etching wafers
+- Replacing all EDA tools
+= Python handles automation and data analysis around the tools.
+? What does a job scheduler like LSF do?
+- Fabricates chips
++ Distributes many jobs across a compute farm
+- Draws layouts
+= Big regressions and PnR runs need many machines.

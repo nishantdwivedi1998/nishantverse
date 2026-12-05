@@ -1,0 +1,12 @@
+title: SSD & Storage Technology
+icon: ssd
+kicker: Course · Storage
+level: Beginner to intermediate
+blurb: How flash memory stores bits, what the SSD controller and FTL do, how NVMe and PCIe move data, and how SSDs are tested.
+An SSD looks like a simple box — or just a small stick — but inside it is a complete computer: a processor, firmware, DRAM (sometimes), and many NAND flash chips working together. Understanding it means understanding device physics, chip design, firmware and system interfaces all at once. That's why I find storage so interesting.
+
+This course starts with the basics of storage, then goes inside a NAND cell, into the SSD controller and its firmware (the FTL), out through the PCIe/NVMe interface, and ends with how SSDs are validated and how reliability is measured.
+
+!svg ssd-arch | Inside an SSD: the host talks NVMe over PCIe to the controller, which manages many NAND flash chips through several channels.
+
+!note This course covers public, textbook-level concepts and open standards (NVMe, PCIe, JEDEC). It does not describe any specific company's internal designs.

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The NAND flash cell · NishantVerse</title>
+  <meta name="description" content="The NAND flash cell — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ssd-nand-nand-cell.html">
+  <meta property="og:title" content="The NAND flash cell · NishantVerse">
+  <meta property="og:description" content="The NAND flash cell — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ssd-nand-nand-cell.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>SSD &amp; Storage Technology</span><span class="toc-progress" data-course-progress="ssd"></span></summary>
+          <a class="toc-overview" href="ssd.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Storage basics</span><ol class="toc-lessons"><li><a href="ssd-storage-basics-hdd-vs-ssd.html" data-lesson="ssd/hdd-vs-ssd">HDD vs SSD and why SSDs won</a></li><li><a href="ssd-storage-basics-ssd-performance.html" data-lesson="ssd/ssd-performance">Performance words: IOPS, throughput, latency</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Inside NAND flash</span><ol class="toc-lessons"><li><a href="ssd-nand-nand-cell.html" data-lesson="ssd/nand-cell" aria-current="page" class="is-current">The NAND flash cell</a></li><li><a href="ssd-nand-3d-nand.html" data-lesson="ssd/3d-nand">3D NAND and the layer race</a></li><li><a href="ssd-nand-nand-reliability.html" data-lesson="ssd/nand-reliability">NAND reliability: wear, retention and disturb</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>The SSD controller and firmware</span><ol class="toc-lessons"><li><a href="ssd-controller-ssd-controller.html" data-lesson="ssd/ssd-controller">Inside the SSD controller</a></li><li><a href="ssd-controller-ftl.html" data-lesson="ssd/ftl">The flash translation layer (FTL)</a></li><li><a href="ssd-controller-ssd-ecc.html" data-lesson="ssd/ssd-ecc">Error correction (ECC) in SSDs</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Interfaces: SATA, PCIe, NVMe and beyond</span><ol class="toc-lessons"><li><a href="ssd-interfaces-pcie-nvme.html" data-lesson="ssd/pcie-nvme">PCIe and NVMe explained</a></li><li><a href="ssd-interfaces-form-factors-cxl.html" data-lesson="ssd/form-factors-cxl">Form factors and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>SSD validation and reliability</span><ol class="toc-lessons"><li><a href="ssd-validation-ssd-validation.html" data-lesson="ssd/ssd-validation">How SSDs are validated</a></li><li><a href="ssd-validation-fio-benchmarking.html" data-lesson="ssd/fio-benchmarking">Benchmarking with fio</a></li><li><a href="ssd-validation-ssd-reliability-metrics.html" data-lesson="ssd/ssd-reliability-metrics">Reliability metrics: TBW, DWPD, MTBF</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ssd/nand-cell" data-course="ssd">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ssd.html">SSD &amp; Storage Technology</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Inside NAND flash · Lesson 1</p>
+        <h1>The NAND flash cell</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Everything in an SSD comes back to one tiny structure: the flash memory cell. Once you understand it, you understand why SSD firmware works the way it does.</p>
+<figure class="figure figure-light"><img src="assets/img/flash-cell.png" width="900" height="675" loading="lazy" decoding="async" alt="A flash memory cell: a transistor with an extra charge-storing layer between the control gate and the channel."><figcaption>A flash memory cell: a transistor with an extra charge-storing layer between the control gate and the channel.<span class="credit">Image: Cyferz at English Wikipedia · <a href="https://creativecommons.org/licenses/by/2.5" rel="noopener noreferrer">CC BY 2.5</a> · <a href="https://commons.wikimedia.org/wiki/File:Flash_cell_structure.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="a-transistor-that-remembers">A transistor that remembers</h3>
+<p>A flash cell is a MOSFET (see <a href="vlsi-devices-mosfet.html">How a MOSFET works</a>) with an extra layer that can trap electrons:</p>
+<ul><li><strong>Floating gate:</strong> a conductive layer surrounded by insulator (older planar NAND).</li><li><strong>Charge trap:</strong> an insulating silicon nitride layer that traps electrons (used in most 3D NAND).</li></ul>
+<p>Trapped electrons raise the cell&#x27;s <strong>threshold voltage (Vt)</strong>. To read, the chip applies a test voltage and checks if the cell turns on. That tells it which Vt range — and so which bit value — the cell is in.</p>
+<h3 id="program-read-erase">Program, read, erase</h3>
+<ul><li><strong>Program:</strong> a high voltage pulls electrons through the thin oxide into the trap layer (<strong>Fowler–Nordheim tunnelling</strong>). Done in steps (incremental step pulse programming) and checked after each step.</li><li><strong>Read:</strong> apply read reference voltages and sense the current.</li><li><strong>Erase:</strong> remove the electrons — but only a whole <strong>block</strong> at a time.</li></ul>
+<h3 id="pages-and-blocks-the-big-rule">Pages and blocks: the big rule</h3>
+<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Typical size (varies by product)</th><th>Operation</th></tr></thead><tbody><tr><td>Page</td><td>~16 KB</td><td>smallest unit to read or program</td></tr><tr><td>Block</td><td>hundreds to thousands of pages (many MB)</td><td>smallest unit to erase</td></tr><tr><td>Plane / die</td><td>many blocks</td><td>can work in parallel</td></tr></tbody></table></div>
+<p>You can program a page only if it&#x27;s erased, and you can only erase a whole block. So you <strong>can&#x27;t overwrite in place</strong>. That single rule is why SSDs need a flash translation layer.</p>
+<h3 id="bits-per-cell">Bits per cell</h3>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Bits per cell</th><th>Vt states</th><th>Endurance (rough)</th></tr></thead><tbody><tr><td>SLC</td><td>1</td><td>2</td><td>very high</td></tr><tr><td>MLC</td><td>2</td><td>4</td><td>high</td></tr><tr><td>TLC</td><td>3</td><td>8</td><td>medium</td></tr><tr><td>QLC</td><td>4</td><td>16</td><td>lower</td></tr></tbody></table></div>
+<p>More states squeezed into the same voltage window means smaller gaps between them, so reading becomes harder and the cell tolerates fewer program/erase cycles. TLC is the mainstream today; QLC is growing for high-capacity drives.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>A flash cell is a transistor with a floating gate or charge trap that stores electrons.</li><li>Stored charge shifts the threshold voltage, which encodes the bits.</li><li>Pages are programmed and read; whole blocks are erased; no overwrite in place.</li><li>More bits per cell = cheaper per GB but lower endurance and tighter margins.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is the smallest unit that can be erased in NAND flash?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">A bit</button></li><li><button type="button" class="quiz-opt" data-correct="0">A page</button></li><li><button type="button" class="quiz-opt" data-correct="1">A block</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A block. Erase works on whole blocks, which contain many pages.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> How is data stored in a flash cell?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">By trapping charge that shifts the threshold voltage</button></li><li><button type="button" class="quiz-opt" data-correct="0">By spinning a disk</button></li><li><button type="button" class="quiz-opt" data-correct="0">By storing light</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> By trapping charge that shifts the threshold voltage. The Vt level encodes the bit value.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> How many voltage states does a TLC cell use?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">4</button></li><li><button type="button" class="quiz-opt" data-correct="1">8</button></li><li><button type="button" class="quiz-opt" data-correct="0">16</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 8. 3 bits → 2³ = 8 states.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ssd/nand-cell">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ssd-storage-basics-ssd-performance.html"><small>← Previous</small>Performance words: IOPS, throughput, latency</a><a class="pager-next" href="ssd-nand-3d-nand.html"><small>Next →</small>3D NAND and the layer race</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

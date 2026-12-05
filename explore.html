@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Explore · NishantVerse</title>
-  <meta name="description" content="Explore the NishantVerse knowledge library: AI/ML, VLSI, SSD storage, programming, interviews and future technology.">
+  <title>Courses · NishantVerse</title>
+  <meta name="description" content="Free NishantVerse courses on VLSI and semiconductors, AI/ML, SSD storage, programming, interview preparation and future technology.">
   <meta name="theme-color" content="#101827">
   <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/explore.html">
-  <meta property="og:title" content="Explore · NishantVerse">
-  <meta property="og:description" content="Explore the NishantVerse knowledge library: AI/ML, VLSI, SSD storage, programming, interviews and future technology.">
+  <meta property="og:title" content="Courses · NishantVerse">
+  <meta property="og:description" content="Free NishantVerse courses on VLSI and semiconductors, AI/ML, SSD storage, programming, interview preparation and future technology.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/explore.html">
-  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <meta property="og:image:alt" content="Nishant Dwivedi sitting at a table, looking at a smartphone">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,9 +43,12 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
         <nav class="primary" id="site-nav">
         <a href="index.html">Home</a>
-        <a href="explore.html" aria-current="page">Explore</a>
-        <a href="about.html">About</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
         <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
         </nav>
       </div>
@@ -50,50 +57,74 @@
       
     <section class="page-hero">
       <div class="wrap">
-        <p class="section-kicker">Explore</p>
-        <h1>Knowledge library</h1>
-        <p class="lede">Browse the main sections of NishantVerse. The structure follows the planning guide; the content will deepen as new tutorials, notes and projects are added.</p>
+        <p class="section-kicker">Courses</p>
+        <h1>Learn technology, one lesson at a time</h1>
+        <p class="lede">6 free courses · 38 chapters · 109 lessons. Each lesson is short, written in simple words, and ends with key takeaways and a quick quiz. Start anywhere, or follow a <a href="roadmaps.html">roadmap</a>.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
-        <div class="grid grid-3"><a class="card" href="ai-ml.html">
+        <div class="grid grid-3"><a class="card course-card" href="vlsi.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/></svg></div>
+        <h3>VLSI &amp; Semiconductors</h3>
+        <p>From &quot;what is a semiconductor?&quot; all the way to chip design, verification, nanofabrication, packaging and quantum computing — explained step by step, in simple words.</p>
+        <div class="course-card-meta"><span>15 chapters</span><span>55 lessons</span><span>~2.8 h</span></div>
+        <div class="progress-line small" data-course-bar="vlsi" data-total="55"><span></span></div>
+      </a><a class="card course-card" href="ai-ml.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="7" r="1.4"/><circle cx="19" cy="7" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/><path d="M10.3 11 6.2 7.9M13.7 11l4.1-3.1M10.5 13.2 6.8 17M13.5 13.2l3.7 3.8"/></svg></div>
         <h3>AI &amp; Machine Learning</h3>
-        <p>Generative AI, RAG, agents, prompt engineering and vector databases.</p></a><a class="card" href="vlsi.html">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/></svg></div>
-        <h3>VLSI &amp; Semiconductor</h3>
-        <p>CMOS, devices, FinFET and GAAFET, RTL, physical design and fabrication.</p></a><a class="card" href="ssd.html">
+        <p>The math you really need, classic ML, deep learning, transformers and LLMs, MLOps and the chips that run AI — in plain language.</p>
+        <div class="course-card-meta"><span>7 chapters</span><span>17 lessons</span><span>~0.8 h</span></div>
+        <div class="progress-line small" data-course-bar="ai-ml" data-total="17"><span></span></div>
+      </a><a class="card course-card" href="ssd.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M16 10h.01M16 14h.01"/></svg></div>
         <h3>SSD &amp; Storage Technology</h3>
-        <p>SSD architecture, NAND flash, reliability ideas and public endurance metrics.</p></a><a class="card" href="programming.html">
+        <p>How flash memory stores bits, what the SSD controller and FTL do, how NVMe and PCIe move data, and how SSDs are tested.</p>
+        <div class="course-card-meta"><span>5 chapters</span><span>13 lessons</span><span>~0.7 h</span></div>
+        <div class="progress-line small" data-course-bar="ssd" data-total="13"><span></span></div>
+      </a><a class="card course-card" href="programming.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 9 4.5 12 8 15M16 9l3.5 3-3.5 3M13 7l-2 10"/></svg></div>
-        <h3>Programming &amp; Development</h3>
-        <p>Python, C/C++, data structures, SQL, Git and automation.</p></a><a class="card" href="interviews.html">
+        <h3>Programming for Engineers</h3>
+        <p>Python, data tools, C/C++, Linux and scripting, Git, and data structures — the practical coding toolkit for hardware and AI engineers.</p>
+        <div class="course-card-meta"><span>5 chapters</span><span>11 lessons</span><span>~0.6 h</span></div>
+        <div class="progress-line small" data-course-bar="programming" data-total="11"><span></span></div>
+      </a><a class="card course-card" href="interviews.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 10a4 4 0 1 1 4 4H8z"/><path d="M5 19a5 5 0 0 1 5-4h1"/><path d="M15 11h5l-1.5 2.2L20 15.5H15V11z"/></svg></div>
         <h3>Interview Preparation</h3>
-        <p>Starter questions, preparation notes and a placeholder for later interview experiences.</p></a><a class="card" href="future.html">
+        <p>A practical plan, resume tips, real technical questions with answers for VLSI, validation and AI/ML, coding rounds, and HR answers using STAR.</p>
+        <div class="course-card-meta"><span>4 chapters</span><span>8 lessons</span><span>~0.4 h</span></div>
+        <div class="progress-line small" data-course-bar="interviews" data-total="8"><span></span></div>
+      </a><a class="card course-card" href="future.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/><path d="M19.5 4.5 17 7M4.5 4.5 7 7M4.5 19.5 7 17M19.5 19.5 17 17"/></svg></div>
         <h3>Future Technologies</h3>
-        <p>Quantum computing, neuromorphic and in-memory computing, AI chips and robotics.</p></a><a class="card" href="roadmaps.html">
+        <p>Neuromorphic chips, in-memory and photonic computing, edge AI, robotics, brain-computer interfaces and 6G — what they are and how close they are.</p>
+        <div class="course-card-meta"><span>2 chapters</span><span>5 lessons</span><span>~0.2 h</span></div>
+        <div class="progress-line small" data-course-bar="future" data-total="5"><span></span></div>
+      </a></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">More to explore</p><h2>Study tools and extras</h2></div></div>
+        <div class="grid grid-3"><a class="card" href="roadmaps.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4 3 6v14l5-2 8 2 5-2V4l-5 2-8-2z"/><path d="M8 4v14M16 6v14"/></svg></div>
-        <h3>Learning Roadmaps</h3>
-        <p>Sample career maps and a placeholder list of free learning resources.</p></a><a class="card" href="about.html">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.3-3.2 3.7-4.8 7-4.8s5.7 1.6 7 4.8"/></svg></div>
-        <h3>My Journey</h3>
-        <p>About Nishant, with placeholders for education, experience and certifications.</p></a><a class="card" href="projects.html">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 10h18M8 18v2M16 18v2"/></svg></div>
-        <h3>Projects &amp; Research</h3>
-        <p>A gallery ready for apps, automation work, case studies and GitHub demos.</p></a><a class="card" href="news.html">
+        <h3>Learning roadmaps</h3>
+        <p>Step-by-step paths for VLSI design, verification, validation, storage and AI/ML.</p></a><a class="card" href="news.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h12v14H4zM16 8h4v11a2 2 0 0 1-2 2H6"/><path d="M7 9h6M7 13h6M7 17h3"/></svg></div>
-        <h3>Tech News &amp; Insights</h3>
-        <p>A home for weekly notes and analysis once original updates are written.</p></a><a class="card" href="glossary.html">
+        <h3>Tech news</h3>
+        <p>Dated, sourced notes on semiconductors, memory, AI and quantum.</p></a><a class="card" href="glossary.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 4H20v16H8.5A3.5 3.5 0 0 0 5 20.5z"/><path d="M5 5.5v15"/></svg></div>
-        <h3>Tech Glossary</h3>
-        <p>Plain-language definitions of terms used across the library.</p></a><a class="card" href="articles.html">
+        <h3>Tech glossary</h3>
+        <p>228 terms explained in plain language, linked to lessons.</p></a><a class="card" href="articles.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 4H20v16H8.5A3.5 3.5 0 0 0 5 20.5z"/><path d="M5 5.5v15"/></svg></div>
-        <h3>Sample overviews</h3>
-        <p>The first set of generic starter articles for the knowledge library.</p></a></div>
+        <h3>Short articles</h3>
+        <p>Quick standalone overviews on RAG, SSDs, FinFETs, agents and more.</p></a><a class="card" href="search.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 4H20v16H8.5A3.5 3.5 0 0 0 5 20.5z"/><path d="M5 5.5v15"/></svg></div>
+        <h3>Search</h3>
+        <p>Find any lesson, heading or topic across the site.</p></a><a class="card" href="projects.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 10h18M8 18v2M16 18v2"/></svg></div>
+        <h3>Projects</h3>
+        <p>Projects and research work.</p></a></div>
       </div>
     </section>
     
@@ -107,16 +138,20 @@
             <p>Making complex technology simple for everyone.</p>
           </div>
           <div class="footer-links">
-            <a href="explore.html">Knowledge library</a>
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
             <a href="roadmaps.html">Learning roadmaps</a>
-            <a href="glossary.html">Tech glossary</a>
-            <a href="articles.html">Sample overviews</a>
           </div>
           <div class="footer-links">
             <a href="about.html">About</a>
             <a href="projects.html">Projects</a>
             <a href="contact.html">Contact</a>
-            <a href="news.html">News &amp; insights</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
             <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>

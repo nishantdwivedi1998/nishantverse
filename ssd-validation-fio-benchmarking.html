@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarking with fio · NishantVerse</title>
+  <meta name="description" content="Benchmarking with fio — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ssd-validation-fio-benchmarking.html">
+  <meta property="og:title" content="Benchmarking with fio · NishantVerse">
+  <meta property="og:description" content="Benchmarking with fio — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ssd-validation-fio-benchmarking.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>SSD &amp; Storage Technology</span><span class="toc-progress" data-course-progress="ssd"></span></summary>
+          <a class="toc-overview" href="ssd.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Storage basics</span><ol class="toc-lessons"><li><a href="ssd-storage-basics-hdd-vs-ssd.html" data-lesson="ssd/hdd-vs-ssd">HDD vs SSD and why SSDs won</a></li><li><a href="ssd-storage-basics-ssd-performance.html" data-lesson="ssd/ssd-performance">Performance words: IOPS, throughput, latency</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Inside NAND flash</span><ol class="toc-lessons"><li><a href="ssd-nand-nand-cell.html" data-lesson="ssd/nand-cell">The NAND flash cell</a></li><li><a href="ssd-nand-3d-nand.html" data-lesson="ssd/3d-nand">3D NAND and the layer race</a></li><li><a href="ssd-nand-nand-reliability.html" data-lesson="ssd/nand-reliability">NAND reliability: wear, retention and disturb</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>The SSD controller and firmware</span><ol class="toc-lessons"><li><a href="ssd-controller-ssd-controller.html" data-lesson="ssd/ssd-controller">Inside the SSD controller</a></li><li><a href="ssd-controller-ftl.html" data-lesson="ssd/ftl">The flash translation layer (FTL)</a></li><li><a href="ssd-controller-ssd-ecc.html" data-lesson="ssd/ssd-ecc">Error correction (ECC) in SSDs</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Interfaces: SATA, PCIe, NVMe and beyond</span><ol class="toc-lessons"><li><a href="ssd-interfaces-pcie-nvme.html" data-lesson="ssd/pcie-nvme">PCIe and NVMe explained</a></li><li><a href="ssd-interfaces-form-factors-cxl.html" data-lesson="ssd/form-factors-cxl">Form factors and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>SSD validation and reliability</span><ol class="toc-lessons"><li><a href="ssd-validation-ssd-validation.html" data-lesson="ssd/ssd-validation">How SSDs are validated</a></li><li><a href="ssd-validation-fio-benchmarking.html" data-lesson="ssd/fio-benchmarking" aria-current="page" class="is-current">Benchmarking with fio</a></li><li><a href="ssd-validation-ssd-reliability-metrics.html" data-lesson="ssd/ssd-reliability-metrics">Reliability metrics: TBW, DWPD, MTBF</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ssd/fio-benchmarking" data-course="ssd">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ssd.html">SSD &amp; Storage Technology</a> / <span>Chapter 5</span></nav>
+        <p class="section-kicker">Chapter 5: SSD validation and reliability · Lesson 2</p>
+        <h1>Benchmarking with fio</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p><strong>fio</strong> (flexible I/O tester) is a great first tool to learn for storage testing. It&#x27;s free, powerful and used everywhere from labs to cloud providers.</p>
+<p class="callout callout-note"><strong>Note:</strong> Only run write tests on a drive whose data you don&#x27;t need. Writing to a raw device like /dev/nvme0n1 destroys its contents. Read tests are safe.</p>
+<h3 id="a-first-random-read-test">A first random-read test</h3>
+<pre><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button><code># 4 KB random reads, queue depth 32, 4 jobs, 60 seconds, bypass page cache
+fio --name=randread --filename=/dev/nvme0n1 --rw=randread --bs=4k \
+    --iodepth=32 --numjobs=4 --ioengine=libaio --direct=1 \
+    --time_based --runtime=60 --group_reporting</code></pre>
+<p>Key options:</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--rw</code></td><td>read, write, randread, randwrite, randrw (mixed)</td></tr><tr><td><code>--bs</code></td><td>block size (4k for random, 128k or 1m for sequential)</td></tr><tr><td><code>--iodepth</code></td><td>queue depth per job</td></tr><tr><td><code>--numjobs</code></td><td>parallel jobs (threads/processes)</td></tr><tr><td><code>--ioengine</code></td><td>libaio, io_uring, sync…</td></tr><tr><td><code>--direct=1</code></td><td>bypass the OS page cache so you test the drive, not RAM</td></tr><tr><td><code>--rwmixread=70</code></td><td>70% reads in a mixed workload</td></tr></tbody></table></div>
+<h3 id="reading-the-output">Reading the output</h3>
+<p>fio reports <strong>IOPS</strong>, <strong>bandwidth</strong>, and <strong>latency</strong> (average plus percentiles like 99.00th, 99.99th). Always look at the percentiles, not just the average.</p>
+<h3 id="good-benchmarking-habits">Good benchmarking habits</h3>
+<ol><li><strong>Precondition:</strong> write the whole drive (often twice) before testing writes, so you measure steady state.</li><li><strong>Repeat</strong> runs and check variation.</li><li><strong>Control temperature</strong> and note if throttling happened.</li><li>Record drive firmware version, kernel version and fio version.</li><li>Compare apples to apples: same block size, queue depth and mix.</li></ol>
+<h3 id="job-files">Job files</h3>
+<p>For repeatable tests, put settings in a job file:</p>
+<pre><span class="code-lang">ini</span><button class="copy-btn" type="button">Copy</button><code>[global]
+ioengine=io_uring
+direct=1
+time_based
+runtime=120
+filename=/dev/nvme0n1
+
+[seq-read-128k]
+rw=read
+bs=128k
+iodepth=16</code></pre>
+<p>Run it with <code>fio myjobs.fio</code>.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>fio generates configurable storage workloads and reports IOPS, bandwidth and latency percentiles.</li><li>Use --direct=1 to bypass the page cache and test the device itself.</li><li>Precondition to steady state, repeat runs, control temperature, record versions.</li><li>Job files make benchmarks repeatable.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Why use --direct=1 in fio?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">To bypass the OS page cache and measure the drive itself</button></li><li><button type="button" class="quiz-opt" data-correct="0">To make the test destroy data faster</button></li><li><button type="button" class="quiz-opt" data-correct="0">To use the GPU</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> To bypass the OS page cache and measure the drive itself. Otherwise you might measure RAM speed instead of SSD speed.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which block size is typical for random IOPS tests?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">4 KB</button></li><li><button type="button" class="quiz-opt" data-correct="0">1 GB</button></li><li><button type="button" class="quiz-opt" data-correct="0">1 byte</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 4 KB. 4 KB random is the standard IOPS workload.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why look at latency percentiles like p99.99?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">They are always zero</button></li><li><button type="button" class="quiz-opt" data-correct="1">They reveal slow outliers that averages hide</button></li><li><button type="button" class="quiz-opt" data-correct="0">They show the drive&#x27;s price</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> They reveal slow outliers that averages hide. Tail latency affects real application responsiveness.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ssd/fio-benchmarking">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ssd-validation-ssd-validation.html"><small>← Previous</small>How SSDs are validated</a><a class="pager-next" href="ssd-validation-ssd-reliability-metrics.html"><small>Next →</small>Reliability metrics: TBW, DWPD, MTBF</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

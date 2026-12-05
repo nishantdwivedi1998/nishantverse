@@ -1,0 +1,135 @@
+# Coding and design rounds
+> How to handle coding interviews, and the basics of system design discussions.
+
+## lesson: Cracking coding rounds | coding-rounds
+Coding rounds aren't just about getting the answer. Interviewers watch how you think, communicate and test. Here's the approach I follow.
+
+### A 6-step method
+
+1. **Understand:** repeat the problem in your own words. Ask about input size, edge cases, and expected output.
+2. **Examples:** walk through one normal and one tricky example by hand.
+3. **Brute force first:** say the simple solution and its Big-O, even if it's slow.
+4. **Optimize:** look for a pattern — hash map, two pointers, sliding window, BFS/DFS, DP. ([Patterns](@programming/algorithms-patterns))
+5. **Code cleanly:** good names, small helper functions, talk while you write.
+6. **Test:** run through your examples and edge cases; fix bugs calmly.
+
+### Example: two-sum
+
+"Given a list of numbers and a target, return indexes of two numbers that add up to the target."
+
+- Brute force: check all pairs → O(n²).
+- Better: store each number's index in a dict; for each x, check if target − x was seen → O(n).
+
+```python
+def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        if target - x in seen:
+            return [seen[target - x], i]
+        seen[x] = i
+    return []
+```
+
+### Hardware-flavoured coding questions
+
+Hardware and embedded roles often ask:
+
+- Bit manipulation: count set bits, reverse bits, check power of two, swap without a temp variable.
+- Write a C function to set/clear/toggle a register bit.
+- Implement a circular buffer (FIFO) with read/write pointers.
+- Parse a log file and summarise errors (Python).
+- Sometimes: write Verilog for a counter, FSM, edge detector or FIFO on a whiteboard.
+
+```verilog
+// Rising-edge detector: pulse for one cycle when sig goes 0 -> 1
+logic sig_d;
+always_ff @(posedge clk) sig_d <= sig;
+assign rise = sig & ~sig_d;
+```
+
+### Practice platforms
+
+LeetCode, HackerRank, GeeksforGeeks for general DSA; HDLBits for Verilog practice (free and excellent).
+
+@takeaways
+- Understand → examples → brute force → optimize → code → test.
+- Always state time and space complexity.
+- Hash maps often turn O(n²) into O(n), as in two-sum.
+- Hardware roles add bit manipulation, C register code, circular buffers and small Verilog blocks.
+
+@quiz
+? What should you do before writing code in an interview?
++ Clarify the problem, try examples and discuss a brute-force approach
+- Start typing immediately
+- Ask for the answer
+= Planning out loud shows structured thinking.
+? What is the optimized complexity of two-sum using a hash map?
+- O(n²)
++ O(n)
+- O(log n)
+= One pass with constant-time lookups.
+? In the edge detector, what does sig & ~sig_d detect?
++ A 0 → 1 transition (rising edge)
+- A falling edge
+- A constant high signal
+= sig is 1 now and was 0 one cycle ago.
+
+## lesson: System design basics | system-design
+For experienced software and ML roles, you may get a **system design** round. Even for hardware roles, a "design a block" question works the same way: requirements, architecture, trade-offs.
+
+### A general framework
+
+1. **Requirements:** functional (what it does) and non-functional (scale, latency, reliability, cost, power).
+2. **Estimates:** rough numbers — users, requests per second, data size, bandwidth.
+3. **High-level design:** main components and how data flows.
+4. **Deep dive:** one or two critical parts in detail.
+5. **Trade-offs and bottlenecks:** what fails first, how to scale, what you'd monitor.
+
+### Software example: a URL shortener (very common)
+
+- Requirements: create short links, redirect fast, handle many reads.
+- Design: API service → database (key → URL) → cache (e.g., Redis) for hot links → load balancer.
+- Trade-offs: ID generation (hash vs counter), cache eviction, consistency, analytics.
+
+### ML system example: a defect-image classifier for a factory
+
+- Requirements: classify images from inspection tools within seconds; high recall for killer defects.
+- Data: labelled images, class imbalance handling, versioned datasets.
+- Model: CNN or vision transformer, retrained periodically.
+- Serving: batch or near-real-time API close to the tools; human review for low-confidence cases.
+- Monitoring: drift when tools or processes change, accuracy on audited samples.
+
+### Hardware example: "design an arbiter" or "design a FIFO"
+
+- Requirements: number of requesters, fairness (round-robin vs priority), latency, throughput, clock domains.
+- Architecture: request/grant interface, state (last-granted pointer for round-robin), handling of back-pressure.
+- Verification thoughts: what assertions and coverage you'd write (no starvation, one-hot grant).
+
+### Tips
+
+- Drive the discussion; draw boxes and arrows.
+- Say your assumptions out loud.
+- There's no single right answer — reasoning about trade-offs is what's tested.
+
+@takeaways
+- Follow: requirements → estimates → high-level design → deep dive → trade-offs.
+- Software designs balance APIs, databases, caches and scaling.
+- ML system designs add data, retraining, serving and drift monitoring.
+- Hardware "design a block" questions use the same approach plus verification thinking.
+
+@quiz
+? What should come first in a system design answer?
++ Clarifying functional and non-functional requirements
+- Choosing a database brand
+- Writing code
+= Requirements drive every later decision.
+? In a round-robin arbiter, what does the state usually remember?
+- The chip temperature
++ Which requester was granted last
+- The number of clock cycles since reset only
+= It rotates priority starting after the last grant for fairness.
+? What is mainly evaluated in system design rounds?
+- Memorized diagrams
++ Reasoning about trade-offs and clear communication
+- Typing speed
+= Interviewers want to see structured thinking.

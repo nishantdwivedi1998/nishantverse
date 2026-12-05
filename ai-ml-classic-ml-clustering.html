@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clustering and dimensionality reduction · NishantVerse</title>
+  <meta name="description" content="Clustering and dimensionality reduction — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-classic-ml-clustering.html">
+  <meta property="og:title" content="Clustering and dimensionality reduction · NishantVerse">
+  <meta property="og:description" content="Clustering and dimensionality reduction — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-classic-ml-clustering.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>AI &amp; Machine Learning</span><span class="toc-progress" data-course-progress="ai-ml"></span></summary>
+          <a class="toc-overview" href="ai-ml.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations</span><ol class="toc-lessons"><li><a href="ai-ml-foundations-what-is-ai.html" data-lesson="ai-ml/what-is-ai">What is AI, ML and deep learning?</a></li><li><a href="ai-ml-foundations-ml-math.html" data-lesson="ai-ml/ml-math">The math you actually need</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Classic machine learning</span><ol class="toc-lessons"><li><a href="ai-ml-classic-ml-linear-regression.html" data-lesson="ai-ml/linear-regression">Linear regression and gradient descent</a></li><li><a href="ai-ml-classic-ml-classification-trees.html" data-lesson="ai-ml/classification-trees">Classification, trees and ensembles</a></li><li><a href="ai-ml-classic-ml-clustering.html" data-lesson="ai-ml/clustering" aria-current="page" class="is-current">Clustering and dimensionality reduction</a></li><li><a href="ai-ml-classic-ml-model-evaluation.html" data-lesson="ai-ml/model-evaluation">Evaluating models: overfitting and metrics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Deep learning</span><ol class="toc-lessons"><li><a href="ai-ml-deep-learning-neural-networks.html" data-lesson="ai-ml/neural-networks">Neural networks from scratch</a></li><li><a href="ai-ml-deep-learning-backpropagation.html" data-lesson="ai-ml/backpropagation">Training: loss, backpropagation and optimizers</a></li><li><a href="ai-ml-deep-learning-cnn-rnn.html" data-lesson="ai-ml/cnn-rnn">CNNs and RNNs: images and sequences</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Transformers and large language models</span><ol class="toc-lessons"><li><a href="ai-ml-transformers-llms-transformers-attention.html" data-lesson="ai-ml/transformers-attention">Attention and the transformer</a></li><li><a href="ai-ml-transformers-llms-how-llms-are-trained.html" data-lesson="ai-ml/how-llms-are-trained">How LLMs are trained</a></li><li><a href="ai-ml-transformers-llms-using-llms.html" data-lesson="ai-ml/using-llms">Using LLMs: prompting, RAG and agents</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>MLOps: from notebook to production</span><ol class="toc-lessons"><li><a href="ai-ml-mlops-ml-lifecycle.html" data-lesson="ai-ml/ml-lifecycle">The ML project lifecycle</a></li><li><a href="ai-ml-mlops-deployment-monitoring.html" data-lesson="ai-ml/deployment-monitoring">Deployment and monitoring</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>AI hardware: where AI meets VLSI</span><ol class="toc-lessons"><li><a href="ai-ml-ai-hardware-ai-hardware.html" data-lesson="ai-ml/ai-hardware">GPUs, TPUs and AI accelerators</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>The latest in AI, and using it responsibly</span><ol class="toc-lessons"><li><a href="ai-ml-latest-ai-latest-ai.html" data-lesson="ai-ml/latest-ai">What&#x27;s new in AI (late 2026)</a></li><li><a href="ai-ml-latest-ai-responsible-ai.html" data-lesson="ai-ml/responsible-ai">Responsible AI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ai-ml/clustering" data-course="ai-ml">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ai-ml.html">AI &amp; Machine Learning</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Classic machine learning · Lesson 3</p>
+        <h1>Clustering and dimensionality reduction</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Sometimes we don&#x27;t have labels at all. We just have data and want to find structure. That is <strong>unsupervised learning</strong>.</p>
+<h3 id="k-means-clustering">k-means clustering</h3>
+<figure class="figure figure-light"><img src="assets/img/kmeans.png" width="637" height="619" loading="lazy" decoding="async" alt="k-means in action: points are assigned to the nearest centre, centres move to the middle of their points, and this repeats until it settles."><figcaption>k-means in action: points are assigned to the nearest centre, centres move to the middle of their points, and this repeats until it settles.<span class="credit">Image: Chire · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:K-means_convergence.gif" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<ol><li>Pick k (number of clusters).</li><li>Place k centres randomly.</li><li>Assign each point to its nearest centre.</li><li>Move each centre to the average of its points.</li><li>Repeat steps 3–4 until nothing changes.</li></ol>
+<p>Uses: customer segments, grouping similar documents, grouping failing chips by their test signatures.</p>
+<p>Choosing k: try several values and use the <strong>elbow method</strong> or <strong>silhouette score</strong>.</p>
+<h3 id="other-clustering-methods">Other clustering methods</h3>
+<ul><li><strong>DBSCAN:</strong> finds clusters of any shape and marks outliers as noise. Good for spatial data like defect locations on a wafer.</li><li><strong>Hierarchical clustering:</strong> builds a tree of clusters (a dendrogram).</li></ul>
+<h3 id="dimensionality-reduction">Dimensionality reduction</h3>
+<p>Real data can have hundreds of features. That is hard to visualize and can confuse models.</p>
+<ul><li><strong>PCA (principal component analysis):</strong> finds new axes that capture the most variance; keep the top few.</li><li><strong>t-SNE and UMAP:</strong> non-linear methods to make 2D pictures of high-dimensional data, great for visualization.</li></ul>
+<h3 id="anomaly-detection">Anomaly detection</h3>
+<p>Find data points that don&#x27;t look like the rest: fraud, equipment faults, unusual test results. Methods include isolation forests, autoencoders and simple statistical limits. This connects directly to <a href="vlsi-yield-disposition-spc.html">SPC in fabs</a>.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Unsupervised learning finds structure without labels.</li><li>k-means alternates assigning points and moving centres; choose k with elbow or silhouette.</li><li>DBSCAN finds arbitrary shapes and outliers; PCA, t-SNE and UMAP reduce dimensions.</li><li>Anomaly detection finds unusual points, useful in manufacturing and finance.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> In k-means, after assigning points, what happens next?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Each centre moves to the average of its assigned points</button></li><li><button type="button" class="quiz-opt" data-correct="0">All points are deleted</button></li><li><button type="button" class="quiz-opt" data-correct="0">k doubles</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Each centre moves to the average of its assigned points. The two steps repeat until assignments stop changing.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which method is mainly for visualizing high-dimensional data in 2D?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Linear regression</button></li><li><button type="button" class="quiz-opt" data-correct="1">t-SNE or UMAP</button></li><li><button type="button" class="quiz-opt" data-correct="0">Gradient boosting</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> t-SNE or UMAP. They preserve local neighbourhoods for nice 2D plots.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> DBSCAN is good at:</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Only finding round clusters</button></li><li><button type="button" class="quiz-opt" data-correct="1">Finding clusters of any shape and marking outliers</button></li><li><button type="button" class="quiz-opt" data-correct="0">Predicting prices</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Finding clusters of any shape and marking outliers. It groups dense regions and labels sparse points as noise.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ai-ml/clustering">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ai-ml-classic-ml-classification-trees.html"><small>← Previous</small>Classification, trees and ensembles</a><a class="pager-next" href="ai-ml-classic-ml-model-evaluation.html"><small>Next →</small>Evaluating models: overfitting and metrics</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

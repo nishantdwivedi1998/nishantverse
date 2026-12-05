@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attention and the transformer · NishantVerse</title>
+  <meta name="description" content="Attention and the transformer — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-transformers-llms-transformers-attention.html">
+  <meta property="og:title" content="Attention and the transformer · NishantVerse">
+  <meta property="og:description" content="Attention and the transformer — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-transformers-llms-transformers-attention.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>AI &amp; Machine Learning</span><span class="toc-progress" data-course-progress="ai-ml"></span></summary>
+          <a class="toc-overview" href="ai-ml.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations</span><ol class="toc-lessons"><li><a href="ai-ml-foundations-what-is-ai.html" data-lesson="ai-ml/what-is-ai">What is AI, ML and deep learning?</a></li><li><a href="ai-ml-foundations-ml-math.html" data-lesson="ai-ml/ml-math">The math you actually need</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Classic machine learning</span><ol class="toc-lessons"><li><a href="ai-ml-classic-ml-linear-regression.html" data-lesson="ai-ml/linear-regression">Linear regression and gradient descent</a></li><li><a href="ai-ml-classic-ml-classification-trees.html" data-lesson="ai-ml/classification-trees">Classification, trees and ensembles</a></li><li><a href="ai-ml-classic-ml-clustering.html" data-lesson="ai-ml/clustering">Clustering and dimensionality reduction</a></li><li><a href="ai-ml-classic-ml-model-evaluation.html" data-lesson="ai-ml/model-evaluation">Evaluating models: overfitting and metrics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Deep learning</span><ol class="toc-lessons"><li><a href="ai-ml-deep-learning-neural-networks.html" data-lesson="ai-ml/neural-networks">Neural networks from scratch</a></li><li><a href="ai-ml-deep-learning-backpropagation.html" data-lesson="ai-ml/backpropagation">Training: loss, backpropagation and optimizers</a></li><li><a href="ai-ml-deep-learning-cnn-rnn.html" data-lesson="ai-ml/cnn-rnn">CNNs and RNNs: images and sequences</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Transformers and large language models</span><ol class="toc-lessons"><li><a href="ai-ml-transformers-llms-transformers-attention.html" data-lesson="ai-ml/transformers-attention" aria-current="page" class="is-current">Attention and the transformer</a></li><li><a href="ai-ml-transformers-llms-how-llms-are-trained.html" data-lesson="ai-ml/how-llms-are-trained">How LLMs are trained</a></li><li><a href="ai-ml-transformers-llms-using-llms.html" data-lesson="ai-ml/using-llms">Using LLMs: prompting, RAG and agents</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>MLOps: from notebook to production</span><ol class="toc-lessons"><li><a href="ai-ml-mlops-ml-lifecycle.html" data-lesson="ai-ml/ml-lifecycle">The ML project lifecycle</a></li><li><a href="ai-ml-mlops-deployment-monitoring.html" data-lesson="ai-ml/deployment-monitoring">Deployment and monitoring</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>AI hardware: where AI meets VLSI</span><ol class="toc-lessons"><li><a href="ai-ml-ai-hardware-ai-hardware.html" data-lesson="ai-ml/ai-hardware">GPUs, TPUs and AI accelerators</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>The latest in AI, and using it responsibly</span><ol class="toc-lessons"><li><a href="ai-ml-latest-ai-latest-ai.html" data-lesson="ai-ml/latest-ai">What&#x27;s new in AI (late 2026)</a></li><li><a href="ai-ml-latest-ai-responsible-ai.html" data-lesson="ai-ml/responsible-ai">Responsible AI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ai-ml/transformers-attention" data-course="ai-ml">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ai-ml.html">AI &amp; Machine Learning</a> / <span>Chapter 4</span></nav>
+        <p class="section-kicker">Chapter 4: Transformers and large language models · Lesson 1</p>
+        <h1>Attention and the transformer</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>In 2017, a Google paper called &quot;Attention Is All You Need&quot; introduced the <strong>transformer</strong>. Almost every major AI model today — chatbots, image generators, code assistants — is built on it.</p>
+<h3 id="tokens-and-embeddings">Tokens and embeddings</h3>
+<p>Text is split into <strong>tokens</strong> (words or word pieces). Each token becomes a vector called an <strong>embedding</strong>. Similar meanings end up with similar vectors.</p>
+<h3 id="the-attention-idea">The attention idea</h3>
+<p>When I read &quot;The chip failed the test because <strong>it</strong> overheated&quot;, I know &quot;it&quot; means &quot;the chip&quot;. <strong>Self-attention</strong> lets a model do the same: every token looks at every other token and decides how much to &quot;pay attention&quot; to each.</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 640 236" role="img" aria-label="Self-attention: each word looks at every other word" xmlns="http://www.w3.org/2000/svg"><title>Self-attention: each word looks at every other word</title><style>.b{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}.a{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}.w{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}.t{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}.s{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}.h{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}.l{stroke:#9dc5ff;stroke-width:1.5;fill:none}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><rect class="b" x="30" y="30" width="100" height="36" rx="8"/><text class="t" x="80" y="53" text-anchor="middle">The</text><rect class="b" x="150" y="30" width="100" height="36" rx="8"/><text class="t" x="200" y="53" text-anchor="middle">chip</text><rect class="b" x="270" y="30" width="100" height="36" rx="8"/><text class="t" x="320" y="53" text-anchor="middle">was</text><rect class="b" x="390" y="30" width="100" height="36" rx="8"/><text class="t" x="440" y="53" text-anchor="middle">hot</text><rect class="b" x="510" y="30" width="100" height="36" rx="8"/><text class="t" x="560" y="53" text-anchor="middle">today</text><rect class="a" x="30" y="160" width="100" height="36" rx="8"/><text class="t" x="80" y="183" text-anchor="middle">The′</text><rect class="a" x="150" y="160" width="100" height="36" rx="8"/><text class="t" x="200" y="183" text-anchor="middle">chip′</text><rect class="a" x="270" y="160" width="100" height="36" rx="8"/><text class="t" x="320" y="183" text-anchor="middle">was′</text><rect class="a" x="390" y="160" width="100" height="36" rx="8"/><text class="t" x="440" y="183" text-anchor="middle">hot′</text><rect class="a" x="510" y="160" width="100" height="36" rx="8"/><text class="t" x="560" y="183" text-anchor="middle">today′</text><path d="M80 66 L440 158" stroke="#9dc5ff" stroke-opacity="0.15" stroke-width="1.45"/><path d="M200 66 L440 158" stroke="#9dc5ff" stroke-opacity="0.9" stroke-width="3.7"/><path d="M320 66 L440 158" stroke="#9dc5ff" stroke-opacity="0.3" stroke-width="1.9"/><path d="M440 66 L440 158" stroke="#9dc5ff" stroke-opacity="0.6" stroke-width="2.8"/><path d="M560 66 L440 158" stroke="#9dc5ff" stroke-opacity="0.25" stroke-width="1.75"/><text class="s" x="320" y="226" text-anchor="middle">"hot" pays most attention to "chip" when building its new meaning</text></svg><figcaption>Self-attention: each token builds a query, compares it with the keys of all tokens, and mixes their values using the resulting weights.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<p>For each token, the model computes three vectors:</p>
+<ul><li><strong>Query (Q):</strong> what am I looking for?</li><li><strong>Key (K):</strong> what do I contain?</li><li><strong>Value (V):</strong> what information do I pass on?</li></ul>
+<p>Attention weights = softmax(Q · Kᵀ / √d). The output is a weighted mix of the values. <strong>Multi-head attention</strong> runs several of these in parallel, so different heads can learn different relationships (grammar, references, facts).</p>
+<h3 id="the-transformer-block">The transformer block</h3>
+<p>Each block has: multi-head attention → a feed-forward network (MLP) → with residual connections and layer normalization around each. Large models stack dozens to over a hundred of these blocks.</p>
+<figure class="figure figure-light"><img src="assets/img/transformer.png" width="900" height="947" loading="lazy" decoding="async" alt="The original transformer architecture: an encoder (left) and a decoder (right). GPT-style LLMs use only the decoder side."><figcaption>The original transformer architecture: an encoder (left) and a decoder (right). GPT-style LLMs use only the decoder side.<span class="credit">Image: dvgodoy · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="encoder-decoder-or-both">Encoder, decoder, or both</h3>
+<ul><li><strong>Encoder-only</strong> (e.g., BERT): understanding tasks like classification and search.</li><li><strong>Decoder-only</strong> (GPT, Claude, Gemini, Llama): generate text one token at a time. This is what chatbots use.</li><li><strong>Encoder-decoder</strong> (original transformer, T5): translation and summarization.</li></ul>
+<h3 id="why-it-scales-so-well">Why it scales so well</h3>
+<p>Attention is parallel, so transformers use GPUs efficiently. And researchers found <strong>scaling laws</strong>: performance improves predictably with more parameters, more data and more compute. The cost: attention compares every token with every other, so cost grows with the square of the context length. Lots of research (FlashAttention, sparse attention, state-space models) tries to make long context cheaper.</p>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="wjZofJX0v4M" aria-label="Play video: Transformers, the tech behind LLMs"><img src="https://i.ytimg.com/vi/wjZofJX0v4M/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> Transformers, the tech behind LLMs — 3Blue1Brown. <a href="https://www.youtube.com/watch?v=wjZofJX0v4M" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Text becomes tokens, and tokens become embedding vectors.</li><li>Self-attention lets each token weigh every other token using queries, keys and values.</li><li>Transformer blocks combine attention, an MLP, residual connections and normalization.</li><li>Chatbot LLMs are decoder-only transformers; scaling laws drove model growth.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> In attention, what do the query and key vectors decide?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">How much each token should attend to every other token</button></li><li><button type="button" class="quiz-opt" data-correct="0">The font of the output</button></li><li><button type="button" class="quiz-opt" data-correct="0">The size of the GPU</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> How much each token should attend to every other token. The Q·K similarity, after softmax, gives the attention weights.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which type of transformer do chatbot LLMs mostly use?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Encoder-only</button></li><li><button type="button" class="quiz-opt" data-correct="1">Decoder-only</button></li><li><button type="button" class="quiz-opt" data-correct="0">No transformer at all</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Decoder-only. They generate text one token at a time.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> How does attention cost grow with context length n?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">It stays constant</button></li><li><button type="button" class="quiz-opt" data-correct="1">Roughly with n², because every token is compared with every other</button></li><li><button type="button" class="quiz-opt" data-correct="0">It decreases</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Roughly with n², because every token is compared with every other. This is why long-context efficiency is a major research area.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ai-ml/transformers-attention">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ai-ml-deep-learning-cnn-rnn.html"><small>← Previous</small>CNNs and RNNs: images and sequences</a><a class="pager-next" href="ai-ml-transformers-llms-how-llms-are-trained.html"><small>Next →</small>How LLMs are trained</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

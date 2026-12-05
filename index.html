@@ -11,11 +11,15 @@
   <meta property="og:description" content="NishantVerse is a personal knowledge hub for AI/ML, VLSI, semiconductors, interview preparation and emerging technology.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/">
-  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <meta property="og:image:alt" content="Nishant Dwivedi sitting at a table, looking at a smartphone">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,9 +43,12 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
         <nav class="primary" id="site-nav">
         <a href="index.html" aria-current="page">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="about.html">About</a>
+        <a href="explore.html">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
         <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
         </nav>
       </div>
@@ -61,77 +68,74 @@
             <span class="chip">SSD &amp; Storage</span>
           </div>
           <div class="actions">
-            <a class="btn btn-primary" href="explore.html">Explore knowledge</a>
+            <a class="btn btn-primary" href="explore.html">Start learning</a>
             <a class="btn btn-ghost" href="about.html">About me</a>
             <a class="btn btn-ghost" href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
-        <figure class="portrait">
-          <img src="assets/nishant-portrait.jpg" width="676" height="845" alt="Nishant Dwivedi sitting at a table, looking at a smartphone">
-        </figure>
+        <figure class="portrait"><picture><source srcset="assets/nishant-avatar-sm.webp 320w, assets/nishant-avatar.webp 720w" sizes="(max-width: 860px) 80vw, 26rem" type="image/webp"><img src="assets/nishant-avatar.jpg" srcset="assets/nishant-avatar-sm.jpg 320w, assets/nishant-avatar.jpg 720w" sizes="(max-width: 860px) 80vw, 26rem" width="720" height="720" fetchpriority="high" decoding="async" alt="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone"></picture></figure>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Library</p>
-            <h2>Explore knowledge</h2>
-            <p class="muted">Start with these core topics. Each section will grow as new notes and tutorials are added.</p>
+            <p class="section-kicker">Courses</p>
+            <h2>Learn step by step</h2>
+            <p class="muted">Six free courses, each split into chapters and short lessons with diagrams, videos, key takeaways and a quick quiz. Your progress is saved in your own browser.</p>
           </div>
-          <a class="btn btn-ghost" href="explore.html">View all sections</a>
+          <a class="btn btn-ghost" href="explore.html">All courses</a>
         </div>
-        <div class="grid grid-6"><a class="card" href="ai-ml.html">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="7" r="1.4"/><circle cx="19" cy="7" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/><path d="M10.3 11 6.2 7.9M13.7 11l4.1-3.1M10.5 13.2 6.8 17M13.5 13.2l3.7 3.8"/></svg></div>
-        <h3>AI &amp; ML</h3>
-        <p>LLMs, RAG, agents and practical AI tools.</p></a><a class="card" href="vlsi.html">
+        <div class="grid grid-6"><a class="card course-card" href="vlsi.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/></svg></div>
-        <h3>VLSI</h3>
-        <p>Chips, CMOS, design and device fundamentals.</p></a><a class="card" href="programming.html">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 9 4.5 12 8 15M16 9l3.5 3-3.5 3M13 7l-2 10"/></svg></div>
-        <h3>Programming</h3>
-        <p>Python, C/C++, SQL and practical scripts.</p></a><a class="card" href="interviews.html">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 10a4 4 0 1 1 4 4H8z"/><path d="M5 19a5 5 0 0 1 5-4h1"/><path d="M15 11h5l-1.5 2.2L20 15.5H15V11z"/></svg></div>
-        <h3>Interviews</h3>
-        <p>Questions, preparation notes and starter practice.</p></a><a class="card" href="ssd.html">
+        <h3>VLSI &amp; Semiconductors</h3>
+        <p>From &quot;what is a semiconductor?&quot; all the way to chip design, verification, nanofabrication, packaging and quantum computing — explained step by step, in simple words.</p>
+        <div class="course-card-meta"><span>15 chapters</span><span>55 lessons</span><span>~2.8 h</span></div>
+        <div class="progress-line small" data-course-bar="vlsi" data-total="55"><span></span></div>
+      </a><a class="card course-card" href="ai-ml.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="7" r="1.4"/><circle cx="19" cy="7" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/><path d="M10.3 11 6.2 7.9M13.7 11l4.1-3.1M10.5 13.2 6.8 17M13.5 13.2l3.7 3.8"/></svg></div>
+        <h3>AI &amp; Machine Learning</h3>
+        <p>The math you really need, classic ML, deep learning, transformers and LLMs, MLOps and the chips that run AI — in plain language.</p>
+        <div class="course-card-meta"><span>7 chapters</span><span>17 lessons</span><span>~0.8 h</span></div>
+        <div class="progress-line small" data-course-bar="ai-ml" data-total="17"><span></span></div>
+      </a><a class="card course-card" href="ssd.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M16 10h.01M16 14h.01"/></svg></div>
-        <h3>SSD &amp; Storage</h3>
-        <p>Architecture, NAND flash and reliability concepts.</p></a><a class="card" href="future.html">
+        <h3>SSD &amp; Storage Technology</h3>
+        <p>How flash memory stores bits, what the SSD controller and FTL do, how NVMe and PCIe move data, and how SSDs are tested.</p>
+        <div class="course-card-meta"><span>5 chapters</span><span>13 lessons</span><span>~0.7 h</span></div>
+        <div class="progress-line small" data-course-bar="ssd" data-total="13"><span></span></div>
+      </a><a class="card course-card" href="programming.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 9 4.5 12 8 15M16 9l3.5 3-3.5 3M13 7l-2 10"/></svg></div>
+        <h3>Programming for Engineers</h3>
+        <p>Python, data tools, C/C++, Linux and scripting, Git, and data structures — the practical coding toolkit for hardware and AI engineers.</p>
+        <div class="course-card-meta"><span>5 chapters</span><span>11 lessons</span><span>~0.6 h</span></div>
+        <div class="progress-line small" data-course-bar="programming" data-total="11"><span></span></div>
+      </a><a class="card course-card" href="interviews.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 10a4 4 0 1 1 4 4H8z"/><path d="M5 19a5 5 0 0 1 5-4h1"/><path d="M15 11h5l-1.5 2.2L20 15.5H15V11z"/></svg></div>
+        <h3>Interview Preparation</h3>
+        <p>A practical plan, resume tips, real technical questions with answers for VLSI, validation and AI/ML, coding rounds, and HR answers using STAR.</p>
+        <div class="course-card-meta"><span>4 chapters</span><span>8 lessons</span><span>~0.4 h</span></div>
+        <div class="progress-line small" data-course-bar="interviews" data-total="8"><span></span></div>
+      </a><a class="card course-card" href="future.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/><path d="M19.5 4.5 17 7M4.5 4.5 7 7M4.5 19.5 7 17M19.5 19.5 17 17"/></svg></div>
-        <h3>Future Tech</h3>
-        <p>Quantum, AI hardware, robotics and advanced semiconductors.</p></a></div>
+        <h3>Future Technologies</h3>
+        <p>Neuromorphic chips, in-memory and photonic computing, edge AI, robotics, brain-computer interfaces and 6G — what they are and how close they are.</p>
+        <div class="course-card-meta"><span>2 chapters</span><span>5 lessons</span><span>~0.2 h</span></div>
+        <div class="progress-line small" data-course-bar="future" data-total="5"><span></span></div>
+      </a></div>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Reading</p>
-            <h2>Latest articles</h2>
-            <p class="muted">Starter overviews for the first library topics. Fuller original tutorials will replace these over time.</p>
+            <p class="section-kicker">What's new</p>
+            <h2>Latest tech news</h2>
+            <p class="muted">Short, dated notes on chips, memory, AI and quantum, each with a link to the original source.</p>
           </div>
-          <a class="btn btn-ghost" href="articles.html">All sample overviews</a>
+          <a class="btn btn-ghost" href="news.html">All news</a>
         </div>
-        <div class="grid grid-2"><a class="card article-card" href="article-rag.html">
-          <div class="meta"><span class="badge badge-sample">Sample overview</span> · AI & ML</div>
-          <h3>What is RAG? A beginner-friendly explanation</h3>
-          <p>How language models can ground answers in retrieved documents.</p>
-        </a>
-<a class="card article-card" href="article-ssd-architecture.html">
-          <div class="meta"><span class="badge badge-sample">Sample overview</span> · SSD & Storage</div>
-          <h3>SSD Architecture Explained</h3>
-          <p>A public-level look at the main building blocks of a solid-state drive.</p>
-        </a>
-<a class="card article-card" href="article-cmos-finfet-gaafet.html">
-          <div class="meta"><span class="badge badge-sample">Sample overview</span> · VLSI</div>
-          <h3>CMOS vs FinFET vs GAAFET</h3>
-          <p>Why transistor shapes changed as process nodes continued to scale.</p>
-        </a>
-<a class="card article-card" href="article-ai-agents.html">
-          <div class="meta"><span class="badge badge-sample">Sample overview</span> · AI & ML</div>
-          <h3>How AI Agents Work</h3>
-          <p>The basic loop behind tool-using AI agents, without the hype.</p>
-        </a></div>
+        <div class="grid grid-3"><article class="card news-card" data-topic="India"><div class="meta"><time datetime="2026-11-23">23 November 2026</time> · <span class="badge badge-live">India</span></div><h3>Andhra Pradesh's first semiconductor plant planned near Visakhapatnam</h3><p>The Hindu reported that Andhra Pradesh's first semiconductor (OSAT) plant will come up near Visakhapatnam with an investment of ₹2,387 crore.</p><p class="news-src">Source: <a href="https://www.thehindu.com/news/cities/Visakhapatnam/andhras-first-semiconductor-plant-to-come-up-near-visakhapatnam-with-2387-crore-investment/article71714814.ece" rel="noopener noreferrer">The Hindu</a></p></article><article class="card news-card" data-topic="Semiconductors"><div class="meta"><time datetime="2026-11-20">20 November 2026</time> · <span class="badge badge-live">Semiconductors</span></div><h3>Intel Foundry signs its first external 18A-P customer</h3><p>Semiconductor Engineering's weekly review reported that Intel Foundry signed its first external customer for the 18A-P process; the customer was not named.</p><p class="news-src">Source: <a href="https://semiengineering.com/chip-industry-week-in-review-165/" rel="noopener noreferrer">Semiconductor Engineering</a></p></article><article class="card news-card" data-topic="India"><div class="meta"><time datetime="2026-11-17">17 November 2026</time> · <span class="badge badge-live">India</span></div><h3>Tata Electronics fab expected to start commercial operations around mid-2028</h3><p>Financial Express reported minister Ashwini Vaishnaw saying commercial operations at Tata Electronics' Dholera fab are expected around mid-2028, with equipment making up about half of the fab's cost.</p><p class="news-src">Source: <a href="https://www.financialexpress.com/business/industry-equipment-to-make-up-about-half-of-tata-electronics-11-bn-chip-fab-cost-4387298/" rel="noopener noreferrer">Financial Express</a></p></article></div>
       </div>
     </section>
     <section class="section">
@@ -168,20 +172,20 @@
           <div>
             <p class="section-kicker">Learn</p>
             <h2>Learning roadmaps</h2>
-            <p class="muted">Two starter maps are ready. The others will be written as the library expands.</p>
+            <p class="muted">Not sure where to start? Pick a goal and follow the lessons in order.</p>
           </div>
           <a class="btn btn-ghost" href="roadmaps.html">All roadmaps</a>
         </div>
-        <div class="grid grid-2">
-          <a class="card" href="roadmap-aiml.html"><div class="meta"><span class="badge badge-sample">Sample</span></div>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4 3 6v14l5-2 8 2 5-2V4l-5 2-8-2z"/><path d="M8 4v14M16 6v14"/></svg></div>
-        <h3>AI/ML engineer roadmap</h3>
-        <p>A sample path from Python and math toward models, RAG systems and applied projects.</p></a>
-          <a class="card" href="article-vlsi-roadmap.html"><div class="meta"><span class="badge badge-sample">Sample</span></div>
+        <div class="grid grid-3"><a class="card" href="roadmap-vlsi-design.html">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/></svg></div>
-        <h3>VLSI career roadmap</h3>
-        <p>A beginner-friendly sample path through devices, digital design, verification and physical design.</p></a>
-        </div>
+        <h3>Digital design and physical design</h3>
+        <p>From semiconductor basics to RTL, synthesis, timing and place-and-route.</p></a><a class="card" href="roadmap-verification.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/></svg></div>
+        <h3>Design verification (DV)</h3>
+        <p>SystemVerilog, testbenches, coverage, UVM and formal — the path to DV roles.</p></a><a class="card" href="roadmap-validation.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 10h18M8 18v2M16 18v2"/></svg></div>
+        <h3>Post-silicon validation and product engineering</h3>
+        <p>Bring-up, lab tools, Python automation, data analysis and yield.</p></a></div>
       </div>
     </section>
     <section class="section">
@@ -201,9 +205,10 @@
             </div>
           </div>
           <div class="placeholder">
-            <span class="badge badge-soon">Later features</span>
-            <h3>Interactive tools</h3>
-            <p>An AI learning assistant, interview simulator, roadmap generator, resume builder and newsletter are planned after the core library is in place. This first version already includes a glossary, copyable code examples and starter interview questions.</p>
+            <span class="badge badge-live">Study tools</span>
+            <h3>Built for learning</h3>
+            <p>Every lesson has a reading time, key takeaways and a quick self-check quiz. Mark lessons complete to track progress (saved only in your browser), search the whole site, and look up 228 terms in the glossary.</p>
+            <div class="actions"><a class="btn btn-ghost" href="search.html">Search the site</a><a class="btn btn-ghost" href="glossary.html">Open glossary</a></div>
           </div>
         </div>
       </div>
@@ -219,16 +224,20 @@
             <p>Making complex technology simple for everyone.</p>
           </div>
           <div class="footer-links">
-            <a href="explore.html">Knowledge library</a>
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
             <a href="roadmaps.html">Learning roadmaps</a>
-            <a href="glossary.html">Tech glossary</a>
-            <a href="articles.html">Sample overviews</a>
           </div>
           <div class="footer-links">
             <a href="about.html">About</a>
             <a href="projects.html">Projects</a>
             <a href="contact.html">Contact</a>
-            <a href="news.html">News &amp; insights</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
             <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>

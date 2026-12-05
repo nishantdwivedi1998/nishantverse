@@ -1,0 +1,175 @@
+# Inside NAND flash
+> How a flash cell stores bits, how 3D NAND is built, and why reliability is tricky.
+
+## lesson: The NAND flash cell | nand-cell
+Everything in an SSD comes back to one tiny structure: the flash memory cell. Once you understand it, you understand why SSD firmware works the way it does.
+
+!img flash-cell | A flash memory cell: a transistor with an extra charge-storing layer between the control gate and the channel.
+
+### A transistor that remembers
+
+A flash cell is a MOSFET (see [How a MOSFET works](@vlsi/mosfet)) with an extra layer that can trap electrons:
+
+- **Floating gate:** a conductive layer surrounded by insulator (older planar NAND).
+- **Charge trap:** an insulating silicon nitride layer that traps electrons (used in most 3D NAND).
+
+Trapped electrons raise the cell's **threshold voltage (Vt)**. To read, the chip applies a test voltage and checks if the cell turns on. That tells it which Vt range — and so which bit value — the cell is in.
+
+### Program, read, erase
+
+- **Program:** a high voltage pulls electrons through the thin oxide into the trap layer (**Fowler–Nordheim tunnelling**). Done in steps (incremental step pulse programming) and checked after each step.
+- **Read:** apply read reference voltages and sense the current.
+- **Erase:** remove the electrons — but only a whole **block** at a time.
+
+### Pages and blocks: the big rule
+
+| Unit | Typical size (varies by product) | Operation |
+| --- | --- | --- |
+| Page | ~16 KB | smallest unit to read or program |
+| Block | hundreds to thousands of pages (many MB) | smallest unit to erase |
+| Plane / die | many blocks | can work in parallel |
+
+You can program a page only if it's erased, and you can only erase a whole block. So you **can't overwrite in place**. That single rule is why SSDs need a flash translation layer.
+
+### Bits per cell
+
+| Type | Bits per cell | Vt states | Endurance (rough) |
+| --- | --- | --- | --- |
+| SLC | 1 | 2 | very high |
+| MLC | 2 | 4 | high |
+| TLC | 3 | 8 | medium |
+| QLC | 4 | 16 | lower |
+
+More states squeezed into the same voltage window means smaller gaps between them, so reading becomes harder and the cell tolerates fewer program/erase cycles. TLC is the mainstream today; QLC is growing for high-capacity drives.
+
+@takeaways
+- A flash cell is a transistor with a floating gate or charge trap that stores electrons.
+- Stored charge shifts the threshold voltage, which encodes the bits.
+- Pages are programmed and read; whole blocks are erased; no overwrite in place.
+- More bits per cell = cheaper per GB but lower endurance and tighter margins.
+
+@quiz
+? What is the smallest unit that can be erased in NAND flash?
+- A bit
+- A page
++ A block
+= Erase works on whole blocks, which contain many pages.
+? How is data stored in a flash cell?
++ By trapping charge that shifts the threshold voltage
+- By spinning a disk
+- By storing light
+= The Vt level encodes the bit value.
+? How many voltage states does a TLC cell use?
+- 4
++ 8
+- 16
+= 3 bits → 2³ = 8 states.
+
+## lesson: 3D NAND and the layer race | 3d-nand
+Around 2013–2015, planar NAND hit a wall: cells were so small that only a handful of electrons separated a 0 from a 1, and neighbouring cells disturbed each other. The solution was to build **upward**.
+
+### How 3D NAND is built (simplified)
+
+1. Deposit a tall stack of alternating layers (for example, oxide and nitride) — dozens to hundreds of pairs.
+2. Etch extremely deep, narrow **channel holes** through the whole stack — one of the hardest etches in all of manufacturing.
+3. Line the holes with the charge-trap layer and a polysilicon channel.
+4. Replace the nitride layers with metal word lines.
+5. Each layer around each hole becomes one memory cell; a vertical "string" of cells shares the channel.
+
+### The layer race
+
+Layer counts have climbed steadily, from 24 in early products to more than 300 now. In August 2025, SK hynix announced mass production of 321-layer QLC NAND with a 2 Tb die, planning commercial products in the first half of 2026 ([SK hynix](https://news.skhynix.com/en/sk-hynix-begins-mass-production-of-321-layer-qlc-nand-flash/)).
+
+Tricks used to keep stacking:
+
+- **String stacking:** build the stack in two or more "decks" and connect them, because one hole can't be etched deep enough.
+- **CMOS under array / periphery under cell:** put the control logic under the memory array instead of beside it, saving area.
+- **Wafer bonding:** build the array and the logic on separate wafers and bond them together (some makers use this).
+
+### Why more layers isn't free
+
+- Taller stacks = longer process time and more risk.
+- Thinner layers = more cell-to-cell interference.
+- Strings get longer, affecting speed.
+
+Still, stacking gives more bits per wafer, which keeps cost per GB falling.
+
+@takeaways
+- 3D NAND stacks memory cells vertically along deep channel holes.
+- Building it needs extremely deep etches through hundreds of layers.
+- Layer counts passed 300; 321-layer QLC NAND entered mass production in 2025.
+- String stacking, CMOS-under-array and wafer bonding help keep scaling.
+
+@quiz
+? Why did NAND move from planar to 3D?
++ Planar cells became too small to store enough electrons reliably
+- 3D looks better in photos
+- Planar NAND was faster
+= Stacking lets cells stay larger while density grows.
+? What is the hardest step in 3D NAND manufacturing often said to be?
+- Painting the wafer
++ Etching very deep, narrow channel holes through the stack
+- Packaging
+= The aspect ratio is extreme.
+? What does CMOS-under-array do?
+- Removes the logic completely
++ Places control logic beneath the memory array to save area
+- Puts the SSD under the laptop
+= It increases array efficiency.
+
+## lesson: NAND reliability: wear, retention and disturb | nand-reliability
+Flash is amazing, but it's not perfect. Every SSD engineer learns to think about how bits slowly go wrong. Here are the main failure mechanisms.
+
+### Endurance (wear-out)
+
+Each program/erase (P/E) cycle stresses the thin tunnel oxide. Over time, it traps unwanted charge and leaks more, so Vt distributions widen. After enough cycles, data can't be stored reliably. Endurance is lower for QLC than TLC, and lower for TLC than SLC.
+
+### Data retention
+
+Stored electrons slowly leak away, especially at high temperature and on worn cells. Retention specs (JEDEC defines standard conditions for client and enterprise SSDs) say how long data must remain readable while powered off.
+
+### Read disturb
+
+Reading a page applies voltage to other word lines in the same block. Over many thousands of reads, cells there can gain a little charge. The firmware counts reads and refreshes blocks before errors pile up.
+
+### Program disturb and interference
+
+Programming one cell can slightly affect neighbours — through electric coupling or charge movement between cells.
+
+### Temperature effects
+
+Data written at one temperature and read at a very different one can show more errors ("cross-temperature"). Validation teams test across hot and cold conditions.
+
+### How SSDs fight back
+
+- **ECC** (error correction codes, mostly LDPC today) fixes many bit errors per page.
+- **Read retry:** re-read with adjusted reference voltages.
+- **Wear leveling:** spread writes evenly across blocks.
+- **Refresh / data scrubbing:** move data that's getting weak.
+- **Over-provisioning:** keep spare blocks.
+- **RAID-like parity** across dies inside the SSD to survive a die failure.
+
+The key metric: **RBER** (raw bit error rate, before ECC) must stay low enough that ECC can always correct it, keeping the **UBER** (uncorrectable bit error rate) extremely low.
+
+@takeaways
+- P/E cycles wear the oxide; endurance is lowest for QLC.
+- Charge leaks over time (retention), faster when hot and worn.
+- Read disturb and program disturb shift neighbouring cells.
+- ECC, read retry, wear leveling, refresh, over-provisioning and parity keep data safe.
+
+@quiz
+? What is read disturb?
++ Repeated reads slightly charging nearby cells in the same block
+- A noisy fan
+- A broken SATA cable
+= Firmware refreshes heavily read blocks to prevent errors.
+? What does RBER mean?
+- Really big error rate
++ Raw bit error rate before error correction
+- Random block erase rate
+= ECC must be strong enough to handle the RBER over the drive's life.
+? Which technique spreads writes evenly across all blocks?
+- Read retry
++ Wear leveling
+- Over-clocking
+= It prevents some blocks from wearing out much earlier than others.

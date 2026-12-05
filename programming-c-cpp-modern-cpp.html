@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern C++ basics · NishantVerse</title>
+  <meta name="description" content="Modern C++ basics — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/programming-c-cpp-modern-cpp.html">
+  <meta property="og:title" content="Modern C++ basics · NishantVerse">
+  <meta property="og:description" content="Modern C++ basics — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/programming-c-cpp-modern-cpp.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Programming for Engineers</span><span class="toc-progress" data-course-progress="programming"></span></summary>
+          <a class="toc-overview" href="programming.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Python</span><ol class="toc-lessons"><li><a href="programming-python-python-basics.html" data-lesson="programming/python-basics">Python basics</a></li><li><a href="programming-python-numpy-pandas.html" data-lesson="programming/numpy-pandas">NumPy, Pandas and plotting</a></li><li><a href="programming-python-python-automation.html" data-lesson="programming/python-automation">Automating everyday tasks with Python</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>C and C++</span><ol class="toc-lessons"><li><a href="programming-c-cpp-c-essentials.html" data-lesson="programming/c-essentials">C essentials: memory and pointers</a></li><li><a href="programming-c-cpp-modern-cpp.html" data-lesson="programming/modern-cpp" aria-current="page" class="is-current">Modern C++ basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Linux and scripting</span><ol class="toc-lessons"><li><a href="programming-linux-scripting-linux-bash.html" data-lesson="programming/linux-bash">Linux command line and Bash</a></li><li><a href="programming-linux-scripting-tcl-perl.html" data-lesson="programming/tcl-perl">TCL and Perl in hardware teams</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Git and version control</span><ol class="toc-lessons"><li><a href="programming-git-git-basics.html" data-lesson="programming/git-basics">Git basics</a></li><li><a href="programming-git-git-collaboration.html" data-lesson="programming/git-collaboration">Branches, GitHub and collaboration</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Data structures and algorithms</span><ol class="toc-lessons"><li><a href="programming-dsa-big-o-structures.html" data-lesson="programming/big-o-structures">Big-O and core data structures</a></li><li><a href="programming-dsa-algorithms-patterns.html" data-lesson="programming/algorithms-patterns">Essential algorithms and patterns</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="programming/modern-cpp" data-course="programming">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="programming.html">Programming for Engineers</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: C and C++ · Lesson 2</p>
+        <h1>Modern C++ basics</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>C++ adds classes, templates and a rich standard library on top of C. It&#x27;s used in EDA tools, simulators (Verilator generates C++), game engines, high-performance AI frameworks, and trading systems. &quot;Modern C++&quot; (C++11 and later) is much safer and nicer than old-style C++.</p>
+<h3 id="classes-and-raii">Classes and RAII</h3>
+<pre><span class="code-lang">cpp</span><button class="copy-btn" type="button">Copy</button><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+class Sensor {
+public:
+    Sensor(std::string name) : name_(std::move(name)) {}
+    double read() const { return 25.0; }      // pretend reading
+private:
+    std::string name_;
+};</code></pre>
+<p><strong>RAII</strong> (resource acquisition is initialization): objects clean up their resources in their destructor automatically. This is how C++ avoids most manual <code>free</code> calls.</p>
+<h3 id="smart-pointers-instead-of-new-delete">Smart pointers instead of new/delete</h3>
+<pre><span class="code-lang">cpp</span><button class="copy-btn" type="button">Copy</button><code>#include &lt;memory&gt;
+auto s = std::make_unique&lt;Sensor&gt;(&quot;temp0&quot;);   // freed automatically
+auto shared = std::make_shared&lt;Sensor&gt;(&quot;temp1&quot;);</code></pre>
+<h3 id="the-standard-library-stl">The standard library (STL)</h3>
+<pre><span class="code-lang">cpp</span><button class="copy-btn" type="button">Copy</button><code>#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+
+std::vector&lt;double&gt; v = {0.80, 0.78, 0.85};
+std::sort(v.begin(), v.end());
+std::map&lt;std::string, int&gt; bins = {{&quot;PASS&quot;, 90}, {&quot;FAIL&quot;, 10}};
+for (const auto&amp; [k, count] : bins) std::cout &lt;&lt; k &lt;&lt; &quot;: &quot; &lt;&lt; count &lt;&lt; &quot;\n&quot;;</code></pre>
+<h3 id="templates">Templates</h3>
+<p>Write code once for many types:</p>
+<pre><span class="code-lang">cpp</span><button class="copy-btn" type="button">Copy</button><code>template &lt;typename T&gt;
+T clamp_val(T x, T lo, T hi) { return std::max(lo, std::min(x, hi)); }</code></pre>
+<h3 id="tips">Tips</h3>
+<ul><li>Prefer <code>std::vector</code> and <code>std::string</code> over raw arrays and <code>char*</code>.</li><li>Use <code>auto</code>, range-based for loops, <code>const</code> references.</li><li>Compile with warnings on (<code>-Wall -Wextra</code>) and use sanitizers while developing.</li><li>Build systems: <strong>CMake</strong> is the most common.</li></ul></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>C++ adds classes, templates and the STL to C.</li><li>RAII and smart pointers (unique_ptr, shared_ptr) manage memory automatically.</li><li>STL containers (vector, map) and algorithms (sort) save a lot of work.</li><li>Modern C++: auto, range-for, const refs, warnings on, CMake builds.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does RAII mean in practice?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Objects release their resources automatically when they go out of scope</button></li><li><button type="button" class="quiz-opt" data-correct="0">All memory is global</button></li><li><button type="button" class="quiz-opt" data-correct="0">Code runs in parallel</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Objects release their resources automatically when they go out of scope. Destructors clean up, so leaks are rarer.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which is the modern way to own a heap object in C++?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">raw new and delete everywhere</button></li><li><button type="button" class="quiz-opt" data-correct="1">std::make_unique / std::unique_ptr</button></li><li><button type="button" class="quiz-opt" data-correct="0">malloc</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> std::make_unique / std::unique_ptr. Smart pointers free memory automatically.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Which container is a dynamic array in the STL?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">std::vector</button></li><li><button type="button" class="quiz-opt" data-correct="0">std::map</button></li><li><button type="button" class="quiz-opt" data-correct="0">std::pair</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> std::vector. vector grows as needed and stores items contiguously.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="programming/modern-cpp">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="programming-c-cpp-c-essentials.html"><small>← Previous</small>C essentials: memory and pointers</a><a class="pager-next" href="programming-linux-scripting-linux-bash.html"><small>Next →</small>Linux command line and Bash</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

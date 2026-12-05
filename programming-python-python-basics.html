@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python basics · NishantVerse</title>
+  <meta name="description" content="Python basics — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/programming-python-python-basics.html">
+  <meta property="og:title" content="Python basics · NishantVerse">
+  <meta property="og:description" content="Python basics — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/programming-python-python-basics.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Programming for Engineers</span><span class="toc-progress" data-course-progress="programming"></span></summary>
+          <a class="toc-overview" href="programming.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Python</span><ol class="toc-lessons"><li><a href="programming-python-python-basics.html" data-lesson="programming/python-basics" aria-current="page" class="is-current">Python basics</a></li><li><a href="programming-python-numpy-pandas.html" data-lesson="programming/numpy-pandas">NumPy, Pandas and plotting</a></li><li><a href="programming-python-python-automation.html" data-lesson="programming/python-automation">Automating everyday tasks with Python</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>C and C++</span><ol class="toc-lessons"><li><a href="programming-c-cpp-c-essentials.html" data-lesson="programming/c-essentials">C essentials: memory and pointers</a></li><li><a href="programming-c-cpp-modern-cpp.html" data-lesson="programming/modern-cpp">Modern C++ basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Linux and scripting</span><ol class="toc-lessons"><li><a href="programming-linux-scripting-linux-bash.html" data-lesson="programming/linux-bash">Linux command line and Bash</a></li><li><a href="programming-linux-scripting-tcl-perl.html" data-lesson="programming/tcl-perl">TCL and Perl in hardware teams</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Git and version control</span><ol class="toc-lessons"><li><a href="programming-git-git-basics.html" data-lesson="programming/git-basics">Git basics</a></li><li><a href="programming-git-git-collaboration.html" data-lesson="programming/git-collaboration">Branches, GitHub and collaboration</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Data structures and algorithms</span><ol class="toc-lessons"><li><a href="programming-dsa-big-o-structures.html" data-lesson="programming/big-o-structures">Big-O and core data structures</a></li><li><a href="programming-dsa-algorithms-patterns.html" data-lesson="programming/algorithms-patterns">Essential algorithms and patterns</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="programming/python-basics" data-course="programming">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="programming.html">Programming for Engineers</a> / <span>Chapter 1</span></nav>
+        <p class="section-kicker">Chapter 1: Python · Lesson 1</p>
+        <h1>Python basics</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Python reads almost like English, which is why it&#x27;s the best first language for most engineers. Let me cover the core in one lesson.</p>
+<h3 id="variables-and-types">Variables and types</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>name = &quot;Nishant&quot;        # str
+count = 42              # int
+voltage = 0.85          # float
+passed = True           # bool
+print(f&quot;{name}: {count} tests at {voltage} V, passed={passed}&quot;)</code></pre>
+<h3 id="lists-dicts-tuples-and-sets">Lists, dicts, tuples and sets</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>temps = [25, 85, -40, 105]          # list: ordered, changeable
+temps.append(125)
+limits = {&quot;vmin&quot;: 0.72, &quot;vmax&quot;: 0.95}   # dict: key → value
+point = (0.8, 1000)                  # tuple: fixed
+bins = {&quot;PASS&quot;, &quot;FAIL&quot;}              # set: unique items
+print(temps[0], limits[&quot;vmax&quot;], len(temps))</code></pre>
+<h3 id="conditions-and-loops">Conditions and loops</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>for t in temps:
+    if t &gt; 100:
+        print(t, &quot;hot&quot;)
+    elif t &lt; 0:
+        print(t, &quot;cold&quot;)
+    else:
+        print(t, &quot;normal&quot;)
+
+i = 0
+while i &lt; 3:
+    i += 1</code></pre>
+<h3 id="list-comprehensions">List comprehensions</h3>
+<p>A short way to build lists — very &quot;Pythonic&quot;:</p>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>hot = [t for t in temps if t &gt; 80]
+squares = {n: n * n for n in range(5)}</code></pre>
+<h3 id="functions">Functions</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def margin(measured, limit):
+    &quot;&quot;&quot;Return how far the measurement is from the limit.&quot;&quot;&quot;
+    return limit - measured
+
+print(margin(0.81, 0.95))</code></pre>
+<h3 id="files-and-errors">Files and errors</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>with open(&quot;results.csv&quot;) as f:          # file closes automatically
+    for line in f:
+        parts = line.strip().split(&quot;,&quot;)
+
+try:
+    value = float(&quot;abc&quot;)
+except ValueError as e:
+    print(&quot;bad number:&quot;, e)</code></pre>
+<h3 id="modules-and-packages">Modules and packages</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>import math, json, re, pathlib
+from collections import Counter
+print(Counter([&quot;PASS&quot;, &quot;FAIL&quot;, &quot;PASS&quot;]))   # Counter({&#x27;PASS&#x27;: 2, &#x27;FAIL&#x27;: 1})</code></pre>
+<p>Install third-party packages with <code>pip install package-name</code>, ideally inside a <strong>virtual environment</strong> (<code>python -m venv .venv</code>).</p>
+<h3 id="classes-just-the-idea">Classes (just the idea)</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>class Chip:
+    def __init__(self, sn, vmin):
+        self.sn, self.vmin = sn, vmin
+    def is_good(self, limit=0.8):
+        return self.vmin &lt;= limit</code></pre></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Core types: str, int, float, bool; collections: list, dict, tuple, set.</li><li>Use for/while loops, if/elif/else, and list comprehensions.</li><li>Functions organise code; <code>with open()</code> handles files safely; try/except handles errors.</li><li>Use pip inside virtual environments to install packages.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Which Python type stores key → value pairs?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">list</button></li><li><button type="button" class="quiz-opt" data-correct="1">dict</button></li><li><button type="button" class="quiz-opt" data-correct="0">tuple</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> dict. Dictionaries map keys to values.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What does [t for t in temps if t &gt; 80] create?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">A new list with only the values above 80</button></li><li><button type="button" class="quiz-opt" data-correct="0">A dictionary</button></li><li><button type="button" class="quiz-opt" data-correct="0">An error</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A new list with only the values above 80. It&#x27;s a list comprehension with a filter.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why use &quot;with open(...) as f&quot;?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">It makes the file bigger</button></li><li><button type="button" class="quiz-opt" data-correct="1">It closes the file automatically, even if an error happens</button></li><li><button type="button" class="quiz-opt" data-correct="0">It is required for every Python line</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It closes the file automatically, even if an error happens. Context managers handle cleanup.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="programming/python-basics">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><span class="pager-prev is-empty"></span><a class="pager-next" href="programming-python-numpy-pandas.html"><small>Next →</small>NumPy, Pandas and plotting</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

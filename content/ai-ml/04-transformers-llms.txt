@@ -1,0 +1,191 @@
+# Transformers and large language models
+> Attention, how LLMs are trained, and how we use them with prompting, RAG and agents.
+
+## lesson: Attention and the transformer | transformers-attention
+In 2017, a Google paper called "Attention Is All You Need" introduced the **transformer**. Almost every major AI model today — chatbots, image generators, code assistants — is built on it.
+
+### Tokens and embeddings
+
+Text is split into **tokens** (words or word pieces). Each token becomes a vector called an **embedding**. Similar meanings end up with similar vectors.
+
+### The attention idea
+
+When I read "The chip failed the test because **it** overheated", I know "it" means "the chip". **Self-attention** lets a model do the same: every token looks at every other token and decides how much to "pay attention" to each.
+
+!svg attention | Self-attention: each token builds a query, compares it with the keys of all tokens, and mixes their values using the resulting weights.
+
+For each token, the model computes three vectors:
+
+- **Query (Q):** what am I looking for?
+- **Key (K):** what do I contain?
+- **Value (V):** what information do I pass on?
+
+Attention weights = softmax(Q · Kᵀ / √d). The output is a weighted mix of the values. **Multi-head attention** runs several of these in parallel, so different heads can learn different relationships (grammar, references, facts).
+
+### The transformer block
+
+Each block has: multi-head attention → a feed-forward network (MLP) → with residual connections and layer normalization around each. Large models stack dozens to over a hundred of these blocks.
+
+!img transformer | The original transformer architecture: an encoder (left) and a decoder (right). GPT-style LLMs use only the decoder side.
+
+### Encoder, decoder, or both
+
+- **Encoder-only** (e.g., BERT): understanding tasks like classification and search.
+- **Decoder-only** (GPT, Claude, Gemini, Llama): generate text one token at a time. This is what chatbots use.
+- **Encoder-decoder** (original transformer, T5): translation and summarization.
+
+### Why it scales so well
+
+Attention is parallel, so transformers use GPUs efficiently. And researchers found **scaling laws**: performance improves predictably with more parameters, more data and more compute. The cost: attention compares every token with every other, so cost grows with the square of the context length. Lots of research (FlashAttention, sparse attention, state-space models) tries to make long context cheaper.
+
+!video wjZofJX0v4M | Transformers, the tech behind LLMs | 3Blue1Brown
+
+@takeaways
+- Text becomes tokens, and tokens become embedding vectors.
+- Self-attention lets each token weigh every other token using queries, keys and values.
+- Transformer blocks combine attention, an MLP, residual connections and normalization.
+- Chatbot LLMs are decoder-only transformers; scaling laws drove model growth.
+
+@quiz
+? In attention, what do the query and key vectors decide?
++ How much each token should attend to every other token
+- The font of the output
+- The size of the GPU
+= The Q·K similarity, after softmax, gives the attention weights.
+? Which type of transformer do chatbot LLMs mostly use?
+- Encoder-only
++ Decoder-only
+- No transformer at all
+= They generate text one token at a time.
+? How does attention cost grow with context length n?
+- It stays constant
++ Roughly with n², because every token is compared with every other
+- It decreases
+= This is why long-context efficiency is a major research area.
+
+## lesson: How LLMs are trained | how-llms-are-trained
+How does a model go from random numbers to answering questions? There are a few big stages.
+
+### Stage 1: pre-training
+
+- Collect a huge text dataset (web pages, books, code, papers) — trillions of tokens — and clean it.
+- Train the transformer to **predict the next token**. That's it. But to predict well, the model has to pick up grammar, facts, reasoning patterns and coding styles.
+- This takes thousands of GPUs or TPUs running for weeks to months.
+
+The result is a **base model**. It can continue text, but it isn't yet a helpful assistant.
+
+### Stage 2: post-training (making it an assistant)
+
+- **Supervised fine-tuning (SFT):** train on examples of good conversations and answers.
+- **Preference training:** humans (or AI judges) compare answers, and the model is tuned toward the preferred ones. Methods include **RLHF** (reinforcement learning from human feedback) and **DPO**.
+- **Reasoning training:** newer models are trained with reinforcement learning on problems with checkable answers (math, code), so they learn to "think step by step" before answering.
+- **Safety training:** teach the model to refuse harmful requests and be honest about uncertainty.
+
+### Stage 3: evaluation
+
+Models are tested on benchmarks (math, coding, knowledge, reasoning), red-teamed for safety, and compared by human raters. Benchmarks are useful but imperfect — models can be tuned to score well without being better in real use.
+
+### Key terms
+
+| Term | Meaning |
+| --- | --- |
+| Parameters | the learned weights; billions to trillions |
+| Context window | how many tokens the model can see at once |
+| Temperature | randomness of sampling; low = focused, high = creative |
+| Hallucination | confident but wrong output |
+| Fine-tuning | extra training on a specific dataset |
+| LoRA | a cheap way to fine-tune by training small add-on matrices |
+| Quantization | storing weights in fewer bits (e.g., 8 or 4) to run faster and cheaper |
+| Mixture of experts (MoE) | only part of the network runs per token, saving compute |
+
+!video zjkBMFhNj_g | Intro to Large Language Models | Andrej Karpathy
+
+@takeaways
+- Pre-training teaches next-token prediction on trillions of tokens, producing a base model.
+- Post-training (SFT, preference training like RLHF/DPO, reasoning RL, safety) makes an assistant.
+- Benchmarks help but can be gamed; real-world testing matters.
+- LoRA, quantization and mixture-of-experts make models cheaper to adapt and run.
+
+@quiz
+? What is the main task in LLM pre-training?
++ Predicting the next token in text
+- Answering only yes/no questions
+- Drawing images
+= Next-token prediction at huge scale teaches a broad range of skills.
+? What does RLHF use?
+- Random weights only
++ Human preference comparisons to tune the model
+- Only images
+= People compare responses; the model learns which ones are preferred.
+? What is quantization?
++ Storing weights with fewer bits to reduce memory and speed up inference
+- Adding more layers
+- Translating to quantum computers
+= 8-bit or 4-bit weights shrink model size with small quality loss.
+
+## lesson: Using LLMs: prompting, RAG and agents | using-llms
+You don't need to train a model to build useful things. Most real projects use existing LLMs smartly. Here are the main techniques, from simplest to more advanced.
+
+### 1. Prompting
+
+Clear instructions make a big difference:
+
+- Give context: who the user is and what the goal is.
+- Be specific about the format ("answer in a table with 3 columns").
+- Give examples (**few-shot prompting**).
+- Ask for step-by-step reasoning for complex problems.
+- Tell it what to do if unsure ("say 'I don't know' instead of guessing").
+
+### 2. RAG: retrieval-augmented generation
+
+LLMs don't know your private documents, and their knowledge has a cut-off date. **RAG** fixes this:
+
+1. Split your documents into chunks.
+2. Turn each chunk into an **embedding** and store it in a **vector database**.
+3. When a question comes in, find the most similar chunks.
+4. Put those chunks into the prompt and ask the LLM to answer using them, with citations.
+
+Example: a chatbot that answers questions from a company's internal design guidelines or a datasheet library. RAG reduces hallucinations because the model has real sources to point to.
+
+### 3. Tools and function calling
+
+Modern LLMs can call tools: search the web, run code, query a database, call an API. The model decides which tool to use and with what arguments; your code runs the tool and gives back the result.
+
+### 4. Agents
+
+An **agent** is an LLM in a loop: plan → use tools → look at results → decide the next step, until the task is done. Coding agents can read a repository, edit files and run tests. Agents are powerful but need guardrails: permissions, logging, human approval for risky actions, and testing.
+
+### 5. Fine-tuning
+
+Only when prompting and RAG aren't enough — for example, to teach a specific style or format, or to make a small model very good at one narrow task.
+
+### Good habits
+
+- Always verify important facts. LLMs can sound confident and be wrong.
+- Don't paste confidential or personal data into public tools.
+- Evaluate with a test set of real questions, not just a few demos.
+
+!video kCc8FmEb1nY | Let's build GPT: from scratch, in code, spelled out | Andrej Karpathy
+
+@takeaways
+- Clear, specific prompts with examples improve results a lot.
+- RAG retrieves relevant document chunks via embeddings and grounds answers in them.
+- Tool calling and agents let LLMs act: search, run code, edit files.
+- Verify facts, protect confidential data, and evaluate on real test sets.
+
+@quiz
+? What problem does RAG mainly solve?
++ Giving the LLM access to relevant, up-to-date or private documents at answer time
+- Making the GPU cooler
+- Training a model from scratch
+= Retrieved chunks are inserted into the prompt as grounding.
+? What is stored in a vector database for RAG?
+- Raw GPU code
++ Embeddings of document chunks
+- Only images
+= Similar meaning → similar vectors, so search works by meaning.
+? What is an AI agent?
+- A human support worker
++ An LLM that plans, uses tools and iterates in a loop to finish a task
+- A type of GPU
+= Agents need guardrails because they take actions.

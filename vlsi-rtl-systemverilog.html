@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SystemVerilog for design and verification · NishantVerse</title>
+  <meta name="description" content="SystemVerilog for design and verification — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/vlsi-rtl-systemverilog.html">
+  <meta property="og:title" content="SystemVerilog for design and verification · NishantVerse">
+  <meta property="og:description" content="SystemVerilog for design and verification — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/vlsi-rtl-systemverilog.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>VLSI &amp; Semiconductors</span><span class="toc-progress" data-course-progress="vlsi"></span></summary>
+          <a class="toc-overview" href="vlsi.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Semiconductor basics</span><ol class="toc-lessons"><li><a href="vlsi-basics-what-is-a-semiconductor.html" data-lesson="vlsi/what-is-a-semiconductor">What is a semiconductor?</a></li><li><a href="vlsi-basics-doping.html" data-lesson="vlsi/doping">Doping, n-type and p-type</a></li><li><a href="vlsi-basics-moores-law.html" data-lesson="vlsi/moores-law">Moore&#x27;s law and why chips keep shrinking</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Devices: from diodes to nanosheets</span><ol class="toc-lessons"><li><a href="vlsi-devices-pn-junction.html" data-lesson="vlsi/pn-junction">The PN junction diode</a></li><li><a href="vlsi-devices-mosfet.html" data-lesson="vlsi/mosfet">How a MOSFET works</a></li><li><a href="vlsi-devices-finfet-gaa-cfet.html" data-lesson="vlsi/finfet-gaa-cfet">FinFET, nanosheets and CFET</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Digital logic and CMOS</span><ol class="toc-lessons"><li><a href="vlsi-digital-boolean-logic.html" data-lesson="vlsi/boolean-logic">Binary, Boolean logic and gates</a></li><li><a href="vlsi-digital-cmos-gates.html" data-lesson="vlsi/cmos-gates">CMOS inverter and logic gates</a></li><li><a href="vlsi-digital-sequential-logic.html" data-lesson="vlsi/sequential-logic">Flip-flops, clocks and state machines</a></li><li><a href="vlsi-digital-power-and-timing.html" data-lesson="vlsi/power-and-timing">Power, delay and timing basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>RTL design and HDLs</span><ol class="toc-lessons"><li><a href="vlsi-rtl-what-is-rtl.html" data-lesson="vlsi/what-is-rtl">What is RTL?</a></li><li><a href="vlsi-rtl-verilog-basics.html" data-lesson="vlsi/verilog-basics">Verilog basics with examples</a></li><li><a href="vlsi-rtl-systemverilog.html" data-lesson="vlsi/systemverilog" aria-current="page" class="is-current">SystemVerilog for design and verification</a></li><li><a href="vlsi-rtl-simulation-tools.html" data-lesson="vlsi/simulation-tools">Simulation and free open-source tools</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>The ASIC design flow</span><ol class="toc-lessons"><li><a href="vlsi-asic-flow-asic-flow-overview.html" data-lesson="vlsi/asic-flow-overview">The big picture of chip design</a></li><li><a href="vlsi-asic-flow-synthesis.html" data-lesson="vlsi/synthesis">Logic synthesis</a></li><li><a href="vlsi-asic-flow-sta.html" data-lesson="vlsi/sta">Static timing analysis (STA)</a></li><li><a href="vlsi-asic-flow-dft.html" data-lesson="vlsi/dft">Design for test (DFT)</a></li><li><a href="vlsi-asic-flow-physical-design.html" data-lesson="vlsi/physical-design">Physical design: floorplan to routing</a></li><li><a href="vlsi-asic-flow-signoff-tapeout.html" data-lesson="vlsi/signoff-tapeout">Signoff and tapeout</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Functional verification</span><ol class="toc-lessons"><li><a href="vlsi-verification-why-verification.html" data-lesson="vlsi/why-verification">Why verification is so hard</a></li><li><a href="vlsi-verification-testbench-coverage.html" data-lesson="vlsi/testbench-coverage">Testbenches, checkers and coverage</a></li><li><a href="vlsi-verification-uvm.html" data-lesson="vlsi/uvm">UVM in simple words</a></li><li><a href="vlsi-verification-formal-emulation.html" data-lesson="vlsi/formal-emulation">Formal verification and emulation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Post-silicon validation</span><ol class="toc-lessons"><li><a href="vlsi-post-silicon-silicon-bring-up.html" data-lesson="vlsi/silicon-bring-up">Silicon bring-up: the first days</a></li><li><a href="vlsi-post-silicon-validation-types.html" data-lesson="vlsi/validation-types">Types of validation and lab tools</a></li><li><a href="vlsi-post-silicon-debug-characterization.html" data-lesson="vlsi/debug-characterization">Debug, characterization and shmoo plots</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Analog and mixed-signal</span><ol class="toc-lessons"><li><a href="vlsi-analog-analog-basics.html" data-lesson="vlsi/analog-basics">Analog circuit basics</a></li><li><a href="vlsi-analog-adc-dac.html" data-lesson="vlsi/adc-dac">ADCs and DACs</a></li><li><a href="vlsi-analog-pll-serdes.html" data-lesson="vlsi/pll-serdes">PLLs, SerDes and high-speed I/O</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Memory technologies</span><ol class="toc-lessons"><li><a href="vlsi-memory-memory-hierarchy.html" data-lesson="vlsi/memory-hierarchy">The memory hierarchy</a></li><li><a href="vlsi-memory-sram.html" data-lesson="vlsi/sram">SRAM: fast on-chip memory</a></li><li><a href="vlsi-memory-dram-hbm.html" data-lesson="vlsi/dram-hbm">DRAM and HBM</a></li><li><a href="vlsi-memory-nand-emerging.html" data-lesson="vlsi/nand-emerging">NAND flash and emerging memories</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>Nanofabrication: how chips are made</span><ol class="toc-lessons"><li><a href="vlsi-nanofab-wafer-making.html" data-lesson="vlsi/wafer-making">From sand to silicon wafers</a></li><li><a href="vlsi-nanofab-fab-loop.html" data-lesson="vlsi/fab-loop">The cleanroom and the fab loop</a></li><li><a href="vlsi-nanofab-lithography.html" data-lesson="vlsi/lithography">Lithography: DUV, EUV and High-NA</a></li><li><a href="vlsi-nanofab-etch-deposition.html" data-lesson="vlsi/etch-deposition">Etch and deposition</a></li><li><a href="vlsi-nanofab-doping-cmp.html" data-lesson="vlsi/doping-cmp">Doping, annealing and CMP</a></li><li><a href="vlsi-nanofab-feol-beol.html" data-lesson="vlsi/feol-beol">FEOL and BEOL: building a chip layer by layer</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Yield, metrology and quality</span><ol class="toc-lessons"><li><a href="vlsi-yield-metrology.html" data-lesson="vlsi/metrology">Metrology and inspection</a></li><li><a href="vlsi-yield-yield.html" data-lesson="vlsi/yield">Yield: why some chips fail</a></li><li><a href="vlsi-yield-disposition-spc.html" data-lesson="vlsi/disposition-spc">Wafer sort, lot disposition and SPC</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Packaging and chiplets</span><ol class="toc-lessons"><li><a href="vlsi-packaging-packaging-basics.html" data-lesson="vlsi/packaging-basics">Packaging basics</a></li><li><a href="vlsi-packaging-chiplets-2-5d.html" data-lesson="vlsi/chiplets-2-5d">Chiplets, 2.5D and CoWoS</a></li><li><a href="vlsi-packaging-3d-hybrid-bonding.html" data-lesson="vlsi/3d-hybrid-bonding">3D stacking and hybrid bonding</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>EDA tools and scripting</span><ol class="toc-lessons"><li><a href="vlsi-eda-eda-landscape.html" data-lesson="vlsi/eda-landscape">The EDA landscape</a></li><li><a href="vlsi-eda-eda-scripting.html" data-lesson="vlsi/eda-scripting">TCL and Python for chip engineers</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Quantum computing</span><ol class="toc-lessons"><li><a href="vlsi-quantum-bits-vs-qubits.html" data-lesson="vlsi/bits-vs-qubits">Bits vs qubits</a></li><li><a href="vlsi-quantum-quantum-gates.html" data-lesson="vlsi/quantum-gates">Quantum gates and a first circuit</a></li><li><a href="vlsi-quantum-quantum-hardware.html" data-lesson="vlsi/quantum-hardware">Quantum hardware: how qubits are built</a></li><li><a href="vlsi-quantum-quantum-today.html" data-lesson="vlsi/quantum-today">Error correction and where quantum stands today</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">15</span>The chip industry and careers</span><ol class="toc-lessons"><li><a href="vlsi-industry-value-chain.html" data-lesson="vlsi/value-chain">The semiconductor value chain</a></li><li><a href="vlsi-industry-india-semiconductors.html" data-lesson="vlsi/india-semiconductors">India&#x27;s semiconductor journey</a></li><li><a href="vlsi-industry-vlsi-careers.html" data-lesson="vlsi/vlsi-careers">Career paths in VLSI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="vlsi/systemverilog" data-course="vlsi">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="vlsi.html">VLSI &amp; Semiconductors</a> / <span>Chapter 4</span></nav>
+        <p class="section-kicker">Chapter 4: RTL design and HDLs · Lesson 3</p>
+        <h1>SystemVerilog for design and verification</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>SystemVerilog started as an upgrade to Verilog and became the main language for chip verification. For design it adds cleaner, safer constructs. For verification it adds a whole object-oriented language.</p>
+<h3 id="design-side-improvements">Design-side improvements</h3>
+<ul><li>**<code>logic</code>** type: replaces the wire/reg confusion. Use <code>logic</code> almost everywhere.</li><li>**<code>always_ff</code><strong>, </strong><code>always_comb</code><strong>, </strong><code>always_latch</code>**: tell the tool what you intend, so it can warn you if the code does not match.</li><li>**<code>enum</code><strong> and </strong><code>struct</code>**: readable state machines and grouped signals.</li><li><strong>Interfaces</strong>: bundle a bus (like AXI) into one port instead of 50 separate wires.</li></ul>
+<pre><span class="code-lang">systemverilog</span><button class="copy-btn" type="button">Copy</button><code>typedef enum logic [1:0] {IDLE, RUN, DONE} state_t;
+state_t state, next;
+
+always_ff @(posedge clk or negedge rst_n)
+    if (!rst_n) state &lt;= IDLE;
+    else        state &lt;= next;
+
+always_comb begin
+    next = state;
+    case (state)
+        IDLE: if (start) next = RUN;
+        RUN:  if (finish) next = DONE;
+        DONE: next = IDLE;
+    endcase
+end</code></pre>
+<h3 id="verification-side-features">Verification-side features</h3>
+<ul><li><strong>Classes</strong> and object-oriented programming for testbench components.</li><li><strong>Constrained random</strong>: <code>rand</code> variables with <code>constraint</code> blocks, so the simulator generates many legal but unexpected stimuli.</li><li><strong>Functional coverage</strong>: <code>covergroup</code> and <code>coverpoint</code> measure which scenarios have been tested.</li><li><strong>SystemVerilog Assertions (SVA)</strong>: check rules over time, like &quot;every request gets a grant within 4 cycles&quot;.</li></ul>
+<pre><span class="code-lang">systemverilog</span><button class="copy-btn" type="button">Copy</button><code>property req_gets_grant;
+    @(posedge clk) disable iff (!rst_n)
+    req |-&gt; ##[1:4] gnt;
+endproperty
+assert property (req_gets_grant);</code></pre>
+<p>These features are the base of <strong>UVM</strong>, which we cover in the verification chapter. See <a href="vlsi-verification-uvm.html">UVM in simple words</a>.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>SystemVerilog adds <code>logic</code>, <code>always_ff</code>/<code>always_comb</code>, enums, structs and interfaces for cleaner design.</li><li>For verification it adds classes, constrained randomization, functional coverage and assertions.</li><li>SVA checks temporal rules such as request-grant timing.</li><li>UVM is built on top of SystemVerilog classes.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Why use always_comb instead of always @(*)?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">It states the intent clearly, so tools can warn if the code infers a latch or register</button></li><li><button type="button" class="quiz-opt" data-correct="0">It runs faster on silicon</button></li><li><button type="button" class="quiz-opt" data-correct="0">It is required for VHDL</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It states the intent clearly, so tools can warn if the code infers a latch or register. Intent-specific blocks catch many beginner bugs early.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What does constrained random stimulus do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Sends the same test again and again</button></li><li><button type="button" class="quiz-opt" data-correct="1">Generates many random but legal inputs within defined rules</button></li><li><button type="button" class="quiz-opt" data-correct="0">Removes the need for checking results</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Generates many random but legal inputs within defined rules. Randomization finds corner cases a human may never think to write.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What does the assertion &quot;req |-&gt; ##[1:4] gnt&quot; check?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">gnt must never be high</button></li><li><button type="button" class="quiz-opt" data-correct="1">After req, gnt must come within 1 to 4 clock cycles</button></li><li><button type="button" class="quiz-opt" data-correct="0">req and gnt must be equal</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> After req, gnt must come within 1 to 4 clock cycles. |-&gt; is implication and ##[1:4] is a delay window in cycles.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="vlsi/systemverilog">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="vlsi-rtl-verilog-basics.html"><small>← Previous</small>Verilog basics with examples</a><a class="pager-next" href="vlsi-rtl-simulation-tools.html"><small>Next →</small>Simulation and free open-source tools</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

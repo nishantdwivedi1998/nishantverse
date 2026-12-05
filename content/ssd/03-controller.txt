@@ -1,0 +1,166 @@
+# The SSD controller and firmware
+> The brain of the SSD: its hardware, the flash translation layer, garbage collection and ECC.
+
+## lesson: Inside the SSD controller | ssd-controller
+The **controller** is an SoC (system-on-chip) that sits between the host and the flash. Two SSDs with the same NAND can perform very differently because of their controller and firmware.
+
+!svg ssd-arch | The main blocks: host interface, processor cores running firmware, DRAM/buffer, ECC engine, and flash channels to many NAND dies.
+
+### Main hardware blocks
+
+- **Host interface:** PCIe PHY and NVMe logic (or SATA/UFS in other products).
+- **CPU cores:** usually several embedded cores (often Arm) running the firmware.
+- **DRAM controller:** many SSDs have a DRAM chip to hold the mapping table. **DRAM-less** designs use a small on-chip SRAM plus **HMB** (host memory buffer — borrowing a little of the computer's RAM over NVMe).
+- **ECC engine:** hardware LDPC encoder/decoder for speed.
+- **Flash interface:** multiple **channels**, each connected to several NAND dies, using standards like ONFI or Toggle at high data rates.
+- **Security:** AES encryption engine, secure boot, key management.
+- **Power management:** low-power states for laptops.
+
+### Parallelism is everything
+
+One NAND die is relatively slow. An SSD gets its speed by spreading work across **channels × dies × planes**. For example, 8 channels × 4 dies × 4 planes means 128 operations can proceed at once. The firmware's scheduler keeps them all busy.
+
+### Firmware
+
+The firmware is a large embedded software project: command handling, the FTL, garbage collection, wear leveling, error recovery, power-loss handling, thermal throttling, telemetry and logs. Firmware updates can change performance and fix bugs in the field.
+
+@takeaways
+- The controller SoC links the host interface to many NAND dies.
+- Key blocks: host interface, CPU cores, DRAM/HMB, ECC engine, flash channels, security.
+- Performance comes from parallel work across channels, dies and planes.
+- Firmware implements the FTL, error recovery, power-loss protection and more.
+
+@quiz
+? What is HMB used for in DRAM-less SSDs?
++ Borrowing a small part of the host's memory for mapping data
+- Heating the memory
+- Replacing the NAND
+= Host Memory Buffer is an NVMe feature.
+? How does an SSD reach high speed if one NAND die is slow?
+- By spinning faster
++ By running operations in parallel across many channels, dies and planes
+- By using bigger cables
+= Parallelism multiplies performance.
+? Which hardware block corrects bit errors from flash?
+- The PCIe PHY
++ The ECC (LDPC) engine
+- The power connector
+= Hardware ECC is needed for speed.
+
+## lesson: The flash translation layer (FTL) | ftl
+The **FTL** is the most important piece of SSD firmware. It makes flash — which can't overwrite in place and wears out — look like a simple disk where the host can write any block any number of times.
+
+!svg ftl | The FTL maps logical block addresses from the host to physical pages in flash, and writes new data to fresh pages instead of overwriting.
+
+### Logical vs physical addresses
+
+The host talks in **LBAs** (logical block addresses). The FTL keeps a **mapping table** that says where each LBA currently lives physically (die, block, page).
+
+When the host overwrites LBA 100:
+
+1. The FTL writes the new data to a **fresh, erased page** somewhere else.
+2. It updates the map: LBA 100 → new location.
+3. The old page is marked **invalid** (stale).
+
+This is called **out-of-place writing**.
+
+### Mapping granularity
+
+A common design maps every 4 KB, needing about 1 byte of mapping per 1 KB of capacity — roughly **1 GB of DRAM per 1 TB** of SSD. That's why many drives carry DRAM, and why very large drives explore bigger mapping units.
+
+### Garbage collection (GC)
+
+Over time, blocks fill with a mix of valid and invalid pages. To get free blocks:
+
+1. Pick a block with few valid pages.
+2. Copy its valid pages to a new block.
+3. Erase the old block.
+
+### Write amplification
+
+Because of GC, the SSD writes more to NAND than the host asked for.
+
+**Write amplification factor (WAF)** = NAND writes ÷ host writes.
+
+A WAF of 3 means each host gigabyte costs three gigabytes of NAND wear. Lower is better. It depends on workload (random writes are worse), free space and over-provisioning.
+
+### Helpers
+
+- **TRIM / Deallocate:** the OS tells the SSD which LBAs are no longer used, so GC doesn't copy useless data.
+- **Over-provisioning (OP):** hidden spare capacity that gives GC room to work. Enterprise drives often have more OP.
+- **SLC caching:** part of TLC/QLC flash is used in fast 1-bit mode as a write buffer. Writes are very fast until the cache fills; then speed drops to the native TLC/QLC rate.
+- **Wear leveling:** move data so all blocks age evenly.
+
+@takeaways
+- The FTL maps host LBAs to physical flash pages and writes out-of-place.
+- Garbage collection copies valid pages and erases blocks to create free space.
+- Write amplification factor = NAND writes / host writes; lower is better.
+- TRIM, over-provisioning, SLC caching and wear leveling improve performance and life.
+
+@quiz
+? What happens when the host overwrites an LBA?
+- The same flash page is overwritten directly
++ New data goes to a fresh page and the map is updated; the old page becomes invalid
+- The SSD refuses the write
+= Flash can't overwrite in place.
+? If the host writes 100 GB and the SSD writes 250 GB to NAND, the WAF is:
+- 0.4
++ 2.5
+- 350
+= 250 / 100 = 2.5.
+? What does TRIM do?
++ Tells the SSD which LBAs are no longer in use
+- Cuts the SSD in half
+- Speeds up the CPU
+= GC can skip copying deleted data, reducing write amplification.
+
+## lesson: Error correction (ECC) in SSDs | ssd-ecc
+Every NAND read has some bit errors — it's normal. The SSD's job is to correct them so the host never sees them. That's the job of **ECC**.
+
+### The basic idea
+
+When writing, the controller adds extra **parity bits** calculated from the data. When reading, it uses them to detect and fix errors. More parity = more correction power, but less space for user data.
+
+### From BCH to LDPC
+
+- Early SSDs used **BCH** codes: fixed correction strength, hard-decision (each bit is just 0 or 1).
+- Modern SSDs use **LDPC** (low-density parity-check) codes, which can use **soft information** — not only "is it 0 or 1?" but "how confident am I?". This corrects many more errors, which is essential for TLC and QLC.
+
+### The error recovery ladder
+
+When a read fails, the firmware climbs a ladder of increasingly slow, powerful steps:
+
+1. **Hard-decision LDPC decode** (fast, most reads end here).
+2. **Read retry** with shifted reference voltages.
+3. **Soft-decision decode:** read several times at different voltages to estimate confidence per bit.
+4. **Die-level parity (RAID-like) recovery** using data from other dies.
+5. If everything fails: report an **uncorrectable error** to the host.
+
+Each step adds latency. That's why **tail latency** in SSDs often comes from error recovery on worn or hot flash.
+
+### End-to-end data protection
+
+ECC protects data in flash, but data also moves through buffers and buses. SSDs add CRC and parity along the whole data path, and NVMe supports **end-to-end protection information** so data is checked from host to flash and back.
+
+@takeaways
+- ECC adds parity bits to detect and correct bit errors on every read.
+- LDPC with soft information replaced BCH in modern SSDs.
+- Error recovery escalates: hard decode → read retry → soft decode → die parity.
+- Deep recovery steps add latency; end-to-end protection guards the full data path.
+
+@quiz
+? Why did SSDs move from BCH to LDPC?
++ LDPC can use soft information to correct many more errors, needed for TLC/QLC
+- LDPC uses no parity
+- BCH was too fast
+= Higher bit density needs stronger correction.
+? What is "read retry"?
+- Asking the user to try again
++ Re-reading flash with adjusted reference voltages
+- Restarting the computer
+= Shifted voltages can match drifted cells better.
+? Why can error recovery hurt tail latency?
++ Each deeper recovery step takes extra time
+- It makes reads faster
+- It only happens during manufacturing
+= Most reads are fast, but a few slow ones raise p99.99 latency.

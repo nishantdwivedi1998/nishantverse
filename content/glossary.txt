@@ -1,0 +1,199 @@
+# One term per line: TERM | expansion | plain meaning | optional lesson id (course/lesson-slug)
+Semiconductor | Material between conductor and insulator | A material whose conductivity can be controlled, for example by doping or voltage. Silicon is the most common one. | vlsi/what-is-a-semiconductor
+Band gap | Energy gap | The energy an electron needs to jump from being bound to an atom to moving freely. Silicon's band gap is about 1.1 eV. | vlsi/what-is-a-semiconductor
+Hole | Missing electron | The empty spot an electron leaves behind. It behaves like a positive charge that can move. | vlsi/what-is-a-semiconductor
+Doping | Adding impurities | Adding tiny amounts of atoms like boron or phosphorus to silicon to control how it conducts. | vlsi/doping
+N-type | Electron-rich silicon | Silicon doped with atoms that have an extra electron, such as phosphorus or arsenic. | vlsi/doping
+P-type | Hole-rich silicon | Silicon doped with atoms that have one fewer electron, such as boron, creating holes. | vlsi/doping
+Moore's law | Transistor doubling trend | The observation that transistor counts on chips doubled about every two years for decades. | vlsi/moores-law
+Process node | Technology generation | A name like "3 nm" or "18A" for a manufacturing generation. Today it is mostly a label, not an exact size. | vlsi/moores-law
+PPA | Power, performance, area | The three main goals chip designers balance. | vlsi/power-and-timing
+PN junction | P-type meets n-type | The boundary between p-type and n-type silicon; the basis of diodes and part of every transistor. | vlsi/pn-junction
+Depletion region | Carrier-free zone | A thin zone at a PN junction with almost no free carriers. | vlsi/pn-junction
+Threshold voltage | Vt | The gate voltage at which a transistor starts to conduct. | vlsi/mosfet
+Short-channel effects | Small-transistor problems | Leakage and loss of gate control that appear when transistors become very small. | vlsi/mosfet
+Nanosheet | GAA channel sheet | A thin horizontal silicon sheet used as the channel in gate-all-around transistors. | vlsi/finfet-gaa-cfet
+CFET | Complementary FET | A future transistor design that stacks nMOS and pMOS on top of each other. | vlsi/finfet-gaa-cfet
+Backside power delivery | Power from the back | Routing power wires through the back of the wafer, freeing the front side for signals. Intel calls its version PowerVia. | vlsi/feol-beol
+Two's complement | Signed binary format | The usual way computers store negative numbers: invert all bits and add one. | vlsi/boolean-logic
+Flip-flop | Edge-triggered memory | A circuit that captures its input on a clock edge and holds it. | vlsi/sequential-logic
+Latch | Level-sensitive memory | A memory element that passes its input while enabled and holds it otherwise. | vlsi/sequential-logic
+Setup time | Before-edge stability | How long data must be stable before the clock edge. | vlsi/sequential-logic
+Hold time | After-edge stability | How long data must stay stable after the clock edge. | vlsi/sequential-logic
+Metastability | In-between state | A flip-flop stuck between 0 and 1 after a timing violation, common at clock domain crossings. | vlsi/sequential-logic
+CDC | Clock domain crossing | A signal passing between parts of a chip clocked by different clocks; needs synchronizers or FIFOs. | vlsi/sequential-logic
+FSM | Finite state machine | A design pattern where logic moves between defined states on each clock edge. | vlsi/sequential-logic
+Clock gating | Stopping idle clocks | Turning off the clock to unused logic to save power. | vlsi/power-and-timing
+Leakage | Static current | Current that flows even when a transistor is off. | vlsi/power-and-timing
+DVFS | Dynamic voltage and frequency scaling | Lowering voltage and clock speed when full performance isn't needed, to save power. | vlsi/power-and-timing
+PVT corner | Process, voltage, temperature | A combination of extreme conditions where a chip must still work. | vlsi/power-and-timing
+Standard cell | Pre-built gate | A pre-designed, characterized logic gate from a library used by synthesis tools. | vlsi/cmos-gates
+Verilog | Hardware description language | A C-like language used to describe digital hardware. | vlsi/verilog-basics
+SystemVerilog | Verilog plus verification | An extension of Verilog with better design features and a full verification language. | vlsi/systemverilog
+VHDL | Hardware description language | A strongly typed hardware language popular in Europe and aerospace. | vlsi/what-is-rtl
+Synthesis | RTL to gates | Converting RTL code into a netlist of standard cells. | vlsi/synthesis
+Netlist | Connection list | A description of a circuit as cells and the wires between them. | vlsi/synthesis
+SDC | Synopsys Design Constraints | The standard file format for clocks and timing constraints. | vlsi/synthesis
+LEC | Logic equivalence checking | Formally proving that two versions of a design (like RTL and netlist) behave the same. | vlsi/synthesis
+STA | Static timing analysis | Checking every timing path without simulation to make sure a chip meets its clock speed. | vlsi/sta
+Slack | Timing margin | Required time minus arrival time; negative slack means a timing violation. | vlsi/sta
+Clock skew | Clock arrival difference | The difference in when the clock reaches different flip-flops. | vlsi/sta
+False path | Ignored timing path | A path that can never be active in real operation, so it's excluded from timing checks. | vlsi/sta
+Scan chain | Test shift register | Flip-flops linked into shift registers in test mode so internal states can be controlled and observed. | vlsi/dft
+ATPG | Automatic test pattern generation | Software that creates test patterns to detect manufacturing faults. | vlsi/dft
+BIST | Built-in self-test | On-chip logic that tests memories or logic by itself. | vlsi/dft
+JTAG | IEEE 1149.1 test port | A standard test and debug interface used in manufacturing test and lab bring-up. | vlsi/dft
+Floorplan | Chip layout plan | The plan for where blocks, memories, I/Os and power grids go. | vlsi/physical-design
+CTS | Clock tree synthesis | Building a balanced network that delivers the clock to all flip-flops. | vlsi/physical-design
+IR drop | Supply voltage loss | Voltage lost in the power grid due to current and resistance. | vlsi/physical-design
+Electromigration | Metal wear-out | Slow movement of metal atoms caused by high current, which can break wires over time. | vlsi/physical-design
+DRC | Design rule check | Checking that a layout follows all manufacturing rules. | vlsi/signoff-tapeout
+LVS | Layout versus schematic | Checking that the layout matches the circuit netlist. | vlsi/signoff-tapeout
+Tapeout | Design to fab | Sending the final layout to the foundry to make masks. | vlsi/signoff-tapeout
+GDSII | Layout file format | A standard file format for chip layouts (OASIS is a newer alternative). | vlsi/signoff-tapeout
+Stepping | Silicon revision | A version of a chip, like A0 or B1, after fixes. | vlsi/signoff-tapeout
+UVM | Universal Verification Methodology | A standard SystemVerilog library for building reusable testbenches. | vlsi/uvm
+Testbench | Verification environment | Code that drives a design's inputs and checks its outputs in simulation. | vlsi/testbench-coverage
+Scoreboard | Result checker | A testbench part that compares design outputs with expected results. | vlsi/testbench-coverage
+Functional coverage | Spec-based coverage | User-defined measurements of which scenarios have been tested. | vlsi/testbench-coverage
+Constrained random | Random but legal tests | Randomly generated test inputs that follow defined rules. | vlsi/systemverilog
+SVA | SystemVerilog Assertions | Checks written over time, like "every request gets a grant within 4 cycles". | vlsi/systemverilog
+Formal verification | Mathematical proof | Proving design properties for all possible inputs, or finding a counterexample. | vlsi/formal-emulation
+Emulation | Hardware-accelerated verification | Running a design on special hardware much faster than simulation, often to boot software. | vlsi/formal-emulation
+Bring-up | First silicon activation | Getting the first real chips powered, clocked and working in the lab. | vlsi/silicon-bring-up
+Post-silicon validation | Testing real chips | Checking real silicon across features, conditions and systems after manufacturing. | vlsi/validation-types
+Shmoo plot | Pass/fail grid | A chart showing pass or fail across two swept parameters like voltage and frequency. | vlsi/debug-characterization
+Characterization | Measuring margins | Measuring how a chip's speed, power and limits change across conditions. | vlsi/debug-characterization
+Eye diagram | Signal quality picture | Many bits of a serial signal overlaid; a wide-open eye means a clean signal. | vlsi/pll-serdes
+Op-amp | Operational amplifier | A high-gain amplifier used with feedback in many analog circuits. | vlsi/analog-basics
+Bandgap reference | Stable voltage source | A circuit that produces a voltage that barely changes with temperature. | vlsi/analog-basics
+SPICE | Circuit simulator | Software that simulates transistor-level circuits. | vlsi/analog-basics
+ADC | Analog-to-digital converter | A circuit that turns an analog voltage into a number. | vlsi/adc-dac
+DAC | Digital-to-analog converter | A circuit that turns a number into an analog voltage. | vlsi/adc-dac
+Nyquist rate | Minimum sampling rate | Twice the highest frequency in a signal; sampling below it causes aliasing. | vlsi/adc-dac
+PLL | Phase-locked loop | A circuit that generates a stable high-frequency clock from a reference. | vlsi/pll-serdes
+SerDes | Serializer/deserializer | A circuit that sends parallel data over a fast serial link and recovers it. | vlsi/pll-serdes
+PAM4 | 4-level pulse amplitude modulation | Signalling with four voltage levels, carrying 2 bits per symbol. | vlsi/pll-serdes
+Memory hierarchy | Layers of memory | Registers, caches, DRAM and storage arranged from fastest and smallest to slowest and largest. | vlsi/memory-hierarchy
+Memory wall | Processor–memory gap | The growing gap between processor speed and memory bandwidth. | vlsi/memory-hierarchy
+HBM | High Bandwidth Memory | Stacked DRAM placed next to a processor with a very wide bus; key for AI chips. | vlsi/dram-hbm
+TSV | Through-silicon via | A vertical connection through a silicon die, used in stacking. | vlsi/3d-hybrid-bonding
+3D NAND | Vertically stacked flash | NAND flash built with hundreds of stacked cell layers. | ssd/3d-nand
+MRAM | Magnetoresistive RAM | A non-volatile memory that stores data in magnetic orientation. | vlsi/nand-emerging
+Wafer | Silicon disc | A thin, polished slice of single-crystal silicon on which chips are built. | vlsi/wafer-making
+Czochralski process | Crystal pulling | The method used to grow single-crystal silicon ingots from molten silicon. | vlsi/wafer-making
+Cleanroom | Ultra-clean factory | A room where air is filtered to remove particles that could ruin chips. | vlsi/fab-loop
+FOUP | Front-opening unified pod | A sealed box that carries wafers between fab tools. | vlsi/fab-loop
+FEOL | Front-end-of-line | Fab steps that build transistors. | vlsi/feol-beol
+BEOL | Back-end-of-line | Fab steps that build the metal wiring layers. | vlsi/feol-beol
+Photoresist | Light-sensitive coating | A material that changes when exposed to light, used to transfer patterns. | vlsi/lithography
+Photomask | Reticle | A plate holding the pattern that is printed onto the wafer. | vlsi/lithography
+EUV | Extreme ultraviolet lithography | Lithography using 13.5 nm light for very fine patterns. | vlsi/lithography
+High-NA EUV | 0.55 NA EUV | Next-generation EUV with higher numerical aperture for even finer patterns. | vlsi/lithography
+Overlay | Layer alignment | How precisely one layer lines up with the layer below. | vlsi/metrology
+OPC | Optical proximity correction | Adjusting mask shapes so printed patterns come out as intended. | vlsi/signoff-tapeout
+ALD | Atomic layer deposition | Depositing films one atomic layer at a time for very thin, uniform coatings. | vlsi/etch-deposition
+CVD | Chemical vapour deposition | Depositing films from gases that react on the wafer surface. | vlsi/etch-deposition
+Damascene | Copper wiring process | Etching trenches, filling them with copper, and polishing the excess away. | vlsi/etch-deposition
+Ion implantation | Dopant shooting | Accelerating dopant ions into the wafer to dope it. | vlsi/doping-cmp
+Annealing | Heat treatment | Heating a wafer to repair damage and activate dopants. | vlsi/doping-cmp
+CMP | Chemical mechanical planarization | Polishing a wafer flat using a pad and chemical slurry. | vlsi/doping-cmp
+Metrology | Fab measurement | Measuring thickness, dimensions, overlay and other properties during manufacturing. | vlsi/metrology
+Critical dimension | CD | The width of the smallest important feature in a layer. | vlsi/metrology
+Yield | Good-chip fraction | The percentage of chips that work. | vlsi/yield
+Defect density | Defects per area | The number of killer defects per square centimetre; drives yield. | vlsi/yield
+Binning | Performance sorting | Sorting chips into groups by speed or power. | vlsi/yield
+Wafer sort | Probe test | Testing each die on the wafer before it is cut and packaged. | vlsi/disposition-spc
+SPC | Statistical process control | Using control charts and rules to detect when a process changes. | vlsi/disposition-spc
+Lot disposition | Hold decision | Deciding whether a held lot is released, reworked or scrapped. | vlsi/disposition-spc
+Cpk | Process capability index | A number showing how well a process fits within spec limits and how centred it is. | vlsi/disposition-spc
+OSAT | Outsourced assembly and test | Companies that package and test chips for others. | vlsi/packaging-basics
+Flip-chip | Bumped die attach | Mounting a die face-down using solder bumps across its surface. | vlsi/packaging-basics
+BGA | Ball grid array | A package with a grid of solder balls underneath. | vlsi/packaging-basics
+Chiplet | Small modular die | One of several smaller dies combined in a package to act as one chip. | vlsi/chiplets-2-5d
+Interposer | Silicon bridge layer | A silicon layer with fine wiring that connects dies side by side in 2.5D packaging. | vlsi/chiplets-2-5d
+CoWoS | Chip-on-Wafer-on-Substrate | TSMC's 2.5D packaging used for many AI accelerators with HBM. | vlsi/chiplets-2-5d
+UCIe | Universal Chiplet Interconnect Express | An open standard for die-to-die connections between chiplets. | vlsi/chiplets-2-5d
+Hybrid bonding | Solderless die bonding | Joining dies copper-to-copper and oxide-to-oxide for very dense connections. | vlsi/3d-hybrid-bonding
+Reticle limit | Max exposure size | The largest area one lithography exposure can print, about 26 × 33 mm. | vlsi/chiplets-2-5d
+EDA | Electronic design automation | Software used to design and verify chips. | vlsi/eda-landscape
+PDK | Process design kit | The rules, models and libraries designers need for a specific fab process. | vlsi/eda-landscape
+TCL | Tool Command Language | The scripting language built into most EDA tools. | vlsi/eda-scripting
+Fabless | Design-only company | A chip company that designs chips but outsources manufacturing. | vlsi/value-chain
+Foundry | Contract chip maker | A company that manufactures chips designed by others. | vlsi/value-chain
+IDM | Integrated device manufacturer | A company that both designs and manufactures its own chips. | vlsi/value-chain
+ISM | India Semiconductor Mission | India's programme to build semiconductor manufacturing, packaging and design capability. | vlsi/india-semiconductors
+Qubit | Quantum bit | A quantum system that can be in a superposition of 0 and 1. | vlsi/bits-vs-qubits
+Superposition | Quantum combination | A qubit state that is a combination of 0 and 1 until measured. | vlsi/bits-vs-qubits
+Entanglement | Linked qubits | A quantum link where qubits' measurement results are correlated beyond classical limits. | vlsi/bits-vs-qubits
+Hadamard gate | H gate | A quantum gate that creates an equal superposition. | vlsi/quantum-gates
+Transmon | Superconducting qubit | A common type of superconducting qubit used by IBM and Google. | vlsi/quantum-hardware
+Logical qubit | Error-corrected qubit | A reliable qubit built from many physical qubits using error correction. | vlsi/quantum-today
+Machine learning | Learning from data | Building systems that learn patterns from data instead of following hand-written rules. | ai-ml/what-is-ai
+Supervised learning | Learning with labels | Training on inputs paired with correct answers. | ai-ml/what-is-ai
+Unsupervised learning | Learning without labels | Finding structure in data that has no labels. | ai-ml/clustering
+Reinforcement learning | Learning by reward | An agent learns actions by receiving rewards from an environment. | ai-ml/what-is-ai
+Gradient descent | Downhill optimization | Repeatedly adjusting weights in the direction that reduces the loss. | ai-ml/linear-regression
+Learning rate | Step size | How big each gradient descent step is. | ai-ml/linear-regression
+Loss function | Error measure | A number that measures how wrong a model's predictions are. | ai-ml/linear-regression
+Overfitting | Memorizing | When a model learns the training data too well and fails on new data. | ai-ml/model-evaluation
+Precision | Correct positives share | Of the items predicted positive, the fraction that are really positive. | ai-ml/model-evaluation
+Recall | Found positives share | Of the truly positive items, the fraction the model found. | ai-ml/model-evaluation
+Data leakage | Hidden cheating | When information from the test set or future leaks into training. | ai-ml/model-evaluation
+Random forest | Many-tree model | An ensemble of decision trees trained on random subsets. | ai-ml/classification-trees
+Gradient boosting | Sequential trees | Building trees one after another, each fixing the previous errors. | ai-ml/classification-trees
+k-means | Clustering method | Grouping data into k clusters around moving centres. | ai-ml/clustering
+Neural network | Layered model | Layers of simple units with learned weights, able to model complex patterns. | ai-ml/neural-networks
+Activation function | Non-linearity | A function like ReLU applied inside neurons so networks can learn complex shapes. | ai-ml/neural-networks
+Backpropagation | Gradient computation | Using the chain rule to compute how each weight affects the loss. | ai-ml/backpropagation
+CNN | Convolutional neural network | A network that slides learned filters over images. | ai-ml/cnn-rnn
+Transformer | Attention-based model | The neural network architecture behind modern LLMs. | ai-ml/transformers-attention
+Attention | Weighted focus | A mechanism letting each token weigh every other token. | ai-ml/transformers-attention
+Token | Text piece | A word or word-piece that a language model reads and writes. | ai-ml/transformers-attention
+Fine-tuning | Extra training | Training an existing model further on a specific dataset. | ai-ml/how-llms-are-trained
+RLHF | Reinforcement learning from human feedback | Tuning a model toward answers people prefer. | ai-ml/how-llms-are-trained
+Hallucination | Confident error | When an AI model produces plausible but false information. | ai-ml/how-llms-are-trained
+Quantization | Fewer bits | Storing model weights with fewer bits to save memory and speed up inference. | ai-ml/how-llms-are-trained
+Inference | Using a model | Running a trained model to make predictions. | ai-ml/what-is-ai
+MLOps | ML operations | Practices for deploying, monitoring and maintaining ML systems. | ai-ml/ml-lifecycle
+Data drift | Changing inputs | When the data a model sees changes over time. | ai-ml/deployment-monitoring
+GPU | Graphics processing unit | A massively parallel processor used heavily for AI. | ai-ml/ai-hardware
+TPU | Tensor Processing Unit | Google's AI accelerator built around systolic arrays. | ai-ml/ai-hardware
+NPU | Neural processing unit | An AI accelerator in phones and laptops for on-device AI. | ai-ml/ai-hardware
+Systolic array | Data-flow MAC grid | A grid of multiply-accumulate units where data flows and is reused. | ai-ml/ai-hardware
+Prompt injection | Hidden instructions attack | Malicious text that tries to trick an AI system into unintended actions. | ai-ml/responsible-ai
+HDD | Hard disk drive | Storage using spinning magnetic platters. | ssd/hdd-vs-ssd
+IOPS | I/O operations per second | How many small read/write requests a drive completes each second. | ssd/ssd-performance
+Tail latency | Slowest requests | The latency of the slowest requests, like p99 or p99.99. | ssd/ssd-performance
+SLC / MLC / TLC / QLC | Bits per flash cell | Flash storing 1, 2, 3 or 4 bits per cell. | ssd/nand-cell
+P/E cycle | Program/erase cycle | One write-and-erase of a flash block; flash wears out after many. | ssd/nand-reliability
+Read disturb | Read-caused shifts | Repeated reads slightly changing nearby cells. | ssd/nand-reliability
+Garbage collection | Freeing flash blocks | Copying valid data and erasing blocks so they can be reused. | ssd/ftl
+Write amplification | Extra flash writes | The ratio of data written to flash versus data written by the host. | ssd/ftl
+TRIM | Deallocate command | The OS telling the SSD which data is no longer needed. | ssd/ftl
+LDPC | Low-density parity-check code | A strong error-correcting code used in modern SSDs. | ssd/ssd-ecc
+NVMe | Non-Volatile Memory Express | The fast command protocol SSDs use over PCIe. | ssd/pcie-nvme
+PCIe | PCI Express | The high-speed serial bus connecting SSDs, GPUs and other devices. | ssd/pcie-nvme
+M.2 | Small SSD form factor | A gum-stick-sized card format; 2280 means 22 mm × 80 mm. | ssd/form-factors-cxl
+CXL | Compute Express Link | A PCIe-based interconnect adding coherent memory sharing. | ssd/form-factors-cxl
+fio | Flexible I/O tester | The standard Linux tool for storage benchmarking. | ssd/fio-benchmarking
+DWPD | Drive writes per day | How many times the full drive can be written daily over its warranty. | ssd/ssd-reliability-metrics
+MTBF | Mean time between failures | A population reliability statistic, not a single drive's lifetime. | ssd/ssd-reliability-metrics
+Python | Programming language | An easy-to-read language used for automation, data analysis and AI. | programming/python-basics
+NumPy | Numerical Python | A Python library for fast arrays and maths. | programming/numpy-pandas
+Regular expression | Text pattern | A pattern language for finding and extracting text. | programming/python-automation
+Pointer | Memory address | A variable that stores the address of another value, used in C and C++. | programming/c-essentials
+RAII | Resource acquisition is initialization | A C++ idea where objects clean up their resources automatically. | programming/modern-cpp
+Bash | Unix shell | The common Linux command-line shell and scripting language. | programming/linux-bash
+Branch | Git line of work | A separate line of development in Git. | programming/git-collaboration
+Pull request | Code review request | A request to merge changes, with review and automated checks. | programming/git-collaboration
+Big-O | Growth rate notation | Describes how time or memory grows with input size. | programming/big-o-structures
+Dynamic programming | Reusing sub-answers | Solving problems by storing answers to smaller overlapping subproblems. | programming/algorithms-patterns
+STAR method | Situation, task, action, result | A structure for answering behavioural interview questions. | interviews/hr-star
+Neuromorphic computing | Brain-inspired chips | Event-driven chips that mix memory and compute, using spiking neurons. | future/neuromorphic
+In-memory computing | Compute inside memory | Doing calculations within memory arrays to avoid moving data. | future/in-memory-photonic
+Silicon photonics | Light on silicon | Building optical components with chip-fab processes. | future/in-memory-photonic
+Edge AI | On-device AI | Running AI models locally on devices instead of the cloud. | future/edge-ai
+TinyML | ML on microcontrollers | Running small models on very low-power devices. | future/edge-ai
+BCI | Brain-computer interface | A system that translates brain signals into computer commands. | future/bci-6g
+6G | Sixth-generation wireless | The next mobile network generation, expected around 2030. | future/bci-6g

@@ -1,0 +1,230 @@
+# Quantum computing
+> Qubits, gates, hardware types, error correction and where the field really stands today.
+
+## lesson: Bits vs qubits | bits-vs-qubits
+Quantum computing sounded like science fiction to me at first. Once I separated the hype from the basics, it became much easier. Let's start with the most basic idea: the qubit.
+
+!svg bit-qubit | A classical bit is either 0 or 1. A qubit can be in a superposition of both, described as a point on a sphere.
+
+### Classical bit
+
+A bit is 0 or 1. Always one, never both. Everything in classical computers, including the chips in this course, works this way.
+
+### Qubit
+
+A **qubit** can be in a **superposition** — a combination of 0 and 1 at the same time, with certain amplitudes. When you **measure** it, you get either 0 or 1, with probabilities set by those amplitudes. After measurement, the superposition is gone.
+
+!img bloch-sphere | The Bloch sphere: every pure state of one qubit is a point on this sphere. The north pole is |0⟩, the south pole is |1⟩.
+
+### Three key quantum ideas
+
+1. **Superposition:** a qubit holds a combination of 0 and 1.
+2. **Entanglement:** two or more qubits can be linked so their measurement results are correlated in ways classical bits can't copy.
+3. **Interference:** quantum algorithms arrange amplitudes so wrong answers cancel out and right answers add up.
+
+### A common misunderstanding
+
+People often say "a quantum computer tries all answers at once". That is misleading. You only get one measurement result. The real power comes from cleverly using interference so that the right answer is likely when you measure. That works only for **certain problems**.
+
+### What quantum computers might be good at
+
+- Simulating molecules and materials (chemistry, batteries, drugs).
+- Some optimization and sampling problems.
+- Breaking some of today's public-key cryptography (Shor's algorithm) — but only with large, error-corrected machines that don't exist yet. This is why **post-quantum cryptography** standards are already being adopted.
+
+Quantum computers won't replace your laptop. They are specialized accelerators for specific problems.
+
+!video g_IaVepNDT4 | How Does a Quantum Computer Work? | Veritasium
+
+@takeaways
+- A qubit can be in a superposition of 0 and 1; measurement gives one result.
+- Superposition, entanglement and interference are the key ideas.
+- Quantum computers do not simply try all answers; algorithms use interference.
+- They target special problems like chemistry simulation, not everyday computing.
+
+@quiz
+? What happens when you measure a qubit in superposition?
+- You see both 0 and 1 at once
++ You get either 0 or 1, with probabilities set by its amplitudes
+- The qubit is destroyed physically
+= Measurement collapses the superposition into one classical outcome.
+? Which idea lets quantum algorithms cancel wrong answers?
+- Doping
++ Interference
+- Refresh
+= Amplitudes can add or cancel, like waves.
+? Why are post-quantum cryptography standards being adopted now?
++ Future large quantum computers could break some current public-key encryption
+- Quantum computers already broke all encryption
+- To make websites faster
+= Data stolen today could be decrypted later, so migration starts early.
+
+## lesson: Quantum gates and a first circuit | quantum-gates
+Classical computers use logic gates. Quantum computers use **quantum gates** — operations that rotate qubit states. A quantum program is a **circuit**: qubits on horizontal lines, gates applied from left to right, and measurements at the end.
+
+### Common single-qubit gates
+
+| Gate | What it does |
+| --- | --- |
+| **X** | quantum NOT: swaps \|0⟩ and \|1⟩ |
+| **H** (Hadamard) | creates an equal superposition from \|0⟩ or \|1⟩ |
+| **Z** | flips the phase of \|1⟩ |
+| **RX, RY, RZ** | rotate by any angle around an axis of the Bloch sphere |
+
+### Two-qubit gates
+
+- **CNOT (controlled-NOT):** flips the target qubit if the control qubit is 1. Together with single-qubit gates it can build any quantum circuit.
+- **CZ:** a controlled phase flip; native on many superconducting machines.
+
+### My first circuit: a Bell state
+
+Apply H to qubit 0, then CNOT from qubit 0 to qubit 1. The two qubits become **entangled**: you will measure either 00 or 11, each about 50% of the time, but never 01 or 10.
+
+```python
+# pip install qiskit qiskit-aer
+from qiskit import QuantumCircuit
+from qiskit_aer import AerSimulator
+
+qc = QuantumCircuit(2, 2)
+qc.h(0)          # superposition on qubit 0
+qc.cx(0, 1)      # entangle qubit 0 and qubit 1
+qc.measure([0, 1], [0, 1])
+
+result = AerSimulator().run(qc, shots=1000).result()
+print(result.get_counts())   # roughly {'00': ~500, '11': ~500}
+```
+
+Qiskit's API changes between versions, so check the current docs if something errors. Other popular frameworks: **Cirq** (Google), **PennyLane** (Xanadu), and **CUDA-Q** (NVIDIA).
+
+### Famous algorithms
+
+- **Deutsch–Jozsa, Bernstein–Vazirani:** teaching algorithms that show quantum speed-up on toy problems.
+- **Grover's search:** finds an item in an unsorted list in about √N steps instead of N.
+- **Shor's algorithm:** factors large numbers efficiently on a fault-tolerant machine.
+- **VQE and QAOA:** hybrid quantum-classical algorithms for chemistry and optimization on today's noisy hardware.
+
+!video F_Riqjdh2oM | Quantum Computing for Computer Scientists | Microsoft Research
+
+@takeaways
+- Quantum circuits apply gates (rotations) to qubits and measure at the end.
+- H creates superposition; CNOT entangles qubits.
+- H then CNOT makes a Bell state: results 00 or 11, never 01 or 10.
+- Grover gives a square-root speed-up for search; Shor factors numbers on fault-tolerant machines.
+
+@quiz
+? Which gate creates an equal superposition from |0⟩?
+- X
++ H (Hadamard)
+- Z
+= Hadamard maps |0⟩ to an equal mix of |0⟩ and |1⟩.
+? After H on qubit 0 and CNOT(0→1), what results can you measure?
++ 00 or 11
+- 01 or 10
+- Only 00
+= The Bell state links the two qubits so they always agree.
+? Grover's algorithm searches N items in about:
+- N² steps
++ √N steps
+- 1 step
+= It is a quadratic speed-up over classical search.
+
+## lesson: Quantum hardware: how qubits are built | quantum-hardware
+A qubit is an idea. To build one, you need a physical system that behaves quantum mechanically and that you can control and measure. Several very different technologies are competing.
+
+!img ibm-q | The cryostat ("chandelier") of an IBM Q system. The gold stages get colder toward the bottom, where the quantum chip sits close to absolute zero.
+
+### The main approaches
+
+| Technology | How it works | Who works on it (examples) |
+| --- | --- | --- |
+| **Superconducting** | tiny circuits (transmons) cooled to ~10–20 mK in dilution refrigerators | IBM, Google, Rigetti |
+| **Trapped ions** | individual ions held by electric fields, controlled with lasers | Quantinuum, IonQ |
+| **Neutral atoms** | atoms held in arrays by laser "tweezers" | QuEra, Pasqal, Atom Computing |
+| **Photonic** | qubits encoded in particles of light | PsiQuantum, Xanadu |
+| **Spin qubits in silicon** | electron spins in tiny silicon structures, close to CMOS manufacturing | Intel, Diraq and others |
+| **Topological** | qubits from exotic states that may be naturally protected from errors | Microsoft (early stage) |
+
+!img transmon-chip | A small superconducting quantum chip with six transmon qubits, wire-bonded into its holder.
+
+### The connection to VLSI
+
+This is where our chip knowledge comes back:
+
+- Superconducting qubits are made with **lithography, deposition and etch** — the same nanofabrication ideas from earlier chapters, with special materials like aluminium and niobium.
+- **Spin qubits** are built using processes very close to standard CMOS, which could help scale to millions of qubits.
+- **Cryo-CMOS:** control electronics that work at very low temperatures, so fewer cables go into the fridge.
+- Packaging, wiring, microwave design and signal integrity are huge engineering challenges.
+
+### Key hardware metrics
+
+- **Number of qubits** — but quality matters more than count.
+- **Coherence time (T1, T2)** — how long a qubit keeps its quantum state.
+- **Gate fidelity** — how accurate operations are (99.9% two-qubit fidelity is a common goal).
+- **Connectivity** — which qubits can directly interact.
+
+@takeaways
+- Superconducting, trapped-ion, neutral-atom, photonic, spin and topological qubits are the main approaches.
+- Superconducting qubits need dilution refrigerators near absolute zero.
+- Nanofabrication, cryo-CMOS and packaging connect quantum hardware to VLSI.
+- Coherence time and gate fidelity matter more than just the qubit count.
+
+@quiz
+? Why are superconducting quantum chips kept in dilution refrigerators?
++ They need temperatures near absolute zero to behave quantum mechanically with low noise
+- To keep the electronics dry
+- Because the chip is made of ice
+= Thermal noise destroys fragile quantum states.
+? Which qubit type is closest to standard CMOS manufacturing?
+- Trapped ions
++ Spin qubits in silicon
+- Photonic qubits in fibre only
+= Spin qubits use silicon structures similar to transistors.
+? What does gate fidelity measure?
+- The number of qubits
++ How accurately a quantum gate performs its intended operation
+- The size of the refrigerator
+= Low fidelity means errors build up quickly.
+
+## lesson: Error correction and where quantum stands today | quantum-today
+Today's qubits are noisy. Every gate adds a little error, and qubits lose their state quickly. Researchers call the current period **NISQ** — noisy intermediate-scale quantum. The path to truly useful machines goes through **quantum error correction**.
+
+### Logical qubits
+
+The idea: combine many noisy **physical qubits** into one more reliable **logical qubit**. Codes like the **surface code** spread information across a 2D grid of qubits and constantly check for errors without directly measuring the data. If physical error rates are below a **threshold**, adding more qubits makes the logical qubit better, not worse.
+
+In late 2024 Google reported "below threshold" error correction on its Willow chip, a key milestone. Building a useful fault-tolerant computer may still need thousands to millions of physical qubits.
+
+### Recent milestones (real, dated)
+
+- **19 Feb 2025:** Microsoft announced Majorana 1, a chip based on its topological-qubit approach. It was an early, small proof of concept, and some scientists questioned how strong the evidence was. ([Microsoft](https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/))
+- **22 Oct 2025:** Google described "Quantum Echoes", an algorithm run on Willow that it says shows a verifiable quantum advantage, with results published in *Nature*. Independent researchers noted the task is still far from everyday applications. ([Google](https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/), [Nature news](https://www.nature.com/articles/d41586-025-03300-4))
+- **12 Nov 2025:** IBM unveiled its Nighthawk and Loon processors, saying it targets quantum advantage by the end of 2026 and a fault-tolerant computer by 2029. ([IBM](https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance))
+
+### My honest take
+
+Quantum computing is real science with real progress, but timelines in press releases are goals, not guarantees. If you want to enter the field from VLSI, good entry points are cryo-electronics, microwave/RF design, control systems, fabrication of superconducting devices, and quantum software.
+
+!video -UlxHPIEVqA | The Map of Quantum Computing | Domain of Science
+
+@takeaways
+- Today's quantum computers are noisy (NISQ); error correction is the path to useful machines.
+- Logical qubits combine many physical qubits using codes like the surface code.
+- 2025 brought Majorana 1, Google's Quantum Echoes and IBM's Nighthawk/Loon announcements.
+- Company timelines are goals; VLSI skills transfer well into quantum hardware.
+
+@quiz
+? What is a logical qubit?
++ A more reliable qubit built from many physical qubits using error correction
+- A qubit that runs Python
+- A classical bit
+= Error correction spreads information across many physical qubits.
+? What does NISQ stand for?
+- New integrated silicon quantum
++ Noisy intermediate-scale quantum
+- Neutral ion superconducting qubit
+= It describes today's noisy machines with tens to hundreds of qubits.
+? What did IBM say it targets by 2029?
+- Shipping quantum phones
++ A fault-tolerant quantum computer
+- Ending classical computing
+= IBM's November 2025 announcement set 2029 as its fault-tolerance target.

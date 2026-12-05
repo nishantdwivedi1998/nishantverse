@@ -11,8 +11,9 @@ PREVIOUS_TOKEN_SOURCES = [
     SHARED_TOKEN,
 ]
 
-INCLUDE_SUFFIXES = {".html", ".css", ".js", ".svg", ".txt", ".xml", ".ico", ".woff2", ".png", ".jpg", ".webp"}
-EXCLUDE_NAMES = {"build.py", "publish.py", "deployment-public.json"}
+INCLUDE_SUFFIXES = {".html", ".css", ".js", ".svg", ".txt", ".xml", ".ico", ".woff2", ".png", ".jpg", ".webp", ".json"}
+EXCLUDE_NAMES = {"build.py", "publish.py", "deployment-public.json", "content_images.json", "README.md"}
+EXCLUDE_DIRS = {"content", "source-images", "__pycache__"}  # editing sources, not part of the website
 
 
 def public_files():
@@ -22,6 +23,8 @@ def public_files():
             continue
         rel = path.relative_to(ROOT)
         if any(part.startswith(".") for part in rel.parts):
+            continue
+        if rel.parts[0] in EXCLUDE_DIRS:
             continue
         if path.name in EXCLUDE_NAMES or path.suffix == ".py":
             continue

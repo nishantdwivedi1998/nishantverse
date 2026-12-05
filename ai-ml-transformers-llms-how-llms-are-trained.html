@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How LLMs are trained · NishantVerse</title>
+  <meta name="description" content="How LLMs are trained — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-transformers-llms-how-llms-are-trained.html">
+  <meta property="og:title" content="How LLMs are trained · NishantVerse">
+  <meta property="og:description" content="How LLMs are trained — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-transformers-llms-how-llms-are-trained.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>AI &amp; Machine Learning</span><span class="toc-progress" data-course-progress="ai-ml"></span></summary>
+          <a class="toc-overview" href="ai-ml.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations</span><ol class="toc-lessons"><li><a href="ai-ml-foundations-what-is-ai.html" data-lesson="ai-ml/what-is-ai">What is AI, ML and deep learning?</a></li><li><a href="ai-ml-foundations-ml-math.html" data-lesson="ai-ml/ml-math">The math you actually need</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Classic machine learning</span><ol class="toc-lessons"><li><a href="ai-ml-classic-ml-linear-regression.html" data-lesson="ai-ml/linear-regression">Linear regression and gradient descent</a></li><li><a href="ai-ml-classic-ml-classification-trees.html" data-lesson="ai-ml/classification-trees">Classification, trees and ensembles</a></li><li><a href="ai-ml-classic-ml-clustering.html" data-lesson="ai-ml/clustering">Clustering and dimensionality reduction</a></li><li><a href="ai-ml-classic-ml-model-evaluation.html" data-lesson="ai-ml/model-evaluation">Evaluating models: overfitting and metrics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Deep learning</span><ol class="toc-lessons"><li><a href="ai-ml-deep-learning-neural-networks.html" data-lesson="ai-ml/neural-networks">Neural networks from scratch</a></li><li><a href="ai-ml-deep-learning-backpropagation.html" data-lesson="ai-ml/backpropagation">Training: loss, backpropagation and optimizers</a></li><li><a href="ai-ml-deep-learning-cnn-rnn.html" data-lesson="ai-ml/cnn-rnn">CNNs and RNNs: images and sequences</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Transformers and large language models</span><ol class="toc-lessons"><li><a href="ai-ml-transformers-llms-transformers-attention.html" data-lesson="ai-ml/transformers-attention">Attention and the transformer</a></li><li><a href="ai-ml-transformers-llms-how-llms-are-trained.html" data-lesson="ai-ml/how-llms-are-trained" aria-current="page" class="is-current">How LLMs are trained</a></li><li><a href="ai-ml-transformers-llms-using-llms.html" data-lesson="ai-ml/using-llms">Using LLMs: prompting, RAG and agents</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>MLOps: from notebook to production</span><ol class="toc-lessons"><li><a href="ai-ml-mlops-ml-lifecycle.html" data-lesson="ai-ml/ml-lifecycle">The ML project lifecycle</a></li><li><a href="ai-ml-mlops-deployment-monitoring.html" data-lesson="ai-ml/deployment-monitoring">Deployment and monitoring</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>AI hardware: where AI meets VLSI</span><ol class="toc-lessons"><li><a href="ai-ml-ai-hardware-ai-hardware.html" data-lesson="ai-ml/ai-hardware">GPUs, TPUs and AI accelerators</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>The latest in AI, and using it responsibly</span><ol class="toc-lessons"><li><a href="ai-ml-latest-ai-latest-ai.html" data-lesson="ai-ml/latest-ai">What&#x27;s new in AI (late 2026)</a></li><li><a href="ai-ml-latest-ai-responsible-ai.html" data-lesson="ai-ml/responsible-ai">Responsible AI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ai-ml/how-llms-are-trained" data-course="ai-ml">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ai-ml.html">AI &amp; Machine Learning</a> / <span>Chapter 4</span></nav>
+        <p class="section-kicker">Chapter 4: Transformers and large language models · Lesson 2</p>
+        <h1>How LLMs are trained</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>How does a model go from random numbers to answering questions? There are a few big stages.</p>
+<h3 id="stage-1-pre-training">Stage 1: pre-training</h3>
+<ul><li>Collect a huge text dataset (web pages, books, code, papers) — trillions of tokens — and clean it.</li><li>Train the transformer to <strong>predict the next token</strong>. That&#x27;s it. But to predict well, the model has to pick up grammar, facts, reasoning patterns and coding styles.</li><li>This takes thousands of GPUs or TPUs running for weeks to months.</li></ul>
+<p>The result is a <strong>base model</strong>. It can continue text, but it isn&#x27;t yet a helpful assistant.</p>
+<h3 id="stage-2-post-training-making-it-an-assistant">Stage 2: post-training (making it an assistant)</h3>
+<ul><li><strong>Supervised fine-tuning (SFT):</strong> train on examples of good conversations and answers.</li><li><strong>Preference training:</strong> humans (or AI judges) compare answers, and the model is tuned toward the preferred ones. Methods include <strong>RLHF</strong> (reinforcement learning from human feedback) and <strong>DPO</strong>.</li><li><strong>Reasoning training:</strong> newer models are trained with reinforcement learning on problems with checkable answers (math, code), so they learn to &quot;think step by step&quot; before answering.</li><li><strong>Safety training:</strong> teach the model to refuse harmful requests and be honest about uncertainty.</li></ul>
+<h3 id="stage-3-evaluation">Stage 3: evaluation</h3>
+<p>Models are tested on benchmarks (math, coding, knowledge, reasoning), red-teamed for safety, and compared by human raters. Benchmarks are useful but imperfect — models can be tuned to score well without being better in real use.</p>
+<h3 id="key-terms">Key terms</h3>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Parameters</td><td>the learned weights; billions to trillions</td></tr><tr><td>Context window</td><td>how many tokens the model can see at once</td></tr><tr><td>Temperature</td><td>randomness of sampling; low = focused, high = creative</td></tr><tr><td>Hallucination</td><td>confident but wrong output</td></tr><tr><td>Fine-tuning</td><td>extra training on a specific dataset</td></tr><tr><td>LoRA</td><td>a cheap way to fine-tune by training small add-on matrices</td></tr><tr><td>Quantization</td><td>storing weights in fewer bits (e.g., 8 or 4) to run faster and cheaper</td></tr><tr><td>Mixture of experts (MoE)</td><td>only part of the network runs per token, saving compute</td></tr></tbody></table></div>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="zjkBMFhNj_g" aria-label="Play video: Intro to Large Language Models"><img src="https://i.ytimg.com/vi/zjkBMFhNj_g/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> Intro to Large Language Models — Andrej Karpathy. <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Pre-training teaches next-token prediction on trillions of tokens, producing a base model.</li><li>Post-training (SFT, preference training like RLHF/DPO, reasoning RL, safety) makes an assistant.</li><li>Benchmarks help but can be gamed; real-world testing matters.</li><li>LoRA, quantization and mixture-of-experts make models cheaper to adapt and run.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is the main task in LLM pre-training?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Predicting the next token in text</button></li><li><button type="button" class="quiz-opt" data-correct="0">Answering only yes/no questions</button></li><li><button type="button" class="quiz-opt" data-correct="0">Drawing images</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Predicting the next token in text. Next-token prediction at huge scale teaches a broad range of skills.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What does RLHF use?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Random weights only</button></li><li><button type="button" class="quiz-opt" data-correct="1">Human preference comparisons to tune the model</button></li><li><button type="button" class="quiz-opt" data-correct="0">Only images</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Human preference comparisons to tune the model. People compare responses; the model learns which ones are preferred.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What is quantization?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Storing weights with fewer bits to reduce memory and speed up inference</button></li><li><button type="button" class="quiz-opt" data-correct="0">Adding more layers</button></li><li><button type="button" class="quiz-opt" data-correct="0">Translating to quantum computers</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Storing weights with fewer bits to reduce memory and speed up inference. 8-bit or 4-bit weights shrink model size with small quality loss.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ai-ml/how-llms-are-trained">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ai-ml-transformers-llms-transformers-attention.html"><small>← Previous</small>Attention and the transformer</a><a class="pager-next" href="ai-ml-transformers-llms-using-llms.html"><small>Next →</small>Using LLMs: prompting, RAG and agents</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+title: Future Technologies
+icon: future
+kicker: Course · What's next
+level: Curious minds
+blurb: Neuromorphic chips, in-memory and photonic computing, edge AI, robotics, brain-computer interfaces and 6G — what they are and how close they are.
+Some of the most exciting technologies are still being invented. I like to keep an eye on them, not because they'll all succeed, but because understanding them helps me see where chips, AI and computing might go next.
+
+For each topic, I try to answer three simple questions: what is it, why does it matter, and how close is it to real products? I've tried to separate real progress from hype. Quantum computing has its own chapter in the [VLSI course](@vlsi/bits-vs-qubits).
+
+!note "Future" means uncertain. These lessons describe research directions and early products, not guarantees.

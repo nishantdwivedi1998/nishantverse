@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classification, trees and ensembles · NishantVerse</title>
+  <meta name="description" content="Classification, trees and ensembles — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-classic-ml-classification-trees.html">
+  <meta property="og:title" content="Classification, trees and ensembles · NishantVerse">
+  <meta property="og:description" content="Classification, trees and ensembles — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-classic-ml-classification-trees.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>AI &amp; Machine Learning</span><span class="toc-progress" data-course-progress="ai-ml"></span></summary>
+          <a class="toc-overview" href="ai-ml.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations</span><ol class="toc-lessons"><li><a href="ai-ml-foundations-what-is-ai.html" data-lesson="ai-ml/what-is-ai">What is AI, ML and deep learning?</a></li><li><a href="ai-ml-foundations-ml-math.html" data-lesson="ai-ml/ml-math">The math you actually need</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Classic machine learning</span><ol class="toc-lessons"><li><a href="ai-ml-classic-ml-linear-regression.html" data-lesson="ai-ml/linear-regression">Linear regression and gradient descent</a></li><li><a href="ai-ml-classic-ml-classification-trees.html" data-lesson="ai-ml/classification-trees" aria-current="page" class="is-current">Classification, trees and ensembles</a></li><li><a href="ai-ml-classic-ml-clustering.html" data-lesson="ai-ml/clustering">Clustering and dimensionality reduction</a></li><li><a href="ai-ml-classic-ml-model-evaluation.html" data-lesson="ai-ml/model-evaluation">Evaluating models: overfitting and metrics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Deep learning</span><ol class="toc-lessons"><li><a href="ai-ml-deep-learning-neural-networks.html" data-lesson="ai-ml/neural-networks">Neural networks from scratch</a></li><li><a href="ai-ml-deep-learning-backpropagation.html" data-lesson="ai-ml/backpropagation">Training: loss, backpropagation and optimizers</a></li><li><a href="ai-ml-deep-learning-cnn-rnn.html" data-lesson="ai-ml/cnn-rnn">CNNs and RNNs: images and sequences</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Transformers and large language models</span><ol class="toc-lessons"><li><a href="ai-ml-transformers-llms-transformers-attention.html" data-lesson="ai-ml/transformers-attention">Attention and the transformer</a></li><li><a href="ai-ml-transformers-llms-how-llms-are-trained.html" data-lesson="ai-ml/how-llms-are-trained">How LLMs are trained</a></li><li><a href="ai-ml-transformers-llms-using-llms.html" data-lesson="ai-ml/using-llms">Using LLMs: prompting, RAG and agents</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>MLOps: from notebook to production</span><ol class="toc-lessons"><li><a href="ai-ml-mlops-ml-lifecycle.html" data-lesson="ai-ml/ml-lifecycle">The ML project lifecycle</a></li><li><a href="ai-ml-mlops-deployment-monitoring.html" data-lesson="ai-ml/deployment-monitoring">Deployment and monitoring</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>AI hardware: where AI meets VLSI</span><ol class="toc-lessons"><li><a href="ai-ml-ai-hardware-ai-hardware.html" data-lesson="ai-ml/ai-hardware">GPUs, TPUs and AI accelerators</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>The latest in AI, and using it responsibly</span><ol class="toc-lessons"><li><a href="ai-ml-latest-ai-latest-ai.html" data-lesson="ai-ml/latest-ai">What&#x27;s new in AI (late 2026)</a></li><li><a href="ai-ml-latest-ai-responsible-ai.html" data-lesson="ai-ml/responsible-ai">Responsible AI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ai-ml/classification-trees" data-course="ai-ml">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ai-ml.html">AI &amp; Machine Learning</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Classic machine learning · Lesson 2</p>
+        <h1>Classification, trees and ensembles</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Many real problems are classification: is this transaction fraud? Which digit is in this image? Is this wafer map pattern a &quot;ring&quot; or a &quot;scratch&quot;? Here are the classic tools.</p>
+<h3 id="k-nearest-neighbours-knn">k-nearest neighbours (kNN)</h3>
+<p>To classify a new point, look at the k closest training points and take a vote. Simple and intuitive, but slow on big datasets.</p>
+<h3 id="decision-trees">Decision trees</h3>
+<p>A decision tree asks a series of yes/no questions:</p>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>Is temperature &gt; 85 °C?
+ ├─ yes → Is voltage &lt; 0.75 V? → yes: FAIL / no: PASS
+ └─ no  → PASS</code></pre>
+<p>Trees are easy to explain, which is great in engineering where people want to know <em>why</em>. But a single deep tree tends to <strong>overfit</strong> (memorize the training data).</p>
+<h3 id="ensembles-many-models-together">Ensembles: many models together</h3>
+<ul><li><strong>Random forest:</strong> train many trees on random subsets of data and features, then average their votes. Much more robust than one tree.</li><li><strong>Gradient boosting</strong> (XGBoost, LightGBM, CatBoost): build trees one after another, each fixing the errors of the previous ones. For <strong>tabular data</strong> (spreadsheets, sensor logs, test data), gradient boosting is often still the best choice, even in the deep learning era.</li></ul>
+<h3 id="support-vector-machines-svm">Support vector machines (SVM)</h3>
+<p>An SVM finds the boundary that separates classes with the <strong>widest margin</strong>. With &quot;kernels&quot;, it can draw curved boundaries. Popular before deep learning; still useful for small datasets.</p>
+<h3 id="using-scikit-learn">Using scikit-learn</h3>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
+model = RandomForestClassifier(n_estimators=200, random_state=0).fit(X_train, y_train)
+print(&quot;accuracy:&quot;, model.score(X_test, y_test))</code></pre></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>kNN classifies by voting among the nearest training points.</li><li>Decision trees are explainable but overfit easily alone.</li><li>Random forests and gradient boosting combine many trees and work very well on tabular data.</li><li>scikit-learn makes classic ML easy to try in a few lines.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does a random forest do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Trains many decision trees on random subsets and combines their votes</button></li><li><button type="button" class="quiz-opt" data-correct="0">Uses one very deep tree</button></li><li><button type="button" class="quiz-opt" data-correct="0">Clusters data without labels</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Trains many decision trees on random subsets and combines their votes. Averaging many varied trees reduces overfitting.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> For tabular data like test logs, which method is often a strong choice?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Only large language models</button></li><li><button type="button" class="quiz-opt" data-correct="1">Gradient boosting (e.g., XGBoost, LightGBM)</button></li><li><button type="button" class="quiz-opt" data-correct="0">Random guessing</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Gradient boosting (e.g., XGBoost, LightGBM). Boosted trees often beat neural networks on tabular data.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why are decision trees popular in engineering?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">They need no data</button></li><li><button type="button" class="quiz-opt" data-correct="1">They are easy to interpret and explain</button></li><li><button type="button" class="quiz-opt" data-correct="0">They never overfit</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> They are easy to interpret and explain. You can read the exact rules a tree learned.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ai-ml/classification-trees">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ai-ml-classic-ml-linear-regression.html"><small>← Previous</small>Linear regression and gradient descent</a><a class="pager-next" href="ai-ml-classic-ml-clustering.html"><small>Next →</small>Clustering and dimensionality reduction</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

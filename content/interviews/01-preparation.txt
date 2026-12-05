@@ -1,0 +1,127 @@
+# Getting ready
+> A preparation plan and a resume that gets you shortlisted.
+
+## lesson: A preparation plan that works | prep-plan
+Preparing without a plan often means "reading" a lot without real progress. Here's a simple 6-week structure you can adapt.
+
+### Before you start: know the role
+
+Read 10 job descriptions for the role you want (e.g., "design verification engineer", "post-silicon validation", "ML engineer"). Write down the skills that appear again and again. That list is your syllabus.
+
+### A sample 6-week plan
+
+| Week | Focus |
+| --- | --- |
+| 1 | Fundamentals: digital logic, CMOS, or ML basics (depending on track) + 1 coding problem a day |
+| 2 | Core track topics (e.g., Verilog/SV, STA basics, or classic ML) + resume draft |
+| 3 | Deeper track topics (UVM/STA/validation or deep learning) + one project improvement |
+| 4 | Practice questions + mock interview #1 + coding patterns |
+| 5 | Weak areas from the mock + system/behavioural answers (STAR) + mock #2 |
+| 6 | Revision, company research, light practice, rest well |
+
+### Daily routine (1.5–3 hours)
+
+- 45–60 min: concept study (use this site's courses!).
+- 30–45 min: questions or coding problems.
+- 15–30 min: explain one topic out loud, as if teaching. If you get stuck, that's what to revise.
+
+### Projects beat certificates
+
+Interviewers love asking "tell me about your project". Have **two projects** you can explain deeply:
+
+- What problem? What did *you* do? What was hard? What would you improve?
+- Know the numbers: coverage achieved, frequency met, accuracy, speed-up.
+
+### Mock interviews
+
+Practise with friends, seniors or online platforms. Record yourself once — it's uncomfortable but very useful. Notice filler words, long silences, and unclear answers.
+
+### On interview day
+
+- Think out loud. Interviewers want to see your reasoning.
+- If you don't know, say what you *do* know and how you'd find out. Never bluff.
+- Ask clarifying questions before solving.
+- Ask them good questions at the end (team, projects, how success is measured).
+
+@takeaways
+- Build your syllabus from real job descriptions for your target role.
+- Follow a weekly plan mixing fundamentals, track topics, coding and mocks.
+- Prepare two projects you can explain deeply, with numbers.
+- Think out loud, ask clarifying questions, and never bluff.
+
+@quiz
+? What's the best source for deciding what to study for a role?
++ Several real job descriptions for that role
+- A random video playlist
+- Only your college syllabus
+= Repeated skills across postings are what employers want.
+? What should you do if you don't know an answer?
+- Make something up confidently
++ Say what you do know and explain how you'd find the answer
+- Stay silent
+= Honesty plus reasoning creates a good impression.
+? Why do mock interviews help?
++ They reveal unclear explanations and weak areas before the real interview
+- They guarantee a job
+- They replace studying
+= Practice under pressure builds confidence and clarity.
+
+## lesson: Writing a resume that gets shortlisted | resume
+Your resume usually gets a few seconds of attention at first, often after passing an applicant tracking system (ATS). It needs to be clear, relevant and easy to scan.
+
+### Structure (one page for students and early career)
+
+1. **Header:** name, phone, email, LinkedIn, GitHub/portfolio, city.
+2. **Summary (optional, 2 lines):** who you are and what you're targeting.
+3. **Skills:** grouped — Languages (Python, SystemVerilog, C), Tools (Linux, Git, Verilator), Concepts (STA, UVM, ML).
+4. **Experience / internships.**
+5. **Projects** (very important for students).
+6. **Education.**
+7. **Certifications / achievements** (only relevant ones).
+
+### Write bullets that show impact
+
+Use: **action verb + what you did + how + result (with a number if possible)**.
+
+- Weak: "Worked on verification of FIFO."
+- Better: "Built a UVM testbench for a parameterized async FIFO; wrote 12 constrained-random sequences and reached 100% functional coverage, finding 3 RTL bugs."
+- Weak: "Did a machine learning project."
+- Better: "Trained a gradient-boosting model on 50k public records to predict failures; improved recall from 0.71 to 0.86 over a baseline."
+
+Only use numbers that are true and that you can explain.
+
+### Tailor for each role
+
+Mirror the important keywords from the job description (honestly). A verification resume should lead with SV/UVM work; an ML resume with ML projects.
+
+### Common mistakes
+
+- Long paragraphs and tiny fonts.
+- Listing every tool you touched once.
+- Spelling mistakes (run a spell checker, ask a friend to read it).
+- Photos, full address, or personal details that aren't needed.
+- Fancy multi-column designs that ATS systems may read badly — keep layout simple.
+- Sharing confidential details from a previous internship or job. Describe your work at a public level.
+
+@takeaways
+- One clear page: header, skills, experience, projects, education.
+- Bullets = action + method + measurable result.
+- Tailor keywords honestly to each role.
+- Keep layout ATS-friendly, avoid errors, and never include confidential details.
+
+@quiz
+? Which bullet is strongest?
+- "Responsible for testing."
++ "Wrote 20 Python test scripts that cut regression time from 6 h to 2 h."
+- "Did many things in the lab."
+= It shows action, method and a measurable result.
+? Why keep a simple resume layout?
++ Applicant tracking systems may misread complex multi-column designs
+- Recruiters hate colours
+- Simple layouts are required by law
+= Plain structure parses reliably.
+? What should you avoid putting on a resume?
+- Your GitHub link
++ Confidential details about a previous employer's internal work
+- Relevant skills
+= Describe your work at a public level only.

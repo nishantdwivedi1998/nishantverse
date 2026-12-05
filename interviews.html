@@ -4,18 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interview Preparation · NishantVerse</title>
-  <meta name="description" content="Interview preparation on NishantVerse, with starter questions for AI/ML, VLSI, Python and system design.">
+  <meta name="description" content="Interview Preparation: A practical plan, resume tips, real technical questions with answers for VLSI, validation and AI/ML, coding rounds, and HR answers using STAR.">
   <meta name="theme-color" content="#101827">
   <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/interviews.html">
   <meta property="og:title" content="Interview Preparation · NishantVerse">
-  <meta property="og:description" content="Interview preparation on NishantVerse, with starter questions for AI/ML, VLSI, Python and system design.">
+  <meta property="og:description" content="Interview Preparation: A practical plan, resume tips, real technical questions with answers for VLSI, validation and AI/ML, coding rounds, and HR answers using STAR.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/interviews.html">
-  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <meta property="og:image:alt" content="Nishant Dwivedi sitting at a table, looking at a smartphone">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,9 +43,12 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
         <nav class="primary" id="site-nav">
         <a href="index.html">Home</a>
-        <a href="explore.html" aria-current="page">Explore</a>
-        <a href="about.html">About</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
         <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
         </nav>
       </div>
@@ -49,42 +56,21 @@
     <main id="content">
       
     <section class="page-hero">
-      <div class="wrap prose">
-        <p class="section-kicker">Knowledge library</p>
-        <h1>Interview Preparation</h1>
-        <p class="lede">Starter questions and preparation notes for AI/ML, VLSI, Python, system design and behavioural interviews.</p>
-      </div>
-    </section>
-    <section class="section">
       <div class="wrap">
-        <ul class="topic-list"><li class="topic-item"><div><b>AI/ML interview questions</b><span class="muted">Concepts, trade-offs and how you would explain a project you actually built.</span></div></li><li class="topic-item"><div><b>VLSI interview questions</b><span class="muted">Devices, digital design, verification and clearly scoped basics.</span></div></li><li class="topic-item"><div><b>Python coding questions</b><span class="muted">Readable code, data structures and testable solutions.</span></div></li><li class="topic-item"><div><b>System design</b><span class="muted">Requirements, scale, data flow and failure cases.</span></div></li><li class="topic-item"><div><b>HR interview preparation</b><span class="muted">Clear stories about work, teamwork and what you want to learn next.</span></div></li><li class="topic-item"><div><b>Company-wise interview experiences</b><span class="muted">To be added as original, non-confidential write-ups.</span></div></li><li class="topic-item"><div><b>Resume and LinkedIn guidance</b><span class="muted">To be added once a public guide is written.</span></div></li></ul>
-        
-    <div class="section-head" style="margin-top:2rem"><div><h2>Starter questions</h2><p class="muted">Sample practice only. Answers are short overviews, not model interview scripts.</p></div></div>
-    <h3>AI / ML</h3>
-    <details class="qa"><summary>What is the difference between training and inference?</summary><div class="qa-body">Training estimates model parameters from data. Inference uses a trained model to produce an output for a new input. In production, most users interact with inference; training is usually slower, more expensive and happens less often.</div></details>
-    <details class="qa"><summary>What problem does RAG try to solve?</summary><div class="qa-body">A standalone language model can only use what it learned during training, plus the text in the prompt. Retrieval-augmented generation first fetches relevant documents and then asks the model to answer with that context, which can reduce outdated or unsupported answers.</div></details>
-    <h3>VLSI</h3>
-    <details class="qa"><summary>Why are CMOS circuits popular in digital logic?</summary><div class="qa-body">CMOS uses complementary n-type and p-type transistors so that, in a steady logic state, there is very little static current. That combination of lower static power and good noise margins helped CMOS become the standard style for most digital chips.</div></details>
-    <details class="qa"><summary>What is the difference between SRAM and DRAM?</summary><div class="qa-body">SRAM typically stores a bit in a latch-like cell and can be fast, but it takes more area. DRAM stores a bit as charge on a capacitor, so it can be denser, but it needs periodic refresh and is usually organised differently from SRAM caches.</div></details>
-    <h3>Python</h3>
-    <details class="qa"><summary>When would you use a dictionary instead of a list?</summary><div class="qa-body">A list is a sequence, useful when order and position matter. A dictionary maps keys to values and is a better fit when you want fast lookup by name, id or another unique key.</div></details>
-    <h3>System design</h3>
-    <details class="qa"><summary>What should you clarify first in a system-design question?</summary><div class="qa-body">Start with the goal, the users, the scale, and the constraints: roughly how much data, how many requests, how fresh the answers must be, and what can fail. A clear problem definition matters more than jumping to a fashionable tool.</div></details>
-    <h3>HR / behavioural</h3>
-    <details class="qa"><summary>How can you structure a “tell me about a challenge” answer?</summary><div class="qa-body">A simple pattern is: context, the task, what you did, the result, and what you learned. Keep it truthful, specific and focused on your own actions, without sharing confidential details.</div></details>
-    <div class="placeholder" style="margin-top:1.2rem">
-      <span class="badge badge-placeholder">Placeholder</span>
-      <h3>Company-wise interview experiences</h3>
-      <p>First-person interview write-ups can be added here later. None have been published yet.</p>
-    </div>
-    <div class="placeholder" style="margin-top:1rem">
-      <span class="badge badge-placeholder">Placeholder</span>
-      <h3>Resume and LinkedIn guidance</h3>
-      <p>A later note can cover how to present skills and projects clearly. A resume builder is planned after the core library, not in this first version.</p>
-    </div>
-    <div class="section-head" style="margin-top:2rem"><div><h2>Sample overviews</h2></div></div><div class="grid grid-2"><a class="card article-card" href="article-aiml-interview.html"><div class="meta"><span class="badge badge-sample">Sample overview</span></div><h3>How to prepare for an AI/ML interview</h3><p>A practical starting plan covering fundamentals, projects and communication.</p></a></div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <span>Interview Preparation</span></nav>
+        <p class="section-kicker">Course · Career</p>
+        <h1>Interview Preparation</h1>
+        <p class="lede">A practical plan, resume tips, real technical questions with answers for VLSI, validation and AI/ML, coding rounds, and HR answers using STAR.</p>
+        <div class="course-stats"><span><b>4</b> chapters</span><span><b>8</b> lessons</span><span><b>~0.4</b> hours of reading</span><span>Level: For students and early-career engineers</span></div>
+        <div class="progress-line" data-course-bar="interviews" data-total="8"><span></span></div>
+        <p class="muted progress-text" data-course-text="interviews"></p>
+        <div class="actions"><a class="btn btn-primary" href="interviews-preparation-prep-plan.html">Start lesson 1</a><a class="btn btn-ghost" href="#chapters">See all chapters</a></div>
       </div>
     </section>
+    <section class="section"><div class="wrap prose course-intro"><p>Interviews can feel scarier than exams. Exams test what you know; interviews also test how you think and explain. The good news: interview preparation is a skill, and like any skill, it improves with a plan and practice.</p>
+<p>This course gives you that plan. It starts with how to prepare and how to write a resume that gets shortlisted, then covers technical questions (with short answers) for VLSI design, verification and validation, and AI/ML, then coding rounds, a bit of system design, and finally HR and behavioural questions.</p>
+<p class="callout callout-tip"><strong>Tip:</strong> Don&#x27;t memorize answers word for word. Understand them well enough to explain in your own words, with an example from your own projects.</p></div></section>
+    <section class="section" id="chapters"><div class="wrap"><h2>Chapters and lessons</h2><div class="chapter-grid"><section class="chapter-card"><h3><span class="toc-num">1</span>Getting ready</h3><p class="muted">A preparation plan and a resume that gets you shortlisted.</p><ol class="lesson-list"><li><a href="interviews-preparation-prep-plan.html" data-lesson="interviews/prep-plan"><span>1.1 A preparation plan that works</span><small>3 min</small></a></li><li><a href="interviews-preparation-resume.html" data-lesson="interviews/resume"><span>1.2 Writing a resume that gets shortlisted</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">2</span>Technical questions with answers</h3><p class="muted">Frequently asked questions for VLSI design, verification and validation, and AI/ML roles.</p><ol class="lesson-list"><li><a href="interviews-technical-vlsi-questions.html" data-lesson="interviews/vlsi-questions"><span>2.1 VLSI design interview questions</span><small>3 min</small></a></li><li><a href="interviews-technical-dv-validation-questions.html" data-lesson="interviews/dv-validation-questions"><span>2.2 Verification and validation questions</span><small>3 min</small></a></li><li><a href="interviews-technical-ai-ml-questions.html" data-lesson="interviews/ai-ml-questions"><span>2.3 AI/ML interview questions</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">3</span>Coding and design rounds</h3><p class="muted">How to handle coding interviews, and the basics of system design discussions.</p><ol class="lesson-list"><li><a href="interviews-coding-design-coding-rounds.html" data-lesson="interviews/coding-rounds"><span>3.1 Cracking coding rounds</span><small>3 min</small></a></li><li><a href="interviews-coding-design-system-design.html" data-lesson="interviews/system-design"><span>3.2 System design basics</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">4</span>HR and behavioural rounds</h3><p class="muted">Answer &quot;tell me about yourself&quot; and behavioural questions with confidence using STAR.</p><ol class="lesson-list"><li><a href="interviews-hr-hr-star.html" data-lesson="interviews/hr-star"><span>4.1 HR questions and the STAR method</span><small>3 min</small></a></li></ol></section></div></div></section>
     
     </main>
     <footer class="site-footer">
@@ -96,16 +82,20 @@
             <p>Making complex technology simple for everyone.</p>
           </div>
           <div class="footer-links">
-            <a href="explore.html">Knowledge library</a>
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
             <a href="roadmaps.html">Learning roadmaps</a>
-            <a href="glossary.html">Tech glossary</a>
-            <a href="articles.html">Sample overviews</a>
           </div>
           <div class="footer-links">
             <a href="about.html">About</a>
             <a href="projects.html">Projects</a>
             <a href="contact.html">Contact</a>
-            <a href="news.html">News &amp; insights</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
             <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>

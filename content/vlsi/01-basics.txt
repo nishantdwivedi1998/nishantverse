@@ -1,0 +1,160 @@
+# Semiconductor basics
+> Why silicon is special, what doping does, and why chips keep shrinking.
+
+## lesson: What is a semiconductor? | what-is-a-semiconductor
+When I first heard the word "semiconductor", I thought it meant "half a conductor". That is actually not a bad start. A semiconductor is a material that conducts electricity **better than an insulator** (like glass) but **worse than a metal** (like copper). The magic is that we can *control* how well it conducts. That control is what makes switches, and switches are what computers are built from.
+
+### Conductors, insulators and the space in between
+
+Think of electrons in a material as people in a building. In a metal, lots of people are already walking freely in the corridors — current flows easily. In an insulator, everyone is locked in rooms and the doors are very hard to open. In a semiconductor, people are in rooms too, but the doors are not too heavy. Give them a little energy (heat, light, or a voltage) and some of them come out into the corridor.
+
+Physicists describe this with **energy bands**:
+
+- The **valence band** is where electrons sit when they are bound to atoms (the rooms).
+- The **conduction band** is where electrons can move freely (the corridor).
+- The **band gap** is the energy needed to jump from one to the other (how heavy the door is).
+
+| Material | Band gap (approx.) | Behaviour |
+| --- | --- | --- |
+| Copper | none (bands overlap) | conductor |
+| Silicon | about 1.1 eV | semiconductor |
+| Gallium nitride (GaN) | about 3.4 eV | wide-gap semiconductor |
+| Glass (SiO₂) | about 9 eV | insulator |
+
+### Why silicon?
+
+Silicon is not the fastest semiconductor, but it wins on almost everything else. It is the second most common element in the Earth's crust (sand is mostly silicon dioxide). It forms a beautiful, stable oxide (SiO₂) that works as an insulator. And after 70 years of work, we can make silicon crystals that are almost perfect — billions of atoms in a row without a mistake.
+
+!img silicon-boule | A single-crystal silicon ingot (also called a boule). Wafers are sliced from crystals like this one.
+
+Other materials still matter. GaN and silicon carbide (SiC) are used in power electronics and fast chargers. Gallium arsenide and indium phosphide are used in RF and optical parts. But for logic and memory chips, silicon is still king.
+
+### Electrons and holes
+
+When an electron leaves its place in the crystal, it leaves an empty spot. That empty spot is called a **hole**. A neighbouring electron can jump into it, which moves the hole. So holes behave like positive charges that move. In a semiconductor, current is carried by both electrons (negative) and holes (positive). Keep this idea in mind — it comes back in every device lesson.
+
+@takeaways
+- A semiconductor sits between a conductor and an insulator, and its conductivity can be controlled.
+- The band gap is the energy an electron needs to become free. Silicon's is about 1.1 eV.
+- Silicon wins because it is abundant, forms a great oxide and can be made almost perfectly pure.
+- Current in a semiconductor is carried by electrons and holes.
+
+@quiz
+? What does the band gap describe?
+- The width of a transistor
++ The energy an electron needs to move from the valence band to the conduction band
+- The distance between two wafers
+= A small band gap means electrons free themselves easily; a large one means the material behaves like an insulator.
+? Which of these is a big reason silicon is used for most chips?
+- It has the largest band gap of all materials
++ It forms a stable, high-quality oxide and can be grown as a near-perfect crystal
+- It is a metal at room temperature
+= SiO₂ and crystal quality were key to building reliable transistors at huge scale.
+? What is a hole in a semiconductor?
+- A physical crack in the wafer
++ The empty spot an electron leaves behind, which behaves like a moving positive charge
+- An impurity atom
+= Holes are a useful way to describe missing electrons. They carry current in p-type material.
+
+## lesson: Doping, n-type and p-type | doping
+Pure silicon is actually a pretty bad conductor at room temperature. Very few electrons have enough energy to jump the band gap. To make silicon useful, we add a tiny amount of other atoms on purpose. This is called **doping**. It sounds like cheating in sports, but in chips it is the main trick.
+
+### Two kinds of doping
+
+Silicon has 4 outer electrons. Each silicon atom shares them with 4 neighbours, like holding hands in a grid.
+
+- **n-type:** add an atom with 5 outer electrons, like **phosphorus** or **arsenic**. Four electrons hold hands, and one is left over. That extra electron is free to move. So n-type silicon has lots of free electrons (negative carriers).
+- **p-type:** add an atom with 3 outer electrons, like **boron**. Now one "hand" is empty. That empty spot is a hole. So p-type silicon has lots of holes (positive carriers).
+
+How much do we add? Surprisingly little. Even one dopant atom per million silicon atoms changes the conductivity a lot. In real chips the levels vary from very light to very heavy (written as n− or n+, p− or p+).
+
+### Majority and minority carriers
+
+In n-type silicon, electrons are the **majority carriers** and holes are the **minority carriers**. In p-type it is the opposite. Many device ideas — diodes, transistors, solar cells — come from what happens when we put n-type and p-type regions next to each other.
+
+### How doping is done in a fab
+
+In a modern fab, dopants are mostly added by **ion implantation**: dopant atoms are turned into ions, accelerated by an electric field and shot into the wafer like tiny bullets. Then the wafer is heated (**annealing**) to repair the crystal and "activate" the dopants. We will see this again in the fabrication chapter.
+
+!img ion-implanter | A simplified ion implanter. Ions are created, filtered by mass, accelerated and shot into the wafer.
+
+!tip A simple memory trick: **N**-type has extra **N**egative electrons. **P**-type has extra **P**ositive holes.
+
+@takeaways
+- Doping means adding a tiny amount of impurity atoms to control conductivity.
+- Phosphorus or arsenic (5 outer electrons) make n-type silicon with free electrons.
+- Boron (3 outer electrons) makes p-type silicon with holes.
+- In fabs, doping is mostly done with ion implantation followed by annealing.
+
+@quiz
+? Which dopant makes silicon n-type?
+- Boron
++ Phosphorus
+- Oxygen
+= Phosphorus has 5 outer electrons, so one electron is left free in the silicon crystal.
+? In p-type silicon, the majority carriers are:
+- Electrons
++ Holes
+- Photons
+= Boron creates holes, so holes are the majority carriers in p-type silicon.
+? Why is a wafer annealed after ion implantation?
+- To cut it into dies
++ To repair crystal damage and activate the dopants
+- To add a photoresist layer
+= Implantation knocks atoms out of place. Heating lets the crystal heal and puts dopants into the right sites.
+
+## lesson: Moore's law and why chips keep shrinking | moores-law
+In 1965, Gordon Moore noticed that the number of components on a chip was doubling at a steady pace. Later this was described as roughly every two years. This observation became famous as **Moore's law**. It is not a law of physics. It is more like a promise the industry kept making to itself — and kept, more or less, for decades.
+
+!img moore-law | Transistor counts of microchips over time (log scale). Every step up on the left axis is 10 times more transistors.
+
+### Why smaller is better
+
+When transistors get smaller:
+
+- More of them fit on the same area, so you get more features (more cores, bigger caches).
+- Signals travel shorter distances, so circuits can be faster.
+- Each switch uses less energy.
+- The cost per transistor goes down.
+
+For a long time, shrinking gave all of these at the same time. Engineers call this the **PPA** triangle — power, performance and area — and shrinking improved all three.
+
+### What a "node" name means
+
+You will hear names like "7 nm", "3 nm" or "2 nm". Years ago this number matched a real dimension (the gate length). Today it is mostly a **marketing name for a generation**. A "2 nm" chip does not have a 2 nm wide transistor everywhere. So compare nodes using real metrics like transistor density, performance and power, not just the name. Intel names nodes like "18A" (A for ångström, 0.1 nm), and TSMC uses names like N3, N2 and A16.
+
+### Is Moore's law dead?
+
+Simple shrinking became very hard around the 2010s. Wires got slow, leakage grew, and making smaller patterns needed new machines (EUV lithography). But progress did not stop. The industry found new ways:
+
+- **New transistor shapes:** FinFET, then gate-all-around nanosheets (TSMC's N2 started volume production in Q4 2025, its first nanosheet node).
+- **Better lithography:** EUV, and now High-NA EUV.
+- **Advanced packaging:** chiplets and 3D stacking, so a "chip" can be many dies working together.
+- **Backside power:** moving power wires under the transistors (Intel 18A has this).
+
+People now talk about "More Moore" (keep shrinking) and "More than Moore" (add new features through packaging, sensors, RF, power chips).
+
+!video OwS9aTE2Go4 | Transistors – The Invention That Changed The World | Real Engineering
+
+@takeaways
+- Moore's law is an industry trend: transistor counts doubled about every two years for decades.
+- Smaller transistors improve power, performance and area (PPA) and lower cost per transistor.
+- Node names like "2 nm" are generation labels, not exact physical sizes.
+- Progress now comes from new transistor shapes, EUV, packaging and backside power, not only shrinking.
+
+@quiz
+? What is Moore's law?
+- A law of physics about electron speed
++ An observation that transistor counts on chips doubled roughly every two years
+- A rule for how much a chip costs
+= It is an empirical trend that guided industry planning, not a law of nature.
+? What does a node name like "2 nm" mean today?
+- Every transistor gate is exactly 2 nm long
++ It is mostly a label for a technology generation
+- The wafer is 2 nm thick
+= Compare density, speed and power instead of trusting the name alone.
+? Which is NOT one of the ways the industry keeps improving chips?
+- Gate-all-around transistors
+- Advanced packaging and chiplets
++ Making wafers out of copper
+= Copper is used for wires, not as the wafer material. The other two are real scaling tools.

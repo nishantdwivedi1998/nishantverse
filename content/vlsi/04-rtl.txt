@@ -1,0 +1,304 @@
+# RTL design and HDLs
+> What RTL means, the basics of Verilog and SystemVerilog, and how to simulate for free.
+
+## lesson: What is RTL? | what-is-rtl
+Nobody designs a billion-transistor chip by drawing transistors. We describe the chip in code, at a level called **RTL — register transfer level**. Once this clicked for me, the whole ASIC flow made sense.
+
+### The idea
+
+At RTL, we describe two things:
+
+1. **Registers** (flip-flops) that hold data.
+2. The **logic between registers** that computes the next value on each clock edge.
+
+So instead of "connect transistor A to B", we write "on every rising clock edge, `count` becomes `count + 1`". A synthesis tool later turns this into actual gates from a standard cell library.
+
+### Levels of abstraction
+
+| Level | What you describe | Example |
+| --- | --- | --- |
+| System / architecture | blocks, data flow, performance | "a 4-core CPU with 8 MB cache" |
+| Behavioural | algorithms, often in C++ or SystemC | a filter written as a loop |
+| **RTL** | registers + logic per clock cycle | Verilog/VHDL modules |
+| Gate level | netlist of standard cells | NAND2, DFF instances |
+| Transistor / layout | polygons on masks | GDSII/OASIS files |
+
+### HDLs: hardware description languages
+
+The main languages:
+
+- **Verilog** — C-like syntax, very common in industry, especially in India and the US.
+- **SystemVerilog** — a big extension of Verilog. It adds better design constructs and a full verification language (classes, randomization, assertions, coverage).
+- **VHDL** — Ada-like and strongly typed; popular in Europe, aerospace and defence.
+- Newer options: **Chisel** (Scala-based), **SpinalHDL**, **Amaranth** (Python). These generate Verilog.
+
+### HDL is not software
+
+This is the biggest beginner trap. In C, lines run one after another. In an HDL, everything describes hardware that exists **at the same time**. Two `always` blocks are like two circuits sitting side by side, both working all the time. Think "what circuit am I drawing?" while writing RTL.
+
+Also, not all HDL code can become hardware. Code that can be turned into gates is called **synthesizable**. Delays like `#10`, file reads and `$display` are only for simulation.
+
+@takeaways
+- RTL describes registers and the logic between them, cycle by cycle.
+- Synthesis turns RTL into a gate-level netlist using a standard cell library.
+- Verilog, SystemVerilog and VHDL are the main HDLs.
+- HDL code describes parallel hardware, not sequential software. Only synthesizable code becomes gates.
+
+@quiz
+? What does RTL stand for?
+- Real Time Logic
++ Register Transfer Level
+- Resistor Transistor Logic
+= It describes how data moves between registers on each clock cycle. (Resistor-transistor logic is an old logic family, a different thing.)
+? Which language adds classes, randomization and assertions on top of Verilog?
+- VHDL
++ SystemVerilog
+- Python
+= SystemVerilog is used for both design and verification.
+? Which of these is NOT synthesizable?
+- An always block with a clocked register
++ A `#10` delay statement
+- An assign statement for an AND gate
+= Delays are only for simulation; real hardware timing comes from the gates and wires.
+
+## lesson: Verilog basics with examples | verilog-basics
+Let me show you the most common Verilog patterns. If you understand these five, you can read most RTL.
+
+### 1. A module and continuous assign
+
+```verilog
+module and_gate (
+    input  wire a,
+    input  wire b,
+    output wire y
+);
+    assign y = a & b;   // combinational logic
+endmodule
+```
+
+A **module** is a hardware block with ports. `assign` describes combinational logic that is always "live".
+
+### 2. A flip-flop with reset
+
+```verilog
+module dff (
+    input  wire clk,
+    input  wire rst_n,   // active-low reset
+    input  wire d,
+    output reg  q
+);
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) q <= 1'b0;
+        else        q <= d;
+    end
+endmodule
+```
+
+### 3. A counter
+
+```verilog
+module counter #(parameter WIDTH = 8) (
+    input  wire             clk,
+    input  wire             rst_n,
+    input  wire             en,
+    output reg [WIDTH-1:0]  count
+);
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n)  count <= '0;
+        else if (en) count <= count + 1'b1;
+    end
+endmodule
+```
+
+`parameter` makes the module reusable. `[WIDTH-1:0]` is a bus of WIDTH bits.
+
+### 4. Combinational always block (a mux)
+
+```verilog
+always @(*) begin
+    case (sel)
+        2'd0: y = a;
+        2'd1: y = b;
+        2'd2: y = c;
+        default: y = d;
+    endcase
+end
+```
+
+Always include a `default` (or assign every output in every branch). Otherwise the tool may infer an unwanted **latch**.
+
+### 5. Blocking vs non-blocking
+
+This is the most asked Verilog interview question:
+
+- Use **non-blocking** `<=` in clocked (sequential) blocks.
+- Use **blocking** `=` in combinational blocks.
+
+Non-blocking assignments all update together at the end of the time step, which matches how real flip-flops behave. Mixing them up causes simulation/synthesis mismatches.
+
+### Number formats
+
+`8'hFF` means 8 bits, hex FF. `4'b1010` is 4 bits in binary. `'0` fills all bits with 0.
+
+!tip Write RTL, then try to draw the circuit on paper. If you can't picture the hardware, the synthesis tool may produce something you did not expect.
+
+@takeaways
+- `assign` and `always @(*)` describe combinational logic; `always @(posedge clk)` describes registers.
+- Use non-blocking (`<=`) for sequential logic and blocking (`=`) for combinational logic.
+- Missing default branches in combinational blocks can create unwanted latches.
+- Parameters make modules reusable.
+
+@quiz
+? Which assignment should you use inside a clocked always block?
+- Blocking (=)
++ Non-blocking (<=)
+- Either, it never matters
+= Non-blocking models flip-flops correctly because all of them update together.
+? What can a missing default in a combinational case statement cause?
++ An unintended latch
+- A faster clock
+- A compile-time error in every tool
+= If the output is not assigned in some case, the hardware must "remember" the old value, which means a latch.
+? What does 8'hFF mean?
+- 8 decimal
++ An 8-bit value written in hex, FF (255)
+- 8 flip-flops
+= Size, base, then value.
+
+## lesson: SystemVerilog for design and verification | systemverilog
+SystemVerilog started as an upgrade to Verilog and became the main language for chip verification. For design it adds cleaner, safer constructs. For verification it adds a whole object-oriented language.
+
+### Design-side improvements
+
+- **`logic`** type: replaces the wire/reg confusion. Use `logic` almost everywhere.
+- **`always_ff`**, **`always_comb`**, **`always_latch`**: tell the tool what you intend, so it can warn you if the code does not match.
+- **`enum`** and **`struct`**: readable state machines and grouped signals.
+- **Interfaces**: bundle a bus (like AXI) into one port instead of 50 separate wires.
+
+```systemverilog
+typedef enum logic [1:0] {IDLE, RUN, DONE} state_t;
+state_t state, next;
+
+always_ff @(posedge clk or negedge rst_n)
+    if (!rst_n) state <= IDLE;
+    else        state <= next;
+
+always_comb begin
+    next = state;
+    case (state)
+        IDLE: if (start) next = RUN;
+        RUN:  if (finish) next = DONE;
+        DONE: next = IDLE;
+    endcase
+end
+```
+
+### Verification-side features
+
+- **Classes** and object-oriented programming for testbench components.
+- **Constrained random**: `rand` variables with `constraint` blocks, so the simulator generates many legal but unexpected stimuli.
+- **Functional coverage**: `covergroup` and `coverpoint` measure which scenarios have been tested.
+- **SystemVerilog Assertions (SVA)**: check rules over time, like "every request gets a grant within 4 cycles".
+
+```systemverilog
+property req_gets_grant;
+    @(posedge clk) disable iff (!rst_n)
+    req |-> ##[1:4] gnt;
+endproperty
+assert property (req_gets_grant);
+```
+
+These features are the base of **UVM**, which we cover in the verification chapter. See [UVM in simple words](@vlsi/uvm).
+
+@takeaways
+- SystemVerilog adds `logic`, `always_ff`/`always_comb`, enums, structs and interfaces for cleaner design.
+- For verification it adds classes, constrained randomization, functional coverage and assertions.
+- SVA checks temporal rules such as request-grant timing.
+- UVM is built on top of SystemVerilog classes.
+
+@quiz
+? Why use always_comb instead of always @(*)?
++ It states the intent clearly, so tools can warn if the code infers a latch or register
+- It runs faster on silicon
+- It is required for VHDL
+= Intent-specific blocks catch many beginner bugs early.
+? What does constrained random stimulus do?
+- Sends the same test again and again
++ Generates many random but legal inputs within defined rules
+- Removes the need for checking results
+= Randomization finds corner cases a human may never think to write.
+? What does the assertion "req |-> ##[1:4] gnt" check?
+- gnt must never be high
++ After req, gnt must come within 1 to 4 clock cycles
+- req and gnt must be equal
+= |-> is implication and ##[1:4] is a delay window in cycles.
+
+## lesson: Simulation and free open-source tools | simulation-tools
+You don't need expensive licences to start learning RTL. This is the free setup I would recommend to any student.
+
+### The simulation loop
+
+1. Write your RTL module (the **DUT**, device under test).
+2. Write a **testbench** that drives inputs and checks outputs.
+3. Run a simulator. It produces logs and a **waveform** file (VCD or FST).
+4. Open the waveform and see what every signal did over time.
+5. Fix, repeat.
+
+### Free tools
+
+| Tool | What it does |
+| --- | --- |
+| **Icarus Verilog** (iverilog) | Simple, easy Verilog simulator |
+| **Verilator** | Very fast; compiles Verilog/SystemVerilog to C++ |
+| **GTKWave** / **Surfer** | Waveform viewers |
+| **Yosys** | Open-source synthesis |
+| **cocotb** | Write testbenches in Python |
+| **EDA Playground** | Run simulators in your browser (free account) |
+| **OpenROAD / OpenLane** | Open RTL-to-GDS flow for real chips |
+
+### A tiny example run
+
+```bash
+# counter.v + tb_counter.v in the same folder
+iverilog -g2012 -o sim counter.v tb_counter.v
+vvp sim             # runs simulation, writes dump.vcd if the tb calls $dumpfile
+gtkwave dump.vcd    # look at the waveform
+```
+
+In the testbench, add these two lines inside an `initial` block to create the waveform:
+
+```verilog
+initial begin
+    $dumpfile("dump.vcd");
+    $dumpvars(0, tb_counter);
+end
+```
+
+### Commercial simulators
+
+In industry, the big three EDA vendors sell simulators: **Synopsys VCS**, **Cadence Xcelium** and **Siemens Questa**. They support full SystemVerilog and UVM and are much faster on large designs. Concepts you learn with free tools transfer directly.
+
+!tip Projects like [TinyTapeout](https://tinytapeout.com) let students put a small design on a real shared chip at low cost. It is a great resume project.
+
+@takeaways
+- The simulation loop is: RTL + testbench → simulate → waveform → debug.
+- Icarus, Verilator, GTKWave, Yosys and cocotb are free and great for learning.
+- Commercial simulators are VCS, Xcelium and Questa.
+- TinyTapeout and OpenLane let students take designs all the way to silicon.
+
+@quiz
+? What is a DUT?
++ The design under test that the testbench checks
+- A type of waveform file
+- A fab tool
+= The testbench drives the DUT's inputs and checks its outputs.
+? Which free tool compiles Verilog into fast C++ models?
+- GTKWave
++ Verilator
+- EDA Playground
+= Verilator is popular for fast simulation of large designs.
+? What is a VCD file?
+- A synthesis report
++ A waveform dump of signal values over time
+- A layout file for the fab
+= Value Change Dump files are opened in viewers like GTKWave.

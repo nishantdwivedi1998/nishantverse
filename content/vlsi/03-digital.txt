@@ -1,0 +1,227 @@
+# Digital logic and CMOS
+> Boolean logic, CMOS gates, flip-flops, and the basics of power and timing.
+
+## lesson: Binary, Boolean logic and gates | boolean-logic
+Before chips, there is logic. Every digital chip, from a calculator to an AI accelerator, is built from a few simple rules about 0 and 1.
+
+### Bits and numbers
+
+A **bit** is either 0 or 1. Group 8 bits and you get a **byte**. In binary, each position is a power of 2:
+
+| Binary | Decimal | Hex |
+| --- | --- | --- |
+| 0000 | 0 | 0 |
+| 0101 | 5 | 5 |
+| 1010 | 10 | A |
+| 1111 | 15 | F |
+
+Hexadecimal (base 16) is just a short way to write binary. One hex digit = 4 bits. You will see hex everywhere in chip work: register maps, memory addresses, test patterns.
+
+Negative numbers are usually stored as **two's complement**: flip all bits and add 1. It sounds strange but it makes adding and subtracting use the same hardware.
+
+### The basic gates
+
+| Gate | Output is 1 when… |
+| --- | --- |
+| NOT | the input is 0 |
+| AND | all inputs are 1 |
+| OR | at least one input is 1 |
+| NAND | NOT all inputs are 1 |
+| NOR | no input is 1 |
+| XOR | the inputs are different |
+
+NAND and NOR are called **universal gates**: you can build any other logic using only NAND (or only NOR). In CMOS, NAND and NOR are also the natural, cheap gates, which is why they appear so often.
+
+### Boolean algebra in one minute
+
+- AND is like multiplication: A·B. OR is like addition: A+B.
+- **De Morgan's laws:** NOT(A·B) = NOT A + NOT B, and NOT(A+B) = NOT A · NOT B.
+- Tools like **Karnaugh maps** help simplify logic by hand. In real design, synthesis tools do this for us, but interviewers still love K-maps.
+
+### Combinational building blocks
+
+From gates we build bigger blocks: **multiplexers** (pick one of many inputs), **decoders**, **adders** (a full adder adds 3 bits), **comparators** and **ALUs**. A 32-bit adder is "just" 32 full adders, plus clever tricks (like carry-lookahead) to make it fast.
+
+!video sTu3LwpF6XI | Making logic gates from transistors | Ben Eater
+
+@takeaways
+- Digital chips work with bits; hex is a compact way to write binary.
+- Two's complement lets the same adder hardware handle negative numbers.
+- NAND and NOR are universal gates and are natural in CMOS.
+- Gates combine into multiplexers, adders, decoders and ALUs.
+
+@quiz
+? What is 1010 in binary as a decimal number?
+- 5
++ 10
+- 12
+= 8 + 2 = 10. In hex, it is A.
+? Which gate outputs 1 only when its inputs are different?
+- AND
+- NOR
++ XOR
+= XOR (exclusive OR) is 1 when exactly one of two inputs is 1.
+? Why are NAND gates called universal?
++ Any logic function can be built using only NAND gates
+- They work at any voltage
+- They are used in every country
+= You can make NOT, AND and OR out of NANDs, so everything else follows.
+
+## lesson: CMOS inverter and logic gates | cmos-gates
+In the device chapter we met nMOS and pMOS. Now let us connect them. The simplest CMOS circuit is the **inverter** (NOT gate), and once you understand it, every other gate looks familiar.
+
+!img cmos-inverter | A CMOS inverter: a pMOS connects the output to VDD, an nMOS connects it to ground (VSS). Only one is on at a time.
+
+### How the inverter works
+
+- Input = 0: the pMOS (top) is on, the nMOS (bottom) is off. Output is pulled up to VDD → output 1.
+- Input = 1: the pMOS is off, the nMOS is on. Output is pulled down to ground → output 0.
+
+The beautiful part: in either steady state, there is **no direct path** from VDD to ground. So a CMOS gate uses almost no power while it is just sitting still. Power is mainly used while switching. This is the main reason CMOS won over older logic families.
+
+!img inverter-vtc | The voltage transfer curve of a CMOS inverter: the output flips sharply from high to low around the middle of the input range.
+
+### Building NAND and NOR
+
+The rule of thumb is **pull-up network** (pMOS, to VDD) and **pull-down network** (nMOS, to ground), and they are "duals" of each other:
+
+- **NAND:** nMOS in **series** at the bottom, pMOS in **parallel** at the top. Output goes low only when *all* inputs are 1.
+- **NOR:** nMOS in **parallel**, pMOS in **series**.
+
+Since holes move more slowly than electrons, pMOS transistors are weaker. Series pMOS (as in NOR) gets slow, so designers generally prefer NAND-based logic.
+
+### Standard cells
+
+In real chip design, nobody draws each gate by hand. The foundry or a library vendor provides a **standard cell library**: hundreds of pre-designed, pre-characterized gates (INV, NAND2, NOR3, flip-flops, buffers) in different sizes. Each cell has the same height so cells can be placed in neat rows. Synthesis tools pick from this library.
+
+### Noise margin and drive strength
+
+- **Noise margin** is how much noise a signal can have before the next gate misreads it.
+- **Drive strength** is how much current a cell can push. Bigger cells (like INV_X4) drive long wires faster but take more area and power.
+
+@takeaways
+- A CMOS inverter uses one pMOS (pull-up) and one nMOS (pull-down).
+- CMOS has almost no static current in steady state, so it is very power efficient.
+- NAND uses series nMOS and parallel pMOS; NOR is the opposite.
+- Real designs use standard cell libraries with pre-characterized gates.
+
+@quiz
+? In a CMOS inverter with input 1, which transistor is on?
+- The pMOS
++ The nMOS
+- Both
+= The nMOS pulls the output to ground, so the output is 0.
+? Why does CMOS use so little power when not switching?
+- It runs at very low clock speeds
++ There is no direct path from VDD to ground in a steady state
+- It has no transistors
+= One network is always off, so only tiny leakage flows when idle.
+? In a NAND gate, the nMOS transistors are connected:
++ In series
+- In parallel
+- Not at all
+= The output pulls low only when every series nMOS is on, which means all inputs are 1.
+
+## lesson: Flip-flops, clocks and state machines | sequential-logic
+Gates alone react instantly to their inputs. That is **combinational** logic. But a computer must *remember* things: the current instruction, a counter value, a state. Circuits with memory are called **sequential** logic, and the heart of them is the clock.
+
+### Latches and flip-flops
+
+- A **latch** is transparent while its enable is high: output follows input. When enable goes low, it holds the last value.
+- A **D flip-flop** captures its input only at a clock **edge** (usually the rising edge) and holds it until the next edge. It is the standard memory element in digital design.
+
+Two timing words you must know:
+
+- **Setup time:** the data must be stable *before* the clock edge for this long.
+- **Hold time:** the data must stay stable *after* the clock edge for this long.
+
+If you break these, the flip-flop can go **metastable** — stuck in between 0 and 1 for a while. This is why signals crossing between different clock domains need **synchronizers** (usually two flip-flops in a row) or FIFOs.
+
+### Registers, counters and shift registers
+
+Put several flip-flops side by side and you get a **register**. Add an adder feeding back and you have a **counter**. Chain them in a row and you have a **shift register** — the same idea used later for scan chains in testing.
+
+### Finite state machines
+
+A **finite state machine (FSM)** is a design pattern for control logic. It has a set of states, and on each clock edge it moves to the next state based on inputs. Traffic lights, UART receivers and bus protocols are often FSMs.
+
+- **Moore machine:** outputs depend only on the current state.
+- **Mealy machine:** outputs depend on state *and* inputs (often faster, but can glitch).
+
+### Synchronous design
+
+Almost all chips use **synchronous design**: everything is clocked by a common clock (or a few clocks), and combinational logic sits between flip-flops. The longest path between two flip-flops sets the maximum clock frequency. That idea leads straight into timing analysis, which we will meet in the ASIC flow chapter.
+
+@takeaways
+- Sequential logic remembers state; the D flip-flop captures data on a clock edge.
+- Setup and hold times must be respected, or the flip-flop can become metastable.
+- Clock domain crossings need synchronizers or FIFOs.
+- FSMs (Moore and Mealy) are the standard way to design control logic.
+
+@quiz
+? What does a D flip-flop do?
+- Changes its output whenever the input changes
++ Captures its input at the clock edge and holds it until the next edge
+- Generates the clock
+= It is edge-triggered storage, the basic memory element of synchronous design.
+? What is setup time?
++ How long data must be stable before the clock edge
+- How long it takes to power on a chip
+- How long the clock stays high
+= Violating setup time means the flip-flop may capture the wrong value.
+? In a Moore state machine, the outputs depend on:
++ Only the current state
+- Only the inputs
+- The temperature
+= Mealy machines also use the inputs; Moore machines use only the state.
+
+## lesson: Power, delay and timing basics | power-and-timing
+Every chip designer lives with three numbers: how fast, how much power, and how big. This is **PPA**. Let me explain where speed and power come from in CMOS, because these ideas show up in every interview.
+
+### Where delay comes from
+
+Each gate has to charge or discharge the capacitance of the wires and gates it drives. More capacitance or weaker transistors → slower. The **critical path** is the slowest path between two flip-flops, and it sets the maximum clock frequency:
+
+Clock period ≥ clock-to-Q delay + logic delay + wire delay + setup time (plus some margin for clock skew and jitter).
+
+So a 1 GHz clock means a 1 ns budget for everything on the slowest path.
+
+### Where power goes
+
+1. **Dynamic (switching) power:** P ≈ α · C · V² · f. Here α is how often a node switches, C is capacitance, V is supply voltage and f is clock frequency. The V² term is why lowering voltage is the strongest knob.
+2. **Short-circuit power:** for a brief moment during switching, both pMOS and nMOS are partly on.
+3. **Static (leakage) power:** current that leaks even when idle. It grows as transistors shrink and as temperature rises.
+
+### Common low-power tricks
+
+- **Clock gating:** stop the clock to blocks that are not doing anything (very common, often inserted automatically).
+- **Power gating:** cut the supply to idle blocks completely.
+- **Multi-Vt cells:** use fast, leaky low-Vt cells only on critical paths, and slower, low-leakage high-Vt cells elsewhere.
+- **DVFS (dynamic voltage and frequency scaling):** lower voltage and frequency when full speed is not needed. Your phone does this constantly.
+
+### PVT corners
+
+A chip must work across **process** variation (some chips come out fast, some slow), **voltage** variation and **temperature** from cold to hot. Designers check timing at many **corners** like "slow-slow, low voltage, hot" and "fast-fast, high voltage, cold". Validation engineers later test the real silicon at these corners too.
+
+@takeaways
+- The critical path between flip-flops sets the maximum clock frequency.
+- Dynamic power is roughly α·C·V²·f, so reducing voltage helps the most.
+- Leakage is static power that grows with smaller transistors and higher temperature.
+- Clock gating, power gating, multi-Vt and DVFS are the main low-power techniques.
+
+@quiz
+? Which term in dynamic power has the biggest effect when reduced?
+- Frequency
++ Supply voltage, because power scales with V²
+- Chip colour
+= Halving voltage cuts dynamic power to about a quarter, if the circuit can still meet timing.
+? What is the critical path?
++ The slowest path between two flip-flops, which limits the clock frequency
+- The path the wafer takes through the fab
+- The power supply wire
+= Timing closure is mostly about fixing the critical paths.
+? What does clock gating do?
+- Speeds up the clock
++ Stops the clock to idle logic to save switching power
+- Removes flip-flops
+= If a block's flip-flops are not clocked, they do not switch, so dynamic power drops.

@@ -1,0 +1,160 @@
+# Technical questions with answers
+> Frequently asked questions for VLSI design, verification and validation, and AI/ML roles.
+
+## lesson: VLSI design interview questions | vlsi-questions
+Here are questions that commonly come up for digital design and physical design roles, with short answers. Use them to check yourself, then go back to the lessons for depth.
+
+### Digital design and CMOS
+
+1. **Why is NAND preferred over NOR in CMOS?** NOR has pMOS transistors in series, and pMOS is weaker (holes are slower), so NOR gates are slower or need bigger transistors. NAND puts the series stack on the nMOS side. ([CMOS gates](@vlsi/cmos-gates))
+2. **What is the difference between a latch and a flip-flop?** A latch is level-sensitive (transparent while enabled); a flip-flop is edge-triggered.
+3. **What are setup and hold time?** Data must be stable for the setup time before the clock edge and for the hold time after it. ([Flip-flops](@vlsi/sequential-logic))
+4. **What is metastability and how do you handle it?** A flip-flop caught between 0 and 1 when setup/hold is violated, usually at clock domain crossings. Use two-flop synchronizers for single bits, and async FIFOs or handshakes for multi-bit data.
+5. **Why use Gray code in async FIFO pointers?** Only one bit changes between consecutive values, so a pointer synchronized across clock domains is never wildly wrong.
+6. **Blocking vs non-blocking in Verilog?** Non-blocking (`<=`) for sequential logic, blocking (`=`) for combinational logic. ([Verilog basics](@vlsi/verilog-basics))
+7. **How can a latch get inferred accidentally?** An output isn't assigned in every branch of a combinational block.
+8. **What is dynamic power and how do you reduce it?** P ≈ αCV²f; reduce voltage, switching activity (clock gating), capacitance or frequency. ([Power and timing](@vlsi/power-and-timing))
+
+### Timing and physical design
+
+9. **How do you fix a setup violation?** Upsize or use faster cells, restructure logic, reduce wire length, pipeline, or relax the clock. ([STA](@vlsi/sta))
+10. **How do you fix a hold violation?** Add delay (buffers) on the data path. Lowering frequency doesn't help.
+11. **What is clock skew? Is it always bad?** Difference in clock arrival times. Positive skew can help setup on a path but hurt hold, and vice versa.
+12. **What is a false path vs a multicycle path?** False: never functionally exercised, so ignored. Multicycle: allowed more than one cycle.
+13. **What is IR drop and why does it matter?** Voltage loss in the power grid; cells get lower voltage and slow down, causing timing failures.
+14. **What do DRC and LVS check?** DRC: layout follows manufacturing rules. LVS: layout matches the netlist.
+15. **Why is clock tree synthesis done after placement?** Flip-flop locations must be known to build a balanced tree.
+
+### Devices and process
+
+16. **Why did the industry move from planar to FinFET to GAA?** Better gate control over the channel at small sizes, reducing leakage and short-channel effects. ([FinFET, GAA, CFET](@vlsi/finfet-gaa-cfet))
+17. **What is threshold voltage and what affects it?** The gate voltage needed to form a channel; affected by doping, oxide thickness, gate material, temperature and body bias.
+18. **What is EUV and why was it needed?** 13.5 nm lithography that prints finer patterns in one exposure instead of costly multi-patterning. ([Lithography](@vlsi/lithography))
+
+!tip For every answer, try to add one line like "for example, in my FIFO project, I…". Real examples make answers memorable.
+
+@takeaways
+- Know CMOS gate structure, latches vs flip-flops, setup/hold and metastability cold.
+- CDC: two-flop synchronizers for single bits, Gray-coded async FIFOs for buses.
+- Setup fixes speed up the path; hold fixes add delay — frequency doesn't help hold.
+- Be ready to explain FinFET/GAA, threshold voltage and EUV in simple words.
+
+@quiz
+? Why are async FIFO pointers Gray-coded?
++ Only one bit changes per increment, making synchronization safe
+- Gray code is faster to add
+- It uses fewer flip-flops
+= A multi-bit binary change could be captured as a wrong value.
+? A design has a hold violation. Which fix is correct?
+- Lower the clock frequency
++ Add delay on the fast data path
+- Remove the clock tree
+= Hold is independent of the clock period.
+? Positive clock skew on a path (capture clock later than launch) generally:
++ Helps setup but hurts hold
+- Hurts setup and helps hold
+- Has no effect
+= The capture edge moves later, giving data more time but making hold harder.
+
+## lesson: Verification and validation questions | dv-validation-questions
+These questions come up for design verification (DV) and post-silicon validation roles.
+
+### Verification
+
+1. **What is the difference between verification and validation?** Verification checks the design against the spec (pre-silicon, "did we build it right?"); validation checks real silicon in real conditions ("does it work in the real world?").
+2. **Code coverage vs functional coverage?** Code coverage is automatic (lines, branches, toggles). Functional coverage is user-defined from the spec (scenarios, values, crosses). ([Coverage](@vlsi/testbench-coverage))
+3. **What are the components of a UVM agent?** Sequencer, driver, monitor (and optionally a config object). ([UVM](@vlsi/uvm))
+4. **Why use the UVM factory?** To override components or objects from the test without changing env code.
+5. **What is a virtual interface?** A handle to a SystemVerilog interface, letting class-based testbench code access DUT signals.
+6. **What's the difference between a task and a function in SV?** Functions return immediately (no time delay); tasks can consume simulation time.
+7. **Explain an immediate vs concurrent assertion.** Immediate: checked like an if-statement at one time. Concurrent: checked over clock cycles with sequences, e.g., `req |-> ##[1:3] gnt`.
+8. **How do you know verification is complete?** Coverage goals met, all planned tests passing, bug rate dropping, reviews done — "done" is defined in the verification plan.
+9. **How would you verify a FIFO?** Check reset, write/read ordering, full/empty flags, simultaneous read/write, overflow/underflow behaviour, using a scoreboard with a reference queue, plus assertions and coverage on full/empty transitions.
+
+### Post-silicon validation
+
+10. **What are the steps of silicon bring-up?** Power-on with current limits, clocks and reset, debug access (JTAG), basic register access, memory and interfaces, then firmware/OS boot. ([Bring-up](@vlsi/silicon-bring-up))
+11. **What is a shmoo plot?** A pass/fail grid across two swept parameters, usually voltage and frequency. ([Shmoo](@vlsi/debug-characterization))
+12. **How would you debug a failure that happens only at low temperature?** Reproduce reliably; sweep voltage/frequency at that temperature; check timing margins and analog blocks (PLLs, I/O); compare multiple parts and corners; collect internal debug data; check board and test setup.
+13. **What is an eye diagram?** Many bits of a serial signal overlaid; eye height and width show signal quality. ([SerDes](@vlsi/pll-serdes))
+14. **Why is Python important for validation?** Automating instruments, test sweeps, logging and data analysis. ([Validation tools](@vlsi/validation-types))
+15. **What is the difference between functional and electrical validation?** Functional: features work per spec. Electrical: voltages, timing margins and signal integrity are within spec.
+
+@takeaways
+- Verification = pre-silicon against the spec; validation = real silicon in real conditions.
+- Know UVM agent parts, the factory, virtual interfaces, tasks vs functions, and assertion types.
+- Be ready to describe how you'd verify a FIFO and how you'd debug a temperature-dependent failure.
+- Bring-up steps, shmoo plots, eye diagrams and Python automation are validation favourites.
+
+@quiz
+? Which can consume simulation time in SystemVerilog?
+- A function
++ A task
+- Neither
+= Functions must complete without delay.
+? What does a virtual interface provide?
++ A way for class-based testbench code to access DUT signals
+- A faster simulator
+- A new type of chip
+= Classes can't directly hold static interface instances, so they use virtual interface handles.
+? A failure only appears at cold temperature. A good first step is:
++ Reproduce it reliably and sweep voltage/frequency at that temperature
+- Ship the chip anyway
+- Change the RTL immediately
+= Characterize before guessing the root cause.
+
+## lesson: AI/ML interview questions | ai-ml-questions
+Common questions for ML engineer, data scientist and applied AI roles, with short answers.
+
+### Fundamentals
+
+1. **Bias vs variance?** Bias: error from a too-simple model (underfits). Variance: error from sensitivity to training data (overfits). ([Model evaluation](@ai-ml/model-evaluation))
+2. **How do you prevent overfitting?** More data, regularization (L1/L2), dropout, early stopping, simpler models, data augmentation, cross-validation.
+3. **Precision vs recall? When does each matter?** Precision: of predicted positives, how many are correct. Recall: of actual positives, how many are found. Recall matters when missing a positive is costly (defects, disease).
+4. **Why not use accuracy on imbalanced data?** A model predicting only the majority class can look very accurate while being useless.
+5. **L1 vs L2 regularization?** L1 pushes some weights to exactly zero (feature selection); L2 shrinks all weights smoothly.
+6. **What is gradient descent? What does the learning rate do?** Iteratively moving weights against the gradient of the loss; the learning rate sets step size. ([Linear regression](@ai-ml/linear-regression))
+
+### Deep learning
+
+7. **Why do we need activation functions?** To add non-linearity; otherwise stacked layers are just one linear map.
+8. **What is backpropagation?** Using the chain rule to compute gradients of the loss for every weight. ([Backpropagation](@ai-ml/backpropagation))
+9. **Vanishing gradients — what and fixes?** Gradients shrink through many layers; use ReLU-family activations, residual connections, normalization, good initialization.
+10. **Batch norm vs layer norm?** Batch norm normalizes across the batch per feature; layer norm normalizes across features per example (used in transformers).
+
+### Transformers and LLMs
+
+11. **Explain self-attention.** Each token creates query, key and value vectors; attention weights = softmax(QKᵀ/√d); output is a weighted sum of values. ([Attention](@ai-ml/transformers-attention))
+12. **Why divide by √d in attention?** To keep dot products from growing too large, which would make softmax too peaky and gradients tiny.
+13. **What is RAG and why use it?** Retrieve relevant documents and include them in the prompt, grounding answers in up-to-date or private data. ([Using LLMs](@ai-ml/using-llms))
+14. **Fine-tuning vs RAG?** RAG adds knowledge at query time; fine-tuning changes behaviour/style or teaches a narrow task.
+15. **What is quantization?** Using fewer bits for weights/activations to cut memory and speed up inference.
+
+### Practical / MLOps
+
+16. **How do you handle missing data?** Understand why it's missing; drop, impute (mean/median/model-based), or add a "missing" indicator.
+17. **What is data leakage? Give an example.** Information from outside the training set (e.g., future data or test-set statistics) influencing training.
+18. **How would you monitor a model in production?** Track input drift, prediction distribution, delayed accuracy, latency and errors, with alerts. ([Deployment](@ai-ml/deployment-monitoring))
+
+@takeaways
+- Master bias–variance, overfitting fixes, precision/recall and regularization.
+- Explain backprop, activations, vanishing gradients and normalization simply.
+- For LLM roles: self-attention, √d scaling, RAG vs fine-tuning, quantization.
+- Show practical sense: missing data, leakage and production monitoring.
+
+@quiz
+? Which regularization tends to make some weights exactly zero?
++ L1
+- L2
+- Dropout
+= L1's penalty encourages sparsity.
+? Why divide by √d in scaled dot-product attention?
++ To keep dot products from getting too large, so softmax stays well-behaved
+- To make the model smaller
+- To speed up tokenization
+= Large values saturate softmax and shrink gradients.
+? When is recall more important than precision?
+- When false positives are very costly
++ When missing true positives is very costly
+- Never
+= E.g., catching all defective chips or disease cases.

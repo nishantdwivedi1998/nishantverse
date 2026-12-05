@@ -1,0 +1,198 @@
+# SSD validation and reliability
+> How SSDs are tested, the tools engineers use, and how reliability is measured.
+
+## lesson: How SSDs are validated | ssd-validation
+An SSD must work with thousands of different computers, operating systems and workloads, for years, surviving sudden power loss and extreme temperatures. Validation is how we get confidence it will.
+
+### Main validation areas
+
+| Area | Examples of what's checked |
+| --- | --- |
+| **Functional / protocol** | every NVMe command, error cases, admin commands, namespaces |
+| **Compliance** | PCIe and NVMe compliance test suites (e.g., UNH-IOL test plans) |
+| **Performance** | throughput, IOPS, latency (including tail) across workloads, at steady state |
+| **Power** | active/idle power, low-power states, entry/exit latency |
+| **Power-loss protection** | sudden power cuts during writes — no corruption, data that was acknowledged must survive (enterprise drives use capacitors for this) |
+| **Thermal** | throttling behaviour, operation at temperature limits |
+| **Compatibility** | many motherboards, BIOS versions, OSes, drivers |
+| **Reliability / endurance** | long-running stress, wear-out, retention bake tests |
+| **Firmware update** | update/downgrade safety, behaviour after update |
+| **Security** | encryption, secure erase/sanitize, firmware signing |
+
+### Tools you'll meet
+
+- **fio:** the standard Linux tool for generating storage workloads (next lesson).
+- **nvme-cli:** send NVMe admin commands, read logs.
+- **Protocol analyzers:** capture PCIe/NVMe traffic for debugging.
+- **Programmable power supplies:** for power-cycling and power-loss tests.
+- **Thermal chambers** and airflow control.
+- **Automation frameworks:** usually Python, often with pytest, running suites across racks of test machines.
+- **Telemetry logs** from the drive for debug.
+
+### Debugging failures
+
+A typical failure might be "after 3,000 power cycles, one drive doesn't enumerate". The validation engineer collects logs, reproduces with tracing, narrows the cause (firmware, hardware, host, test bug), and works with firmware developers to fix it. Same detective mindset as [silicon debug](@vlsi/debug-characterization).
+
+@takeaways
+- SSD validation covers protocol, compliance, performance, power, power-loss, thermal, compatibility and reliability.
+- Power-loss testing makes sure acknowledged data survives sudden power cuts.
+- fio, nvme-cli, protocol analyzers, power supplies and Python automation are key tools.
+- Debugging follows the same reproduce-isolate-root-cause approach as silicon debug.
+
+@quiz
+? What does power-loss protection testing check?
++ That acknowledged data survives sudden power cuts without corruption
+- That the SSD uses no power
+- That the screen turns off
+= Enterprise SSDs often use capacitors to flush data on power loss.
+? Which tool is the standard for generating storage workloads on Linux?
++ fio
+- GTKWave
+- Photoshop
+= fio can produce almost any I/O pattern.
+? Why is compatibility testing needed?
+- SSDs are only used on one PC model
++ Drives must work across many platforms, BIOS versions, OSes and drivers
+- To check the colour of the label
+= Real users have huge variety in hardware and software.
+
+## lesson: Benchmarking with fio | fio-benchmarking
+**fio** (flexible I/O tester) is a great first tool to learn for storage testing. It's free, powerful and used everywhere from labs to cloud providers.
+
+!note Only run write tests on a drive whose data you don't need. Writing to a raw device like /dev/nvme0n1 destroys its contents. Read tests are safe.
+
+### A first random-read test
+
+```bash
+# 4 KB random reads, queue depth 32, 4 jobs, 60 seconds, bypass page cache
+fio --name=randread --filename=/dev/nvme0n1 --rw=randread --bs=4k \
+    --iodepth=32 --numjobs=4 --ioengine=libaio --direct=1 \
+    --time_based --runtime=60 --group_reporting
+```
+
+Key options:
+
+| Option | Meaning |
+| --- | --- |
+| `--rw` | read, write, randread, randwrite, randrw (mixed) |
+| `--bs` | block size (4k for random, 128k or 1m for sequential) |
+| `--iodepth` | queue depth per job |
+| `--numjobs` | parallel jobs (threads/processes) |
+| `--ioengine` | libaio, io_uring, sync… |
+| `--direct=1` | bypass the OS page cache so you test the drive, not RAM |
+| `--rwmixread=70` | 70% reads in a mixed workload |
+
+### Reading the output
+
+fio reports **IOPS**, **bandwidth**, and **latency** (average plus percentiles like 99.00th, 99.99th). Always look at the percentiles, not just the average.
+
+### Good benchmarking habits
+
+1. **Precondition:** write the whole drive (often twice) before testing writes, so you measure steady state.
+2. **Repeat** runs and check variation.
+3. **Control temperature** and note if throttling happened.
+4. Record drive firmware version, kernel version and fio version.
+5. Compare apples to apples: same block size, queue depth and mix.
+
+### Job files
+
+For repeatable tests, put settings in a job file:
+
+```ini
+[global]
+ioengine=io_uring
+direct=1
+time_based
+runtime=120
+filename=/dev/nvme0n1
+
+[seq-read-128k]
+rw=read
+bs=128k
+iodepth=16
+```
+
+Run it with `fio myjobs.fio`.
+
+@takeaways
+- fio generates configurable storage workloads and reports IOPS, bandwidth and latency percentiles.
+- Use --direct=1 to bypass the page cache and test the device itself.
+- Precondition to steady state, repeat runs, control temperature, record versions.
+- Job files make benchmarks repeatable.
+
+@quiz
+? Why use --direct=1 in fio?
++ To bypass the OS page cache and measure the drive itself
+- To make the test destroy data faster
+- To use the GPU
+= Otherwise you might measure RAM speed instead of SSD speed.
+? Which block size is typical for random IOPS tests?
++ 4 KB
+- 1 GB
+- 1 byte
+= 4 KB random is the standard IOPS workload.
+? Why look at latency percentiles like p99.99?
+- They are always zero
++ They reveal slow outliers that averages hide
+- They show the drive's price
+= Tail latency affects real application responsiveness.
+
+## lesson: Reliability metrics: TBW, DWPD, MTBF | ssd-reliability-metrics
+How long will an SSD last? Spec sheets answer with a few standard numbers. Here's how to read them.
+
+### TBW: terabytes written
+
+The total amount of host data the drive is rated to accept over its warranty. Example: a 1 TB client drive rated for 600 TBW.
+
+### DWPD: drive writes per day
+
+How many times you can write the full capacity every day over the warranty period.
+
+DWPD = TBW ÷ (capacity × 365 × warranty years)
+
+Example: 1 TB drive, 600 TBW, 5-year warranty → 600 ÷ (1 × 365 × 5) ≈ 0.33 DWPD.
+
+Enterprise read-intensive drives are often around 1 DWPD; write-intensive drives can be 3 DWPD or more.
+
+### MTBF / AFR
+
+- **MTBF (mean time between failures):** a statistical figure like 1.5 or 2 million hours. It does **not** mean one drive lasts 200 years. It describes failure rates across a large population.
+- **AFR (annualized failure rate):** the expected percent of drives that fail per year. Often easier to understand. Roughly, AFR ≈ 8,760 hours ÷ MTBF.
+
+### UBER
+
+The **uncorrectable bit error rate** — how often a bit can't be recovered, often specified as below 1 in 10¹⁵ (client) or 1 in 10¹⁶–10¹⁷ (enterprise) bits read.
+
+### How these are verified
+
+- **Accelerated testing:** high temperature speeds up charge loss (using the Arrhenius model), so months of retention can be tested in days of baking.
+- **Endurance testing:** cycle blocks to their rated P/E count, then check retention.
+- **Large-population reliability testing** for MTBF/AFR, plus monitoring field returns.
+- JEDEC standards (like JESD218 and JESD219) define common test conditions and workloads for SSD endurance.
+
+### Watching your own drive
+
+The NVMe SMART log reports **percentage used** (estimated life consumed), data units written, media errors and temperature. On Linux: `sudo nvme smart-log /dev/nvme0`.
+
+@takeaways
+- TBW is total rated host writes; DWPD = TBW ÷ (capacity × 365 × years).
+- MTBF is a population statistic, not a lifetime promise; AFR is often clearer.
+- UBER specifies how rare uncorrectable errors must be.
+- Accelerated bake and endurance tests, plus JEDEC standards, verify these specs.
+
+@quiz
+? A 2 TB drive rated 1,200 TBW over 5 years has roughly how many DWPD?
+- 3.3
++ 0.33
+- 33
+= 1200 ÷ (2 × 365 × 5) ≈ 0.33.
+? What does an MTBF of 2 million hours really mean?
+- Every drive lasts 228 years
++ It's a statistical failure-rate figure for a large population of drives
+- The drive must be replaced every 2 million writes
+= Convert to AFR for a more intuitive number.
+? Why are retention tests done at high temperature?
++ Heat accelerates charge loss, so long-term effects can be tested in a shorter time
+- Because SSDs only work when hot
+- To dry the chips
+= The Arrhenius model relates temperature to acceleration.

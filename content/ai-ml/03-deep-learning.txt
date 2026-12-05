@@ -1,0 +1,179 @@
+# Deep learning
+> Neural networks, how they learn with backpropagation, and the architectures for images and sequences.
+
+## lesson: Neural networks from scratch | neural-networks
+A neural network sounds mysterious, but each piece is simple. It is really just many small math functions stacked together.
+
+!img neural-net | A small neural network: inputs on the left, a hidden layer in the middle, outputs on the right. Every arrow is a weight that is learned.
+
+### A single neuron
+
+A neuron takes inputs, multiplies each by a weight, adds them up with a bias, and passes the result through an **activation function**:
+
+output = activation(w₁x₁ + w₂x₂ + … + b)
+
+Without the activation function, stacking layers would just give another straight line. Activations add **non-linearity**, which lets networks learn complex shapes.
+
+| Activation | Shape | Where used |
+| --- | --- | --- |
+| **ReLU** | max(0, x) | hidden layers, very common |
+| **GELU / SiLU** | smooth ReLU-like | transformers |
+| **Sigmoid** | squeezes to 0..1 | binary outputs |
+| **Softmax** | turns scores into probabilities that sum to 1 | multi-class outputs, attention |
+
+### Layers
+
+- **Input layer:** the raw features (pixels, numbers, token embeddings).
+- **Hidden layers:** learn intermediate features. "Deep" means many hidden layers.
+- **Output layer:** the prediction.
+
+In image recognition, early layers learn edges, middle layers learn shapes, and later layers learn objects. Nobody programs this; it emerges from training.
+
+### Why neural networks are powerful
+
+The **universal approximation theorem** says a network with enough neurons can approximate almost any function. In practice, depth plus lots of data plus lots of compute (GPUs) made them beat older methods on images, speech and language.
+
+!video aircAruvnKk | But what is a neural network? | 3Blue1Brown
+
+@takeaways
+- A neuron computes a weighted sum plus bias, then applies an activation function.
+- Activations like ReLU add non-linearity, so networks can learn complex patterns.
+- Networks stack input, hidden and output layers; deep means many hidden layers.
+- Features like edges and shapes are learned automatically during training.
+
+@quiz
+? Why do neural networks need activation functions?
++ To add non-linearity so stacked layers can model complex functions
+- To make training slower
+- To store data on disk
+= Without them, many layers would collapse into one linear function.
+? What does softmax do?
+- Removes negative numbers
++ Converts a list of scores into probabilities that sum to 1
+- Adds noise
+= It is used for multi-class outputs and inside attention.
+? What does ReLU output for an input of −3?
++ 0
+- −3
+- 3
+= ReLU(x) = max(0, x).
+
+## lesson: Training: loss, backpropagation and optimizers | backpropagation
+We know the network's structure. But how does it find good weights — sometimes billions of them? The answer is **backpropagation** plus **gradient descent**.
+
+### The training loop
+
+1. **Forward pass:** feed a batch of examples, get predictions.
+2. **Loss:** compare predictions with the correct answers (cross-entropy for classification, MSE for regression).
+3. **Backward pass (backpropagation):** use the **chain rule** of calculus to compute how much each weight contributed to the loss — the gradient for every weight.
+4. **Update:** an optimizer nudges every weight against its gradient.
+5. Repeat for many **epochs** (passes over the data).
+
+### Backpropagation in one sentence
+
+The error at the output is passed backward layer by layer, and each layer works out how much its weights should change, using the chain rule. Frameworks like **PyTorch** do this automatically (autograd), so you never write derivatives by hand.
+
+### Optimizers
+
+- **SGD (stochastic gradient descent):** update using small random batches.
+- **Momentum:** keep some of the previous direction to roll through small bumps.
+- **Adam / AdamW:** adapt the step size for each weight; the default choice for most deep learning, including LLMs.
+
+### Training tricks you will hear
+
+- **Batch size and learning-rate schedules** (warm-up, then cosine decay).
+- **Normalization layers** (BatchNorm, LayerNorm) keep values in a healthy range.
+- **Dropout:** randomly turn off neurons during training to reduce overfitting.
+- **Mixed precision** (FP16/BF16/FP8): use smaller number formats to train faster and use less memory. This directly links to [AI hardware](@ai-ml/ai-hardware).
+
+### A tiny PyTorch loop
+
+```python
+import torch, torch.nn as nn
+model = nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 3))
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+loss_fn = nn.CrossEntropyLoss()
+
+for xb, yb in train_loader:          # batches of inputs and labels
+    logits = model(xb)               # forward
+    loss = loss_fn(logits, yb)       # loss
+    opt.zero_grad()
+    loss.backward()                  # backpropagation
+    opt.step()                       # update weights
+```
+
+!video Ilg3gGewQ5U | Backpropagation, intuitively | 3Blue1Brown
+
+@takeaways
+- Training repeats: forward pass, loss, backward pass, weight update.
+- Backpropagation uses the chain rule to compute gradients for every weight.
+- AdamW is the default optimizer for most deep learning.
+- Normalization, dropout, schedules and mixed precision make training stable and fast.
+
+@quiz
+? What does backpropagation compute?
++ The gradient of the loss with respect to every weight
+- The final accuracy only
+- The size of the dataset
+= Those gradients tell the optimizer how to update weights.
+? What is an epoch?
+- One weight update
++ One full pass over the training data
+- One GPU
+= Training usually runs for multiple epochs (or a fixed number of tokens for LLMs).
+? Why use mixed precision (e.g., BF16)?
+- To make models less accurate on purpose
++ To train faster and use less memory with smaller number formats
+- To avoid using GPUs
+= Hardware tensor cores are much faster with low-precision formats.
+
+## lesson: CNNs and RNNs: images and sequences | cnn-rnn
+Before transformers took over, two architectures dominated: **CNNs** for images and **RNNs** for sequences. They are still useful, and their ideas live on inside modern models.
+
+### Convolutional neural networks (CNNs)
+
+An image is a grid of pixels. A CNN slides small **filters** (e.g., 3 × 3) over the image. Each filter detects a pattern like an edge or a corner wherever it appears.
+
+- **Convolution layers** detect local patterns.
+- **Pooling layers** shrink the image while keeping the important signals.
+- Stacking them builds up from edges → textures → parts → objects.
+
+Famous CNNs: LeNet (digits, 1990s), AlexNet (2012), VGG, ResNet (introduced skip connections that made very deep networks trainable).
+
+Uses: image classification, object detection, medical imaging, and **defect detection** in manufacturing — such as classifying wafer-map patterns or SEM images of defects.
+
+### Recurrent neural networks (RNNs)
+
+Text, speech and sensor data come as sequences. An RNN processes one step at a time and keeps a **hidden state** — a memory of what it has seen so far.
+
+- Problem: plain RNNs forget long-range information (vanishing gradients).
+- **LSTM** and **GRU** add gates that decide what to remember and forget. They powered speech recognition and translation in the 2010s.
+
+### Why transformers replaced them for language
+
+RNNs must process words one by one, which is slow to train on GPUs and still struggles with very long context. Transformers look at **all positions in parallel** using attention. That is the next chapter.
+
+**Vision transformers (ViT)** now compete with CNNs on images too, but CNNs are still efficient and widely used, especially on small edge devices.
+
+@takeaways
+- CNNs slide learned filters over images to detect local patterns, building up to objects.
+- ResNet's skip connections made very deep networks trainable.
+- RNNs keep a hidden state for sequences; LSTMs and GRUs handle longer memory.
+- Transformers replaced RNNs for language because they process sequences in parallel.
+
+@quiz
+? What does a convolution filter in a CNN detect?
++ A local pattern such as an edge, wherever it appears in the image
+- The file size of the image
+- The image's file name
+= The same filter is applied across the whole image.
+? What problem do LSTMs address?
+- Too much GPU memory
++ Plain RNNs forgetting long-range information
+- Images being too large
+= Gates help preserve information across many steps.
+? Why did transformers beat RNNs for language?
+- They are older
++ They process all positions in parallel using attention
+- They use no data
+= Parallelism made training on huge datasets practical.

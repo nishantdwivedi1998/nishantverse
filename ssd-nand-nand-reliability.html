@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAND reliability: wear, retention and disturb · NishantVerse</title>
+  <meta name="description" content="NAND reliability: wear, retention and disturb — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ssd-nand-nand-reliability.html">
+  <meta property="og:title" content="NAND reliability: wear, retention and disturb · NishantVerse">
+  <meta property="og:description" content="NAND reliability: wear, retention and disturb — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ssd-nand-nand-reliability.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>SSD &amp; Storage Technology</span><span class="toc-progress" data-course-progress="ssd"></span></summary>
+          <a class="toc-overview" href="ssd.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Storage basics</span><ol class="toc-lessons"><li><a href="ssd-storage-basics-hdd-vs-ssd.html" data-lesson="ssd/hdd-vs-ssd">HDD vs SSD and why SSDs won</a></li><li><a href="ssd-storage-basics-ssd-performance.html" data-lesson="ssd/ssd-performance">Performance words: IOPS, throughput, latency</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Inside NAND flash</span><ol class="toc-lessons"><li><a href="ssd-nand-nand-cell.html" data-lesson="ssd/nand-cell">The NAND flash cell</a></li><li><a href="ssd-nand-3d-nand.html" data-lesson="ssd/3d-nand">3D NAND and the layer race</a></li><li><a href="ssd-nand-nand-reliability.html" data-lesson="ssd/nand-reliability" aria-current="page" class="is-current">NAND reliability: wear, retention and disturb</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>The SSD controller and firmware</span><ol class="toc-lessons"><li><a href="ssd-controller-ssd-controller.html" data-lesson="ssd/ssd-controller">Inside the SSD controller</a></li><li><a href="ssd-controller-ftl.html" data-lesson="ssd/ftl">The flash translation layer (FTL)</a></li><li><a href="ssd-controller-ssd-ecc.html" data-lesson="ssd/ssd-ecc">Error correction (ECC) in SSDs</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Interfaces: SATA, PCIe, NVMe and beyond</span><ol class="toc-lessons"><li><a href="ssd-interfaces-pcie-nvme.html" data-lesson="ssd/pcie-nvme">PCIe and NVMe explained</a></li><li><a href="ssd-interfaces-form-factors-cxl.html" data-lesson="ssd/form-factors-cxl">Form factors and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>SSD validation and reliability</span><ol class="toc-lessons"><li><a href="ssd-validation-ssd-validation.html" data-lesson="ssd/ssd-validation">How SSDs are validated</a></li><li><a href="ssd-validation-fio-benchmarking.html" data-lesson="ssd/fio-benchmarking">Benchmarking with fio</a></li><li><a href="ssd-validation-ssd-reliability-metrics.html" data-lesson="ssd/ssd-reliability-metrics">Reliability metrics: TBW, DWPD, MTBF</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ssd/nand-reliability" data-course="ssd">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ssd.html">SSD &amp; Storage Technology</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Inside NAND flash · Lesson 3</p>
+        <h1>NAND reliability: wear, retention and disturb</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Flash is amazing, but it&#x27;s not perfect. Every SSD engineer learns to think about how bits slowly go wrong. Here are the main failure mechanisms.</p>
+<h3 id="endurance-wear-out">Endurance (wear-out)</h3>
+<p>Each program/erase (P/E) cycle stresses the thin tunnel oxide. Over time, it traps unwanted charge and leaks more, so Vt distributions widen. After enough cycles, data can&#x27;t be stored reliably. Endurance is lower for QLC than TLC, and lower for TLC than SLC.</p>
+<h3 id="data-retention">Data retention</h3>
+<p>Stored electrons slowly leak away, especially at high temperature and on worn cells. Retention specs (JEDEC defines standard conditions for client and enterprise SSDs) say how long data must remain readable while powered off.</p>
+<h3 id="read-disturb">Read disturb</h3>
+<p>Reading a page applies voltage to other word lines in the same block. Over many thousands of reads, cells there can gain a little charge. The firmware counts reads and refreshes blocks before errors pile up.</p>
+<h3 id="program-disturb-and-interference">Program disturb and interference</h3>
+<p>Programming one cell can slightly affect neighbours — through electric coupling or charge movement between cells.</p>
+<h3 id="temperature-effects">Temperature effects</h3>
+<p>Data written at one temperature and read at a very different one can show more errors (&quot;cross-temperature&quot;). Validation teams test across hot and cold conditions.</p>
+<h3 id="how-ssds-fight-back">How SSDs fight back</h3>
+<ul><li><strong>ECC</strong> (error correction codes, mostly LDPC today) fixes many bit errors per page.</li><li><strong>Read retry:</strong> re-read with adjusted reference voltages.</li><li><strong>Wear leveling:</strong> spread writes evenly across blocks.</li><li><strong>Refresh / data scrubbing:</strong> move data that&#x27;s getting weak.</li><li><strong>Over-provisioning:</strong> keep spare blocks.</li><li><strong>RAID-like parity</strong> across dies inside the SSD to survive a die failure.</li></ul>
+<p>The key metric: <strong>RBER</strong> (raw bit error rate, before ECC) must stay low enough that ECC can always correct it, keeping the <strong>UBER</strong> (uncorrectable bit error rate) extremely low.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>P/E cycles wear the oxide; endurance is lowest for QLC.</li><li>Charge leaks over time (retention), faster when hot and worn.</li><li>Read disturb and program disturb shift neighbouring cells.</li><li>ECC, read retry, wear leveling, refresh, over-provisioning and parity keep data safe.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is read disturb?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Repeated reads slightly charging nearby cells in the same block</button></li><li><button type="button" class="quiz-opt" data-correct="0">A noisy fan</button></li><li><button type="button" class="quiz-opt" data-correct="0">A broken SATA cable</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Repeated reads slightly charging nearby cells in the same block. Firmware refreshes heavily read blocks to prevent errors.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What does RBER mean?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Really big error rate</button></li><li><button type="button" class="quiz-opt" data-correct="1">Raw bit error rate before error correction</button></li><li><button type="button" class="quiz-opt" data-correct="0">Random block erase rate</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Raw bit error rate before error correction. ECC must be strong enough to handle the RBER over the drive&#x27;s life.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Which technique spreads writes evenly across all blocks?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Read retry</button></li><li><button type="button" class="quiz-opt" data-correct="1">Wear leveling</button></li><li><button type="button" class="quiz-opt" data-correct="0">Over-clocking</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Wear leveling. It prevents some blocks from wearing out much earlier than others.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ssd/nand-reliability">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ssd-nand-3d-nand.html"><small>← Previous</small>3D NAND and the layer race</a><a class="pager-next" href="ssd-controller-ssd-controller.html"><small>Next →</small>Inside the SSD controller</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

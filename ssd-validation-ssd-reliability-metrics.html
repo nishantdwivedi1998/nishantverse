@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reliability metrics: TBW, DWPD, MTBF · NishantVerse</title>
+  <meta name="description" content="Reliability metrics: TBW, DWPD, MTBF — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ssd-validation-ssd-reliability-metrics.html">
+  <meta property="og:title" content="Reliability metrics: TBW, DWPD, MTBF · NishantVerse">
+  <meta property="og:description" content="Reliability metrics: TBW, DWPD, MTBF — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ssd-validation-ssd-reliability-metrics.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>SSD &amp; Storage Technology</span><span class="toc-progress" data-course-progress="ssd"></span></summary>
+          <a class="toc-overview" href="ssd.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Storage basics</span><ol class="toc-lessons"><li><a href="ssd-storage-basics-hdd-vs-ssd.html" data-lesson="ssd/hdd-vs-ssd">HDD vs SSD and why SSDs won</a></li><li><a href="ssd-storage-basics-ssd-performance.html" data-lesson="ssd/ssd-performance">Performance words: IOPS, throughput, latency</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Inside NAND flash</span><ol class="toc-lessons"><li><a href="ssd-nand-nand-cell.html" data-lesson="ssd/nand-cell">The NAND flash cell</a></li><li><a href="ssd-nand-3d-nand.html" data-lesson="ssd/3d-nand">3D NAND and the layer race</a></li><li><a href="ssd-nand-nand-reliability.html" data-lesson="ssd/nand-reliability">NAND reliability: wear, retention and disturb</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>The SSD controller and firmware</span><ol class="toc-lessons"><li><a href="ssd-controller-ssd-controller.html" data-lesson="ssd/ssd-controller">Inside the SSD controller</a></li><li><a href="ssd-controller-ftl.html" data-lesson="ssd/ftl">The flash translation layer (FTL)</a></li><li><a href="ssd-controller-ssd-ecc.html" data-lesson="ssd/ssd-ecc">Error correction (ECC) in SSDs</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Interfaces: SATA, PCIe, NVMe and beyond</span><ol class="toc-lessons"><li><a href="ssd-interfaces-pcie-nvme.html" data-lesson="ssd/pcie-nvme">PCIe and NVMe explained</a></li><li><a href="ssd-interfaces-form-factors-cxl.html" data-lesson="ssd/form-factors-cxl">Form factors and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>SSD validation and reliability</span><ol class="toc-lessons"><li><a href="ssd-validation-ssd-validation.html" data-lesson="ssd/ssd-validation">How SSDs are validated</a></li><li><a href="ssd-validation-fio-benchmarking.html" data-lesson="ssd/fio-benchmarking">Benchmarking with fio</a></li><li><a href="ssd-validation-ssd-reliability-metrics.html" data-lesson="ssd/ssd-reliability-metrics" aria-current="page" class="is-current">Reliability metrics: TBW, DWPD, MTBF</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ssd/ssd-reliability-metrics" data-course="ssd">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ssd.html">SSD &amp; Storage Technology</a> / <span>Chapter 5</span></nav>
+        <p class="section-kicker">Chapter 5: SSD validation and reliability · Lesson 3</p>
+        <h1>Reliability metrics: TBW, DWPD, MTBF</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>How long will an SSD last? Spec sheets answer with a few standard numbers. Here&#x27;s how to read them.</p>
+<h3 id="tbw-terabytes-written">TBW: terabytes written</h3>
+<p>The total amount of host data the drive is rated to accept over its warranty. Example: a 1 TB client drive rated for 600 TBW.</p>
+<h3 id="dwpd-drive-writes-per-day">DWPD: drive writes per day</h3>
+<p>How many times you can write the full capacity every day over the warranty period.</p>
+<p>DWPD = TBW ÷ (capacity × 365 × warranty years)</p>
+<p>Example: 1 TB drive, 600 TBW, 5-year warranty → 600 ÷ (1 × 365 × 5) ≈ 0.33 DWPD.</p>
+<p>Enterprise read-intensive drives are often around 1 DWPD; write-intensive drives can be 3 DWPD or more.</p>
+<h3 id="mtbf-afr">MTBF / AFR</h3>
+<ul><li><strong>MTBF (mean time between failures):</strong> a statistical figure like 1.5 or 2 million hours. It does <strong>not</strong> mean one drive lasts 200 years. It describes failure rates across a large population.</li><li><strong>AFR (annualized failure rate):</strong> the expected percent of drives that fail per year. Often easier to understand. Roughly, AFR ≈ 8,760 hours ÷ MTBF.</li></ul>
+<h3 id="uber">UBER</h3>
+<p>The <strong>uncorrectable bit error rate</strong> — how often a bit can&#x27;t be recovered, often specified as below 1 in 10¹⁵ (client) or 1 in 10¹⁶–10¹⁷ (enterprise) bits read.</p>
+<h3 id="how-these-are-verified">How these are verified</h3>
+<ul><li><strong>Accelerated testing:</strong> high temperature speeds up charge loss (using the Arrhenius model), so months of retention can be tested in days of baking.</li><li><strong>Endurance testing:</strong> cycle blocks to their rated P/E count, then check retention.</li><li><strong>Large-population reliability testing</strong> for MTBF/AFR, plus monitoring field returns.</li><li>JEDEC standards (like JESD218 and JESD219) define common test conditions and workloads for SSD endurance.</li></ul>
+<h3 id="watching-your-own-drive">Watching your own drive</h3>
+<p>The NVMe SMART log reports <strong>percentage used</strong> (estimated life consumed), data units written, media errors and temperature. On Linux: <code>sudo nvme smart-log /dev/nvme0</code>.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>TBW is total rated host writes; DWPD = TBW ÷ (capacity × 365 × years).</li><li>MTBF is a population statistic, not a lifetime promise; AFR is often clearer.</li><li>UBER specifies how rare uncorrectable errors must be.</li><li>Accelerated bake and endurance tests, plus JEDEC standards, verify these specs.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> A 2 TB drive rated 1,200 TBW over 5 years has roughly how many DWPD?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">3.3</button></li><li><button type="button" class="quiz-opt" data-correct="1">0.33</button></li><li><button type="button" class="quiz-opt" data-correct="0">33</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 0.33. 1200 ÷ (2 × 365 × 5) ≈ 0.33.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What does an MTBF of 2 million hours really mean?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Every drive lasts 228 years</button></li><li><button type="button" class="quiz-opt" data-correct="1">It&#x27;s a statistical failure-rate figure for a large population of drives</button></li><li><button type="button" class="quiz-opt" data-correct="0">The drive must be replaced every 2 million writes</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It&#x27;s a statistical failure-rate figure for a large population of drives. Convert to AFR for a more intuitive number.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why are retention tests done at high temperature?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Heat accelerates charge loss, so long-term effects can be tested in a shorter time</button></li><li><button type="button" class="quiz-opt" data-correct="0">Because SSDs only work when hot</button></li><li><button type="button" class="quiz-opt" data-correct="0">To dry the chips</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Heat accelerates charge loss, so long-term effects can be tested in a shorter time. The Arrhenius model relates temperature to acceleration.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ssd/ssd-reliability-metrics">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ssd-validation-fio-benchmarking.html"><small>← Previous</small>Benchmarking with fio</a><span class="pager-next is-empty"></span></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

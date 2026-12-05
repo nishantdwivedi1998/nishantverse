@@ -1,0 +1,176 @@
+# Post-silicon validation
+> What happens when the first real chips arrive: bring-up, validation types, lab tools and debug.
+
+## lesson: Silicon bring-up: the first days | silicon-bring-up
+Imagine working on a chip for two years, and finally the first packaged parts arrive in the lab. This moment is called **first silicon**, and the work of getting it alive is **bring-up**. It is exciting and stressful at the same time.
+
+!svg validation-flow | A simplified post-silicon flow: from first power-on to production readiness.
+
+### Step by step
+
+1. **Visual and basic electrical checks.** Is the package OK? Any shorts between power and ground? Measure resistance on supply pins before applying power.
+2. **Power-on.** Apply supplies slowly, usually with current limits, in the right sequence. Watch the current. A sudden high current can mean a short or latch-up.
+3. **Clocks and reset.** Is the reference clock coming in? Do the PLLs lock? Does the chip come out of reset?
+4. **Debug access.** Connect through JTAG or a debug port. Can we read an ID register? This "first handshake" is a big milestone.
+5. **Basic functionality.** Read and write registers, load simple firmware, run memory tests.
+6. **Interfaces.** Bring up DDR/LPDDR memory, PCIe, USB and other I/Os one by one.
+7. **Boot.** Run firmware and then an operating system or the real application.
+
+### Who is involved
+
+Bring-up is a team sport: validation engineers, design engineers, firmware/software engineers, board designers, test engineers and product engineers. Daily triage meetings decide which issues are real silicon bugs, which are board or software problems, and which are test setup mistakes.
+
+### The validation board
+
+Chips are tested on special **validation boards** (also called evaluation or bring-up boards). They have extra test points, adjustable power supplies, sockets so chips can be swapped, and connectors for debug tools.
+
+!img oscilloscope | An oscilloscope screen showing a triangle wave and a square wave. The scope is one of the most used tools on a validation bench.
+
+### Why issues still appear
+
+Even with excellent pre-silicon verification, real silicon brings things no model fully captured: analog behaviour, noise, process variation, temperature, signal integrity on the board, and long software runs that simulation could never reach.
+
+@takeaways
+- Bring-up is getting first silicon alive: power, clocks, reset, debug access, then features.
+- Power is applied carefully with current limits and correct sequencing.
+- Validation boards give access, sockets and debug connectors.
+- Real silicon reveals effects that pre-silicon models could not fully capture.
+
+@quiz
+? What is usually one of the first milestones in bring-up?
++ Reading an ID register through JTAG or a debug port
+- Shipping the chip to customers
+- Writing the RTL
+= Talking to the chip proves power, clock, reset and debug access work.
+? Why is power applied with current limits at first?
+- To save electricity costs
++ To protect the chip and board if there is a short or latch-up
+- Because chips need no current
+= A sudden overcurrent can destroy a rare early sample.
+? Which is NOT a typical cause of a bring-up issue?
+- A board design mistake
+- A firmware bug
++ The colour of the lab walls
+= Real issues come from silicon, board, firmware, software or test setup.
+
+## lesson: Types of validation and lab tools | validation-types
+After the chip is alive, validation really begins. The goal is to make sure the chip works correctly across **all** conditions it will see in real life — and to find any remaining bugs before customers do.
+
+### Main types of post-silicon validation
+
+| Type | Question it answers |
+| --- | --- |
+| **Functional validation** | Do all features work as per spec? |
+| **Electrical validation** | Are voltages, currents, timing margins and I/O signals within spec? |
+| **System validation** | Does it work in a real system with real software and workloads? |
+| **Compliance testing** | Does it follow standards like PCIe, USB, DDR, NVMe? |
+| **Power and thermal** | How much power does it use? Does it stay within thermal limits? |
+| **Reliability** | Will it still work after years? (stress tests, burn-in, ageing) |
+| **Performance** | Does it hit the target speed, bandwidth and latency? |
+
+### The lab toolbox
+
+- **Oscilloscopes:** see fast voltage signals over time, measure eye diagrams on high-speed links.
+- **Logic analyzers / protocol analyzers:** capture digital buses and decode protocols like PCIe or USB.
+- **Power supplies and electronic loads:** set and sweep voltages, measure currents.
+- **Thermal stream / chamber:** heat or cool the chip (for example −40 °C to 125 °C for some markets).
+- **BERT (bit error rate tester):** stress high-speed serial links.
+- **JTAG debuggers:** access internal registers and debug logic.
+- **Automation scripts:** Python is used heavily to control instruments (often via SCPI/VISA), run test sweeps and log data.
+
+### Automation is the real skill
+
+A validation engineer rarely turns knobs by hand for long. Most of the job is writing scripts that run thousands of tests overnight across voltages, temperatures and frequencies, then analysing the data. That is why Python, data analysis and good logging matter so much. See [Python basics](@programming/python-basics).
+
+```python
+# Pseudo-example: sweep voltage and log a pass/fail result
+for vdd in [0.70, 0.75, 0.80, 0.85, 0.90]:
+    psu.set_voltage(vdd)
+    result = run_test("memory_march")
+    log.write(f"{vdd:.2f},{result}\n")
+```
+
+@takeaways
+- Post-silicon validation covers functional, electrical, system, compliance, power, reliability and performance.
+- Oscilloscopes, protocol analyzers, power supplies, thermal tools and JTAG are core lab tools.
+- Most validation work is automated with scripts, especially Python.
+- Data analysis of large test sweeps is a key skill.
+
+@quiz
+? What does compliance testing check?
++ That interfaces follow industry standards like PCIe or USB
+- The chip's colour
+- That the RTL compiles
+= Standards bodies define compliance tests so devices interoperate.
+? Which tool is used to look at fast analog waveforms and eye diagrams?
+- A text editor
++ An oscilloscope
+- A wafer saw
+= Scopes show voltage over time, including eye diagrams for serial links.
+? Why is Python important in validation?
+- It is used to fabricate chips
++ It automates instruments, test sweeps and data analysis
+- It replaces oscilloscopes
+= Automation lets you run huge test matrices reliably.
+
+## lesson: Debug, characterization and shmoo plots | debug-characterization
+When a test fails on silicon, the hard part begins: **why** did it fail? And even if everything passes, we still need to know **how much margin** the chip has. These two activities are debug and characterization.
+
+### Debugging silicon
+
+Silicon debug is detective work, because you can't see inside the chip like you can in simulation. Common techniques:
+
+- **Reproduce first.** Make the failure happen reliably. A failure that happens once a day is very hard to debug.
+- **Isolate.** Is it one chip or all chips? One voltage or all voltages? One temperature? Hardware or software?
+- **Use on-chip debug features:** trace buffers, performance counters, internal logic analyzers, scan dumps that capture all flip-flop states.
+- **Compare with simulation.** Recreate the failing scenario in pre-silicon simulation or emulation.
+- **Root-cause categories:** design bug, process/manufacturing issue, marginal timing, board/signal-integrity issue, firmware/software bug, or test bug.
+
+Fixes can be a firmware workaround, a configuration change, a new stepping, or documentation as an erratum.
+
+### Characterization
+
+Characterization measures how chip behaviour changes across conditions, using many chips (including **process corner** samples from the fab that are intentionally fast or slow). It tells the team:
+
+- The real maximum frequency at each voltage.
+- Minimum operating voltage (Vmin).
+- Power at different workloads.
+- How much margin exists versus the spec.
+
+### Shmoo plots
+
+A **shmoo plot** is a 2D grid that shows pass/fail while sweeping two parameters — typically voltage on one axis and frequency (or timing) on the other.
+
+```text
+ Vdd(V)  |  Frequency (MHz)  →
+         |  800  900  1000 1100 1200
+  0.90   |   P    P    P    P    F
+  0.85   |   P    P    P    F    F
+  0.80   |   P    P    F    F    F
+  0.75   |   P    F    F    F    F
+```
+
+Reading it: the boundary between P and F shows the operating window. A strange shape (like holes inside the pass region) often points to a specific bug or noise issue. The name is believed to come from a rounded cartoon creature, "the Shmoo", because early plots had a similar blob shape.
+
+@takeaways
+- Silicon debug: reproduce, isolate, use on-chip debug features and compare with simulation.
+- Root causes can be design, process, timing margin, board, firmware or test issues.
+- Characterization measures Fmax, Vmin, power and margin across many chips and corners.
+- A shmoo plot shows pass/fail across two swept parameters like voltage and frequency.
+
+@quiz
+? What is the first step when debugging a silicon failure?
++ Make the failure reproducible
+- Order new masks immediately
+- Ignore it if it is rare
+= You can't fix what you can't reliably reproduce.
+? A shmoo plot typically shows:
+- Wafer thickness over time
++ Pass/fail results across two swept parameters such as voltage and frequency
+- Stock prices
+= The pass/fail boundary shows the operating window.
+? Why are "process corner" samples used in characterization?
+- They are cheaper
++ They represent intentionally fast or slow silicon, so margins are tested at the extremes
+- They have no transistors
+= Real production will vary, so the extremes must be tested.

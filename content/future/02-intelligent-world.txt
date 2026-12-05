@@ -1,0 +1,155 @@
+# AI in the physical world
+> Edge AI, robotics, brain-computer interfaces and 6G networks.
+
+## lesson: Edge AI and AI chips everywhere | edge-ai
+Not all AI runs in giant data centres. More and more runs **at the edge** — on phones, laptops, cars, cameras, factory machines and tiny sensors.
+
+### Why run AI at the edge?
+
+- **Latency:** a car can't wait for the cloud to decide whether to brake.
+- **Privacy:** your photos and voice can stay on your device.
+- **Cost and bandwidth:** sending all raw video to the cloud is expensive.
+- **Reliability:** works without an internet connection.
+
+### Hardware at the edge
+
+- **NPUs** in phones and laptops (for example, the NPU in Intel Core Ultra Series 3 / Panther Lake, launched January 2026 on Intel 18A — [Intel](https://www.intc.com/news-events/press-releases/detail/1757/ces-2026-intel-core-ultra-series-3-debuts-as-first-built)).
+- **Automotive SoCs** for driver assistance, combining CPUs, GPUs, NPUs and safety features.
+- **Microcontrollers with ML** (**TinyML**): run small models on milliwatts — keyword spotting, vibration monitoring, gesture detection.
+
+### Making models fit
+
+- Quantization (8-bit, 4-bit), pruning and distillation — see [deployment](@ai-ml/deployment-monitoring).
+- Small language models that run on-device.
+- Hardware–software co-design: designing the model for the chip and the chip for the model.
+
+### Examples around us
+
+Phone cameras (night mode, portrait blur), live captions and translation, smart speakers' wake words, factory cameras inspecting products, drones avoiding obstacles, and smartwatches detecting irregular heart rhythms.
+
+@takeaways
+- Edge AI runs models on local devices for lower latency, better privacy, lower cost and offline use.
+- NPUs, automotive SoCs and TinyML microcontrollers provide edge compute.
+- Quantization, pruning, distillation and small models make AI fit on devices.
+- Edge AI is already common in phones, cars, factories and wearables.
+
+@quiz
+? Which is NOT a main reason to run AI at the edge?
+- Lower latency
+- Better privacy
++ Edge devices always have more compute than data centres
+= Data centres have far more compute; edge wins on latency, privacy and cost.
+? What is TinyML?
++ Running small ML models on low-power microcontrollers
+- A small company
+- A type of SSD
+= TinyML enables always-on sensing on milliwatts.
+? Which technique shrinks models by using fewer bits per weight?
+- Overclocking
++ Quantization
+- Defragmentation
+= 8-bit or 4-bit weights reduce memory and compute.
+
+## lesson: Robotics and embodied AI | robotics
+For a long time, robots were great at repeating exact movements in factories but bad at handling the messy real world. AI is changing that.
+
+### The robot loop
+
+1. **Sense:** cameras, lidar, radar, force and touch sensors, IMUs.
+2. **Perceive:** understand the scene — objects, people, positions (computer vision, sensor fusion).
+3. **Plan:** decide what to do and how to move (path planning, task planning).
+4. **Act:** motors and actuators carry it out, with control loops correcting errors.
+
+### What's new
+
+- **Foundation models for robots:** models trained on lots of video, simulation and robot data, which can follow natural-language instructions ("put the red cup in the sink").
+- **Simulation and digital twins:** train robots in realistic virtual worlds, then transfer to real robots (sim-to-real).
+- **Humanoid robots:** several companies are developing general-purpose humanoids. Impressive demos exist, but reliability, safety and cost are still big challenges for everyday use.
+- **Autonomous vehicles:** robotaxis operate in some cities, with ongoing debate about safety and scaling.
+
+### The chip connection
+
+Robots need efficient onboard compute (edge AI SoCs), lots of sensors (image sensors, radar chips), motor-control chips, power electronics (often GaN or SiC), and safety-certified hardware.
+
+### How close is it?
+
+- Industrial and warehouse robots: widely deployed and improving.
+- Autonomous vehicles: limited deployments in specific areas.
+- General-purpose home humanoids: early stage.
+
+@takeaways
+- Robots follow a sense → perceive → plan → act loop.
+- Foundation models, simulation and digital twins are making robots more flexible.
+- Humanoids and robotaxis show progress but face reliability, safety and cost challenges.
+- Robotics relies on edge AI chips, sensors, motor control and power electronics.
+
+@quiz
+? What is the correct order of the robot loop?
++ Sense, perceive, plan, act
+- Act, plan, sense, perceive
+- Plan, act, sense, perceive
+= Robots continuously repeat this loop.
+? What is "sim-to-real"?
+- Turning real robots into games
++ Training in simulation and transferring the skills to real robots
+- Simulating chips only
+= Simulation is cheaper and safer for gathering experience.
+? Which power semiconductor materials are common in motor drives and power electronics?
++ GaN and SiC
+- Wood and glass
+- Only germanium
+= Wide-bandgap semiconductors handle high power efficiently.
+
+## lesson: Brain-computer interfaces and 6G | bci-6g
+Two very different technologies, both connecting things in new ways: one connects brains to computers, the other aims to connect everything with next-generation wireless.
+
+### Brain-computer interfaces (BCI)
+
+A BCI reads brain activity and translates it into commands — for example, moving a cursor or generating text.
+
+- **Non-invasive:** EEG caps on the scalp. Safe and easy, but signals are weak and blurry.
+- **Invasive / implanted:** tiny electrode arrays placed in or on the brain. Much clearer signals. Research groups and companies have shown people with paralysis controlling computers and, in some studies, producing text or speech through implanted BCIs.
+
+The chip side: extremely low-power amplifiers and ADCs, wireless data links, safe biocompatible packaging, and on-chip signal processing — a great example of analog and mixed-signal design ([analog basics](@vlsi/analog-basics)).
+
+Big questions: long-term safety, privacy of brain data, consent, and cost. Medical uses come first.
+
+### 6G wireless
+
+5G is still rolling out, and **6G** is in research and standardization, with commercial networks commonly expected around 2030. Goals include:
+
+- Much higher data rates and lower latency than 5G.
+- Higher frequencies (including sub-terahertz bands) — which need new RF chips, antennas and packaging.
+- **AI-native networks** that optimize themselves.
+- **Integrated sensing and communication:** networks that can also sense the environment, like radar.
+- Better coverage, including satellites and non-terrestrial networks.
+
+Standard bodies like **3GPP** and the **ITU** (IMT-2030 framework) are defining requirements. India's **Bharat 6G Alliance** and national vision aim for India to contribute to 6G standards and technology.
+
+### How close is it?
+
+- BCIs: medical clinical trials; consumer use is far away.
+- 6G: research and early standards work; deployments expected around the end of the decade.
+
+@takeaways
+- BCIs translate brain signals into commands; implanted BCIs have helped people with paralysis in research studies.
+- BCI chips need ultra-low-power analog front-ends, wireless links and biocompatible packaging.
+- 6G targets higher speeds, sub-THz bands, AI-native networks and integrated sensing, with commercial use expected around 2030.
+- 3GPP and ITU (IMT-2030) define 6G standards; India participates through the Bharat 6G Alliance.
+
+@quiz
+? What is the main trade-off between non-invasive and implanted BCIs?
++ Non-invasive is safer but gives weaker, blurrier signals
+- Implanted BCIs need no surgery
+- They are exactly the same
+= Implants give clearer signals but require surgery.
+? Around when are commercial 6G networks commonly expected?
+- 2010
+- 2020
++ Around 2030
+= 6G is in research and standardization now.
+? What does "integrated sensing and communication" mean for 6G?
++ The network can also sense the environment, similar to radar
+- Phones will stop sending data
+- It only works indoors
+= Radio signals are reused for sensing.

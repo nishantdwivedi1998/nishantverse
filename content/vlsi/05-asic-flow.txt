@@ -1,0 +1,368 @@
+# The ASIC design flow
+> The journey from an idea to a tapeout: synthesis, timing, testability, physical design and signoff.
+
+## lesson: The big picture of chip design | asic-flow-overview
+When someone says "chip design", they usually mean a long chain of steps, each done by different teams with different tools. Here is the whole chain on one page. Then the next lessons zoom into each step.
+
+!svg asic-flow | The typical digital ASIC flow from specification to silicon.
+
+### Front-end
+
+1. **Specification and architecture.** What should the chip do? How fast, how much power, what interfaces? Architects model performance, often in C++ or Python.
+2. **RTL design.** Designers write the logic in Verilog/SystemVerilog.
+3. **Verification.** Verification engineers prove the RTL does what the spec says. This usually takes *more* effort than the design itself.
+
+### Middle
+
+4. **Synthesis.** RTL → gate-level netlist, using the standard cell library and timing constraints.
+5. **DFT insertion.** Add scan chains, test compression and memory BIST, so the chip can be tested in the factory.
+6. **Static timing analysis (STA).** Check every path meets timing at every corner.
+
+### Back-end (physical design)
+
+7. **Floorplanning** — where big blocks, memories and I/Os go, and how power is distributed.
+8. **Placement** — put every standard cell in the rows.
+9. **Clock tree synthesis (CTS)** — build a balanced clock network.
+10. **Routing** — connect everything with metal wires on many layers.
+11. **Signoff** — final timing, power (IR drop), and physical checks: DRC (design rules) and LVS (layout vs schematic).
+12. **Tapeout** — send the final layout (GDSII/OASIS) to the foundry to make masks.
+
+### After tapeout
+
+13. **Fabrication** — weeks to a few months in the fab.
+14. **Packaging and test.**
+15. **Post-silicon validation and bring-up** — the first real chips are tested in the lab. If bugs are found, fixes may need a new **stepping** (revision).
+
+### Why it is so expensive
+
+At advanced nodes, one mask set alone can cost millions of dollars, and a full design project much more. A bug that escapes to silicon can cost months. That is why so much effort goes into verification before tapeout.
+
+!video dX9CGRZwD-w | How are Microchips Made? | Branch Education
+
+@takeaways
+- Front-end: spec, architecture, RTL and verification.
+- Middle: synthesis, DFT and static timing analysis.
+- Back-end: floorplan, placement, clock tree, routing and signoff (DRC/LVS/timing/power).
+- Tapeout sends the layout to the fab; post-silicon validation tests the first real chips.
+
+@quiz
+? What does tapeout mean?
+- The chip is shipped to customers
++ The final layout is sent to the foundry for mask making
+- The RTL is written
+= The name comes from the old days when designs were written to magnetic tape.
+? Which step builds the clock network?
+- Synthesis
++ Clock tree synthesis (CTS)
+- LVS
+= CTS balances clock arrival times across the chip.
+? What does LVS check?
+- That the chip is fast enough
++ That the layout matches the circuit netlist
+- That the package fits the board
+= Layout versus schematic makes sure what is drawn is what was designed.
+
+## lesson: Logic synthesis | synthesis
+Synthesis is the step where my Verilog stops being "code" and becomes real gates. It feels like magic the first time you see a netlist come out.
+
+### Inputs and outputs
+
+Synthesis needs:
+
+- **RTL** files.
+- A **standard cell library** (in Liberty `.lib` format) that tells the tool each cell's function, area, timing and power at different corners.
+- **Constraints** in **SDC** (Synopsys Design Constraints) format: clock periods, input/output delays, false paths, multicycle paths.
+
+It produces:
+
+- A **gate-level netlist** (Verilog made of cell instances).
+- Reports on area, timing and power.
+
+### What happens inside
+
+1. **Elaboration:** read RTL, understand the hierarchy, infer registers, muxes, adders.
+2. **Generic optimization:** simplify the logic (like Boolean algebra, but automatic).
+3. **Technology mapping:** choose real cells from the library.
+4. **Optimization against constraints:** resize cells, restructure logic and add buffers until timing is met with minimum area and power.
+
+### A simple SDC example
+
+```tcl
+create_clock -name clk -period 1.0 [get_ports clk]   ;# 1 GHz
+set_input_delay  0.2 -clock clk [all_inputs]
+set_output_delay 0.2 -clock clk [all_outputs]
+set_false_path -from [get_ports rst_n]
+```
+
+### Tools
+
+Commercial: **Synopsys Design Compiler / Fusion Compiler**, **Cadence Genus**. Open-source: **Yosys** (used in OpenLane).
+
+### Logic equivalence checking (LEC)
+
+How do we know synthesis did not change the function? We run **formal equivalence checking** between the RTL and the netlist (tools like Cadence Conformal or Synopsys Formality). It mathematically proves they match, without simulation.
+
+@takeaways
+- Synthesis turns RTL into a gate-level netlist using a cell library and SDC constraints.
+- The tool optimizes for timing, area and power together.
+- SDC defines clocks, I/O delays and timing exceptions.
+- Equivalence checking proves the netlist matches the RTL.
+
+@quiz
+? What file format describes timing constraints such as clocks?
+- GDSII
++ SDC
+- VCD
+= SDC (Synopsys Design Constraints) is the standard constraint format.
+? What does the Liberty (.lib) file contain?
++ Cell functions, timing, power and area data
+- The final mask layout
+- The test patterns
+= The tool uses .lib data to choose and size cells.
+? How do we check the netlist is functionally the same as the RTL?
+- Run the chip in a lab
++ Formal logic equivalence checking
+- Count the gates
+= LEC proves equivalence mathematically.
+
+## lesson: Static timing analysis (STA) | sta
+STA is how we make sure a chip can run at its target clock speed — without running a single simulation. It checks **every path** mathematically. When I understood setup and hold slack properly, a lot of interview questions became easy.
+
+### Timing paths
+
+A timing path starts at a launch point (an input port or a flip-flop clock pin) and ends at a capture point (an output port or a flip-flop data pin). There are four kinds: input→register, register→register, register→output, and input→output.
+
+### Setup check
+
+Data launched at one clock edge must reach the next flip-flop **before** the next capturing edge, minus setup time.
+
+**Setup slack** = required time − arrival time.
+
+- Positive slack: good.
+- Negative slack: **violation** — the path is too slow.
+
+Fixes: upsize cells, use faster (low-Vt) cells, restructure logic, add pipeline stages, shorten wires, or (last resort) lower the frequency.
+
+### Hold check
+
+Data must **not** change too soon after the capturing edge. If the path is *too fast*, the new data can overwrite the old one in the same cycle.
+
+Hold violations are dangerous because **you cannot fix them by slowing the clock**. A chip with a hold violation may fail at any frequency. Fix: add delay (buffers) on the fast path.
+
+### Things that affect timing
+
+- **Clock skew:** the clock arrives at different flip-flops at slightly different times.
+- **Jitter:** small cycle-to-cycle variation of the clock edge.
+- **On-chip variation (OCV):** transistors in different areas are slightly different. Modern STA uses statistical models (AOCV/POCV) to handle this.
+- **Crosstalk:** neighbouring wires couple and slow down or speed up signals.
+- **Corners:** STA is run at many PVT corners and RC (wire) corners.
+
+### Timing exceptions
+
+- **False path:** a path that can never be active in real operation. Tell the tool to ignore it.
+- **Multicycle path:** a path that is allowed more than one clock cycle.
+
+Wrong exceptions are dangerous: they can hide real bugs. Teams review them carefully.
+
+### Tools
+
+**Synopsys PrimeTime** and **Cadence Tempus** are the signoff STA tools. **OpenSTA** is open source.
+
+@takeaways
+- STA checks every timing path without simulation.
+- Setup slack = required − arrival; negative slack is a violation.
+- Hold violations cannot be fixed by lowering the clock frequency.
+- Skew, jitter, OCV, crosstalk and PVT corners all affect timing.
+
+@quiz
+? Negative setup slack means:
++ The path is too slow for the clock period
+- The path is too fast
+- The chip has no clock
+= Data arrives after it is required at the capturing flip-flop.
+? Which violation cannot be fixed by reducing the clock frequency?
+- Setup
++ Hold
+- Both can be fixed that way
+= A hold check compares edges in the same cycle, so the clock period does not help.
+? What is a false path?
+- A path with a hold violation
++ A path that can never actually be exercised, so it is excluded from timing
+- A path that has no gates
+= False paths reduce noise in reports but must be defined carefully.
+
+## lesson: Design for test (DFT) | dft
+Even with perfect design, the fab will produce some chips with defects: a tiny particle, a broken via, a shorted wire. **DFT** adds extra hardware so the factory can quickly find those bad chips. I think of it as building "inspection doors" into the chip.
+
+### Why test is needed
+
+Manufacturing test is different from verification. Verification asks "is the design right?" Manufacturing test asks "was *this particular chip* built right?" Every single chip goes through it.
+
+### Scan chains
+
+The core DFT trick: replace normal flip-flops with **scan flip-flops** that have an extra mux. In **test mode**, all flip-flops are connected into long shift registers called **scan chains**.
+
+1. **Shift in** a test pattern through the chain.
+2. Switch to functional mode for one or two clock cycles (**capture**) so the logic computes.
+3. **Shift out** the result and compare it with the expected value.
+
+Now we can control and observe internal flip-flops directly, which makes testing complex logic possible.
+
+### ATPG and fault models
+
+**ATPG (automatic test pattern generation)** tools create patterns to detect modelled faults:
+
+- **Stuck-at faults:** a node stuck at 0 or 1.
+- **Transition faults:** a node that switches too slowly (catches timing defects).
+- **Bridging faults**, **cell-aware faults** and others for advanced nodes.
+
+The quality metric is **test coverage** — what percent of modelled faults the patterns detect. Targets of 99%+ for stuck-at are common.
+
+### Other DFT pieces
+
+- **Test compression:** chips have millions of flip-flops but few test pins, so compression logic (like Synopsys DFTMAX or Cadence Modus) shrinks test data and time.
+- **Memory BIST:** built-in self-test logic that runs march algorithms on SRAMs, with repair using spare rows/columns.
+- **Logic BIST:** self-test for logic, useful in automotive chips that test themselves in the field.
+- **JTAG (IEEE 1149.1) and IEEE 1687 (IJTAG):** standard test access ports used in test and in lab debug.
+
+### Where tests happen
+
+- **Wafer sort / probe test:** before dicing, probe cards touch each die on the wafer.
+- **Final test:** after packaging, on automatic test equipment (**ATE**).
+- **System-level test (SLT):** run real software on the chip in a system-like setup.
+
+@takeaways
+- DFT adds hardware so every manufactured chip can be tested for defects.
+- Scan chains turn flip-flops into shift registers for shifting in patterns and observing results.
+- ATPG generates patterns for fault models like stuck-at and transition faults.
+- Memory BIST, compression and JTAG are other key DFT features.
+
+@quiz
+? What is the main purpose of a scan chain?
++ To control and observe internal flip-flops during manufacturing test
+- To speed up the functional clock
+- To store user data
+= Scan turns hard-to-reach internal states into easy-to-shift data.
+? A stuck-at-0 fault means:
+- The chip runs at 0 Hz
++ A node behaves as if it is always 0
+- The scan chain is empty
+= It is the classic fault model for manufacturing defects.
+? Where is wafer sort (probe test) done?
++ On the wafer, before dicing and packaging
+- After the chip is in a phone
+- During RTL simulation
+= Testing early avoids paying to package bad dies.
+
+## lesson: Physical design: floorplan to routing | physical-design
+Physical design (PD), also called place and route (PnR), is where the netlist becomes real geometry. I find it the most "visual" part of chip design: you literally see your chip take shape.
+
+### 1. Floorplanning
+
+- Decide the chip (or block) size and shape.
+- Place **macros**: SRAMs, analog blocks, IPs.
+- Plan **I/O pins** and bumps.
+- Build the **power grid** (power delivery network, PDN): wide metal straps carrying VDD and VSS everywhere.
+
+A good floorplan makes everything later easier. A bad one causes congestion and timing problems that no tool can fully fix.
+
+### 2. Placement
+
+The tool places every standard cell into rows, trying to keep connected cells close, meet timing, and avoid **congestion** (too many wires needed in one area).
+
+### 3. Clock tree synthesis
+
+The clock must reach thousands to millions of flip-flops at nearly the same time. CTS builds a tree of buffers to keep **skew** and **latency** low. Clock nets switch every cycle, so they are also a big part of power.
+
+### 4. Routing
+
+Modern chips have 10–20 metal layers. Lower layers are thin (local connections). Upper layers are thick (long wires, power, clocks). Routing happens in two steps: **global routing** (rough plan) and **detailed routing** (exact tracks), while obeying hundreds of design rules.
+
+### 5. Optimization and ECOs
+
+After each step, timing is checked again and the tool fixes problems. Late changes are done as **ECOs** (engineering change orders) — small, careful edits instead of rerunning everything.
+
+### Physical effects to watch
+
+- **IR drop:** voltage drops along power wires. Cells far from power get less voltage and become slower.
+- **Electromigration (EM):** high current slowly moves metal atoms and can break wires over years.
+- **Crosstalk:** coupling between neighbour wires.
+- **Antenna effect:** charge collecting on long wires during fabrication can damage gates; fixed with diodes or jumpers.
+
+### Tools
+
+**Cadence Innovus** and **Synopsys IC Compiler II / Fusion Compiler** dominate. **OpenROAD** is the open-source option.
+
+@takeaways
+- Floorplanning sets block size, macro placement, I/Os and the power grid.
+- Placement puts cells in rows; CTS builds a balanced clock network; routing draws metal wires.
+- IR drop, electromigration, crosstalk and antenna effects must be managed.
+- Late fixes are done as ECOs.
+
+@quiz
+? What is IR drop?
++ Voltage loss along power wires that can slow down cells
+- Infrared light used in lithography
+- A type of routing layer
+= Current (I) through resistance (R) causes the voltage to drop.
+? Why are upper metal layers usually thicker?
+- They are cheaper
++ They carry long-distance signals, clocks and power with lower resistance
+- They are closer to the transistors
+= Thick wires have lower resistance, which helps long routes and power.
+? What is an ECO in physical design?
+- A low-power mode
++ A small, targeted change to the design late in the flow
+- A type of wafer
+= ECOs avoid restarting the whole flow for a small fix.
+
+## lesson: Signoff and tapeout | signoff-tapeout
+Signoff is the final exam before the design goes to the fab. Every check must pass (or every exception must be approved by experts). Then comes the big day: **tapeout**.
+
+### The signoff checklist
+
+- **Timing signoff:** STA at all corners and modes with final extracted parasitics (from tools like StarRC or Quantus).
+- **Power signoff:** IR drop (static and dynamic) and electromigration analysis (tools like Ansys RedHawk or Cadence Voltus).
+- **Physical verification:**
+  - **DRC** — design rule check. Are all shapes legal for the fab (minimum widths, spacing, density)?
+  - **LVS** — layout versus schematic. Does the layout match the netlist?
+  - **ERC** — electrical rule checks (floating gates, shorts).
+  - **Antenna** and **density** checks.
+- **Functional signoff:** equivalence checking on the final netlist, gate-level simulation for some cases.
+- **DFT signoff:** test coverage met, patterns generated.
+- **Reliability:** ESD, latch-up and ageing checks.
+
+Common physical verification tools: **Siemens Calibre**, **Synopsys IC Validator**, **Cadence Pegasus**.
+
+### Tapeout
+
+The final layout file (**GDSII** or **OASIS**) is sent to the foundry. The foundry does its own checks, then prepares **masks** (photomasks/reticles). At advanced nodes there can be 60–80+ mask layers, and each layer may need special corrections like **OPC** (optical proximity correction), so the printed shape matches the intended one.
+
+### What comes next
+
+- **First silicon:** wafers come back after weeks to months.
+- **Bring-up:** can the chip power on and talk? See the post-silicon validation chapter: [bring-up](@vlsi/silicon-bring-up).
+- **Steppings:** chips are often named A0, A1, B0... Each new letter usually means a bigger fix (new masks for base layers); a new number often means a smaller metal-layer fix.
+
+@takeaways
+- Signoff covers timing, power, physical verification (DRC/LVS), equivalence, DFT and reliability.
+- DRC checks fab rules; LVS checks that layout matches the netlist.
+- Tapeout sends the GDSII/OASIS layout to the foundry for mask making.
+- Steppings like A0, B0 track silicon revisions after fixes.
+
+@quiz
+? What does DRC check?
++ That layout shapes follow the foundry's manufacturing rules
+- That the RTL has no bugs
+- That the chip boots Linux
+= Widths, spacing, enclosure and density rules all come from the fab process.
+? What is OPC?
+- An operating system
++ Optical proximity correction, which adjusts mask shapes so the printed pattern comes out right
+- An output pin check
+= Light bends at small sizes, so masks are pre-distorted to compensate.
+? A chip moving from A0 to B0 stepping usually means:
++ A bigger revision that changes base layers
+- Only the package changed
+- It was renamed for marketing
+= Letter changes usually involve more mask layers than number changes.

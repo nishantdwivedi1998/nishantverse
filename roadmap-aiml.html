@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI/ML Engineer Roadmap · NishantVerse</title>
-  <meta name="description" content="A sample AI/ML engineer learning roadmap covering foundations, models, RAG and applied projects.">
+  <title>AI/ML engineer roadmap · NishantVerse</title>
+  <meta name="description" content="Learning roadmap: AI/ML engineer. Python and math, classic ML, deep learning, LLMs and MLOps.">
   <meta name="theme-color" content="#101827">
   <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/roadmap-aiml.html">
-  <meta property="og:title" content="AI/ML Engineer Roadmap · NishantVerse">
-  <meta property="og:description" content="A sample AI/ML engineer learning roadmap covering foundations, models, RAG and applied projects.">
+  <meta property="og:title" content="AI/ML engineer roadmap · NishantVerse">
+  <meta property="og:description" content="Learning roadmap: AI/ML engineer. Python and math, classic ML, deep learning, LLMs and MLOps.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/roadmap-aiml.html">
-  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <meta property="og:image:alt" content="Nishant Dwivedi sitting at a table, looking at a smartphone">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,9 +43,12 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
         <nav class="primary" id="site-nav">
         <a href="index.html">Home</a>
-        <a href="explore.html" aria-current="page">Explore</a>
-        <a href="about.html">About</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
         <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
         </nav>
       </div>
@@ -50,12 +57,11 @@
       
     <section class="page-hero">
       <div class="wrap prose">
-        <p class="section-kicker">Sample roadmap</p>
-        <h1>AI/ML engineer roadmap</h1>
-        <p class="lede">A generic starting map for someone who wants to move toward applied machine-learning work. Adjust the pace to your background.</p>
-        <p class="note"><strong>Sample roadmap.</strong> This is generic educational starter content for the first version of the site. It is not a personal case study, and it should be reviewed, rewritten in Nishant's own words, and updated as the library grows.</p>
-        <div class="roadmap"><div class="step"><div class="step-num">1</div><div><h3>Foundations</h3><p>Get comfortable with Python, basic statistics, linear algebra ideas such as vectors and matrices, and clear data handling.</p></div></div><div class="step"><div class="step-num">2</div><div><h3>Classical machine learning</h3><p>Learn how to frame a problem, split data, train a simple model, and evaluate it without leaking the test set.</p></div></div><div class="step"><div class="step-num">3</div><div><h3>Deep learning essentials</h3><p>Understand neural networks at a practical level: representations, loss, training, overfitting and why data quality matters.</p></div></div><div class="step"><div class="step-num">4</div><div><h3>Language models and RAG</h3><p>Study how large language models are used in applications, and how retrieval can ground answers in documents.</p></div></div><div class="step"><div class="step-num">5</div><div><h3>Applied projects</h3><p>Build a few small, complete projects with a README, evaluation and limitations. Prefer work you can explain end to end.</p></div></div><div class="step"><div class="step-num">6</div><div><h3>Engineering habits</h3><p>Add testing, version control, basic deployment and a habit of writing down what did not work.</p></div></div></div>
-        <p>Related reading: <a href="article-rag.html">What is RAG?</a>, <a href="article-ai-agents.html">How AI Agents Work</a> and <a href="article-aiml-interview.html">How to prepare for an AI/ML interview</a>.</p>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="roadmaps.html">Roadmaps</a> / <span>AI/ML engineer</span></nav>
+        <p class="section-kicker">Roadmap · 20 lessons</p>
+        <h1>AI/ML engineer</h1>
+        <p class="lede">Python and math, classic ML, deep learning, LLMs and MLOps. Follow the steps in order; each link opens a lesson. Lessons you mark complete get a tick.</p>
+        <div class="roadmap"><div class="step"><div class="step-num">1</div><div><h3>Foundations</h3><ul class="roadmap-lessons"><li><a href="programming-python-python-basics.html">Python basics</a> <small class="muted">· Programming for Engineers</small></li><li><a href="programming-python-numpy-pandas.html">NumPy, Pandas and plotting</a> <small class="muted">· Programming for Engineers</small></li><li><a href="ai-ml-foundations-what-is-ai.html">What is AI, ML and deep learning?</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-foundations-ml-math.html">The math you actually need</a> <small class="muted">· AI &amp; Machine Learning</small></li></ul></div></div><div class="step"><div class="step-num">2</div><div><h3>Classic ML</h3><ul class="roadmap-lessons"><li><a href="ai-ml-classic-ml-linear-regression.html">Linear regression and gradient descent</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-classic-ml-classification-trees.html">Classification, trees and ensembles</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-classic-ml-clustering.html">Clustering and dimensionality reduction</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-classic-ml-model-evaluation.html">Evaluating models: overfitting and metrics</a> <small class="muted">· AI &amp; Machine Learning</small></li></ul></div></div><div class="step"><div class="step-num">3</div><div><h3>Deep learning</h3><ul class="roadmap-lessons"><li><a href="ai-ml-deep-learning-neural-networks.html">Neural networks from scratch</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-deep-learning-backpropagation.html">Training: loss, backpropagation and optimizers</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-deep-learning-cnn-rnn.html">CNNs and RNNs: images and sequences</a> <small class="muted">· AI &amp; Machine Learning</small></li></ul></div></div><div class="step"><div class="step-num">4</div><div><h3>Transformers and LLMs</h3><ul class="roadmap-lessons"><li><a href="ai-ml-transformers-llms-transformers-attention.html">Attention and the transformer</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-transformers-llms-how-llms-are-trained.html">How LLMs are trained</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-transformers-llms-using-llms.html">Using LLMs: prompting, RAG and agents</a> <small class="muted">· AI &amp; Machine Learning</small></li></ul></div></div><div class="step"><div class="step-num">5</div><div><h3>Production and hardware</h3><ul class="roadmap-lessons"><li><a href="ai-ml-mlops-ml-lifecycle.html">The ML project lifecycle</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-mlops-deployment-monitoring.html">Deployment and monitoring</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-ai-hardware-ai-hardware.html">GPUs, TPUs and AI accelerators</a> <small class="muted">· AI &amp; Machine Learning</small></li><li><a href="ai-ml-latest-ai-responsible-ai.html">Responsible AI</a> <small class="muted">· AI &amp; Machine Learning</small></li></ul></div></div><div class="step"><div class="step-num">6</div><div><h3>Interview ready</h3><ul class="roadmap-lessons"><li><a href="interviews-technical-ai-ml-questions.html">AI/ML interview questions</a> <small class="muted">· Interview Preparation</small></li><li><a href="programming-dsa-algorithms-patterns.html">Essential algorithms and patterns</a> <small class="muted">· Programming for Engineers</small></li></ul></div></div></div>
       </div>
     </section>
     
@@ -69,16 +75,20 @@
             <p>Making complex technology simple for everyone.</p>
           </div>
           <div class="footer-links">
-            <a href="explore.html">Knowledge library</a>
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
             <a href="roadmaps.html">Learning roadmaps</a>
-            <a href="glossary.html">Tech glossary</a>
-            <a href="articles.html">Sample overviews</a>
           </div>
           <div class="footer-links">
             <a href="about.html">About</a>
             <a href="projects.html">Projects</a>
             <a href="contact.html">Contact</a>
-            <a href="news.html">News &amp; insights</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
             <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>

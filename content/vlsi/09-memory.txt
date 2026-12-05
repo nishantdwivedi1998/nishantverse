@@ -1,0 +1,216 @@
+# Memory technologies
+> Why computers need many kinds of memory, and how SRAM, DRAM, HBM and NAND flash work.
+
+## lesson: The memory hierarchy | memory-hierarchy
+A processor is useless if it can't get data fast enough. But the fastest memory is expensive and small, and the cheapest memory is slow. So computers use a **hierarchy** — a few layers, each one bigger and slower than the last.
+
+!svg memory-hierarchy | The memory hierarchy: small and fast at the top, large and cheap at the bottom.
+
+### The layers (rough numbers)
+
+| Level | Technology | Typical latency | Size |
+| --- | --- | --- | --- |
+| Registers | flip-flops in the core | under 1 ns | bytes to KB |
+| L1/L2/L3 cache | SRAM | ~1–40 ns | KB to hundreds of MB |
+| Main memory | DRAM (DDR, LPDDR, HBM) | ~50–100 ns | GB to TB |
+| Storage | NAND flash SSD | tens of µs | hundreds of GB to TB |
+| Archive | HDD, tape | ms or more | TB to PB |
+
+These are rough orders of magnitude, but the pattern is what matters: each step down is often 10–1000× slower, and much cheaper per bit.
+
+### Why the hierarchy works
+
+Programs have **locality**:
+
+- **Temporal locality:** if you used some data, you will probably use it again soon.
+- **Spatial locality:** if you used one address, you will probably use the next one soon.
+
+So caches keep recently used data close to the CPU. Most accesses "hit" in the cache, and only a few must go to slow memory.
+
+### The memory wall
+
+Processor speed grew much faster than memory speed for decades. This gap is called the **memory wall**. AI made it worse: large models need to move enormous amounts of data. That is why **HBM** (stacked DRAM next to the processor) and new ideas like **in-memory computing** and **CXL** memory expansion are hot topics.
+
+### Volatile vs non-volatile
+
+- **Volatile:** loses data without power (SRAM, DRAM).
+- **Non-volatile:** keeps data without power (NAND flash, NOR flash, and emerging memories like MRAM, ReRAM, PCM, FeRAM).
+
+@takeaways
+- The memory hierarchy balances speed, size and cost.
+- Caches (SRAM) exploit temporal and spatial locality.
+- The memory wall is the growing gap between processor and memory speed.
+- SRAM/DRAM are volatile; NAND flash is non-volatile.
+
+@quiz
+? Which memory is typically used for CPU caches?
++ SRAM
+- NAND flash
+- Tape
+= SRAM is fast and needs no refresh, but uses more area per bit.
+? What is spatial locality?
+- Data used once is never used again
++ Accessing one address makes nearby addresses likely to be accessed soon
+- Memory placed in space
+= Caches fetch whole lines (e.g., 64 bytes) to exploit this.
+? What is the memory wall?
+- A physical wall in the data centre
++ The growing gap between processor speed and memory bandwidth/latency
+- A type of firewall
+= It is a major reason for HBM, caches and new memory architectures.
+
+## lesson: SRAM: fast on-chip memory | sram
+**SRAM (static RAM)** is the memory built right into processors: caches, register files and buffers. It is "static" because it holds its data as long as power is on, without refreshing.
+
+!img sram-6t | The classic 6-transistor (6T) SRAM cell: two cross-coupled inverters store a bit, and two access transistors connect it to the bit lines.
+
+### How the 6T cell works
+
+- Two inverters connected in a loop hold each other's value — one side is 1, the other is 0. This is a tiny latch.
+- Two **access transistors** connect the cell to the **bit lines** (BL and BLB) when the **word line** (WL) is turned on.
+- **Read:** precharge both bit lines high, turn on the word line, and one bit line dips slightly. A **sense amplifier** detects the small difference quickly.
+- **Write:** drive the bit lines strongly to the new value; it overpowers the latch.
+
+### Design challenges
+
+- **Area:** 6 transistors per bit is big. SRAM cell size is a key metric announced with every new process node. In recent nodes, SRAM shrinks less than logic, which is a real problem for chip designers.
+- **Stability:** reading must not accidentally flip the cell, and writing must be strong enough. Margins are measured as static noise margin (SNM).
+- **Vmin:** SRAM often limits how low the chip voltage can go.
+- **Leakage:** caches with billions of transistors leak a lot of power.
+
+### Memory compilers and BIST
+
+Designers don't draw SRAM arrays by hand. They use **memory compilers** (from foundries or IP vendors) to generate arrays of the size they need. Every SRAM gets **memory BIST** and often **redundancy** (spare rows/columns) for repair, as we saw in [DFT](@vlsi/dft).
+
+@takeaways
+- SRAM stores a bit in two cross-coupled inverters; the classic cell has 6 transistors.
+- Reads use precharged bit lines and sense amplifiers; writes overpower the latch.
+- SRAM is fast but large; its scaling has slowed compared to logic.
+- Memory compilers generate arrays, and BIST plus redundancy handle defects.
+
+@quiz
+? How many transistors does a classic SRAM cell have?
+- 1
++ 6
+- 12
+= 4 for the two inverters, 2 for access.
+? Why is SRAM called "static"?
++ It keeps data without refresh while power is on
+- It never changes value
+- It is made of static electricity
+= DRAM, by contrast, must be refreshed constantly.
+? What detects the small voltage difference on the bit lines during a read?
+- A PLL
++ A sense amplifier
+- An ADC in the package
+= Sense amps make reads fast without waiting for full voltage swings.
+
+## lesson: DRAM and HBM | dram-hbm
+**DRAM (dynamic RAM)** is your computer's main memory. It is much denser and cheaper than SRAM, because each bit needs only **one transistor and one capacitor** (1T1C).
+
+!img dram-cell | A DRAM cell: one access transistor and one storage capacitor. The charge on the capacitor represents the bit.
+
+### How DRAM works
+
+- A charged capacitor = 1; empty = 0.
+- The capacitor leaks, so every row must be **refreshed** (read and rewritten) every few tens of milliseconds. That is why it is "dynamic".
+- Reading is destructive: the small charge is shared with the bit line, sensed, then written back.
+- Data is organized in **banks**, **rows** and **columns**. Opening a row ("activate") loads it into a row buffer; then columns can be read quickly.
+
+### DRAM families
+
+| Family | Where it is used |
+| --- | --- |
+| DDR4 / DDR5 | PCs and servers |
+| LPDDR4X / LPDDR5 / LPDDR5X | phones, laptops (low power) |
+| GDDR6 / GDDR7 | graphics cards |
+| HBM2E / HBM3 / HBM3E / HBM4 | AI accelerators and high-end GPUs |
+
+### HBM: high bandwidth memory
+
+**HBM** stacks many DRAM dies vertically, connects them with **TSVs (through-silicon vias)**, and places the stack right next to the processor on a silicon interposer (2.5D packaging). Instead of a narrow, very fast bus, HBM uses a **very wide** bus — 1024 bits per stack for HBM3, and **2,048 I/O** for HBM4.
+
+!img hbm | Cross-section idea of HBM: stacked DRAM dies connected by TSVs, sitting beside the processor on an interposer.
+
+In September 2025, SK hynix announced it had completed HBM4 development and was ready for mass production, with 2,048 I/O terminals and data rates above 10 Gbps per pin ([source](https://news.skhynix.com/en/sk-hynix-completes-worlds-first-hbm4-development-and-readies-mass-production/)). HBM is one of the most important parts of the AI hardware boom; see [AI hardware](@ai-ml/ai-hardware).
+
+### DRAM challenges
+
+- Capacitors are hard to shrink; DRAM scaling is slowing.
+- **Row hammer:** repeatedly accessing one row can flip bits in neighbouring rows — a real security issue that needs mitigation.
+- Future ideas include 3D DRAM (stacking cells vertically, similar to 3D NAND).
+
+@takeaways
+- DRAM stores bits as charge in a 1T1C cell and must be refreshed.
+- DDR, LPDDR, GDDR and HBM target different markets.
+- HBM stacks DRAM dies with TSVs and uses very wide buses next to the processor.
+- HBM4 (2,048 I/O) is key for AI accelerators; DRAM scaling and row hammer are challenges.
+
+@quiz
+? What does a DRAM cell use to store a bit?
+- Six transistors
++ One transistor and one capacitor
+- A magnetic disk
+= The charge on the capacitor represents the bit.
+? Why does DRAM need refresh?
++ The capacitor leaks charge over time
+- To cool it down
+- Because SRAM tells it to
+= Rows are periodically read and rewritten.
+? How does HBM get its high bandwidth?
+- By running a single wire extremely fast
++ By using a very wide bus from stacked dies placed close to the processor
+- By using NAND flash
+= Wide and short connections give huge bandwidth at good power efficiency.
+
+## lesson: NAND flash and emerging memories | nand-emerging
+**NAND flash** keeps your photos and apps even when your phone is off. It is the memory inside SSDs, USB drives and memory cards. Here is the short version; the full story is in the [SSD course](@ssd/nand-cell).
+
+!img flash-cell | A flash memory cell: a transistor with an extra charge-storage layer. Trapped electrons shift the threshold voltage, which stores the data.
+
+### The core idea
+
+A flash cell is a transistor with an extra layer (a **floating gate** or a **charge trap**) that can hold electrons for years. More trapped electrons → higher threshold voltage. The chip reads the data by checking the threshold voltage.
+
+- **SLC** stores 1 bit per cell (2 levels).
+- **MLC** 2 bits (4 levels), **TLC** 3 bits (8 levels), **QLC** 4 bits (16 levels), and **PLC** 5 bits is being researched.
+
+More bits per cell → cheaper per GB, but slower and less durable.
+
+### 3D NAND
+
+Instead of shrinking cells sideways, the industry now **stacks** cell layers vertically, like a skyscraper. Layer counts went from 24 (around 2013) to more than 300 today. In August 2025, SK hynix began mass production of 321-layer QLC NAND with a 2-terabit die ([source](https://news.skhynix.com/en/sk-hynix-begins-mass-production-of-321-layer-qlc-nand-flash/)).
+
+### Emerging memories
+
+| Memory | How it stores data | Notes |
+| --- | --- | --- |
+| **MRAM** (STT/SOT) | magnetic orientation | non-volatile, fast; used as embedded memory |
+| **ReRAM** | resistance of a filament | dense; studied for in-memory compute |
+| **PCM** (phase-change) | crystalline vs amorphous material | was used in Intel Optane (now discontinued) |
+| **FeRAM / FeFET** | ferroelectric polarization | low power; renewed interest with hafnium oxide |
+
+These try to combine the speed of DRAM with the non-volatility of flash. Some are already used as embedded memory in microcontrollers; others are still finding their market.
+
+@takeaways
+- NAND flash stores charge in a floating gate or charge trap, shifting the threshold voltage.
+- SLC to QLC store 1 to 4 bits per cell, trading endurance and speed for cost.
+- 3D NAND stacks hundreds of layers; 321-layer QLC is in mass production.
+- MRAM, ReRAM, PCM and FeRAM are emerging non-volatile memories.
+
+@quiz
+? How does a flash cell store data?
++ By trapping charge, which shifts the transistor's threshold voltage
+- With a capacitor that needs refresh
+- With six transistors
+= The amount of stored charge sets the threshold voltage, which is read as bits.
+? How many bits does a QLC cell store?
+- 2
+- 3
++ 4
+= QLC = quad-level cell, 16 voltage states.
+? What was the main way NAND kept scaling in the last decade?
+- Making cells wider
++ Stacking layers vertically (3D NAND)
+- Using vacuum tubes
+= Layer counts now go beyond 300.

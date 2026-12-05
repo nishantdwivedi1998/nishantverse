@@ -1,0 +1,262 @@
+# Classic machine learning
+> Regression, classification, clustering, and how to judge whether a model is any good.
+
+## lesson: Linear regression and gradient descent | linear-regression
+Linear regression was the first ML model I really understood, and it teaches almost every core idea: a model, a loss, and an optimizer.
+
+!img linear-regression | Linear regression fits a straight line through data points. The vertical lines (residuals) are the errors the model tries to make small.
+
+### The model
+
+Predict a number y from an input x with a straight line:
+
+y = w·x + b
+
+- w (weight) is the slope; b (bias) is the intercept.
+- With many inputs: y = w₁x₁ + w₂x₂ + … + b.
+
+### The loss
+
+How wrong is the line? A common choice is **mean squared error (MSE)**: average of (prediction − actual)². Squaring makes big errors count more and keeps everything positive.
+
+### Gradient descent
+
+1. Start with random w and b.
+2. Compute the loss.
+3. Compute the gradient — how the loss changes with w and b.
+4. Move w and b a small step **against** the gradient. The step size is the **learning rate**.
+5. Repeat until the loss stops improving.
+
+!img gradient-descent | Gradient descent on a loss surface: each step moves downhill toward the minimum. (This drawing compares plain steps with "momentum", a popular improvement.)
+
+Learning rate too big → you overshoot and bounce around. Too small → training takes forever.
+
+### Try it in Python
+
+```python
+import numpy as np
+x = np.array([1, 2, 3, 4, 5], dtype=float)
+y = np.array([3, 5, 7, 9, 11], dtype=float)   # true line: y = 2x + 1
+w, b, lr = 0.0, 0.0, 0.02
+for step in range(2000):
+    pred = w * x + b
+    err = pred - y
+    w -= lr * (2 * err * x).mean()   # gradient of MSE w.r.t. w
+    b -= lr * (2 * err).mean()       # gradient of MSE w.r.t. b
+print(round(w, 2), round(b, 2))      # close to 2.0 and 1.0
+```
+
+### Logistic regression
+
+For yes/no questions (spam or not), we pass the linear output through a **sigmoid** function that squeezes it between 0 and 1, so it can be read as a probability. Despite its name, logistic regression is a **classification** model.
+
+!video IHZwWFHWa-w | Gradient descent, how neural networks learn | 3Blue1Brown
+
+@takeaways
+- Linear regression fits y = w·x + b by minimizing mean squared error.
+- Gradient descent repeatedly steps weights against the gradient of the loss.
+- The learning rate controls step size: too big overshoots, too small is slow.
+- Logistic regression uses a sigmoid to output probabilities for classification.
+
+@quiz
+? What does the learning rate control?
++ The size of each step taken during gradient descent
+- The number of data points
+- The model's final accuracy directly
+= It scales how far weights move on each update.
+? Why is error squared in MSE?
+- To make the loss negative
++ To keep errors positive and penalize large errors more
+- Because it is faster to type
+= Squaring removes the sign and emphasizes big mistakes.
+? Logistic regression is used for:
+- Predicting continuous numbers only
++ Classification, outputting probabilities
+- Clustering without labels
+= The sigmoid output is a probability between 0 and 1.
+
+## lesson: Classification, trees and ensembles | classification-trees
+Many real problems are classification: is this transaction fraud? Which digit is in this image? Is this wafer map pattern a "ring" or a "scratch"? Here are the classic tools.
+
+### k-nearest neighbours (kNN)
+
+To classify a new point, look at the k closest training points and take a vote. Simple and intuitive, but slow on big datasets.
+
+### Decision trees
+
+A decision tree asks a series of yes/no questions:
+
+```text
+Is temperature > 85 °C?
+ ├─ yes → Is voltage < 0.75 V? → yes: FAIL / no: PASS
+ └─ no  → PASS
+```
+
+Trees are easy to explain, which is great in engineering where people want to know *why*. But a single deep tree tends to **overfit** (memorize the training data).
+
+### Ensembles: many models together
+
+- **Random forest:** train many trees on random subsets of data and features, then average their votes. Much more robust than one tree.
+- **Gradient boosting** (XGBoost, LightGBM, CatBoost): build trees one after another, each fixing the errors of the previous ones. For **tabular data** (spreadsheets, sensor logs, test data), gradient boosting is often still the best choice, even in the deep learning era.
+
+### Support vector machines (SVM)
+
+An SVM finds the boundary that separates classes with the **widest margin**. With "kernels", it can draw curved boundaries. Popular before deep learning; still useful for small datasets.
+
+### Using scikit-learn
+
+```python
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
+model = RandomForestClassifier(n_estimators=200, random_state=0).fit(X_train, y_train)
+print("accuracy:", model.score(X_test, y_test))
+```
+
+@takeaways
+- kNN classifies by voting among the nearest training points.
+- Decision trees are explainable but overfit easily alone.
+- Random forests and gradient boosting combine many trees and work very well on tabular data.
+- scikit-learn makes classic ML easy to try in a few lines.
+
+@quiz
+? What does a random forest do?
++ Trains many decision trees on random subsets and combines their votes
+- Uses one very deep tree
+- Clusters data without labels
+= Averaging many varied trees reduces overfitting.
+? For tabular data like test logs, which method is often a strong choice?
+- Only large language models
++ Gradient boosting (e.g., XGBoost, LightGBM)
+- Random guessing
+= Boosted trees often beat neural networks on tabular data.
+? Why are decision trees popular in engineering?
+- They need no data
++ They are easy to interpret and explain
+- They never overfit
+= You can read the exact rules a tree learned.
+
+## lesson: Clustering and dimensionality reduction | clustering
+Sometimes we don't have labels at all. We just have data and want to find structure. That is **unsupervised learning**.
+
+### k-means clustering
+
+!img kmeans | k-means in action: points are assigned to the nearest centre, centres move to the middle of their points, and this repeats until it settles.
+
+1. Pick k (number of clusters).
+2. Place k centres randomly.
+3. Assign each point to its nearest centre.
+4. Move each centre to the average of its points.
+5. Repeat steps 3–4 until nothing changes.
+
+Uses: customer segments, grouping similar documents, grouping failing chips by their test signatures.
+
+Choosing k: try several values and use the **elbow method** or **silhouette score**.
+
+### Other clustering methods
+
+- **DBSCAN:** finds clusters of any shape and marks outliers as noise. Good for spatial data like defect locations on a wafer.
+- **Hierarchical clustering:** builds a tree of clusters (a dendrogram).
+
+### Dimensionality reduction
+
+Real data can have hundreds of features. That is hard to visualize and can confuse models.
+
+- **PCA (principal component analysis):** finds new axes that capture the most variance; keep the top few.
+- **t-SNE and UMAP:** non-linear methods to make 2D pictures of high-dimensional data, great for visualization.
+
+### Anomaly detection
+
+Find data points that don't look like the rest: fraud, equipment faults, unusual test results. Methods include isolation forests, autoencoders and simple statistical limits. This connects directly to [SPC in fabs](@vlsi/disposition-spc).
+
+@takeaways
+- Unsupervised learning finds structure without labels.
+- k-means alternates assigning points and moving centres; choose k with elbow or silhouette.
+- DBSCAN finds arbitrary shapes and outliers; PCA, t-SNE and UMAP reduce dimensions.
+- Anomaly detection finds unusual points, useful in manufacturing and finance.
+
+@quiz
+? In k-means, after assigning points, what happens next?
++ Each centre moves to the average of its assigned points
+- All points are deleted
+- k doubles
+= The two steps repeat until assignments stop changing.
+? Which method is mainly for visualizing high-dimensional data in 2D?
+- Linear regression
++ t-SNE or UMAP
+- Gradient boosting
+= They preserve local neighbourhoods for nice 2D plots.
+? DBSCAN is good at:
+- Only finding round clusters
++ Finding clusters of any shape and marking outliers
+- Predicting prices
+= It groups dense regions and labels sparse points as noise.
+
+## lesson: Evaluating models: overfitting and metrics | model-evaluation
+A model that's perfect on training data can be useless in real life. Evaluation is how we find out the truth. I think this lesson is more important than any single algorithm.
+
+### Train, validation, test
+
+- **Training set:** the model learns from it.
+- **Validation set:** used to tune settings (hyperparameters) and pick models.
+- **Test set:** touched only at the end, to estimate real-world performance.
+
+**Cross-validation** rotates which part is used for validation, giving a more reliable estimate on small datasets.
+
+### Overfitting and underfitting
+
+- **Underfitting:** model too simple; bad on training and test data.
+- **Overfitting:** model memorizes training data, including noise; great on training, bad on test.
+
+Fixes for overfitting: more data, simpler model, **regularization** (penalize large weights), dropout (in neural networks), early stopping, data augmentation.
+
+This is the **bias–variance trade-off**: simple models have high bias, complex models have high variance.
+
+### Metrics for classification
+
+Consider a test that flags defective chips:
+
+| | Predicted defective | Predicted good |
+| --- | --- | --- |
+| Actually defective | true positive (TP) | false negative (FN) |
+| Actually good | false positive (FP) | true negative (TN) |
+
+- **Accuracy** = (TP + TN) / all. Misleading when classes are imbalanced: if 1% of chips are bad, a model that always says "good" is 99% accurate and completely useless.
+- **Precision** = TP / (TP + FP): of the ones flagged, how many were really defective?
+- **Recall** = TP / (TP + FN): of the truly defective ones, how many did we catch?
+- **F1 score** balances precision and recall.
+- **ROC-AUC** measures ranking quality across all thresholds.
+
+### Metrics for regression
+
+- **MAE** (mean absolute error), **RMSE** (root mean squared error), **R²** (how much variance the model explains).
+
+### Data leakage
+
+The sneakiest bug in ML: information from the test set (or from the future) leaking into training. Example: normalizing using statistics from the whole dataset before splitting. Results look amazing and then fail in production.
+
+@takeaways
+- Use separate train, validation and test sets; cross-validate on small data.
+- Overfitting = memorizing; fix with more data, regularization, simpler models or early stopping.
+- Accuracy misleads on imbalanced data; use precision, recall, F1 and ROC-AUC.
+- Watch for data leakage, which gives falsely great results.
+
+@quiz
+? A model scores 99% on training data but 60% on test data. This is most likely:
+- Underfitting
++ Overfitting
+- A perfect model
+= It memorized training data and doesn't generalize.
+? If missing a defective chip is very costly, which metric matters most?
+- Accuracy
++ Recall
+- Training time
+= Recall measures how many true defects you catch.
+? What is data leakage?
++ When information from the test set or future leaks into training, inflating results
+- When the dataset is deleted
+- When a model is too small
+= Leakage makes offline metrics look better than real performance.

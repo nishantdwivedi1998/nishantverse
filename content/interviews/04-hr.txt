@@ -1,0 +1,77 @@
+# HR and behavioural rounds
+> Answer "tell me about yourself" and behavioural questions with confidence using STAR.
+
+## lesson: HR questions and the STAR method | hr-star
+Many people prepare for technical rounds and then lose marks in the HR or behavioural round. These questions check communication, ownership, teamwork and whether you'll fit the team.
+
+### "Tell me about yourself"
+
+A simple 60–90 second structure: **present → past → future**.
+
+- **Present:** what you're doing now and your focus area.
+- **Past:** one or two experiences or projects that shaped your skills.
+- **Future:** why this role is the logical next step.
+
+Keep it about your professional story, not your full life history.
+
+### The STAR method
+
+For "Tell me about a time when…" questions:
+
+- **S — Situation:** short context.
+- **T — Task:** what you were responsible for.
+- **A — Action:** what *you* did (most of the answer, use "I").
+- **R — Result:** the outcome, with a number if possible, and what you learned.
+
+**Example (a made-up story just to show the format — always use your own real story):**
+
+- *S:* In a final-year project, the team's FIFO design kept failing randomly in simulation.
+- *T:* I was responsible for verification.
+- *A:* I added assertions on the full/empty flags, wrote a scoreboard with a reference queue, and ran random seeds overnight. The failures pointed to a clock-domain crossing on the pointers, so I suggested Gray-coded pointers with two-flop synchronizers.
+- *R:* The failures stopped across 500 seeds, and I learned to add assertions early instead of debugging only from waveforms.
+
+### Questions to prepare stories for
+
+- A challenge or failure, and what you learned.
+- A conflict with a teammate and how you handled it.
+- A time you learned something new quickly.
+- A time you took ownership beyond your role.
+- A time you had a tight deadline.
+
+Prepare **5–6 true stories** that you can adapt to many questions.
+
+### Other common questions
+
+- **Why this company / role?** Connect their work (products, technology) to your interests and skills. Do your research.
+- **Strengths and weaknesses?** Pick a real weakness and show how you're improving it.
+- **Where do you see yourself in 5 years?** Show growth in a direction related to the role.
+- **Salary expectations?** Research typical ranges; you can give a range or ask about their range.
+
+### Questions to ask them
+
+- What does a typical week look like in this team?
+- What would success look like in the first six months?
+- What tools and flows does the team use?
+
+@takeaways
+- "Tell me about yourself": present → past → future, in about a minute.
+- Use STAR for behavioural questions, focusing on your own actions and results.
+- Prepare 5–6 true stories that can answer many questions.
+- Research the company and ask thoughtful questions at the end.
+
+@quiz
+? In STAR, which part should take the most time?
+- Situation
+- Task
++ Action
+= Interviewers want to know what you personally did.
+? A good structure for "tell me about yourself" is:
++ Present, past, future
+- Childhood to today in detail
+- Only listing hobbies
+= Keep it professional and relevant.
+? How should you answer "what is your weakness"?
+- Say you have none
++ Name a real weakness and explain how you're improving it
+- Mention something unrelated to work only
+= Self-awareness and growth are what they look for.

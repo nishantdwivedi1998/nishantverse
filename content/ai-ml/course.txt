@@ -1,0 +1,18 @@
+title: AI & Machine Learning
+icon: ai
+kicker: Course · Intelligence
+level: Beginner friendly
+blurb: The math you really need, classic ML, deep learning, transformers and LLMs, MLOps and the chips that run AI — in plain language.
+AI is everywhere in the news, but most explanations are either too shallow ("AI is like a brain!") or too heavy (pages of equations). I wanted something in between: the real ideas, explained the way I wish someone had explained them to me.
+
+This course goes from the basic math (just enough, I promise) through classic machine learning, neural networks, and transformers — the technology behind ChatGPT, Claude and Gemini. Then it covers how models are actually trained and deployed (MLOps), and the hardware side that connects AI to VLSI: GPUs, TPUs, HBM and AI accelerators.
+
+!svg ml-pipeline | A typical machine-learning project, from raw data to a deployed and monitored model.
+
+### What you need before starting
+
+- Basic school math (equations, graphs). We build the rest.
+- A little Python helps. If you are new, see the [Python basics lesson](@programming/python-basics).
+- Curiosity. Try the small code examples yourself in a free notebook like Google Colab or Kaggle.
+
+!note AI moves very fast. Model names and numbers in the "latest AI" lesson are dated so you know how fresh they are.

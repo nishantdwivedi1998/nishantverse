@@ -1,0 +1,167 @@
+# Devices: from diodes to nanosheets
+> How a PN junction works, how a MOSFET switches, and why transistors went 3D.
+
+## lesson: The PN junction diode | pn-junction
+The first real device in this course is the **PN junction**. It is just p-type silicon touching n-type silicon. But this simple join behaves like a one-way valve for current, and the same idea lives inside every transistor.
+
+### What happens at the junction
+
+When p-type and n-type touch, the free electrons from the n-side rush over to fill holes on the p-side near the boundary. This leaves a thin zone with almost no free carriers. It is called the **depletion region**. Fixed charged atoms are left behind there, and they create a small built-in voltage (around 0.6–0.7 V for silicon) that stops more carriers from crossing.
+
+I like to picture it as a small hill. Carriers need energy to climb it.
+
+### Forward and reverse bias
+
+- **Forward bias** (p-side more positive): we push against the hill and make it smaller. Once we cross roughly 0.6–0.7 V, current rises very fast. The diode is "on".
+- **Reverse bias** (n-side more positive): the hill gets taller and the depletion region gets wider. Only a tiny leakage current flows. The diode is "off".
+- If the reverse voltage gets too large, the junction **breaks down** and current shoots up. Zener diodes use this on purpose.
+
+!img pn-iv | Current–voltage curve of a diode: almost nothing in reverse (left), then a sharp rise once forward voltage passes the turn-on point (right).
+
+### Where diodes show up
+
+- Rectifiers that turn AC into DC in chargers.
+- LEDs and laser diodes (light comes out when electrons and holes recombine in special materials).
+- Solar cells (the reverse: light creates electron–hole pairs).
+- ESD protection diodes on every chip pin, which protect the inside from static shocks.
+- And inside every MOSFET, the source and drain form PN junctions with the body.
+
+!tip When you study the MOSFET next, notice that the source and drain are n+ regions sitting in p-type silicon. Those are two PN junctions back to back. That is why no current flows until the gate creates a channel.
+
+@takeaways
+- A PN junction forms a depletion region and a built-in voltage that acts like a hill for carriers.
+- Forward bias above about 0.6–0.7 V (silicon) turns the diode on; reverse bias keeps it off.
+- Diodes are used in rectifiers, LEDs, solar cells and ESD protection.
+- MOSFET source and drain regions are PN junctions with the body.
+
+@quiz
+? What is the depletion region?
+- A region full of free electrons
++ A thin zone near the junction with very few free carriers
+- The metal contact of a diode
+= Electrons and holes recombine near the junction, leaving fixed charges and almost no free carriers.
+? A silicon diode is forward biased when:
++ The p-side is more positive than the n-side
+- The n-side is more positive than the p-side
+- No voltage is applied
+= Forward bias lowers the barrier so current can flow.
+? Which of these uses reverse breakdown on purpose?
+- An LED
++ A Zener diode
+- A solar cell
+= Zener diodes are designed to break down at a known voltage and are used as voltage references.
+
+## lesson: How a MOSFET works | mosfet
+If I had to pick one device that runs the modern world, it would be the **MOSFET** — metal-oxide-semiconductor field-effect transistor. There are billions of them in your phone. Each one is basically a switch controlled by voltage.
+
+!svg mosfet | An n-channel MOSFET. The gate voltage pulls electrons to the surface and forms a channel between source and drain.
+
+### The four parts
+
+- **Source** and **drain**: heavily doped regions (n+ for an nMOS) where current enters and leaves.
+- **Gate**: the control terminal, separated from the silicon by a very thin insulator (the gate oxide or, today, a "high-k" dielectric).
+- **Body** (substrate): the silicon underneath, p-type for an nMOS.
+
+### Switching on and off
+
+For an **nMOS**:
+
+1. Gate at 0 V: there is no path between source and drain (two back-to-back PN junctions). The switch is **off**.
+2. Raise the gate voltage. The positive gate pushes holes away and attracts electrons to the surface under the gate.
+3. Above a certain **threshold voltage (Vt)**, enough electrons gather to form a thin **channel**. Now current flows from drain to source. The switch is **on**.
+
+A **pMOS** is the mirror image: p+ source/drain in an n-type body, and it turns on when the gate is pulled *low*. Using nMOS and pMOS together is called **CMOS** — we will build logic gates with it in the next chapter.
+
+### Simple regions of operation
+
+- **Cut-off:** gate below Vt, (almost) no current.
+- **Linear (triode):** gate above Vt and a small drain voltage. The transistor acts like a resistor.
+- **Saturation:** larger drain voltage. The current mostly depends on the gate voltage, not the drain. This region is used in amplifiers.
+
+In digital circuits we mostly care about two states: fully on and fully off. In analog circuits, we carefully use the saturation region.
+
+### Why it is not a perfect switch
+
+Even when "off", a tiny current still leaks. As transistors shrank, the gate struggled to control the channel from just the top. Leakage grew and the threshold voltage became harder to control. These are called **short-channel effects**, and they are the reason transistors changed shape. That is the next lesson.
+
+!img mosfet-ic | Cross-section of a MOSFET inside a real integrated circuit, with contacts and metal layers above it.
+
+!video IcrBqCFLHIY | How Does a Transistor Work? | Veritasium
+
+@takeaways
+- A MOSFET has a source, drain, gate and body. The gate is insulated from the channel.
+- In an nMOS, a gate voltage above the threshold voltage forms an electron channel and turns it on.
+- pMOS works the opposite way; using both together is CMOS.
+- Leakage and short-channel effects pushed the industry towards 3D transistor shapes.
+
+@quiz
+? What turns an nMOS transistor on?
+- Applying a negative voltage to the drain
++ Raising the gate voltage above the threshold voltage
+- Heating the wafer
+= Above Vt, enough electrons gather under the gate to form a conducting channel.
+? Why is the gate insulated from the channel?
++ So the gate controls the channel with an electric field and draws almost no DC current
+- To make the transistor heavier
+- Because metal cannot touch silicon
+= The insulator lets the gate act through its field, which is why MOSFETs use so little static power.
+? What are short-channel effects?
+- Effects from using short wires on a board
++ Problems like leakage and poor gate control that appear as transistors get very small
+- The time it takes to manufacture a wafer
+= When the channel is short, the drain starts to influence the channel too, so the gate loses control.
+
+## lesson: FinFET, nanosheets and CFET | finfet-gaa-cfet
+Here is the core problem from the last lesson: when the gate only sits on top of a flat channel, it cannot fully control a very short channel. So engineers asked a simple question: what if the gate could **wrap around** the channel?
+
+!svg transistor-evolution | How the gate (green) wraps more and more of the channel (yellow): planar, FinFET, gate-all-around nanosheet, and the stacked CFET that is still in research.
+
+### FinFET (around 2011 onwards)
+
+In a **FinFET**, the channel stands up like a thin fin. The gate drapes over it on three sides. More gate contact means better control and less leakage. Intel shipped FinFETs (it called them tri-gate) at its 22 nm node, and the rest of the industry followed at 16/14 nm. FinFETs powered most chips through the 7 nm, 5 nm and 3 nm generations.
+
+!img finfet | A FinFET diagram: the gate wraps around a thin, vertical silicon fin that connects the source and drain.
+
+One limitation: fins come in fixed sizes. To get more current, you add more fins, so transistor strength comes in steps.
+
+### Gate-all-around (GAA) nanosheets
+
+Next step: lay the channel down as a stack of thin horizontal **nanosheets** and let the gate surround each sheet completely. This is **gate-all-around**. Benefits:
+
+- Even better electrostatic control, so lower leakage at short lengths.
+- Sheet width can be tuned, so designers get more flexibility than with fins.
+
+Samsung introduced GAA at its 3 nm node. TSMC's N2 began volume production in the fourth quarter of 2025 as its first nanosheet technology. Intel calls its version **RibbonFET**, used in Intel 18A together with **PowerVia** (backside power delivery).
+
+### CFET: stacking n and p
+
+Today an nMOS and pMOS sit side by side. A **CFET (complementary FET)** stacks the pMOS directly on top of the nMOS (or the other way around). This could shrink a standard cell a lot. CFET is still in research and development. Research groups such as imec have shown experimental devices, but it is expected only in future generations.
+
+### Other ideas you will hear
+
+- **Backside power delivery:** move the power wires to the back of the wafer so the front side has more room for signal wires.
+- **2D materials:** extremely thin channel materials like MoS₂ are studied for future transistors.
+- **Forksheet:** a step between nanosheet and CFET, with a thin wall between n and p sheets.
+
+@takeaways
+- Wrapping the gate around more of the channel improves control and reduces leakage.
+- FinFET: gate on three sides of a vertical fin. It dominated from about 22/16 nm down to 3 nm.
+- Gate-all-around nanosheets surround the channel fully. TSMC N2 entered volume production in Q4 2025.
+- CFET stacks nMOS and pMOS vertically and is still a future technology.
+
+@quiz
+? What is the main advantage of a FinFET over a planar transistor?
+- It uses no silicon
++ The gate wraps three sides of the channel for better control
+- It does not need a gate
+= Better electrostatic control means less leakage at small sizes.
+? In a gate-all-around nanosheet transistor, the gate:
+- Sits only on top of the channel
++ Surrounds each thin channel sheet completely
+- Is placed under the wafer
+= That is why it is called gate-all-around.
+? What does CFET stack on top of each other?
+- Two wafers of memory
++ An nMOS and a pMOS transistor
+- A gate and a capacitor
+= Stacking the complementary pair could make logic cells much smaller in future nodes.

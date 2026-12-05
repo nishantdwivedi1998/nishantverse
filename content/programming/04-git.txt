@@ -1,0 +1,144 @@
+# Git and version control
+> Save every version of your work, collaborate safely, and show your projects on GitHub.
+
+## lesson: Git basics | git-basics
+I used to save files like `report_final_v2_REAL_final.docx`. Git fixes that problem forever — for code, scripts, RTL and even documents.
+
+### What Git does
+
+Git takes **snapshots** (commits) of your project. You can go back to any snapshot, see exactly what changed, work on experiments in **branches**, and merge work from other people.
+
+### The basic loop
+
+```bash
+git init                         # start tracking a folder (or: git clone <url>)
+git status                       # what changed?
+git add counter.v                # stage a file for the next snapshot
+git commit -m "Add 8-bit counter"   # save the snapshot
+git log --oneline                # history
+git diff                         # see unstaged changes
+```
+
+### Three areas
+
+1. **Working directory:** your files as you edit them.
+2. **Staging area:** what will go into the next commit (`git add`).
+3. **Repository:** saved commits (`git commit`).
+
+### Good commit habits
+
+- Small, focused commits with clear messages: "Fix reset polarity in FIFO", not "changes".
+- Commit often.
+- Don't commit secrets (passwords, tokens), big generated files or build outputs. Use a `.gitignore` file:
+
+```text
+__pycache__/
+*.vcd
+build/
+.env
+```
+
+### Undoing things (safely)
+
+- `git restore file.v` — discard local changes to a file.
+- `git restore --staged file.v` — unstage.
+- `git revert <commit>` — create a new commit that undoes an old one (safe for shared history).
+- Be careful with `git reset --hard` and force pushes — they can throw away work.
+
+!video RGOj5yH7evk | Git and GitHub for Beginners – Crash Course | freeCodeCamp.org
+
+@takeaways
+- Git saves snapshots (commits) so you can go back and see changes.
+- Workflow: edit → git add → git commit; check with status, log and diff.
+- Write small commits with clear messages; never commit secrets; use .gitignore.
+- Prefer git revert for shared history; be careful with reset --hard.
+
+@quiz
+? What does git add do?
++ Stages changes for the next commit
+- Uploads to GitHub
+- Deletes a file
+= Staged changes are included in the next commit.
+? Which file tells Git which files to ignore?
+- README.md
++ .gitignore
+- Makefile
+= Patterns listed there are not tracked.
+? What is the safe way to undo a commit that's already shared?
++ git revert
+- Delete the repository
+- git reset --hard and force push
+= Revert adds a new commit and keeps history intact.
+
+## lesson: Branches, GitHub and collaboration | git-collaboration
+Git becomes really powerful when you work with others — or with your past self on different ideas.
+
+### Branches
+
+```bash
+git switch -c feature/uart-tx    # create and switch to a new branch
+# ...edit, add, commit...
+git switch main
+git merge feature/uart-tx        # bring the work into main
+```
+
+A branch is a cheap, separate line of work. Experiments don't break the main code.
+
+### Merge conflicts
+
+If two branches changed the same lines, Git asks you to choose. It marks the file:
+
+```text
+<<<<<<< HEAD
+assign y = a & b;
+=======
+assign y = a | b;
+>>>>>>> feature/uart-tx
+```
+
+Edit to the correct version, remove the markers, then `git add` and `git commit`.
+
+### Remotes and GitHub
+
+```bash
+git remote add origin https://github.com/<user>/<repo>.git
+git push -u origin main          # upload
+git pull                          # download and merge others' changes
+```
+
+### Pull requests (PRs)
+
+On GitHub, you push a branch and open a **pull request**. Teammates review the code, automated tests (**CI**, e.g., GitHub Actions) run, and then it's merged. This is how almost every software and many hardware teams work.
+
+### GitHub as your portfolio
+
+For students, GitHub is a public portfolio:
+
+- One repo per project, with a clear **README**: what it is, how to run it, results, pictures.
+- Include tests and example outputs (waveform screenshots, plots).
+- Pin your best 3–6 repos on your profile.
+
+This website itself lives in a GitHub repo and is published with GitHub Pages.
+
+@takeaways
+- Branches let you work on features or experiments separately, then merge.
+- Merge conflicts are resolved by editing the marked sections and committing.
+- push/pull sync with remotes like GitHub; pull requests add review and CI.
+- A clean GitHub profile with good READMEs is a strong portfolio.
+
+@quiz
+? What does git switch -c feature/x do?
++ Creates a new branch called feature/x and switches to it
+- Deletes the branch
+- Pushes to GitHub
+= -c means create.
+? When does a merge conflict happen?
+- When you commit too often
++ When two branches change the same lines differently
+- When the internet is slow
+= Git needs you to decide the correct version.
+? What is a pull request?
++ A request to merge a branch, with review and automated checks
+- A command to download Git
+- A type of commit message
+= PRs are the standard collaboration workflow on GitHub.

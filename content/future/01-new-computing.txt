@@ -1,0 +1,108 @@
+# New ways to compute
+> Brain-inspired chips, computing inside memory, and computing with light.
+
+## lesson: Neuromorphic computing | neuromorphic
+Our brains run on about 20 watts and are amazing at recognizing patterns, learning continuously and reacting quickly. **Neuromorphic computing** tries to borrow some of these ideas for chips.
+
+### How it differs from normal chips
+
+| Normal (von Neumann) chips | Neuromorphic chips |
+| --- | --- |
+| clocked, step by step | often event-driven (asynchronous) |
+| memory separate from compute | memory and compute mixed together (like synapses) |
+| numbers flow continuously | neurons communicate with short "spikes" |
+| power used even when idle | power used mostly when events happen |
+
+### Spiking neural networks (SNNs)
+
+In an SNN, a neuron collects input over time and "fires" a spike only when it crosses a threshold. If nothing changes, nothing happens — so energy use can be very low for sparse, real-time data like audio or events from special cameras.
+
+### Examples
+
+- **Intel Loihi** research chips and large research systems built from them.
+- **IBM TrueNorth** (earlier) and **NorthPole** (a newer chip that tightly mixes memory and compute for inference).
+- **SpiNNaker** at the University of Manchester, a large many-core system for brain simulation.
+- **Event cameras** (dynamic vision sensors) that output pixel changes instead of full frames — a natural match for neuromorphic processing.
+
+### Challenges
+
+- Training SNNs is harder than training normal networks.
+- Software tools and standards are less mature.
+- For many tasks, GPUs and standard NPUs keep improving fast, so neuromorphic chips must find niches: ultra-low-power sensing, robotics, always-on devices.
+
+### How close is it?
+
+Mostly research and early niche products. Watch for always-on sensors and robotics.
+
+@takeaways
+- Neuromorphic chips are event-driven and mix memory with compute, inspired by the brain.
+- Spiking neural networks fire only when inputs cross a threshold, saving energy on sparse data.
+- Examples include Intel Loihi, IBM NorthPole and SpiNNaker; event cameras pair well with them.
+- Training and tooling are the main hurdles; near-term uses are low-power niches.
+
+@quiz
+? How do neurons in a spiking neural network communicate?
++ With short spikes when a threshold is crossed
+- With a continuous global clock
+- Through Wi-Fi
+= Spikes are sparse events, which can save power.
+? Why can neuromorphic chips be energy efficient?
+- They run at very high voltage
++ They mostly use power only when events happen
+- They have no transistors
+= Event-driven operation avoids wasting energy when idle.
+? What is a major challenge for neuromorphic computing?
++ Training spiking networks and immature software tools
+- They are too easy to program
+- They are too common
+= Tooling and training methods lag behind standard deep learning.
+
+## lesson: In-memory and photonic computing | in-memory-photonic
+In AI chips, moving data between memory and compute often costs more energy than the computation itself (remember the [memory wall](@vlsi/memory-hierarchy)). Two big ideas try to fix this: compute **where the data is**, or move data **with light**.
+
+### In-memory computing (compute-in-memory)
+
+Instead of fetching weights from memory to a processor, do the multiply-add inside the memory array.
+
+- **Analog in-memory computing:** store weights as conductance in memory cells (ReRAM, PCM, flash, or SRAM-based). Apply inputs as voltages; by Ohm's law and Kirchhoff's law, the currents add up to a matrix-vector product — in one step.
+- **Digital in-memory / near-memory:** put small compute units right next to memory banks (for example, processing-in-memory DRAM, or compute logic in HBM base dies).
+
+Challenges: analog noise and variation, limited precision, ADC/DAC overhead, and software support. Several startups and research labs are working on this.
+
+### Photonic computing and optical interconnects
+
+Light can carry huge amounts of data with low loss.
+
+- **Optical interconnects:** the nearest-term use. **Co-packaged optics** put optical engines right next to switch or AI chips, so data leaves the package as light. **Silicon photonics** builds waveguides, modulators and detectors with chip-fab processes.
+- **Optical computing:** use interference of light to perform matrix multiplications. Promising for speed and energy, but hard to make precise, programmable and integrated with electronics.
+
+### How close is it?
+
+- Optical interconnects and co-packaged optics: early deployments in data centres.
+- Near-memory compute: appearing in specific memory products and research.
+- Analog in-memory and optical computing for AI: mostly research and startups.
+
+See [3D stacking and hybrid bonding](@vlsi/3d-hybrid-bonding) for the packaging side.
+
+@takeaways
+- Data movement is a major energy cost in AI; in-memory and photonic computing target it.
+- Analog in-memory computing does matrix-vector multiplication using Ohm's and Kirchhoff's laws inside memory arrays.
+- Silicon photonics and co-packaged optics bring optical links close to chips.
+- Optical interconnects are nearest to deployment; optical and analog in-memory compute are mostly research.
+
+@quiz
+? What problem do in-memory and photonic computing mainly target?
++ The energy and time cost of moving data
+- The colour of chips
+- The size of keyboards
+= Data movement dominates energy in many AI workloads.
+? How does analog in-memory computing perform a matrix-vector product?
+- By running Python code
++ Inputs as voltages and weights as conductances produce summed currents
+- By using a hard disk
+= Ohm's law multiplies; Kirchhoff's current law adds.
+? Which photonic technology is closest to real deployment?
++ Optical interconnects such as co-packaged optics
+- Fully optical general-purpose CPUs
+- Photonic smartphones
+= Moving data with light is easier than computing with it.

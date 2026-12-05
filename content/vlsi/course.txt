@@ -1,0 +1,19 @@
+title: VLSI & Semiconductors
+icon: vlsi
+kicker: Course · Hardware
+level: Beginner to intermediate
+blurb: From "what is a semiconductor?" all the way to chip design, verification, nanofabrication, packaging and quantum computing — explained step by step, in simple words.
+When I started learning VLSI, the hardest part was not any single topic. It was that nobody showed me the **whole map**. People talked about MOSFETs, Verilog, STA, EUV and CoWoS as if they were separate worlds. They are not. They are all parts of one long journey: an idea becomes a design, the design becomes masks, the masks become patterns on a silicon wafer, and the wafer becomes a tested, packaged chip inside your phone.
+
+So I arranged this course in that same order. We start with the physics (why silicon is special), move to devices (diodes, MOSFETs, FinFETs, nanosheets), then to digital design (logic, CMOS, RTL), the full ASIC flow, verification, and post-silicon validation. Then we go into the fab: wafers, lithography, etch, deposition, yield. Finally we look at packaging, EDA tools, quantum computing and how the industry and careers actually work.
+
+!svg industry-chain | The big picture: who does what in the chip world. We will meet each of these players in this course.
+
+### How to use this course
+
+- Go in order if you are new. Each lesson builds on the one before.
+- Each lesson ends with key takeaways and a short quiz. The quiz is just for you — nothing is saved on a server.
+- Click **Mark lesson as complete** to track your progress. It is stored only in your own browser.
+- Hard words are explained in the [glossary](glossary.html).
+
+!note Everything here is public, textbook-level knowledge. Numbers like node names or wafer sizes are rounded and explained in simple terms. Company-specific process recipes and internal data are never discussed.

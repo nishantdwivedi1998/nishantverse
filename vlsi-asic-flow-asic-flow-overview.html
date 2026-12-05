@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The big picture of chip design · NishantVerse</title>
+  <meta name="description" content="The big picture of chip design — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/vlsi-asic-flow-asic-flow-overview.html">
+  <meta property="og:title" content="The big picture of chip design · NishantVerse">
+  <meta property="og:description" content="The big picture of chip design — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/vlsi-asic-flow-asic-flow-overview.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>VLSI &amp; Semiconductors</span><span class="toc-progress" data-course-progress="vlsi"></span></summary>
+          <a class="toc-overview" href="vlsi.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Semiconductor basics</span><ol class="toc-lessons"><li><a href="vlsi-basics-what-is-a-semiconductor.html" data-lesson="vlsi/what-is-a-semiconductor">What is a semiconductor?</a></li><li><a href="vlsi-basics-doping.html" data-lesson="vlsi/doping">Doping, n-type and p-type</a></li><li><a href="vlsi-basics-moores-law.html" data-lesson="vlsi/moores-law">Moore&#x27;s law and why chips keep shrinking</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Devices: from diodes to nanosheets</span><ol class="toc-lessons"><li><a href="vlsi-devices-pn-junction.html" data-lesson="vlsi/pn-junction">The PN junction diode</a></li><li><a href="vlsi-devices-mosfet.html" data-lesson="vlsi/mosfet">How a MOSFET works</a></li><li><a href="vlsi-devices-finfet-gaa-cfet.html" data-lesson="vlsi/finfet-gaa-cfet">FinFET, nanosheets and CFET</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Digital logic and CMOS</span><ol class="toc-lessons"><li><a href="vlsi-digital-boolean-logic.html" data-lesson="vlsi/boolean-logic">Binary, Boolean logic and gates</a></li><li><a href="vlsi-digital-cmos-gates.html" data-lesson="vlsi/cmos-gates">CMOS inverter and logic gates</a></li><li><a href="vlsi-digital-sequential-logic.html" data-lesson="vlsi/sequential-logic">Flip-flops, clocks and state machines</a></li><li><a href="vlsi-digital-power-and-timing.html" data-lesson="vlsi/power-and-timing">Power, delay and timing basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>RTL design and HDLs</span><ol class="toc-lessons"><li><a href="vlsi-rtl-what-is-rtl.html" data-lesson="vlsi/what-is-rtl">What is RTL?</a></li><li><a href="vlsi-rtl-verilog-basics.html" data-lesson="vlsi/verilog-basics">Verilog basics with examples</a></li><li><a href="vlsi-rtl-systemverilog.html" data-lesson="vlsi/systemverilog">SystemVerilog for design and verification</a></li><li><a href="vlsi-rtl-simulation-tools.html" data-lesson="vlsi/simulation-tools">Simulation and free open-source tools</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>The ASIC design flow</span><ol class="toc-lessons"><li><a href="vlsi-asic-flow-asic-flow-overview.html" data-lesson="vlsi/asic-flow-overview" aria-current="page" class="is-current">The big picture of chip design</a></li><li><a href="vlsi-asic-flow-synthesis.html" data-lesson="vlsi/synthesis">Logic synthesis</a></li><li><a href="vlsi-asic-flow-sta.html" data-lesson="vlsi/sta">Static timing analysis (STA)</a></li><li><a href="vlsi-asic-flow-dft.html" data-lesson="vlsi/dft">Design for test (DFT)</a></li><li><a href="vlsi-asic-flow-physical-design.html" data-lesson="vlsi/physical-design">Physical design: floorplan to routing</a></li><li><a href="vlsi-asic-flow-signoff-tapeout.html" data-lesson="vlsi/signoff-tapeout">Signoff and tapeout</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Functional verification</span><ol class="toc-lessons"><li><a href="vlsi-verification-why-verification.html" data-lesson="vlsi/why-verification">Why verification is so hard</a></li><li><a href="vlsi-verification-testbench-coverage.html" data-lesson="vlsi/testbench-coverage">Testbenches, checkers and coverage</a></li><li><a href="vlsi-verification-uvm.html" data-lesson="vlsi/uvm">UVM in simple words</a></li><li><a href="vlsi-verification-formal-emulation.html" data-lesson="vlsi/formal-emulation">Formal verification and emulation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Post-silicon validation</span><ol class="toc-lessons"><li><a href="vlsi-post-silicon-silicon-bring-up.html" data-lesson="vlsi/silicon-bring-up">Silicon bring-up: the first days</a></li><li><a href="vlsi-post-silicon-validation-types.html" data-lesson="vlsi/validation-types">Types of validation and lab tools</a></li><li><a href="vlsi-post-silicon-debug-characterization.html" data-lesson="vlsi/debug-characterization">Debug, characterization and shmoo plots</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Analog and mixed-signal</span><ol class="toc-lessons"><li><a href="vlsi-analog-analog-basics.html" data-lesson="vlsi/analog-basics">Analog circuit basics</a></li><li><a href="vlsi-analog-adc-dac.html" data-lesson="vlsi/adc-dac">ADCs and DACs</a></li><li><a href="vlsi-analog-pll-serdes.html" data-lesson="vlsi/pll-serdes">PLLs, SerDes and high-speed I/O</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Memory technologies</span><ol class="toc-lessons"><li><a href="vlsi-memory-memory-hierarchy.html" data-lesson="vlsi/memory-hierarchy">The memory hierarchy</a></li><li><a href="vlsi-memory-sram.html" data-lesson="vlsi/sram">SRAM: fast on-chip memory</a></li><li><a href="vlsi-memory-dram-hbm.html" data-lesson="vlsi/dram-hbm">DRAM and HBM</a></li><li><a href="vlsi-memory-nand-emerging.html" data-lesson="vlsi/nand-emerging">NAND flash and emerging memories</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>Nanofabrication: how chips are made</span><ol class="toc-lessons"><li><a href="vlsi-nanofab-wafer-making.html" data-lesson="vlsi/wafer-making">From sand to silicon wafers</a></li><li><a href="vlsi-nanofab-fab-loop.html" data-lesson="vlsi/fab-loop">The cleanroom and the fab loop</a></li><li><a href="vlsi-nanofab-lithography.html" data-lesson="vlsi/lithography">Lithography: DUV, EUV and High-NA</a></li><li><a href="vlsi-nanofab-etch-deposition.html" data-lesson="vlsi/etch-deposition">Etch and deposition</a></li><li><a href="vlsi-nanofab-doping-cmp.html" data-lesson="vlsi/doping-cmp">Doping, annealing and CMP</a></li><li><a href="vlsi-nanofab-feol-beol.html" data-lesson="vlsi/feol-beol">FEOL and BEOL: building a chip layer by layer</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Yield, metrology and quality</span><ol class="toc-lessons"><li><a href="vlsi-yield-metrology.html" data-lesson="vlsi/metrology">Metrology and inspection</a></li><li><a href="vlsi-yield-yield.html" data-lesson="vlsi/yield">Yield: why some chips fail</a></li><li><a href="vlsi-yield-disposition-spc.html" data-lesson="vlsi/disposition-spc">Wafer sort, lot disposition and SPC</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Packaging and chiplets</span><ol class="toc-lessons"><li><a href="vlsi-packaging-packaging-basics.html" data-lesson="vlsi/packaging-basics">Packaging basics</a></li><li><a href="vlsi-packaging-chiplets-2-5d.html" data-lesson="vlsi/chiplets-2-5d">Chiplets, 2.5D and CoWoS</a></li><li><a href="vlsi-packaging-3d-hybrid-bonding.html" data-lesson="vlsi/3d-hybrid-bonding">3D stacking and hybrid bonding</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>EDA tools and scripting</span><ol class="toc-lessons"><li><a href="vlsi-eda-eda-landscape.html" data-lesson="vlsi/eda-landscape">The EDA landscape</a></li><li><a href="vlsi-eda-eda-scripting.html" data-lesson="vlsi/eda-scripting">TCL and Python for chip engineers</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Quantum computing</span><ol class="toc-lessons"><li><a href="vlsi-quantum-bits-vs-qubits.html" data-lesson="vlsi/bits-vs-qubits">Bits vs qubits</a></li><li><a href="vlsi-quantum-quantum-gates.html" data-lesson="vlsi/quantum-gates">Quantum gates and a first circuit</a></li><li><a href="vlsi-quantum-quantum-hardware.html" data-lesson="vlsi/quantum-hardware">Quantum hardware: how qubits are built</a></li><li><a href="vlsi-quantum-quantum-today.html" data-lesson="vlsi/quantum-today">Error correction and where quantum stands today</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">15</span>The chip industry and careers</span><ol class="toc-lessons"><li><a href="vlsi-industry-value-chain.html" data-lesson="vlsi/value-chain">The semiconductor value chain</a></li><li><a href="vlsi-industry-india-semiconductors.html" data-lesson="vlsi/india-semiconductors">India&#x27;s semiconductor journey</a></li><li><a href="vlsi-industry-vlsi-careers.html" data-lesson="vlsi/vlsi-careers">Career paths in VLSI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="vlsi/asic-flow-overview" data-course="vlsi">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="vlsi.html">VLSI &amp; Semiconductors</a> / <span>Chapter 5</span></nav>
+        <p class="section-kicker">Chapter 5: The ASIC design flow · Lesson 1</p>
+        <h1>The big picture of chip design</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>When someone says &quot;chip design&quot;, they usually mean a long chain of steps, each done by different teams with different tools. Here is the whole chain on one page. Then the next lessons zoom into each step.</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 822 294" role="img" aria-label="ASIC design flow from specification to tapeout" xmlns="http://www.w3.org/2000/svg"><title>ASIC design flow from specification to tapeout</title><style>.b{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}.a{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}.w{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}.t{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}.s{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}.h{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}.l{stroke:#9dc5ff;stroke-width:1.5;fill:none}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><rect class="a" x="20" y="20" width="170" height="58" rx="10"/><text class="h" x="105.0" y="44" text-anchor="middle">Specification</text><text class="s" x="105.0" y="63" text-anchor="middle">what the chip must do</text><rect class="b" x="224" y="20" width="170" height="58" rx="10"/><text class="h" x="309.0" y="44" text-anchor="middle">Architecture</text><text class="s" x="309.0" y="63" text-anchor="middle">blocks, buses, budgets</text><rect class="b" x="428" y="20" width="170" height="58" rx="10"/><text class="h" x="513.0" y="44" text-anchor="middle">RTL design</text><text class="s" x="513.0" y="63" text-anchor="middle">Verilog / SystemVerilog</text><rect class="b" x="632" y="20" width="170" height="58" rx="10"/><text class="h" x="717.0" y="44" text-anchor="middle">Verification</text><text class="s" x="717.0" y="63" text-anchor="middle">simulation, UVM, formal</text><rect class="b" x="632" y="118" width="170" height="58" rx="10"/><text class="h" x="717.0" y="142" text-anchor="middle">Logic synthesis</text><text class="s" x="717.0" y="161" text-anchor="middle">RTL → gate netlist</text><rect class="b" x="428" y="118" width="170" height="58" rx="10"/><text class="h" x="513.0" y="142" text-anchor="middle">DFT insertion</text><text class="s" x="513.0" y="161" text-anchor="middle">scan chains, BIST</text><rect class="b" x="224" y="118" width="170" height="58" rx="10"/><text class="h" x="309.0" y="142" text-anchor="middle">STA</text><text class="s" x="309.0" y="161" text-anchor="middle">timing at all corners</text><rect class="b" x="20" y="118" width="170" height="58" rx="10"/><text class="h" x="105.0" y="142" text-anchor="middle">Floorplan</text><text class="s" x="105.0" y="161" text-anchor="middle">die size, macros, power</text><rect class="b" x="20" y="216" width="170" height="58" rx="10"/><text class="h" x="105.0" y="240" text-anchor="middle">Place & CTS</text><text class="s" x="105.0" y="259" text-anchor="middle">cells + clock tree</text><rect class="b" x="224" y="216" width="170" height="58" rx="10"/><text class="h" x="309.0" y="240" text-anchor="middle">Routing</text><text class="s" x="309.0" y="259" text-anchor="middle">metal wires</text><rect class="b" x="428" y="216" width="170" height="58" rx="10"/><text class="h" x="513.0" y="240" text-anchor="middle">Signoff</text><text class="s" x="513.0" y="259" text-anchor="middle">DRC, LVS, IR, EM, STA</text><rect class="a" x="632" y="216" width="170" height="58" rx="10"/><text class="h" x="717.0" y="240" text-anchor="middle">Tapeout</text><text class="s" x="717.0" y="259" text-anchor="middle">GDSII to the fab</text><path class="l" d="M190 49.0 L221 49.0" marker-end="url(#ar)"/><path class="l" d="M394 49.0 L425 49.0" marker-end="url(#ar)"/><path class="l" d="M598 49.0 L629 49.0" marker-end="url(#ar)"/><path class="l" d="M717.0 78 L717.0 115" marker-end="url(#ar)"/><path class="l" d="M632 147.0 L601 147.0" marker-end="url(#ar)"/><path class="l" d="M428 147.0 L397 147.0" marker-end="url(#ar)"/><path class="l" d="M224 147.0 L193 147.0" marker-end="url(#ar)"/><path class="l" d="M105.0 176 L105.0 213" marker-end="url(#ar)"/><path class="l" d="M190 245.0 L221 245.0" marker-end="url(#ar)"/><path class="l" d="M394 245.0 L425 245.0" marker-end="url(#ar)"/><path class="l" d="M598 245.0 L629 245.0" marker-end="url(#ar)"/></svg><figcaption>The typical digital ASIC flow from specification to silicon.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<h3 id="front-end">Front-end</h3>
+<ol><li><strong>Specification and architecture.</strong> What should the chip do? How fast, how much power, what interfaces? Architects model performance, often in C++ or Python.</li><li><strong>RTL design.</strong> Designers write the logic in Verilog/SystemVerilog.</li><li><strong>Verification.</strong> Verification engineers prove the RTL does what the spec says. This usually takes <em>more</em> effort than the design itself.</li></ol>
+<h3 id="middle">Middle</h3>
+<ol><li><strong>Synthesis.</strong> RTL → gate-level netlist, using the standard cell library and timing constraints.</li><li><strong>DFT insertion.</strong> Add scan chains, test compression and memory BIST, so the chip can be tested in the factory.</li><li><strong>Static timing analysis (STA).</strong> Check every path meets timing at every corner.</li></ol>
+<h3 id="back-end-physical-design">Back-end (physical design)</h3>
+<ol><li><strong>Floorplanning</strong> — where big blocks, memories and I/Os go, and how power is distributed.</li><li><strong>Placement</strong> — put every standard cell in the rows.</li><li><strong>Clock tree synthesis (CTS)</strong> — build a balanced clock network.</li><li><strong>Routing</strong> — connect everything with metal wires on many layers.</li><li><strong>Signoff</strong> — final timing, power (IR drop), and physical checks: DRC (design rules) and LVS (layout vs schematic).</li><li><strong>Tapeout</strong> — send the final layout (GDSII/OASIS) to the foundry to make masks.</li></ol>
+<h3 id="after-tapeout">After tapeout</h3>
+<ol><li><strong>Fabrication</strong> — weeks to a few months in the fab.</li><li><strong>Packaging and test.</strong></li><li><strong>Post-silicon validation and bring-up</strong> — the first real chips are tested in the lab. If bugs are found, fixes may need a new <strong>stepping</strong> (revision).</li></ol>
+<h3 id="why-it-is-so-expensive">Why it is so expensive</h3>
+<p>At advanced nodes, one mask set alone can cost millions of dollars, and a full design project much more. A bug that escapes to silicon can cost months. That is why so much effort goes into verification before tapeout.</p>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="dX9CGRZwD-w" aria-label="Play video: How are Microchips Made?"><img src="https://i.ytimg.com/vi/dX9CGRZwD-w/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> How are Microchips Made? — Branch Education. <a href="https://www.youtube.com/watch?v=dX9CGRZwD-w" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Front-end: spec, architecture, RTL and verification.</li><li>Middle: synthesis, DFT and static timing analysis.</li><li>Back-end: floorplan, placement, clock tree, routing and signoff (DRC/LVS/timing/power).</li><li>Tapeout sends the layout to the fab; post-silicon validation tests the first real chips.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does tapeout mean?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The chip is shipped to customers</button></li><li><button type="button" class="quiz-opt" data-correct="1">The final layout is sent to the foundry for mask making</button></li><li><button type="button" class="quiz-opt" data-correct="0">The RTL is written</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The final layout is sent to the foundry for mask making. The name comes from the old days when designs were written to magnetic tape.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which step builds the clock network?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Synthesis</button></li><li><button type="button" class="quiz-opt" data-correct="1">Clock tree synthesis (CTS)</button></li><li><button type="button" class="quiz-opt" data-correct="0">LVS</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Clock tree synthesis (CTS). CTS balances clock arrival times across the chip.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What does LVS check?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">That the chip is fast enough</button></li><li><button type="button" class="quiz-opt" data-correct="1">That the layout matches the circuit netlist</button></li><li><button type="button" class="quiz-opt" data-correct="0">That the package fits the board</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> That the layout matches the circuit netlist. Layout versus schematic makes sure what is drawn is what was designed.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="vlsi/asic-flow-overview">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="vlsi-rtl-simulation-tools.html"><small>← Previous</small>Simulation and free open-source tools</a><a class="pager-next" href="vlsi-asic-flow-synthesis.html"><small>Next →</small>Logic synthesis</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

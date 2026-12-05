@@ -1,0 +1,170 @@
+# Yield, metrology and quality
+> How fabs measure what they make, why some chips fail, and how wafers and lots are judged.
+
+## lesson: Metrology and inspection | metrology
+"You can't control what you can't measure." This line is truer in a fab than anywhere else. **Metrology** measures dimensions and film properties; **inspection** finds defects.
+
+### What gets measured
+
+| Measurement | Example tool / method | Why |
+| --- | --- | --- |
+| Film thickness | ellipsometry, reflectometry | every deposition and CMP step |
+| Critical dimension (CD) | CD-SEM, scatterometry (OCD) | is the line the right width? |
+| Overlay | optical overlay targets | are layers aligned to each other? |
+| Defects | brightfield/darkfield optical inspection, e-beam inspection | particles, scratches, pattern defects |
+| Composition / doping | SIMS, four-point probe (sheet resistance) | dopant levels |
+| Structure | TEM cross-sections, AFM | look inside 3D devices |
+
+### Inline vs offline
+
+- **Inline metrology** happens on sample wafers between process steps, so problems are caught early.
+- **Offline analysis** (like cutting a chip and imaging it with a TEM) is slower but gives deep detail for failure analysis.
+
+### Defect review and classification
+
+Inspection tools find thousands of "events". A **review SEM** takes close-up images, and engineers (increasingly helped by **machine learning**) classify them: particle, scratch, bridge, missing pattern, and so on. The important question is: is it a **killer defect** (will it break the chip) or a nuisance?
+
+### Electrical test structures
+
+Fabs also put special test structures in the **scribe lines** (the gaps between dies). These are measured electrically (**parametric test** or WAT/PCM) to monitor transistor Vt, resistance of contacts and lines, and more — a health report for every wafer.
+
+@takeaways
+- Metrology measures thickness, CD, overlay, doping and structure; inspection finds defects.
+- Inline measurements catch problems early; offline TEM gives deep detail.
+- Defects are reviewed and classified, often with ML, to decide which are killers.
+- Scribe-line test structures give electrical health data for every wafer.
+
+@quiz
+? What does overlay measure?
++ How well one layer is aligned to the previous layer
+- The thickness of the wafer
+- Chip temperature
+= Overlay errors of a few nm can cause shorts or opens.
+? Where are parametric test structures usually placed?
+- Inside the package
++ In the scribe lines between dies
+- On the cleanroom ceiling
+= Scribe lines are cut away during dicing, so they are free space for test structures.
+? What is a killer defect?
++ A defect that will make the chip fail
+- A defect that only changes the colour
+- Any particle in the cleanroom air
+= Classification separates killer defects from harmless nuisance events.
+
+## lesson: Yield: why some chips fail | yield
+**Yield** is the percentage of chips that work. It decides whether a product makes money. Two fabs can make the same design, and the one with higher yield wins.
+
+!svg yield-wafer | A wafer map: each square is a die. Green dies passed, red dies failed. Notice dies at the edge often fail more.
+
+### Kinds of yield
+
+- **Line yield:** how many wafers survive the whole process without being scrapped.
+- **Die yield (sort yield):** how many dies on a finished wafer pass wafer test.
+- **Final test yield:** how many packaged parts pass final test.
+- **Overall yield** = the product of all of these.
+
+### A simple yield model
+
+A classic simple model is the **Poisson model**:
+
+Y = e^(−D × A)
+
+- D = defect density (defects per cm²)
+- A = die area (cm²)
+
+Example: with D = 0.1 defects/cm² and a 1 cm² die, Y = e^(−0.1) ≈ 90%. With a 6 cm² die, Y = e^(−0.6) ≈ 55%. This is the core reason why **big chips are expensive** and why **chiplets** help: several small dies yield better than one huge one. (Real fabs use more refined models like Murphy or negative binomial, but the idea is the same.)
+
+### Causes of yield loss
+
+- **Random defects:** particles, scratches.
+- **Systematic issues:** a pattern that prints badly, a tool drifting, edge-of-wafer effects.
+- **Parametric issues:** chips work but are too slow or leak too much.
+- **Design-process interactions:** layouts that are legal but hard to manufacture (that's why **DFM — design for manufacturability** — rules exist).
+
+### Binning
+
+Not every chip is just "pass" or "fail". Chips are often sorted (**binned**) by speed and power. The same die may be sold as a faster or slower product, or with some cores disabled. Binning turns partial yield into revenue.
+
+@takeaways
+- Yield is the fraction of working chips; it is a product of line, sort and final test yield.
+- The Poisson model Y = e^(−DA) shows yield falls quickly as die area grows.
+- Yield loss comes from random defects, systematic issues and parametric failures.
+- Binning sorts chips by performance to make use of partially good parts.
+
+@quiz
+? According to the Poisson model, what happens to yield as die area increases?
+- It increases
++ It decreases
+- It stays the same
+= More area means more chance to catch a killer defect.
+? Why do chiplets help yield?
++ Smaller dies have higher yield, so combining several small dies wastes less silicon
+- Chiplets have no defects at all
+- They avoid testing
+= A defect kills only one small die, not a whole large chip.
+? What is binning?
+- Throwing away all failed chips
++ Sorting chips into groups by performance or power
+- Cleaning the fab bins
+= Binning lets one design become several products.
+
+## lesson: Wafer sort, lot disposition and SPC | disposition-spc
+Making chips is not only about tools. It is also about **decisions**: is this wafer good to continue? Is this tool drifting? Should this lot be shipped, reworked or scrapped? This lesson covers the quality side of the fab.
+
+### Lots and wafers
+
+Wafers move through the fab in **lots** (usually up to 25 wafers in a FOUP). Each lot has a history: every tool, recipe and measurement is recorded in the **MES (manufacturing execution system)**. This traceability is essential for finding root causes later.
+
+### Statistical process control (SPC)
+
+Every measurement is plotted on **control charts** with a centre line and **control limits** (often ±3 standard deviations).
+
+- Points inside the limits: the process is behaving normally.
+- A point outside the limits, or patterns like 7 points in a row trending up (from rules such as the **Western Electric rules**), signal that something has changed.
+
+The response is defined in an **OCAP (out-of-control action plan)**: hold the lot, check the tool, re-measure, and so on.
+
+Two capability numbers you will hear:
+
+- **Cp:** how wide the spec is compared with process spread.
+- **Cpk:** same, but also considering how centred the process is. A Cpk of 1.33 or higher is a common target.
+
+### Lot disposition
+
+When a lot breaks a rule, it goes on **hold**, and engineers decide its **disposition**:
+
+- **Release / continue:** the issue is not harmful.
+- **Rework:** for example, strip and redo a lithography layer (possible for resist, not after etch).
+- **Scrap:** the wafers cannot be saved.
+- **Ship with deviation / special handling:** only with proper approvals and extra screening.
+
+### Wafer sort and data
+
+After fab, every die is probed at **wafer sort**. Results form **wafer maps**. Engineers look for **spatial patterns**: rings, edges, scratches, clusters. Each pattern hints at a different cause (for example, an edge ring may point to etch or CMP non-uniformity). Today, machine learning is widely used to classify wafer map patterns automatically.
+
+### Why this matters for engineers
+
+Product, yield and quality engineers combine SPC data, inline metrology, sort results and test data to protect quality and improve yield. Skills that help: statistics, SQL, Python/Pandas, JMP or similar tools, and a solid understanding of process steps. See [Python data tools](@programming/numpy-pandas).
+
+@takeaways
+- Wafers move in lots, and the MES records every step for traceability.
+- SPC uses control charts and rules to detect when a process changes.
+- Lots on hold are dispositioned: release, rework, scrap or special handling.
+- Wafer maps and data analysis reveal spatial patterns that point to root causes.
+
+@quiz
+? What does SPC use to detect process changes?
++ Control charts with control limits and pattern rules
+- Random guessing
+- Only final customer returns
+= Points outside limits or unusual trends trigger action.
+? Which disposition means redoing a step, such as stripping and re-exposing resist?
+- Scrap
++ Rework
+- Release
+= Rework is possible only for some steps, like lithography before etch.
+? What does a higher Cpk mean?
+- The process is less capable
++ The process is more capable and well centred within the spec limits
+- The wafer is thicker
+= Cpk accounts for both spread and centring.

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error correction (ECC) in SSDs · NishantVerse</title>
+  <meta name="description" content="Error correction (ECC) in SSDs — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ssd-controller-ssd-ecc.html">
+  <meta property="og:title" content="Error correction (ECC) in SSDs · NishantVerse">
+  <meta property="og:description" content="Error correction (ECC) in SSDs — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ssd-controller-ssd-ecc.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>SSD &amp; Storage Technology</span><span class="toc-progress" data-course-progress="ssd"></span></summary>
+          <a class="toc-overview" href="ssd.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Storage basics</span><ol class="toc-lessons"><li><a href="ssd-storage-basics-hdd-vs-ssd.html" data-lesson="ssd/hdd-vs-ssd">HDD vs SSD and why SSDs won</a></li><li><a href="ssd-storage-basics-ssd-performance.html" data-lesson="ssd/ssd-performance">Performance words: IOPS, throughput, latency</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Inside NAND flash</span><ol class="toc-lessons"><li><a href="ssd-nand-nand-cell.html" data-lesson="ssd/nand-cell">The NAND flash cell</a></li><li><a href="ssd-nand-3d-nand.html" data-lesson="ssd/3d-nand">3D NAND and the layer race</a></li><li><a href="ssd-nand-nand-reliability.html" data-lesson="ssd/nand-reliability">NAND reliability: wear, retention and disturb</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>The SSD controller and firmware</span><ol class="toc-lessons"><li><a href="ssd-controller-ssd-controller.html" data-lesson="ssd/ssd-controller">Inside the SSD controller</a></li><li><a href="ssd-controller-ftl.html" data-lesson="ssd/ftl">The flash translation layer (FTL)</a></li><li><a href="ssd-controller-ssd-ecc.html" data-lesson="ssd/ssd-ecc" aria-current="page" class="is-current">Error correction (ECC) in SSDs</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Interfaces: SATA, PCIe, NVMe and beyond</span><ol class="toc-lessons"><li><a href="ssd-interfaces-pcie-nvme.html" data-lesson="ssd/pcie-nvme">PCIe and NVMe explained</a></li><li><a href="ssd-interfaces-form-factors-cxl.html" data-lesson="ssd/form-factors-cxl">Form factors and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>SSD validation and reliability</span><ol class="toc-lessons"><li><a href="ssd-validation-ssd-validation.html" data-lesson="ssd/ssd-validation">How SSDs are validated</a></li><li><a href="ssd-validation-fio-benchmarking.html" data-lesson="ssd/fio-benchmarking">Benchmarking with fio</a></li><li><a href="ssd-validation-ssd-reliability-metrics.html" data-lesson="ssd/ssd-reliability-metrics">Reliability metrics: TBW, DWPD, MTBF</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ssd/ssd-ecc" data-course="ssd">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ssd.html">SSD &amp; Storage Technology</a> / <span>Chapter 3</span></nav>
+        <p class="section-kicker">Chapter 3: The SSD controller and firmware · Lesson 3</p>
+        <h1>Error correction (ECC) in SSDs</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Every NAND read has some bit errors — it&#x27;s normal. The SSD&#x27;s job is to correct them so the host never sees them. That&#x27;s the job of <strong>ECC</strong>.</p>
+<h3 id="the-basic-idea">The basic idea</h3>
+<p>When writing, the controller adds extra <strong>parity bits</strong> calculated from the data. When reading, it uses them to detect and fix errors. More parity = more correction power, but less space for user data.</p>
+<h3 id="from-bch-to-ldpc">From BCH to LDPC</h3>
+<ul><li>Early SSDs used <strong>BCH</strong> codes: fixed correction strength, hard-decision (each bit is just 0 or 1).</li><li>Modern SSDs use <strong>LDPC</strong> (low-density parity-check) codes, which can use <strong>soft information</strong> — not only &quot;is it 0 or 1?&quot; but &quot;how confident am I?&quot;. This corrects many more errors, which is essential for TLC and QLC.</li></ul>
+<h3 id="the-error-recovery-ladder">The error recovery ladder</h3>
+<p>When a read fails, the firmware climbs a ladder of increasingly slow, powerful steps:</p>
+<ol><li><strong>Hard-decision LDPC decode</strong> (fast, most reads end here).</li><li><strong>Read retry</strong> with shifted reference voltages.</li><li><strong>Soft-decision decode:</strong> read several times at different voltages to estimate confidence per bit.</li><li><strong>Die-level parity (RAID-like) recovery</strong> using data from other dies.</li><li>If everything fails: report an <strong>uncorrectable error</strong> to the host.</li></ol>
+<p>Each step adds latency. That&#x27;s why <strong>tail latency</strong> in SSDs often comes from error recovery on worn or hot flash.</p>
+<h3 id="end-to-end-data-protection">End-to-end data protection</h3>
+<p>ECC protects data in flash, but data also moves through buffers and buses. SSDs add CRC and parity along the whole data path, and NVMe supports <strong>end-to-end protection information</strong> so data is checked from host to flash and back.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>ECC adds parity bits to detect and correct bit errors on every read.</li><li>LDPC with soft information replaced BCH in modern SSDs.</li><li>Error recovery escalates: hard decode → read retry → soft decode → die parity.</li><li>Deep recovery steps add latency; end-to-end protection guards the full data path.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Why did SSDs move from BCH to LDPC?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">LDPC can use soft information to correct many more errors, needed for TLC/QLC</button></li><li><button type="button" class="quiz-opt" data-correct="0">LDPC uses no parity</button></li><li><button type="button" class="quiz-opt" data-correct="0">BCH was too fast</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> LDPC can use soft information to correct many more errors, needed for TLC/QLC. Higher bit density needs stronger correction.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What is &quot;read retry&quot;?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Asking the user to try again</button></li><li><button type="button" class="quiz-opt" data-correct="1">Re-reading flash with adjusted reference voltages</button></li><li><button type="button" class="quiz-opt" data-correct="0">Restarting the computer</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Re-reading flash with adjusted reference voltages. Shifted voltages can match drifted cells better.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why can error recovery hurt tail latency?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Each deeper recovery step takes extra time</button></li><li><button type="button" class="quiz-opt" data-correct="0">It makes reads faster</button></li><li><button type="button" class="quiz-opt" data-correct="0">It only happens during manufacturing</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Each deeper recovery step takes extra time. Most reads are fast, but a few slow ones raise p99.99 latency.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ssd/ssd-ecc">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ssd-controller-ftl.html"><small>← Previous</small>The flash translation layer (FTL)</a><a class="pager-next" href="ssd-interfaces-pcie-nvme.html"><small>Next →</small>PCIe and NVMe explained</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

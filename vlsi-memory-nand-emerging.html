@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAND flash and emerging memories · NishantVerse</title>
+  <meta name="description" content="NAND flash and emerging memories — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/vlsi-memory-nand-emerging.html">
+  <meta property="og:title" content="NAND flash and emerging memories · NishantVerse">
+  <meta property="og:description" content="NAND flash and emerging memories — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/vlsi-memory-nand-emerging.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>VLSI &amp; Semiconductors</span><span class="toc-progress" data-course-progress="vlsi"></span></summary>
+          <a class="toc-overview" href="vlsi.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Semiconductor basics</span><ol class="toc-lessons"><li><a href="vlsi-basics-what-is-a-semiconductor.html" data-lesson="vlsi/what-is-a-semiconductor">What is a semiconductor?</a></li><li><a href="vlsi-basics-doping.html" data-lesson="vlsi/doping">Doping, n-type and p-type</a></li><li><a href="vlsi-basics-moores-law.html" data-lesson="vlsi/moores-law">Moore&#x27;s law and why chips keep shrinking</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Devices: from diodes to nanosheets</span><ol class="toc-lessons"><li><a href="vlsi-devices-pn-junction.html" data-lesson="vlsi/pn-junction">The PN junction diode</a></li><li><a href="vlsi-devices-mosfet.html" data-lesson="vlsi/mosfet">How a MOSFET works</a></li><li><a href="vlsi-devices-finfet-gaa-cfet.html" data-lesson="vlsi/finfet-gaa-cfet">FinFET, nanosheets and CFET</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Digital logic and CMOS</span><ol class="toc-lessons"><li><a href="vlsi-digital-boolean-logic.html" data-lesson="vlsi/boolean-logic">Binary, Boolean logic and gates</a></li><li><a href="vlsi-digital-cmos-gates.html" data-lesson="vlsi/cmos-gates">CMOS inverter and logic gates</a></li><li><a href="vlsi-digital-sequential-logic.html" data-lesson="vlsi/sequential-logic">Flip-flops, clocks and state machines</a></li><li><a href="vlsi-digital-power-and-timing.html" data-lesson="vlsi/power-and-timing">Power, delay and timing basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>RTL design and HDLs</span><ol class="toc-lessons"><li><a href="vlsi-rtl-what-is-rtl.html" data-lesson="vlsi/what-is-rtl">What is RTL?</a></li><li><a href="vlsi-rtl-verilog-basics.html" data-lesson="vlsi/verilog-basics">Verilog basics with examples</a></li><li><a href="vlsi-rtl-systemverilog.html" data-lesson="vlsi/systemverilog">SystemVerilog for design and verification</a></li><li><a href="vlsi-rtl-simulation-tools.html" data-lesson="vlsi/simulation-tools">Simulation and free open-source tools</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>The ASIC design flow</span><ol class="toc-lessons"><li><a href="vlsi-asic-flow-asic-flow-overview.html" data-lesson="vlsi/asic-flow-overview">The big picture of chip design</a></li><li><a href="vlsi-asic-flow-synthesis.html" data-lesson="vlsi/synthesis">Logic synthesis</a></li><li><a href="vlsi-asic-flow-sta.html" data-lesson="vlsi/sta">Static timing analysis (STA)</a></li><li><a href="vlsi-asic-flow-dft.html" data-lesson="vlsi/dft">Design for test (DFT)</a></li><li><a href="vlsi-asic-flow-physical-design.html" data-lesson="vlsi/physical-design">Physical design: floorplan to routing</a></li><li><a href="vlsi-asic-flow-signoff-tapeout.html" data-lesson="vlsi/signoff-tapeout">Signoff and tapeout</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Functional verification</span><ol class="toc-lessons"><li><a href="vlsi-verification-why-verification.html" data-lesson="vlsi/why-verification">Why verification is so hard</a></li><li><a href="vlsi-verification-testbench-coverage.html" data-lesson="vlsi/testbench-coverage">Testbenches, checkers and coverage</a></li><li><a href="vlsi-verification-uvm.html" data-lesson="vlsi/uvm">UVM in simple words</a></li><li><a href="vlsi-verification-formal-emulation.html" data-lesson="vlsi/formal-emulation">Formal verification and emulation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Post-silicon validation</span><ol class="toc-lessons"><li><a href="vlsi-post-silicon-silicon-bring-up.html" data-lesson="vlsi/silicon-bring-up">Silicon bring-up: the first days</a></li><li><a href="vlsi-post-silicon-validation-types.html" data-lesson="vlsi/validation-types">Types of validation and lab tools</a></li><li><a href="vlsi-post-silicon-debug-characterization.html" data-lesson="vlsi/debug-characterization">Debug, characterization and shmoo plots</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Analog and mixed-signal</span><ol class="toc-lessons"><li><a href="vlsi-analog-analog-basics.html" data-lesson="vlsi/analog-basics">Analog circuit basics</a></li><li><a href="vlsi-analog-adc-dac.html" data-lesson="vlsi/adc-dac">ADCs and DACs</a></li><li><a href="vlsi-analog-pll-serdes.html" data-lesson="vlsi/pll-serdes">PLLs, SerDes and high-speed I/O</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Memory technologies</span><ol class="toc-lessons"><li><a href="vlsi-memory-memory-hierarchy.html" data-lesson="vlsi/memory-hierarchy">The memory hierarchy</a></li><li><a href="vlsi-memory-sram.html" data-lesson="vlsi/sram">SRAM: fast on-chip memory</a></li><li><a href="vlsi-memory-dram-hbm.html" data-lesson="vlsi/dram-hbm">DRAM and HBM</a></li><li><a href="vlsi-memory-nand-emerging.html" data-lesson="vlsi/nand-emerging" aria-current="page" class="is-current">NAND flash and emerging memories</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>Nanofabrication: how chips are made</span><ol class="toc-lessons"><li><a href="vlsi-nanofab-wafer-making.html" data-lesson="vlsi/wafer-making">From sand to silicon wafers</a></li><li><a href="vlsi-nanofab-fab-loop.html" data-lesson="vlsi/fab-loop">The cleanroom and the fab loop</a></li><li><a href="vlsi-nanofab-lithography.html" data-lesson="vlsi/lithography">Lithography: DUV, EUV and High-NA</a></li><li><a href="vlsi-nanofab-etch-deposition.html" data-lesson="vlsi/etch-deposition">Etch and deposition</a></li><li><a href="vlsi-nanofab-doping-cmp.html" data-lesson="vlsi/doping-cmp">Doping, annealing and CMP</a></li><li><a href="vlsi-nanofab-feol-beol.html" data-lesson="vlsi/feol-beol">FEOL and BEOL: building a chip layer by layer</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Yield, metrology and quality</span><ol class="toc-lessons"><li><a href="vlsi-yield-metrology.html" data-lesson="vlsi/metrology">Metrology and inspection</a></li><li><a href="vlsi-yield-yield.html" data-lesson="vlsi/yield">Yield: why some chips fail</a></li><li><a href="vlsi-yield-disposition-spc.html" data-lesson="vlsi/disposition-spc">Wafer sort, lot disposition and SPC</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Packaging and chiplets</span><ol class="toc-lessons"><li><a href="vlsi-packaging-packaging-basics.html" data-lesson="vlsi/packaging-basics">Packaging basics</a></li><li><a href="vlsi-packaging-chiplets-2-5d.html" data-lesson="vlsi/chiplets-2-5d">Chiplets, 2.5D and CoWoS</a></li><li><a href="vlsi-packaging-3d-hybrid-bonding.html" data-lesson="vlsi/3d-hybrid-bonding">3D stacking and hybrid bonding</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>EDA tools and scripting</span><ol class="toc-lessons"><li><a href="vlsi-eda-eda-landscape.html" data-lesson="vlsi/eda-landscape">The EDA landscape</a></li><li><a href="vlsi-eda-eda-scripting.html" data-lesson="vlsi/eda-scripting">TCL and Python for chip engineers</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Quantum computing</span><ol class="toc-lessons"><li><a href="vlsi-quantum-bits-vs-qubits.html" data-lesson="vlsi/bits-vs-qubits">Bits vs qubits</a></li><li><a href="vlsi-quantum-quantum-gates.html" data-lesson="vlsi/quantum-gates">Quantum gates and a first circuit</a></li><li><a href="vlsi-quantum-quantum-hardware.html" data-lesson="vlsi/quantum-hardware">Quantum hardware: how qubits are built</a></li><li><a href="vlsi-quantum-quantum-today.html" data-lesson="vlsi/quantum-today">Error correction and where quantum stands today</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">15</span>The chip industry and careers</span><ol class="toc-lessons"><li><a href="vlsi-industry-value-chain.html" data-lesson="vlsi/value-chain">The semiconductor value chain</a></li><li><a href="vlsi-industry-india-semiconductors.html" data-lesson="vlsi/india-semiconductors">India&#x27;s semiconductor journey</a></li><li><a href="vlsi-industry-vlsi-careers.html" data-lesson="vlsi/vlsi-careers">Career paths in VLSI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="vlsi/nand-emerging" data-course="vlsi">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="vlsi.html">VLSI &amp; Semiconductors</a> / <span>Chapter 9</span></nav>
+        <p class="section-kicker">Chapter 9: Memory technologies · Lesson 4</p>
+        <h1>NAND flash and emerging memories</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p><strong>NAND flash</strong> keeps your photos and apps even when your phone is off. It is the memory inside SSDs, USB drives and memory cards. Here is the short version; the full story is in the <a href="ssd-nand-nand-cell.html">SSD course</a>.</p>
+<figure class="figure figure-light"><img src="assets/img/flash-cell.png" width="900" height="675" loading="lazy" decoding="async" alt="A flash memory cell: a transistor with an extra charge-storage layer. Trapped electrons shift the threshold voltage, which stores the data."><figcaption>A flash memory cell: a transistor with an extra charge-storage layer. Trapped electrons shift the threshold voltage, which stores the data.<span class="credit">Image: Cyferz at English Wikipedia · <a href="https://creativecommons.org/licenses/by/2.5" rel="noopener noreferrer">CC BY 2.5</a> · <a href="https://commons.wikimedia.org/wiki/File:Flash_cell_structure.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="the-core-idea">The core idea</h3>
+<p>A flash cell is a transistor with an extra layer (a <strong>floating gate</strong> or a <strong>charge trap</strong>) that can hold electrons for years. More trapped electrons → higher threshold voltage. The chip reads the data by checking the threshold voltage.</p>
+<ul><li><strong>SLC</strong> stores 1 bit per cell (2 levels).</li><li><strong>MLC</strong> 2 bits (4 levels), <strong>TLC</strong> 3 bits (8 levels), <strong>QLC</strong> 4 bits (16 levels), and <strong>PLC</strong> 5 bits is being researched.</li></ul>
+<p>More bits per cell → cheaper per GB, but slower and less durable.</p>
+<h3 id="3d-nand">3D NAND</h3>
+<p>Instead of shrinking cells sideways, the industry now <strong>stacks</strong> cell layers vertically, like a skyscraper. Layer counts went from 24 (around 2013) to more than 300 today. In August 2025, SK hynix began mass production of 321-layer QLC NAND with a 2-terabit die (<a href="https://news.skhynix.com/en/sk-hynix-begins-mass-production-of-321-layer-qlc-nand-flash/" rel="noopener noreferrer">source</a>).</p>
+<h3 id="emerging-memories">Emerging memories</h3>
+<div class="table-wrap"><table><thead><tr><th>Memory</th><th>How it stores data</th><th>Notes</th></tr></thead><tbody><tr><td><strong>MRAM</strong> (STT/SOT)</td><td>magnetic orientation</td><td>non-volatile, fast; used as embedded memory</td></tr><tr><td><strong>ReRAM</strong></td><td>resistance of a filament</td><td>dense; studied for in-memory compute</td></tr><tr><td><strong>PCM</strong> (phase-change)</td><td>crystalline vs amorphous material</td><td>was used in Intel Optane (now discontinued)</td></tr><tr><td><strong>FeRAM / FeFET</strong></td><td>ferroelectric polarization</td><td>low power; renewed interest with hafnium oxide</td></tr></tbody></table></div>
+<p>These try to combine the speed of DRAM with the non-volatility of flash. Some are already used as embedded memory in microcontrollers; others are still finding their market.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>NAND flash stores charge in a floating gate or charge trap, shifting the threshold voltage.</li><li>SLC to QLC store 1 to 4 bits per cell, trading endurance and speed for cost.</li><li>3D NAND stacks hundreds of layers; 321-layer QLC is in mass production.</li><li>MRAM, ReRAM, PCM and FeRAM are emerging non-volatile memories.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> How does a flash cell store data?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">By trapping charge, which shifts the transistor&#x27;s threshold voltage</button></li><li><button type="button" class="quiz-opt" data-correct="0">With a capacitor that needs refresh</button></li><li><button type="button" class="quiz-opt" data-correct="0">With six transistors</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> By trapping charge, which shifts the transistor&#x27;s threshold voltage. The amount of stored charge sets the threshold voltage, which is read as bits.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> How many bits does a QLC cell store?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">2</button></li><li><button type="button" class="quiz-opt" data-correct="0">3</button></li><li><button type="button" class="quiz-opt" data-correct="1">4</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 4. QLC = quad-level cell, 16 voltage states.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What was the main way NAND kept scaling in the last decade?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Making cells wider</button></li><li><button type="button" class="quiz-opt" data-correct="1">Stacking layers vertically (3D NAND)</button></li><li><button type="button" class="quiz-opt" data-correct="0">Using vacuum tubes</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Stacking layers vertically (3D NAND). Layer counts now go beyond 300.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="vlsi/nand-emerging">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="vlsi-memory-dram-hbm.html"><small>← Previous</small>DRAM and HBM</a><a class="pager-next" href="vlsi-nanofab-wafer-making.html"><small>Next →</small>From sand to silicon wafers</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

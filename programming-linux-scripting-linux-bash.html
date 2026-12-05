@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux command line and Bash · NishantVerse</title>
+  <meta name="description" content="Linux command line and Bash — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/programming-linux-scripting-linux-bash.html">
+  <meta property="og:title" content="Linux command line and Bash · NishantVerse">
+  <meta property="og:description" content="Linux command line and Bash — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/programming-linux-scripting-linux-bash.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Programming for Engineers</span><span class="toc-progress" data-course-progress="programming"></span></summary>
+          <a class="toc-overview" href="programming.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Python</span><ol class="toc-lessons"><li><a href="programming-python-python-basics.html" data-lesson="programming/python-basics">Python basics</a></li><li><a href="programming-python-numpy-pandas.html" data-lesson="programming/numpy-pandas">NumPy, Pandas and plotting</a></li><li><a href="programming-python-python-automation.html" data-lesson="programming/python-automation">Automating everyday tasks with Python</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>C and C++</span><ol class="toc-lessons"><li><a href="programming-c-cpp-c-essentials.html" data-lesson="programming/c-essentials">C essentials: memory and pointers</a></li><li><a href="programming-c-cpp-modern-cpp.html" data-lesson="programming/modern-cpp">Modern C++ basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Linux and scripting</span><ol class="toc-lessons"><li><a href="programming-linux-scripting-linux-bash.html" data-lesson="programming/linux-bash" aria-current="page" class="is-current">Linux command line and Bash</a></li><li><a href="programming-linux-scripting-tcl-perl.html" data-lesson="programming/tcl-perl">TCL and Perl in hardware teams</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Git and version control</span><ol class="toc-lessons"><li><a href="programming-git-git-basics.html" data-lesson="programming/git-basics">Git basics</a></li><li><a href="programming-git-git-collaboration.html" data-lesson="programming/git-collaboration">Branches, GitHub and collaboration</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Data structures and algorithms</span><ol class="toc-lessons"><li><a href="programming-dsa-big-o-structures.html" data-lesson="programming/big-o-structures">Big-O and core data structures</a></li><li><a href="programming-dsa-algorithms-patterns.html" data-lesson="programming/algorithms-patterns">Essential algorithms and patterns</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="programming/linux-bash" data-course="programming">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="programming.html">Programming for Engineers</a> / <span>Chapter 3</span></nav>
+        <p class="section-kicker">Chapter 3: Linux and scripting · Lesson 1</p>
+        <h1>Linux command line and Bash</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Almost all chip design, servers and AI training run on Linux. Being comfortable in a terminal makes you faster at everything.</p>
+<h3 id="must-know-commands">Must-know commands</h3>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>pwd</code>, <code>ls -la</code>, <code>cd</code></td><td>where am I, list files, change folder</td></tr><tr><td><code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code></td><td>copy, move/rename, delete, make folder</td></tr><tr><td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail -f</code></td><td>view files; follow a growing log</td></tr><tr><td><code>grep -rn &quot;ERROR&quot; .</code></td><td>search text in files</td></tr><tr><td><code>find . -name &quot;*.log&quot;</code></td><td>find files</td></tr><tr><td><code>wc -l</code>, <code>sort</code>, <code>uniq -c</code></td><td>count lines, sort, count duplicates</td></tr><tr><td><code>chmod +x</code>, <code>chown</code></td><td>permissions</td></tr><tr><td><code>ps</code>, <code>top</code>/<code>htop</code>, <code>kill</code></td><td>running processes</td></tr><tr><td><code>df -h</code>, <code>du -sh *</code></td><td>disk usage</td></tr><tr><td><code>ssh</code>, <code>scp</code></td><td>remote login and copy</td></tr><tr><td><code>tar -czf</code>, <code>tar -xzf</code></td><td>archives</td></tr></tbody></table></div>
+<h3 id="pipes-small-tools-big-power">Pipes: small tools, big power</h3>
+<pre><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button><code># Top 5 most common error types in a log
+grep &quot;ERROR&quot; run.log | awk &#x27;{print $3}&#x27; | sort | uniq -c | sort -rn | head -5</code></pre>
+<p>Each command does one small job; the pipe <code>|</code> passes output to the next.</p>
+<h3 id="a-simple-bash-script">A simple Bash script</h3>
+<pre><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button><code>#!/usr/bin/env bash
+set -euo pipefail            # stop on errors, unset variables, pipe failures
+
+for f in results/*.csv; do
+    lines=$(wc -l &lt; &quot;$f&quot;)
+    echo &quot;$f has $lines lines&quot;
+done</code></pre>
+<p>Save as <code>count.sh</code>, run <code>chmod +x count.sh</code>, then <code>./count.sh</code>.</p>
+<h3 id="text-tools-sed-and-awk">Text tools: sed and awk</h3>
+<pre><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button><code>sed -i &#x27;s/old_name/new_name/g&#x27; config.txt      # replace text
+awk -F, &#x27;$5 &lt; 0.8 {print $1, $5}&#x27; data.csv      # print rows where column 5 &lt; 0.8</code></pre>
+<h3 id="environment-and-editors">Environment and editors</h3>
+<ul><li>Environment variables: <code>export PATH=&quot;$HOME/bin:$PATH&quot;</code>.</li><li>Learn one terminal editor (vim or nano) at a basic level; you&#x27;ll need it on servers.</li><li><strong>tmux</strong> keeps sessions alive when your connection drops.</li></ul></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Linux is the default for chip design, servers and AI; the terminal is essential.</li><li>Know file, search, process, disk and remote commands.</li><li>Pipes combine small tools; grep, awk, sed, sort and uniq are daily helpers.</li><li>Bash scripts with set -euo pipefail automate repetitive tasks safely.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does tail -f run.log do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Shows the end of the log and keeps printing new lines as they&#x27;re added</button></li><li><button type="button" class="quiz-opt" data-correct="0">Deletes the log</button></li><li><button type="button" class="quiz-opt" data-correct="0">Formats the disk</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Shows the end of the log and keeps printing new lines as they&#x27;re added. Great for watching a running job.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What does the pipe | do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Saves a file</button></li><li><button type="button" class="quiz-opt" data-correct="1">Sends one command&#x27;s output as input to the next command</button></li><li><button type="button" class="quiz-opt" data-correct="0">Runs a command as admin</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Sends one command&#x27;s output as input to the next command. Pipes chain small tools together.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why add set -euo pipefail to Bash scripts?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">So the script stops on errors instead of continuing silently</button></li><li><button type="button" class="quiz-opt" data-correct="0">To make the script run faster</button></li><li><button type="button" class="quiz-opt" data-correct="0">To print colours</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> So the script stops on errors instead of continuing silently. Safer scripts fail loudly.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="programming/linux-bash">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="programming-c-cpp-modern-cpp.html"><small>← Previous</small>Modern C++ basics</a><a class="pager-next" href="programming-linux-scripting-tcl-perl.html"><small>Next →</small>TCL and Perl in hardware teams</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

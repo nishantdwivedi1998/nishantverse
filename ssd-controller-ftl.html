@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The flash translation layer (FTL) · NishantVerse</title>
+  <meta name="description" content="The flash translation layer (FTL) — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ssd-controller-ftl.html">
+  <meta property="og:title" content="The flash translation layer (FTL) · NishantVerse">
+  <meta property="og:description" content="The flash translation layer (FTL) — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ssd-controller-ftl.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>SSD &amp; Storage Technology</span><span class="toc-progress" data-course-progress="ssd"></span></summary>
+          <a class="toc-overview" href="ssd.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Storage basics</span><ol class="toc-lessons"><li><a href="ssd-storage-basics-hdd-vs-ssd.html" data-lesson="ssd/hdd-vs-ssd">HDD vs SSD and why SSDs won</a></li><li><a href="ssd-storage-basics-ssd-performance.html" data-lesson="ssd/ssd-performance">Performance words: IOPS, throughput, latency</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Inside NAND flash</span><ol class="toc-lessons"><li><a href="ssd-nand-nand-cell.html" data-lesson="ssd/nand-cell">The NAND flash cell</a></li><li><a href="ssd-nand-3d-nand.html" data-lesson="ssd/3d-nand">3D NAND and the layer race</a></li><li><a href="ssd-nand-nand-reliability.html" data-lesson="ssd/nand-reliability">NAND reliability: wear, retention and disturb</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>The SSD controller and firmware</span><ol class="toc-lessons"><li><a href="ssd-controller-ssd-controller.html" data-lesson="ssd/ssd-controller">Inside the SSD controller</a></li><li><a href="ssd-controller-ftl.html" data-lesson="ssd/ftl" aria-current="page" class="is-current">The flash translation layer (FTL)</a></li><li><a href="ssd-controller-ssd-ecc.html" data-lesson="ssd/ssd-ecc">Error correction (ECC) in SSDs</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Interfaces: SATA, PCIe, NVMe and beyond</span><ol class="toc-lessons"><li><a href="ssd-interfaces-pcie-nvme.html" data-lesson="ssd/pcie-nvme">PCIe and NVMe explained</a></li><li><a href="ssd-interfaces-form-factors-cxl.html" data-lesson="ssd/form-factors-cxl">Form factors and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>SSD validation and reliability</span><ol class="toc-lessons"><li><a href="ssd-validation-ssd-validation.html" data-lesson="ssd/ssd-validation">How SSDs are validated</a></li><li><a href="ssd-validation-fio-benchmarking.html" data-lesson="ssd/fio-benchmarking">Benchmarking with fio</a></li><li><a href="ssd-validation-ssd-reliability-metrics.html" data-lesson="ssd/ssd-reliability-metrics">Reliability metrics: TBW, DWPD, MTBF</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ssd/ftl" data-course="ssd">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ssd.html">SSD &amp; Storage Technology</a> / <span>Chapter 3</span></nav>
+        <p class="section-kicker">Chapter 3: The SSD controller and firmware · Lesson 2</p>
+        <h1>The flash translation layer (FTL)</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>The <strong>FTL</strong> is the most important piece of SSD firmware. It makes flash — which can&#x27;t overwrite in place and wears out — look like a simple disk where the host can write any block any number of times.</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 760 240" role="img" aria-label="Flash translation layer: logical blocks mapped to physical pages" xmlns="http://www.w3.org/2000/svg"><title>Flash translation layer: logical blocks mapped to physical pages</title><style>.b{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}.a{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}.w{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}.t{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}.s{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}.h{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}.l{stroke:#9dc5ff;stroke-width:1.5;fill:none}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><text class="h" x="20" y="30">Host sees (LBA)</text><rect class="b" x="20" y="45" width="60" height="34" rx="6"/><text class="t" x="50" y="67" text-anchor="middle">LBA 0</text><rect class="b" x="90" y="45" width="60" height="34" rx="6"/><text class="t" x="120" y="67" text-anchor="middle">LBA 1</text><rect class="b" x="160" y="45" width="60" height="34" rx="6"/><text class="t" x="190" y="67" text-anchor="middle">LBA 2</text><rect class="b" x="230" y="45" width="60" height="34" rx="6"/><text class="t" x="260" y="67" text-anchor="middle">LBA 3</text><rect class="b" x="300" y="45" width="60" height="34" rx="6"/><text class="t" x="330" y="67" text-anchor="middle">LBA 4</text><rect class="a" x="390" y="40" width="160" height="44" rx="10"/><text class="h" x="470" y="60" text-anchor="middle">FTL mapping table</text><text class="s" x="470" y="76" text-anchor="middle">LBA → (block, page)</text><text class="h" x="20" y="130">Flash really stores (physical pages)</text><rect class="b" x="20" y="145" width="60" height="34" rx="6"/><text class="s" x="50" y="166" text-anchor="middle">valid</text><rect class="w" x="90" y="145" width="60" height="34" rx="6"/><text class="s" x="120" y="166" text-anchor="middle">stale</text><rect class="b" x="160" y="145" width="60" height="34" rx="6"/><text class="s" x="190" y="166" text-anchor="middle">valid</text><rect class="b" x="230" y="145" width="60" height="34" rx="6"/><text class="s" x="260" y="166" text-anchor="middle">valid</text><rect class="w" x="300" y="145" width="60" height="34" rx="6"/><text class="s" x="330" y="166" text-anchor="middle">stale</text><rect class="b" x="370" y="145" width="60" height="34" rx="6"/><text class="s" x="400" y="166" text-anchor="middle">valid</text><rect class="b" x="440" y="145" width="60" height="34" rx="6"/><text class="s" x="470" y="166" text-anchor="middle">valid</text><rect class="b" x="510" y="145" width="60" height="34" rx="6"/><text class="s" x="540" y="166" text-anchor="middle">valid</text><rect class="b" x="580" y="145" width="60" height="34" rx="6"/><text class="s" x="610" y="166" text-anchor="middle">valid</text><rect class="b" x="650" y="145" width="60" height="34" rx="6"/><text class="s" x="680" y="166" text-anchor="middle">valid</text><path class="l" d="M50 79 C 60 110, 250 110, 260 143" marker-end="url(#ar)"/><path class="l" d="M120 79 C 130 120, 470 110, 470 143" marker-end="url(#ar)"/><text class="s" x="20" y="210">An overwrite goes to a fresh page; the old page becomes stale and garbage collection cleans it up later.</text></svg><figcaption>The FTL maps logical block addresses from the host to physical pages in flash, and writes new data to fresh pages instead of overwriting.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<h3 id="logical-vs-physical-addresses">Logical vs physical addresses</h3>
+<p>The host talks in <strong>LBAs</strong> (logical block addresses). The FTL keeps a <strong>mapping table</strong> that says where each LBA currently lives physically (die, block, page).</p>
+<p>When the host overwrites LBA 100:</p>
+<ol><li>The FTL writes the new data to a <strong>fresh, erased page</strong> somewhere else.</li><li>It updates the map: LBA 100 → new location.</li><li>The old page is marked <strong>invalid</strong> (stale).</li></ol>
+<p>This is called <strong>out-of-place writing</strong>.</p>
+<h3 id="mapping-granularity">Mapping granularity</h3>
+<p>A common design maps every 4 KB, needing about 1 byte of mapping per 1 KB of capacity — roughly <strong>1 GB of DRAM per 1 TB</strong> of SSD. That&#x27;s why many drives carry DRAM, and why very large drives explore bigger mapping units.</p>
+<h3 id="garbage-collection-gc">Garbage collection (GC)</h3>
+<p>Over time, blocks fill with a mix of valid and invalid pages. To get free blocks:</p>
+<ol><li>Pick a block with few valid pages.</li><li>Copy its valid pages to a new block.</li><li>Erase the old block.</li></ol>
+<h3 id="write-amplification">Write amplification</h3>
+<p>Because of GC, the SSD writes more to NAND than the host asked for.</p>
+<p><strong>Write amplification factor (WAF)</strong> = NAND writes ÷ host writes.</p>
+<p>A WAF of 3 means each host gigabyte costs three gigabytes of NAND wear. Lower is better. It depends on workload (random writes are worse), free space and over-provisioning.</p>
+<h3 id="helpers">Helpers</h3>
+<ul><li><strong>TRIM / Deallocate:</strong> the OS tells the SSD which LBAs are no longer used, so GC doesn&#x27;t copy useless data.</li><li><strong>Over-provisioning (OP):</strong> hidden spare capacity that gives GC room to work. Enterprise drives often have more OP.</li><li><strong>SLC caching:</strong> part of TLC/QLC flash is used in fast 1-bit mode as a write buffer. Writes are very fast until the cache fills; then speed drops to the native TLC/QLC rate.</li><li><strong>Wear leveling:</strong> move data so all blocks age evenly.</li></ul></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>The FTL maps host LBAs to physical flash pages and writes out-of-place.</li><li>Garbage collection copies valid pages and erases blocks to create free space.</li><li>Write amplification factor = NAND writes / host writes; lower is better.</li><li>TRIM, over-provisioning, SLC caching and wear leveling improve performance and life.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What happens when the host overwrites an LBA?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The same flash page is overwritten directly</button></li><li><button type="button" class="quiz-opt" data-correct="1">New data goes to a fresh page and the map is updated; the old page becomes invalid</button></li><li><button type="button" class="quiz-opt" data-correct="0">The SSD refuses the write</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> New data goes to a fresh page and the map is updated; the old page becomes invalid. Flash can&#x27;t overwrite in place.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> If the host writes 100 GB and the SSD writes 250 GB to NAND, the WAF is:</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">0.4</button></li><li><button type="button" class="quiz-opt" data-correct="1">2.5</button></li><li><button type="button" class="quiz-opt" data-correct="0">350</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 2.5. 250 / 100 = 2.5.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What does TRIM do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Tells the SSD which LBAs are no longer in use</button></li><li><button type="button" class="quiz-opt" data-correct="0">Cuts the SSD in half</button></li><li><button type="button" class="quiz-opt" data-correct="0">Speeds up the CPU</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Tells the SSD which LBAs are no longer in use. GC can skip copying deleted data, reducing write amplification.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ssd/ftl">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ssd-controller-ssd-controller.html"><small>← Previous</small>Inside the SSD controller</a><a class="pager-next" href="ssd-controller-ssd-ecc.html"><small>Next →</small>Error correction (ECC) in SSDs</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

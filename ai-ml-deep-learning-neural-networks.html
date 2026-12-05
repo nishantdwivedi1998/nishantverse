@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural networks from scratch · NishantVerse</title>
+  <meta name="description" content="Neural networks from scratch — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-deep-learning-neural-networks.html">
+  <meta property="og:title" content="Neural networks from scratch · NishantVerse">
+  <meta property="og:description" content="Neural networks from scratch — a lesson in the AI &amp; Machine Learning course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ai-ml-deep-learning-neural-networks.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>AI &amp; Machine Learning</span><span class="toc-progress" data-course-progress="ai-ml"></span></summary>
+          <a class="toc-overview" href="ai-ml.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations</span><ol class="toc-lessons"><li><a href="ai-ml-foundations-what-is-ai.html" data-lesson="ai-ml/what-is-ai">What is AI, ML and deep learning?</a></li><li><a href="ai-ml-foundations-ml-math.html" data-lesson="ai-ml/ml-math">The math you actually need</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Classic machine learning</span><ol class="toc-lessons"><li><a href="ai-ml-classic-ml-linear-regression.html" data-lesson="ai-ml/linear-regression">Linear regression and gradient descent</a></li><li><a href="ai-ml-classic-ml-classification-trees.html" data-lesson="ai-ml/classification-trees">Classification, trees and ensembles</a></li><li><a href="ai-ml-classic-ml-clustering.html" data-lesson="ai-ml/clustering">Clustering and dimensionality reduction</a></li><li><a href="ai-ml-classic-ml-model-evaluation.html" data-lesson="ai-ml/model-evaluation">Evaluating models: overfitting and metrics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Deep learning</span><ol class="toc-lessons"><li><a href="ai-ml-deep-learning-neural-networks.html" data-lesson="ai-ml/neural-networks" aria-current="page" class="is-current">Neural networks from scratch</a></li><li><a href="ai-ml-deep-learning-backpropagation.html" data-lesson="ai-ml/backpropagation">Training: loss, backpropagation and optimizers</a></li><li><a href="ai-ml-deep-learning-cnn-rnn.html" data-lesson="ai-ml/cnn-rnn">CNNs and RNNs: images and sequences</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Transformers and large language models</span><ol class="toc-lessons"><li><a href="ai-ml-transformers-llms-transformers-attention.html" data-lesson="ai-ml/transformers-attention">Attention and the transformer</a></li><li><a href="ai-ml-transformers-llms-how-llms-are-trained.html" data-lesson="ai-ml/how-llms-are-trained">How LLMs are trained</a></li><li><a href="ai-ml-transformers-llms-using-llms.html" data-lesson="ai-ml/using-llms">Using LLMs: prompting, RAG and agents</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>MLOps: from notebook to production</span><ol class="toc-lessons"><li><a href="ai-ml-mlops-ml-lifecycle.html" data-lesson="ai-ml/ml-lifecycle">The ML project lifecycle</a></li><li><a href="ai-ml-mlops-deployment-monitoring.html" data-lesson="ai-ml/deployment-monitoring">Deployment and monitoring</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>AI hardware: where AI meets VLSI</span><ol class="toc-lessons"><li><a href="ai-ml-ai-hardware-ai-hardware.html" data-lesson="ai-ml/ai-hardware">GPUs, TPUs and AI accelerators</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>The latest in AI, and using it responsibly</span><ol class="toc-lessons"><li><a href="ai-ml-latest-ai-latest-ai.html" data-lesson="ai-ml/latest-ai">What&#x27;s new in AI (late 2026)</a></li><li><a href="ai-ml-latest-ai-responsible-ai.html" data-lesson="ai-ml/responsible-ai">Responsible AI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ai-ml/neural-networks" data-course="ai-ml">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ai-ml.html">AI &amp; Machine Learning</a> / <span>Chapter 3</span></nav>
+        <p class="section-kicker">Chapter 3: Deep learning · Lesson 1</p>
+        <h1>Neural networks from scratch</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>A neural network sounds mysterious, but each piece is simple. It is really just many small math functions stacked together.</p>
+<figure class="figure figure-light"><img src="assets/img/neural-net.png" width="900" height="1083" loading="lazy" decoding="async" alt="A small neural network: inputs on the left, a hidden layer in the middle, outputs on the right. Every arrow is a weight that is learned."><figcaption>A small neural network: inputs on the left, a hidden layer in the middle, outputs on the right. Every arrow is a weight that is learned.<span class="credit">Image: Glosser.ca · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Colored_neural_network.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="a-single-neuron">A single neuron</h3>
+<p>A neuron takes inputs, multiplies each by a weight, adds them up with a bias, and passes the result through an <strong>activation function</strong>:</p>
+<p>output = activation(w₁x₁ + w₂x₂ + … + b)</p>
+<p>Without the activation function, stacking layers would just give another straight line. Activations add <strong>non-linearity</strong>, which lets networks learn complex shapes.</p>
+<div class="table-wrap"><table><thead><tr><th>Activation</th><th>Shape</th><th>Where used</th></tr></thead><tbody><tr><td><strong>ReLU</strong></td><td>max(0, x)</td><td>hidden layers, very common</td></tr><tr><td><strong>GELU / SiLU</strong></td><td>smooth ReLU-like</td><td>transformers</td></tr><tr><td><strong>Sigmoid</strong></td><td>squeezes to 0..1</td><td>binary outputs</td></tr><tr><td><strong>Softmax</strong></td><td>turns scores into probabilities that sum to 1</td><td>multi-class outputs, attention</td></tr></tbody></table></div>
+<h3 id="layers">Layers</h3>
+<ul><li><strong>Input layer:</strong> the raw features (pixels, numbers, token embeddings).</li><li><strong>Hidden layers:</strong> learn intermediate features. &quot;Deep&quot; means many hidden layers.</li><li><strong>Output layer:</strong> the prediction.</li></ul>
+<p>In image recognition, early layers learn edges, middle layers learn shapes, and later layers learn objects. Nobody programs this; it emerges from training.</p>
+<h3 id="why-neural-networks-are-powerful">Why neural networks are powerful</h3>
+<p>The <strong>universal approximation theorem</strong> says a network with enough neurons can approximate almost any function. In practice, depth plus lots of data plus lots of compute (GPUs) made them beat older methods on images, speech and language.</p>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="aircAruvnKk" aria-label="Play video: But what is a neural network?"><img src="https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> But what is a neural network? — 3Blue1Brown. <a href="https://www.youtube.com/watch?v=aircAruvnKk" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>A neuron computes a weighted sum plus bias, then applies an activation function.</li><li>Activations like ReLU add non-linearity, so networks can learn complex patterns.</li><li>Networks stack input, hidden and output layers; deep means many hidden layers.</li><li>Features like edges and shapes are learned automatically during training.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Why do neural networks need activation functions?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">To add non-linearity so stacked layers can model complex functions</button></li><li><button type="button" class="quiz-opt" data-correct="0">To make training slower</button></li><li><button type="button" class="quiz-opt" data-correct="0">To store data on disk</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> To add non-linearity so stacked layers can model complex functions. Without them, many layers would collapse into one linear function.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What does softmax do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Removes negative numbers</button></li><li><button type="button" class="quiz-opt" data-correct="1">Converts a list of scores into probabilities that sum to 1</button></li><li><button type="button" class="quiz-opt" data-correct="0">Adds noise</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Converts a list of scores into probabilities that sum to 1. It is used for multi-class outputs and inside attention.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What does ReLU output for an input of −3?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">0</button></li><li><button type="button" class="quiz-opt" data-correct="0">−3</button></li><li><button type="button" class="quiz-opt" data-correct="0">3</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 0. ReLU(x) = max(0, x).</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ai-ml/neural-networks">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ai-ml-classic-ml-model-evaluation.html"><small>← Previous</small>Evaluating models: overfitting and metrics</a><a class="pager-next" href="ai-ml-deep-learning-backpropagation.html"><small>Next →</small>Training: loss, backpropagation and optimizers</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

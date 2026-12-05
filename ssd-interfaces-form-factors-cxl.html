@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form factors and CXL · NishantVerse</title>
+  <meta name="description" content="Form factors and CXL — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/ssd-interfaces-form-factors-cxl.html">
+  <meta property="og:title" content="Form factors and CXL · NishantVerse">
+  <meta property="og:description" content="Form factors and CXL — a lesson in the SSD &amp; Storage Technology course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/ssd-interfaces-form-factors-cxl.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>SSD &amp; Storage Technology</span><span class="toc-progress" data-course-progress="ssd"></span></summary>
+          <a class="toc-overview" href="ssd.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Storage basics</span><ol class="toc-lessons"><li><a href="ssd-storage-basics-hdd-vs-ssd.html" data-lesson="ssd/hdd-vs-ssd">HDD vs SSD and why SSDs won</a></li><li><a href="ssd-storage-basics-ssd-performance.html" data-lesson="ssd/ssd-performance">Performance words: IOPS, throughput, latency</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Inside NAND flash</span><ol class="toc-lessons"><li><a href="ssd-nand-nand-cell.html" data-lesson="ssd/nand-cell">The NAND flash cell</a></li><li><a href="ssd-nand-3d-nand.html" data-lesson="ssd/3d-nand">3D NAND and the layer race</a></li><li><a href="ssd-nand-nand-reliability.html" data-lesson="ssd/nand-reliability">NAND reliability: wear, retention and disturb</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>The SSD controller and firmware</span><ol class="toc-lessons"><li><a href="ssd-controller-ssd-controller.html" data-lesson="ssd/ssd-controller">Inside the SSD controller</a></li><li><a href="ssd-controller-ftl.html" data-lesson="ssd/ftl">The flash translation layer (FTL)</a></li><li><a href="ssd-controller-ssd-ecc.html" data-lesson="ssd/ssd-ecc">Error correction (ECC) in SSDs</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Interfaces: SATA, PCIe, NVMe and beyond</span><ol class="toc-lessons"><li><a href="ssd-interfaces-pcie-nvme.html" data-lesson="ssd/pcie-nvme">PCIe and NVMe explained</a></li><li><a href="ssd-interfaces-form-factors-cxl.html" data-lesson="ssd/form-factors-cxl" aria-current="page" class="is-current">Form factors and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>SSD validation and reliability</span><ol class="toc-lessons"><li><a href="ssd-validation-ssd-validation.html" data-lesson="ssd/ssd-validation">How SSDs are validated</a></li><li><a href="ssd-validation-fio-benchmarking.html" data-lesson="ssd/fio-benchmarking">Benchmarking with fio</a></li><li><a href="ssd-validation-ssd-reliability-metrics.html" data-lesson="ssd/ssd-reliability-metrics">Reliability metrics: TBW, DWPD, MTBF</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="ssd/form-factors-cxl" data-course="ssd">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="ssd.html">SSD &amp; Storage Technology</a> / <span>Chapter 4</span></nav>
+        <p class="section-kicker">Chapter 4: Interfaces: SATA, PCIe, NVMe and beyond · Lesson 2</p>
+        <h1>Form factors and CXL</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>SSDs come in many shapes. And a new interface, CXL, is changing how memory and storage connect in data centres.</p>
+<figure class="figure"><img src="assets/img/nvme-m2.jpg" width="900" height="322" loading="lazy" decoding="async" alt="An M.2 NVMe SSD: controller and NAND packages on a small, gum-stick-sized board."><figcaption>An M.2 NVMe SSD: controller and NAND packages on a small, gum-stick-sized board.<span class="credit">Image: D-Kuru · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="common-form-factors">Common form factors</h3>
+<div class="table-wrap"><table><thead><tr><th>Form factor</th><th>Where</th><th>Notes</th></tr></thead><tbody><tr><td><strong>2.5-inch</strong></td><td>older laptops, desktops, servers</td><td>SATA or SAS; same size as laptop HDDs</td></tr><tr><td><strong>M.2</strong> (2230, 2242, 2280)</td><td>laptops, desktops, consoles</td><td>numbers = width × length in mm; SATA or NVMe</td></tr><tr><td><strong>U.2 / U.3</strong></td><td>servers</td><td>2.5-inch NVMe with hot-swap</td></tr><tr><td><strong>EDSFF E1.S / E1.L / E3.S</strong></td><td>data centres</td><td>designed for density, cooling and hot-swap</td></tr><tr><td><strong>BGA SSD</strong></td><td>thin laptops, embedded</td><td>the whole SSD in one chip package</td></tr><tr><td><strong>UFS</strong></td><td>phones</td><td>mobile flash standard</td></tr></tbody></table></div>
+<h3 id="cxl-compute-express-link">CXL: Compute Express Link</h3>
+<p><strong>CXL</strong> runs over the PCIe physical layer but adds <strong>cache-coherent</strong> protocols, so CPUs and devices can share memory more directly. Three protocols:</p>
+<ul><li><strong>CXL.io:</strong> basically PCIe.</li><li><strong>CXL.cache:</strong> devices can cache host memory coherently.</li><li><strong>CXL.mem:</strong> the host can use device-attached memory as if it were normal RAM.</li></ul>
+<p>Why it matters:</p>
+<ul><li><strong>Memory expansion:</strong> add DRAM capacity to servers through CXL modules, very useful for AI and databases.</li><li><strong>Memory pooling:</strong> share a pool of memory between several servers.</li><li>Blurs the line between memory and storage: research explores CXL-attached devices that mix DRAM and flash.</li></ul></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>M.2 is common in PCs; U.2/U.3 and EDSFF (E1.S, E3.S) are common in servers.</li><li>M.2 size codes like 2280 mean 22 mm wide and 80 mm long.</li><li>CXL runs on PCIe and adds coherent memory protocols (CXL.io, .cache, .mem).</li><li>CXL enables memory expansion and pooling in data centres.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does &quot;2280&quot; mean for an M.2 SSD?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">22 mm wide and 80 mm long</button></li><li><button type="button" class="quiz-opt" data-correct="0">2280 GB capacity</button></li><li><button type="button" class="quiz-opt" data-correct="0">Released in 2280</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 22 mm wide and 80 mm long. The digits encode width and length in millimetres.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which CXL protocol lets a host use device memory like normal RAM?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">CXL.io</button></li><li><button type="button" class="quiz-opt" data-correct="1">CXL.mem</button></li><li><button type="button" class="quiz-opt" data-correct="0">CXL.disk</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> CXL.mem. CXL.mem supports memory expansion.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Which form factor family is designed for data-centre density and cooling?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">3.5-inch floppy</button></li><li><button type="button" class="quiz-opt" data-correct="1">EDSFF (E1.S, E3.S)</button></li><li><button type="button" class="quiz-opt" data-correct="0">SD card</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> EDSFF (E1.S, E3.S). EDSFF was designed for modern servers.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="ssd/form-factors-cxl">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="ssd-interfaces-pcie-nvme.html"><small>← Previous</small>PCIe and NVMe explained</a><a class="pager-next" href="ssd-validation-ssd-validation.html"><small>Next →</small>How SSDs are validated</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

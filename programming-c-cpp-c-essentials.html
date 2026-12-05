@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C essentials: memory and pointers · NishantVerse</title>
+  <meta name="description" content="C essentials: memory and pointers — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/programming-c-cpp-c-essentials.html">
+  <meta property="og:title" content="C essentials: memory and pointers · NishantVerse">
+  <meta property="og:description" content="C essentials: memory and pointers — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/programming-c-cpp-c-essentials.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Programming for Engineers</span><span class="toc-progress" data-course-progress="programming"></span></summary>
+          <a class="toc-overview" href="programming.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Python</span><ol class="toc-lessons"><li><a href="programming-python-python-basics.html" data-lesson="programming/python-basics">Python basics</a></li><li><a href="programming-python-numpy-pandas.html" data-lesson="programming/numpy-pandas">NumPy, Pandas and plotting</a></li><li><a href="programming-python-python-automation.html" data-lesson="programming/python-automation">Automating everyday tasks with Python</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>C and C++</span><ol class="toc-lessons"><li><a href="programming-c-cpp-c-essentials.html" data-lesson="programming/c-essentials" aria-current="page" class="is-current">C essentials: memory and pointers</a></li><li><a href="programming-c-cpp-modern-cpp.html" data-lesson="programming/modern-cpp">Modern C++ basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Linux and scripting</span><ol class="toc-lessons"><li><a href="programming-linux-scripting-linux-bash.html" data-lesson="programming/linux-bash">Linux command line and Bash</a></li><li><a href="programming-linux-scripting-tcl-perl.html" data-lesson="programming/tcl-perl">TCL and Perl in hardware teams</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Git and version control</span><ol class="toc-lessons"><li><a href="programming-git-git-basics.html" data-lesson="programming/git-basics">Git basics</a></li><li><a href="programming-git-git-collaboration.html" data-lesson="programming/git-collaboration">Branches, GitHub and collaboration</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Data structures and algorithms</span><ol class="toc-lessons"><li><a href="programming-dsa-big-o-structures.html" data-lesson="programming/big-o-structures">Big-O and core data structures</a></li><li><a href="programming-dsa-algorithms-patterns.html" data-lesson="programming/algorithms-patterns">Essential algorithms and patterns</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="programming/c-essentials" data-course="programming">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="programming.html">Programming for Engineers</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: C and C++ · Lesson 1</p>
+        <h1>C essentials: memory and pointers</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>C is the language of firmware, operating systems and device drivers. It&#x27;s close to the hardware, which makes it fast — and also makes mistakes dangerous. The key topic is <strong>memory and pointers</strong>.</p>
+<h3 id="a-first-program">A first program</h3>
+<pre><span class="code-lang">c</span><button class="copy-btn" type="button">Copy</button><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int count = 3;
+    float vmin = 0.78f;
+    printf(&quot;count=%d vmin=%.2f\n&quot;, count, vmin);
+    return 0;
+}</code></pre>
+<p>Compile with <code>gcc -Wall -O2 hello.c -o hello</code> and run <code>./hello</code>.</p>
+<h3 id="pointers">Pointers</h3>
+<p>A pointer stores an <strong>address</strong> in memory.</p>
+<pre><span class="code-lang">c</span><button class="copy-btn" type="button">Copy</button><code>int x = 10;
+int *p = &amp;x;     // p holds the address of x
+*p = 20;         // change x through the pointer
+printf(&quot;%d\n&quot;, x);   // 20</code></pre>
+<p>Arrays and pointers are closely related: <code>arr[i]</code> is the same as <code>*(arr + i)</code>.</p>
+<h3 id="stack-vs-heap">Stack vs heap</h3>
+<ul><li><strong>Stack:</strong> local variables, automatic, fast, limited size.</li><li><strong>Heap:</strong> allocated manually with <code>malloc</code> and released with <code>free</code>.</li></ul>
+<pre><span class="code-lang">c</span><button class="copy-btn" type="button">Copy</button><code>int *buf = malloc(100 * sizeof(int));
+if (buf == NULL) { /* handle error */ }
+/* ... use buf ... */
+free(buf);</code></pre>
+<p>Common bugs: forgetting <code>free</code> (memory leak), using memory after <code>free</code>, writing past the end of an array (buffer overflow). Tools like <strong>Valgrind</strong> and compiler <strong>sanitizers</strong> (<code>-fsanitize=address</code>) catch many of these.</p>
+<h3 id="structs-and-bit-operations">Structs and bit operations</h3>
+<pre><span class="code-lang">c</span><button class="copy-btn" type="button">Copy</button><code>struct reg_ctrl {
+    unsigned int enable : 1;
+    unsigned int mode   : 2;
+    unsigned int rsvd   : 29;
+};
+
+uint32_t reg = 0;
+reg |=  (1u &lt;&lt; 3);   // set bit 3
+reg &amp;= ~(1u &lt;&lt; 3);   // clear bit 3
+int on = (reg &gt;&gt; 3) &amp; 1;   // read bit 3</code></pre>
+<p>Bit manipulation is everywhere in hardware work: register maps, flags, protocol fields.</p>
+<h3 id="volatile-and-embedded-c">volatile and embedded C</h3>
+<p>When reading a hardware register, use <code>volatile</code> so the compiler doesn&#x27;t optimize away repeated reads:</p>
+<pre><span class="code-lang">c</span><button class="copy-btn" type="button">Copy</button><code>#define STATUS_REG (*(volatile uint32_t *)0x40001000u)
+while ((STATUS_REG &amp; 0x1u) == 0) { /* wait for ready bit */ }</code></pre></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>C is close to hardware and used for firmware, OS and drivers.</li><li>Pointers hold addresses; <code>*p</code> reads or writes the value at that address.</li><li>Heap memory needs malloc/free; leaks, use-after-free and overflows are common bugs.</li><li>Bit operations and volatile are essential for register-level embedded code.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does int *p = &amp;x; do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Stores the address of x in pointer p</button></li><li><button type="button" class="quiz-opt" data-correct="0">Copies the value of x into p as a number</button></li><li><button type="button" class="quiz-opt" data-correct="0">Deletes x</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Stores the address of x in pointer p. &amp; gives the address; * declares a pointer.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> How do you set bit 3 of reg in C?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">reg = 3;</button></li><li><button type="button" class="quiz-opt" data-correct="1">reg |= (1u &lt;&lt; 3);</button></li><li><button type="button" class="quiz-opt" data-correct="0">reg &amp;= 3;</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> reg |= (1u &lt;&lt; 3);. OR with a mask that has only bit 3 set.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why use volatile for a hardware status register?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">To make it faster</button></li><li><button type="button" class="quiz-opt" data-correct="1">So the compiler always re-reads it instead of optimizing reads away</button></li><li><button type="button" class="quiz-opt" data-correct="0">To make it read-only</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> So the compiler always re-reads it instead of optimizing reads away. The hardware can change the value at any time.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="programming/c-essentials">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="programming-python-python-automation.html"><small>← Previous</small>Automating everyday tasks with Python</a><a class="pager-next" href="programming-c-cpp-modern-cpp.html"><small>Next →</small>Modern C++ basics</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+# Linux and scripting
+> The command line, Bash scripts, and the TCL/Perl you will meet in hardware teams.
+
+## lesson: Linux command line and Bash | linux-bash
+Almost all chip design, servers and AI training run on Linux. Being comfortable in a terminal makes you faster at everything.
+
+### Must-know commands
+
+| Command | What it does |
+| --- | --- |
+| `pwd`, `ls -la`, `cd` | where am I, list files, change folder |
+| `cp`, `mv`, `rm`, `mkdir` | copy, move/rename, delete, make folder |
+| `cat`, `less`, `head`, `tail -f` | view files; follow a growing log |
+| `grep -rn "ERROR" .` | search text in files |
+| `find . -name "*.log"` | find files |
+| `wc -l`, `sort`, `uniq -c` | count lines, sort, count duplicates |
+| `chmod +x`, `chown` | permissions |
+| `ps`, `top`/`htop`, `kill` | running processes |
+| `df -h`, `du -sh *` | disk usage |
+| `ssh`, `scp` | remote login and copy |
+| `tar -czf`, `tar -xzf` | archives |
+
+### Pipes: small tools, big power
+
+```bash
+# Top 5 most common error types in a log
+grep "ERROR" run.log | awk '{print $3}' | sort | uniq -c | sort -rn | head -5
+```
+
+Each command does one small job; the pipe `|` passes output to the next.
+
+### A simple Bash script
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail            # stop on errors, unset variables, pipe failures
+
+for f in results/*.csv; do
+    lines=$(wc -l < "$f")
+    echo "$f has $lines lines"
+done
+```
+
+Save as `count.sh`, run `chmod +x count.sh`, then `./count.sh`.
+
+### Text tools: sed and awk
+
+```bash
+sed -i 's/old_name/new_name/g' config.txt      # replace text
+awk -F, '$5 < 0.8 {print $1, $5}' data.csv      # print rows where column 5 < 0.8
+```
+
+### Environment and editors
+
+- Environment variables: `export PATH="$HOME/bin:$PATH"`.
+- Learn one terminal editor (vim or nano) at a basic level; you'll need it on servers.
+- **tmux** keeps sessions alive when your connection drops.
+
+@takeaways
+- Linux is the default for chip design, servers and AI; the terminal is essential.
+- Know file, search, process, disk and remote commands.
+- Pipes combine small tools; grep, awk, sed, sort and uniq are daily helpers.
+- Bash scripts with set -euo pipefail automate repetitive tasks safely.
+
+@quiz
+? What does tail -f run.log do?
++ Shows the end of the log and keeps printing new lines as they're added
+- Deletes the log
+- Formats the disk
+= Great for watching a running job.
+? What does the pipe | do?
+- Saves a file
++ Sends one command's output as input to the next command
+- Runs a command as admin
+= Pipes chain small tools together.
+? Why add set -euo pipefail to Bash scripts?
++ So the script stops on errors instead of continuing silently
+- To make the script run faster
+- To print colours
+= Safer scripts fail loudly.
+
+## lesson: TCL and Perl in hardware teams | tcl-perl
+Two older scripting languages are still very common in chip teams: **TCL** (inside EDA tools) and **Perl** (in older flows and scripts). You don't need to master them, but you should be able to read and modify them.
+
+### TCL quick guide
+
+```tcl
+set clk_period 1.25
+puts "Clock period: $clk_period ns"
+
+set cells {U1 U2 U3}
+foreach c $cells {
+    puts "cell: $c"
+}
+
+proc freq_mhz {period_ns} {
+    return [expr {1000.0 / $period_ns}]
+}
+puts [freq_mhz $clk_period]    ;# 800.0
+```
+
+Key rules:
+
+- Everything is a string; commands are words separated by spaces.
+- `$var` substitutes a variable; `[cmd]` substitutes a command's result.
+- `{...}` groups without substitution; `"..."` groups with substitution.
+- Use `expr {...}` for maths.
+
+In EDA tools, TCL adds commands like `get_cells`, `report_timing`, `set_false_path`. See [TCL and Python for chip engineers](@vlsi/eda-scripting).
+
+### Perl quick look
+
+```perl
+#!/usr/bin/perl
+use strict; use warnings;
+open(my $fh, '<', 'run.log') or die "Cannot open: $!";
+my %count;
+while (my $line = <$fh>) {
+    $count{$1}++ if $line =~ /ERROR\s+(\w+)/;
+}
+print "$_: $count{$_}\n" for sort keys %count;
+```
+
+Perl is excellent at text processing with regular expressions. Many new scripts are written in Python instead, but legacy Perl is everywhere.
+
+### Make
+
+Makefiles describe how to build things and which steps depend on others:
+
+```make
+sim: counter.v tb_counter.v
+	iverilog -g2012 -o sim counter.v tb_counter.v
+
+run: sim
+	vvp sim
+```
+
+@takeaways
+- TCL powers EDA tool command lines: $var substitution, [cmd] substitution, braces for grouping.
+- Perl is strong at text processing and common in legacy flows.
+- Python is replacing Perl for new scripts, but reading both is useful.
+- Makefiles express build steps and dependencies.
+
+@quiz
+? In TCL, what does [freq_mhz 1.25] do?
++ Runs the command and substitutes its result
+- Creates a list
+- Prints a comment
+= Square brackets mean command substitution.
+? What do curly braces {...} do in TCL?
+- Run a command
++ Group words without variable substitution
+- Start a comment
+= Use quotes when you want substitution inside a group.
+? Which language is especially known for text processing with regular expressions and is common in legacy flows?
++ Perl
+- HTML
+- SQL
+= Perl was the go-to text tool for decades.

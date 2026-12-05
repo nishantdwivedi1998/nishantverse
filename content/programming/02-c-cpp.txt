@@ -1,0 +1,175 @@
+# C and C++
+> The languages closest to hardware: memory, pointers, embedded code and modern C++.
+
+## lesson: C essentials: memory and pointers | c-essentials
+C is the language of firmware, operating systems and device drivers. It's close to the hardware, which makes it fast — and also makes mistakes dangerous. The key topic is **memory and pointers**.
+
+### A first program
+
+```c
+#include <stdio.h>
+int main(void) {
+    int count = 3;
+    float vmin = 0.78f;
+    printf("count=%d vmin=%.2f\n", count, vmin);
+    return 0;
+}
+```
+
+Compile with `gcc -Wall -O2 hello.c -o hello` and run `./hello`.
+
+### Pointers
+
+A pointer stores an **address** in memory.
+
+```c
+int x = 10;
+int *p = &x;     // p holds the address of x
+*p = 20;         // change x through the pointer
+printf("%d\n", x);   // 20
+```
+
+Arrays and pointers are closely related: `arr[i]` is the same as `*(arr + i)`.
+
+### Stack vs heap
+
+- **Stack:** local variables, automatic, fast, limited size.
+- **Heap:** allocated manually with `malloc` and released with `free`.
+
+```c
+int *buf = malloc(100 * sizeof(int));
+if (buf == NULL) { /* handle error */ }
+/* ... use buf ... */
+free(buf);
+```
+
+Common bugs: forgetting `free` (memory leak), using memory after `free`, writing past the end of an array (buffer overflow). Tools like **Valgrind** and compiler **sanitizers** (`-fsanitize=address`) catch many of these.
+
+### Structs and bit operations
+
+```c
+struct reg_ctrl {
+    unsigned int enable : 1;
+    unsigned int mode   : 2;
+    unsigned int rsvd   : 29;
+};
+
+uint32_t reg = 0;
+reg |=  (1u << 3);   // set bit 3
+reg &= ~(1u << 3);   // clear bit 3
+int on = (reg >> 3) & 1;   // read bit 3
+```
+
+Bit manipulation is everywhere in hardware work: register maps, flags, protocol fields.
+
+### volatile and embedded C
+
+When reading a hardware register, use `volatile` so the compiler doesn't optimize away repeated reads:
+
+```c
+#define STATUS_REG (*(volatile uint32_t *)0x40001000u)
+while ((STATUS_REG & 0x1u) == 0) { /* wait for ready bit */ }
+```
+
+@takeaways
+- C is close to hardware and used for firmware, OS and drivers.
+- Pointers hold addresses; `*p` reads or writes the value at that address.
+- Heap memory needs malloc/free; leaks, use-after-free and overflows are common bugs.
+- Bit operations and volatile are essential for register-level embedded code.
+
+@quiz
+? What does int *p = &x; do?
++ Stores the address of x in pointer p
+- Copies the value of x into p as a number
+- Deletes x
+= & gives the address; * declares a pointer.
+? How do you set bit 3 of reg in C?
+- reg = 3;
++ reg |= (1u << 3);
+- reg &= 3;
+= OR with a mask that has only bit 3 set.
+? Why use volatile for a hardware status register?
+- To make it faster
++ So the compiler always re-reads it instead of optimizing reads away
+- To make it read-only
+= The hardware can change the value at any time.
+
+## lesson: Modern C++ basics | modern-cpp
+C++ adds classes, templates and a rich standard library on top of C. It's used in EDA tools, simulators (Verilator generates C++), game engines, high-performance AI frameworks, and trading systems. "Modern C++" (C++11 and later) is much safer and nicer than old-style C++.
+
+### Classes and RAII
+
+```cpp
+#include <iostream>
+#include <string>
+
+class Sensor {
+public:
+    Sensor(std::string name) : name_(std::move(name)) {}
+    double read() const { return 25.0; }      // pretend reading
+private:
+    std::string name_;
+};
+```
+
+**RAII** (resource acquisition is initialization): objects clean up their resources in their destructor automatically. This is how C++ avoids most manual `free` calls.
+
+### Smart pointers instead of new/delete
+
+```cpp
+#include <memory>
+auto s = std::make_unique<Sensor>("temp0");   // freed automatically
+auto shared = std::make_shared<Sensor>("temp1");
+```
+
+### The standard library (STL)
+
+```cpp
+#include <vector>
+#include <map>
+#include <algorithm>
+
+std::vector<double> v = {0.80, 0.78, 0.85};
+std::sort(v.begin(), v.end());
+std::map<std::string, int> bins = {{"PASS", 90}, {"FAIL", 10}};
+for (const auto& [k, count] : bins) std::cout << k << ": " << count << "\n";
+```
+
+### Templates
+
+Write code once for many types:
+
+```cpp
+template <typename T>
+T clamp_val(T x, T lo, T hi) { return std::max(lo, std::min(x, hi)); }
+```
+
+### Tips
+
+- Prefer `std::vector` and `std::string` over raw arrays and `char*`.
+- Use `auto`, range-based for loops, `const` references.
+- Compile with warnings on (`-Wall -Wextra`) and use sanitizers while developing.
+- Build systems: **CMake** is the most common.
+
+@takeaways
+- C++ adds classes, templates and the STL to C.
+- RAII and smart pointers (unique_ptr, shared_ptr) manage memory automatically.
+- STL containers (vector, map) and algorithms (sort) save a lot of work.
+- Modern C++: auto, range-for, const refs, warnings on, CMake builds.
+
+@quiz
+? What does RAII mean in practice?
++ Objects release their resources automatically when they go out of scope
+- All memory is global
+- Code runs in parallel
+= Destructors clean up, so leaks are rarer.
+? Which is the modern way to own a heap object in C++?
+- raw new and delete everywhere
++ std::make_unique / std::unique_ptr
+- malloc
+= Smart pointers free memory automatically.
+? Which container is a dynamic array in the STL?
++ std::vector
+- std::map
+- std::pair
+= vector grows as needed and stores items contiguously.

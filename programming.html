@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Programming &amp; Development · NishantVerse</title>
-  <meta name="description" content="Programming notes on Python, C/C++, data structures, SQL and automation, with copyable sample code.">
+  <title>Programming for Engineers · NishantVerse</title>
+  <meta name="description" content="Programming for Engineers: Python, data tools, C/C++, Linux and scripting, Git, and data structures — the practical coding toolkit for hardware and AI engineers.">
   <meta name="theme-color" content="#101827">
   <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/programming.html">
-  <meta property="og:title" content="Programming &amp; Development · NishantVerse">
-  <meta property="og:description" content="Programming notes on Python, C/C++, data structures, SQL and automation, with copyable sample code.">
+  <meta property="og:title" content="Programming for Engineers · NishantVerse">
+  <meta property="og:description" content="Programming for Engineers: Python, data tools, C/C++, Linux and scripting, Git, and data structures — the practical coding toolkit for hardware and AI engineers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/programming.html">
-  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <meta property="og:image:alt" content="Nishant Dwivedi sitting at a table, looking at a smartphone">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/nishant.jpg">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,9 +43,12 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
         <nav class="primary" id="site-nav">
         <a href="index.html">Home</a>
-        <a href="explore.html" aria-current="page">Explore</a>
-        <a href="about.html">About</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
         <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
         </nav>
       </div>
@@ -49,43 +56,24 @@
     <main id="content">
       
     <section class="page-hero">
-      <div class="wrap prose">
-        <p class="section-kicker">Knowledge library</p>
-        <h1>Programming &amp; Development</h1>
-        <p class="lede">Practical programming notes, with Python as the main starting language and room for C, C++ and SQL.</p>
-      </div>
-    </section>
-    <section class="section">
       <div class="wrap">
-        <ul class="topic-list"><li class="topic-item"><div><b>Python from beginner to advanced</b><span class="muted">Syntax, data structures, packaging, testing and the libraries used in analysis and automation.</span></div></li><li class="topic-item"><div><b>C and C++</b><span class="muted">Lower-level languages often used close to hardware, embedded systems and performance-critical code.</span></div></li><li class="topic-item"><div><b>Data structures and algorithms</b><span class="muted">The core patterns that show up in interviews and in real engineering work.</span></div></li><li class="topic-item"><div><b>SQL, Pandas and NumPy</b><span class="muted">Tables, queries and numerical analysis in Python.</span></div></li><li class="topic-item"><div><b>Git and GitHub</b><span class="muted">Version control, clear commits and public repositories.</span></div></li><li class="topic-item"><div><b>Automation scripts and practical projects</b><span class="muted">Small programs that read files, clean data and produce a useful report.</span></div></li></ul>
-        
-      <div class="section-head" style="margin-top:2rem"><div><h2>Code playground</h2><p class="muted">Copyable starter examples. A fuller in-browser runner can be added later.</p></div></div>
-      <pre><button class="copy-btn" type="button" data-copy="#ex-mean">Copy</button><code id="ex-mean"># Sample snippet: summarise a numeric column in a CSV file.
-# This uses generic column names only. It is not based on any private dataset.
-
-import csv
-from statistics import mean, median
-
-path = "measurements.csv"  # replace with your own public file
-values = []
-
-with open(path, newline="", encoding="utf-8") as handle:
-    reader = csv.DictReader(handle)
-    for row in reader:
-        raw = row.get("value", "").strip()
-        if raw:
-            values.append(float(raw))
-
-if values:
-    print(f"count={len(values)}")
-    print(f"mean={mean(values):.3f}")
-    print(f"median={median(values):.3f}")
-else:
-    print("No numeric values found.")
-</code></pre>
-    <div class="section-head" style="margin-top:2rem"><div><h2>Sample overviews</h2></div></div><div class="grid grid-2"><a class="card article-card" href="article-python-automation.html"><div class="meta"><span class="badge badge-sample">Sample overview</span></div><h3>Python automation for engineering data analysis</h3><p>A small, generic example of cleaning and summarising measurement-style data.</p></a></div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <span>Programming for Engineers</span></nav>
+        <p class="section-kicker">Course · Code</p>
+        <h1>Programming for Engineers</h1>
+        <p class="lede">Python, data tools, C/C++, Linux and scripting, Git, and data structures — the practical coding toolkit for hardware and AI engineers.</p>
+        <div class="course-stats"><span><b>5</b> chapters</span><span><b>11</b> lessons</span><span><b>~0.6</b> hours of reading</span><span>Level: Beginner friendly</span></div>
+        <div class="progress-line" data-course-bar="programming" data-total="11"><span></span></div>
+        <p class="muted progress-text" data-course-text="programming"></p>
+        <div class="actions"><a class="btn btn-primary" href="programming-python-python-basics.html">Start lesson 1</a><a class="btn btn-ghost" href="#chapters">See all chapters</a></div>
       </div>
     </section>
+    <section class="section"><div class="wrap prose course-intro"><p>I don&#x27;t think you need to be a &quot;software person&quot; to code well. In chip design, validation, storage and AI, coding is how you automate boring work, analyse data and test ideas quickly. This course is the toolkit I wish I had learned in a more organised way.</p>
+<p>We start with Python (the most useful language for engineers today), then data tools like NumPy and Pandas, then C/C++ for low-level work and firmware, the Linux command line and scripting, Git for version control, and finally data structures and algorithms for interviews and better code.</p>
+<figure class="figure"><img src="assets/img/raspberry-pi.jpg" width="900" height="530" loading="lazy" decoding="async" alt="A Raspberry Pi 4: a tiny, cheap Linux computer. Great for practising Python, Linux and hardware projects at home."><figcaption>A Raspberry Pi 4: a tiny, cheap Linux computer. Great for practising Python, Linux and hardware projects at home.<span class="credit">Image: Laserlicht · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Side.jpg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="how-to-practise">How to practise</h3>
+<ul><li>Type every example yourself — don&#x27;t just read.</li><li>Use a free online notebook (Google Colab, Kaggle) or install Python locally.</li><li>Build tiny tools for your own life: rename files, plot data, parse a log.</li></ul>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="rfscVS0vtbw" aria-label="Play video: Learn Python – Full Course for Beginners"><img src="https://i.ytimg.com/vi/rfscVS0vtbw/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> Learn Python – Full Course for Beginners — freeCodeCamp.org. <a href="https://www.youtube.com/watch?v=rfscVS0vtbw" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure></div></section>
+    <section class="section" id="chapters"><div class="wrap"><h2>Chapters and lessons</h2><div class="chapter-grid"><section class="chapter-card"><h3><span class="toc-num">1</span>Python</h3><p class="muted">The most useful language for engineers: basics, data tools, and automation.</p><ol class="lesson-list"><li><a href="programming-python-python-basics.html" data-lesson="programming/python-basics"><span>1.1 Python basics</span><small>3 min</small></a></li><li><a href="programming-python-numpy-pandas.html" data-lesson="programming/numpy-pandas"><span>1.2 NumPy, Pandas and plotting</span><small>3 min</small></a></li><li><a href="programming-python-python-automation.html" data-lesson="programming/python-automation"><span>1.3 Automating everyday tasks with Python</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">2</span>C and C++</h3><p class="muted">The languages closest to hardware: memory, pointers, embedded code and modern C++.</p><ol class="lesson-list"><li><a href="programming-c-cpp-c-essentials.html" data-lesson="programming/c-essentials"><span>2.1 C essentials: memory and pointers</span><small>3 min</small></a></li><li><a href="programming-c-cpp-modern-cpp.html" data-lesson="programming/modern-cpp"><span>2.2 Modern C++ basics</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">3</span>Linux and scripting</h3><p class="muted">The command line, Bash scripts, and the TCL/Perl you will meet in hardware teams.</p><ol class="lesson-list"><li><a href="programming-linux-scripting-linux-bash.html" data-lesson="programming/linux-bash"><span>3.1 Linux command line and Bash</span><small>3 min</small></a></li><li><a href="programming-linux-scripting-tcl-perl.html" data-lesson="programming/tcl-perl"><span>3.2 TCL and Perl in hardware teams</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">4</span>Git and version control</h3><p class="muted">Save every version of your work, collaborate safely, and show your projects on GitHub.</p><ol class="lesson-list"><li><a href="programming-git-git-basics.html" data-lesson="programming/git-basics"><span>4.1 Git basics</span><small>3 min</small></a></li><li><a href="programming-git-git-collaboration.html" data-lesson="programming/git-collaboration"><span>4.2 Branches, GitHub and collaboration</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">5</span>Data structures and algorithms</h3><p class="muted">The building blocks of efficient code, and how to think about speed with Big-O.</p><ol class="lesson-list"><li><a href="programming-dsa-big-o-structures.html" data-lesson="programming/big-o-structures"><span>5.1 Big-O and core data structures</span><small>3 min</small></a></li><li><a href="programming-dsa-algorithms-patterns.html" data-lesson="programming/algorithms-patterns"><span>5.2 Essential algorithms and patterns</span><small>3 min</small></a></li></ol></section></div></div></section>
     
     </main>
     <footer class="site-footer">
@@ -97,16 +85,20 @@ else:
             <p>Making complex technology simple for everyone.</p>
           </div>
           <div class="footer-links">
-            <a href="explore.html">Knowledge library</a>
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
             <a href="roadmaps.html">Learning roadmaps</a>
-            <a href="glossary.html">Tech glossary</a>
-            <a href="articles.html">Sample overviews</a>
           </div>
           <div class="footer-links">
             <a href="about.html">About</a>
             <a href="projects.html">Projects</a>
             <a href="contact.html">Contact</a>
-            <a href="news.html">News &amp; insights</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
             <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>

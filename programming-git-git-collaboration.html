@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branches, GitHub and collaboration · NishantVerse</title>
+  <meta name="description" content="Branches, GitHub and collaboration — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/programming-git-git-collaboration.html">
+  <meta property="og:title" content="Branches, GitHub and collaboration · NishantVerse">
+  <meta property="og:description" content="Branches, GitHub and collaboration — a lesson in the Programming for Engineers course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/programming-git-git-collaboration.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Programming for Engineers</span><span class="toc-progress" data-course-progress="programming"></span></summary>
+          <a class="toc-overview" href="programming.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Python</span><ol class="toc-lessons"><li><a href="programming-python-python-basics.html" data-lesson="programming/python-basics">Python basics</a></li><li><a href="programming-python-numpy-pandas.html" data-lesson="programming/numpy-pandas">NumPy, Pandas and plotting</a></li><li><a href="programming-python-python-automation.html" data-lesson="programming/python-automation">Automating everyday tasks with Python</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>C and C++</span><ol class="toc-lessons"><li><a href="programming-c-cpp-c-essentials.html" data-lesson="programming/c-essentials">C essentials: memory and pointers</a></li><li><a href="programming-c-cpp-modern-cpp.html" data-lesson="programming/modern-cpp">Modern C++ basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Linux and scripting</span><ol class="toc-lessons"><li><a href="programming-linux-scripting-linux-bash.html" data-lesson="programming/linux-bash">Linux command line and Bash</a></li><li><a href="programming-linux-scripting-tcl-perl.html" data-lesson="programming/tcl-perl">TCL and Perl in hardware teams</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Git and version control</span><ol class="toc-lessons"><li><a href="programming-git-git-basics.html" data-lesson="programming/git-basics">Git basics</a></li><li><a href="programming-git-git-collaboration.html" data-lesson="programming/git-collaboration" aria-current="page" class="is-current">Branches, GitHub and collaboration</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Data structures and algorithms</span><ol class="toc-lessons"><li><a href="programming-dsa-big-o-structures.html" data-lesson="programming/big-o-structures">Big-O and core data structures</a></li><li><a href="programming-dsa-algorithms-patterns.html" data-lesson="programming/algorithms-patterns">Essential algorithms and patterns</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="programming/git-collaboration" data-course="programming">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="programming.html">Programming for Engineers</a> / <span>Chapter 4</span></nav>
+        <p class="section-kicker">Chapter 4: Git and version control · Lesson 2</p>
+        <h1>Branches, GitHub and collaboration</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Git becomes really powerful when you work with others — or with your past self on different ideas.</p>
+<h3 id="branches">Branches</h3>
+<pre><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button><code>git switch -c feature/uart-tx    # create and switch to a new branch
+# ...edit, add, commit...
+git switch main
+git merge feature/uart-tx        # bring the work into main</code></pre>
+<p>A branch is a cheap, separate line of work. Experiments don&#x27;t break the main code.</p>
+<h3 id="merge-conflicts">Merge conflicts</h3>
+<p>If two branches changed the same lines, Git asks you to choose. It marks the file:</p>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+assign y = a &amp; b;
+=======
+assign y = a | b;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/uart-tx</code></pre>
+<p>Edit to the correct version, remove the markers, then <code>git add</code> and <code>git commit</code>.</p>
+<h3 id="remotes-and-github">Remotes and GitHub</h3>
+<pre><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button><code>git remote add origin https://github.com/&lt;user&gt;/&lt;repo&gt;.git
+git push -u origin main          # upload
+git pull                          # download and merge others&#x27; changes</code></pre>
+<h3 id="pull-requests-prs">Pull requests (PRs)</h3>
+<p>On GitHub, you push a branch and open a <strong>pull request</strong>. Teammates review the code, automated tests (<strong>CI</strong>, e.g., GitHub Actions) run, and then it&#x27;s merged. This is how almost every software and many hardware teams work.</p>
+<h3 id="github-as-your-portfolio">GitHub as your portfolio</h3>
+<p>For students, GitHub is a public portfolio:</p>
+<ul><li>One repo per project, with a clear <strong>README</strong>: what it is, how to run it, results, pictures.</li><li>Include tests and example outputs (waveform screenshots, plots).</li><li>Pin your best 3–6 repos on your profile.</li></ul>
+<p>This website itself lives in a GitHub repo and is published with GitHub Pages.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Branches let you work on features or experiments separately, then merge.</li><li>Merge conflicts are resolved by editing the marked sections and committing.</li><li>push/pull sync with remotes like GitHub; pull requests add review and CI.</li><li>A clean GitHub profile with good READMEs is a strong portfolio.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does git switch -c feature/x do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Creates a new branch called feature/x and switches to it</button></li><li><button type="button" class="quiz-opt" data-correct="0">Deletes the branch</button></li><li><button type="button" class="quiz-opt" data-correct="0">Pushes to GitHub</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Creates a new branch called feature/x and switches to it. -c means create.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> When does a merge conflict happen?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">When you commit too often</button></li><li><button type="button" class="quiz-opt" data-correct="1">When two branches change the same lines differently</button></li><li><button type="button" class="quiz-opt" data-correct="0">When the internet is slow</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> When two branches change the same lines differently. Git needs you to decide the correct version.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What is a pull request?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">A request to merge a branch, with review and automated checks</button></li><li><button type="button" class="quiz-opt" data-correct="0">A command to download Git</button></li><li><button type="button" class="quiz-opt" data-correct="0">A type of commit message</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A request to merge a branch, with review and automated checks. PRs are the standard collaboration workflow on GitHub.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="programming/git-collaboration">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="programming-git-git-basics.html"><small>← Previous</small>Git basics</a><a class="pager-next" href="programming-dsa-big-o-structures.html"><small>Next →</small>Big-O and core data structures</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

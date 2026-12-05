@@ -1,0 +1,18 @@
+title: Programming for Engineers
+icon: code
+kicker: Course · Code
+level: Beginner friendly
+blurb: Python, data tools, C/C++, Linux and scripting, Git, and data structures — the practical coding toolkit for hardware and AI engineers.
+I don't think you need to be a "software person" to code well. In chip design, validation, storage and AI, coding is how you automate boring work, analyse data and test ideas quickly. This course is the toolkit I wish I had learned in a more organised way.
+
+We start with Python (the most useful language for engineers today), then data tools like NumPy and Pandas, then C/C++ for low-level work and firmware, the Linux command line and scripting, Git for version control, and finally data structures and algorithms for interviews and better code.
+
+!img raspberry-pi | A Raspberry Pi 4: a tiny, cheap Linux computer. Great for practising Python, Linux and hardware projects at home.
+
+### How to practise
+
+- Type every example yourself — don't just read.
+- Use a free online notebook (Google Colab, Kaggle) or install Python locally.
+- Build tiny tools for your own life: rename files, plot data, parse a log.
+
+!video rfscVS0vtbw | Learn Python – Full Course for Beginners | freeCodeCamp.org

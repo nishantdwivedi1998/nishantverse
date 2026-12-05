@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lithography: DUV, EUV and High-NA · NishantVerse</title>
+  <meta name="description" content="Lithography: DUV, EUV and High-NA — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/vlsi-nanofab-lithography.html">
+  <meta property="og:title" content="Lithography: DUV, EUV and High-NA · NishantVerse">
+  <meta property="og:description" content="Lithography: DUV, EUV and High-NA — a lesson in the VLSI &amp; Semiconductors course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/vlsi-nanofab-lithography.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>VLSI &amp; Semiconductors</span><span class="toc-progress" data-course-progress="vlsi"></span></summary>
+          <a class="toc-overview" href="vlsi.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Semiconductor basics</span><ol class="toc-lessons"><li><a href="vlsi-basics-what-is-a-semiconductor.html" data-lesson="vlsi/what-is-a-semiconductor">What is a semiconductor?</a></li><li><a href="vlsi-basics-doping.html" data-lesson="vlsi/doping">Doping, n-type and p-type</a></li><li><a href="vlsi-basics-moores-law.html" data-lesson="vlsi/moores-law">Moore&#x27;s law and why chips keep shrinking</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Devices: from diodes to nanosheets</span><ol class="toc-lessons"><li><a href="vlsi-devices-pn-junction.html" data-lesson="vlsi/pn-junction">The PN junction diode</a></li><li><a href="vlsi-devices-mosfet.html" data-lesson="vlsi/mosfet">How a MOSFET works</a></li><li><a href="vlsi-devices-finfet-gaa-cfet.html" data-lesson="vlsi/finfet-gaa-cfet">FinFET, nanosheets and CFET</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Digital logic and CMOS</span><ol class="toc-lessons"><li><a href="vlsi-digital-boolean-logic.html" data-lesson="vlsi/boolean-logic">Binary, Boolean logic and gates</a></li><li><a href="vlsi-digital-cmos-gates.html" data-lesson="vlsi/cmos-gates">CMOS inverter and logic gates</a></li><li><a href="vlsi-digital-sequential-logic.html" data-lesson="vlsi/sequential-logic">Flip-flops, clocks and state machines</a></li><li><a href="vlsi-digital-power-and-timing.html" data-lesson="vlsi/power-and-timing">Power, delay and timing basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>RTL design and HDLs</span><ol class="toc-lessons"><li><a href="vlsi-rtl-what-is-rtl.html" data-lesson="vlsi/what-is-rtl">What is RTL?</a></li><li><a href="vlsi-rtl-verilog-basics.html" data-lesson="vlsi/verilog-basics">Verilog basics with examples</a></li><li><a href="vlsi-rtl-systemverilog.html" data-lesson="vlsi/systemverilog">SystemVerilog for design and verification</a></li><li><a href="vlsi-rtl-simulation-tools.html" data-lesson="vlsi/simulation-tools">Simulation and free open-source tools</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>The ASIC design flow</span><ol class="toc-lessons"><li><a href="vlsi-asic-flow-asic-flow-overview.html" data-lesson="vlsi/asic-flow-overview">The big picture of chip design</a></li><li><a href="vlsi-asic-flow-synthesis.html" data-lesson="vlsi/synthesis">Logic synthesis</a></li><li><a href="vlsi-asic-flow-sta.html" data-lesson="vlsi/sta">Static timing analysis (STA)</a></li><li><a href="vlsi-asic-flow-dft.html" data-lesson="vlsi/dft">Design for test (DFT)</a></li><li><a href="vlsi-asic-flow-physical-design.html" data-lesson="vlsi/physical-design">Physical design: floorplan to routing</a></li><li><a href="vlsi-asic-flow-signoff-tapeout.html" data-lesson="vlsi/signoff-tapeout">Signoff and tapeout</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Functional verification</span><ol class="toc-lessons"><li><a href="vlsi-verification-why-verification.html" data-lesson="vlsi/why-verification">Why verification is so hard</a></li><li><a href="vlsi-verification-testbench-coverage.html" data-lesson="vlsi/testbench-coverage">Testbenches, checkers and coverage</a></li><li><a href="vlsi-verification-uvm.html" data-lesson="vlsi/uvm">UVM in simple words</a></li><li><a href="vlsi-verification-formal-emulation.html" data-lesson="vlsi/formal-emulation">Formal verification and emulation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Post-silicon validation</span><ol class="toc-lessons"><li><a href="vlsi-post-silicon-silicon-bring-up.html" data-lesson="vlsi/silicon-bring-up">Silicon bring-up: the first days</a></li><li><a href="vlsi-post-silicon-validation-types.html" data-lesson="vlsi/validation-types">Types of validation and lab tools</a></li><li><a href="vlsi-post-silicon-debug-characterization.html" data-lesson="vlsi/debug-characterization">Debug, characterization and shmoo plots</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Analog and mixed-signal</span><ol class="toc-lessons"><li><a href="vlsi-analog-analog-basics.html" data-lesson="vlsi/analog-basics">Analog circuit basics</a></li><li><a href="vlsi-analog-adc-dac.html" data-lesson="vlsi/adc-dac">ADCs and DACs</a></li><li><a href="vlsi-analog-pll-serdes.html" data-lesson="vlsi/pll-serdes">PLLs, SerDes and high-speed I/O</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Memory technologies</span><ol class="toc-lessons"><li><a href="vlsi-memory-memory-hierarchy.html" data-lesson="vlsi/memory-hierarchy">The memory hierarchy</a></li><li><a href="vlsi-memory-sram.html" data-lesson="vlsi/sram">SRAM: fast on-chip memory</a></li><li><a href="vlsi-memory-dram-hbm.html" data-lesson="vlsi/dram-hbm">DRAM and HBM</a></li><li><a href="vlsi-memory-nand-emerging.html" data-lesson="vlsi/nand-emerging">NAND flash and emerging memories</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>Nanofabrication: how chips are made</span><ol class="toc-lessons"><li><a href="vlsi-nanofab-wafer-making.html" data-lesson="vlsi/wafer-making">From sand to silicon wafers</a></li><li><a href="vlsi-nanofab-fab-loop.html" data-lesson="vlsi/fab-loop">The cleanroom and the fab loop</a></li><li><a href="vlsi-nanofab-lithography.html" data-lesson="vlsi/lithography" aria-current="page" class="is-current">Lithography: DUV, EUV and High-NA</a></li><li><a href="vlsi-nanofab-etch-deposition.html" data-lesson="vlsi/etch-deposition">Etch and deposition</a></li><li><a href="vlsi-nanofab-doping-cmp.html" data-lesson="vlsi/doping-cmp">Doping, annealing and CMP</a></li><li><a href="vlsi-nanofab-feol-beol.html" data-lesson="vlsi/feol-beol">FEOL and BEOL: building a chip layer by layer</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Yield, metrology and quality</span><ol class="toc-lessons"><li><a href="vlsi-yield-metrology.html" data-lesson="vlsi/metrology">Metrology and inspection</a></li><li><a href="vlsi-yield-yield.html" data-lesson="vlsi/yield">Yield: why some chips fail</a></li><li><a href="vlsi-yield-disposition-spc.html" data-lesson="vlsi/disposition-spc">Wafer sort, lot disposition and SPC</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Packaging and chiplets</span><ol class="toc-lessons"><li><a href="vlsi-packaging-packaging-basics.html" data-lesson="vlsi/packaging-basics">Packaging basics</a></li><li><a href="vlsi-packaging-chiplets-2-5d.html" data-lesson="vlsi/chiplets-2-5d">Chiplets, 2.5D and CoWoS</a></li><li><a href="vlsi-packaging-3d-hybrid-bonding.html" data-lesson="vlsi/3d-hybrid-bonding">3D stacking and hybrid bonding</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>EDA tools and scripting</span><ol class="toc-lessons"><li><a href="vlsi-eda-eda-landscape.html" data-lesson="vlsi/eda-landscape">The EDA landscape</a></li><li><a href="vlsi-eda-eda-scripting.html" data-lesson="vlsi/eda-scripting">TCL and Python for chip engineers</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Quantum computing</span><ol class="toc-lessons"><li><a href="vlsi-quantum-bits-vs-qubits.html" data-lesson="vlsi/bits-vs-qubits">Bits vs qubits</a></li><li><a href="vlsi-quantum-quantum-gates.html" data-lesson="vlsi/quantum-gates">Quantum gates and a first circuit</a></li><li><a href="vlsi-quantum-quantum-hardware.html" data-lesson="vlsi/quantum-hardware">Quantum hardware: how qubits are built</a></li><li><a href="vlsi-quantum-quantum-today.html" data-lesson="vlsi/quantum-today">Error correction and where quantum stands today</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">15</span>The chip industry and careers</span><ol class="toc-lessons"><li><a href="vlsi-industry-value-chain.html" data-lesson="vlsi/value-chain">The semiconductor value chain</a></li><li><a href="vlsi-industry-india-semiconductors.html" data-lesson="vlsi/india-semiconductors">India&#x27;s semiconductor journey</a></li><li><a href="vlsi-industry-vlsi-careers.html" data-lesson="vlsi/vlsi-careers">Career paths in VLSI</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="vlsi/lithography" data-course="vlsi">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="vlsi.html">VLSI &amp; Semiconductors</a> / <span>Chapter 10</span></nav>
+        <p class="section-kicker">Chapter 10: Nanofabrication: how chips are made · Lesson 3</p>
+        <h1>Lithography: DUV, EUV and High-NA</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p><strong>Lithography</strong> is printing with light. It decides how small we can make things, so it is the heart of the fab — and its most expensive tool.</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 760 230" role="img" aria-label="Photolithography: coat, expose, develop, etch" xmlns="http://www.w3.org/2000/svg"><title>Photolithography: coat, expose, develop, etch</title><style>.b{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}.a{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}.w{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}.t{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}.s{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}.h{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}.l{stroke:#9dc5ff;stroke-width:1.5;fill:none}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><g transform="translate(20,30)"><rect x="0" y="110" width="160" height="40" fill="#1d2a40" stroke="#344155"/><rect x="0" y="100" width="160" height="10" fill="#2b4a6b" stroke="#9dc5ff"/><rect x="0" y="86" width="160" height="14" fill="#5a3f74" stroke="#c9a6ff"/><text class="h" x="80" y="180" text-anchor="middle">1. Coat</text><text class="s" x="80" y="196" text-anchor="middle">spin on resist</text></g><g transform="translate(205,30)"><rect x="0" y="110" width="160" height="40" fill="#1d2a40" stroke="#344155"/><rect x="0" y="100" width="160" height="10" fill="#2b4a6b" stroke="#9dc5ff"/><rect x="0" y="86" width="160" height="14" fill="#5a3f74" stroke="#c9a6ff"/><rect x="10" y="20" width="40" height="8" fill="#dce7f5"/><rect x="110" y="20" width="40" height="8" fill="#dce7f5"/><path d="M60 28 L60 84 M80 28 L80 84 M100 28 L100 84" stroke="#9dc5ff" stroke-dasharray="4 3"/><text class="s" x="80" y="12" text-anchor="middle">mask + light</text><text class="h" x="80" y="180" text-anchor="middle">2. Expose</text><text class="s" x="80" y="196" text-anchor="middle">light hits open areas</text></g><g transform="translate(390,30)"><rect x="0" y="110" width="160" height="40" fill="#1d2a40" stroke="#344155"/><rect x="0" y="100" width="160" height="10" fill="#2b4a6b" stroke="#9dc5ff"/><rect x="0" y="86" width="50" height="14" fill="#5a3f74"/><rect x="110" y="86" width="50" height="14" fill="#5a3f74"/><text class="h" x="80" y="180" text-anchor="middle">3. Develop</text><text class="s" x="80" y="196" text-anchor="middle">exposed resist washes off</text></g><g transform="translate(575,30)"><rect x="0" y="110" width="160" height="40" fill="#1d2a40" stroke="#344155"/><rect x="0" y="100" width="160" height="10" fill="#2b4a6b" stroke="#9dc5ff"/><rect x="0" y="100" width="50" height="10" fill="#2b4a6b" stroke="#9dc5ff"/><rect x="110" y="100" width="50" height="10" fill="#2b4a6b" stroke="#9dc5ff"/><rect x="50" y="100" width="60" height="10" fill="#1d2a40"/><text class="h" x="80" y="180" text-anchor="middle">4. Etch & strip</text><text class="s" x="80" y="196" text-anchor="middle">pattern moves into film</text></g></svg><figcaption>Lithography in five steps: coat resist, expose through a mask, develop, etch, strip.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<h3 id="the-basic-process">The basic process</h3>
+<ol><li>Spin-coat the wafer with a light-sensitive <strong>photoresist</strong>.</li><li>Shine light through a <strong>photomask</strong> (reticle). Lenses shrink the image (typically by 4×) onto the wafer.</li><li><strong>Develop</strong>: exposed (or unexposed) resist washes away.</li><li>Etch or implant through the openings.</li><li>Strip the remaining resist.</li></ol>
+<p>A <strong>scanner</strong> exposes one field, steps to the next and repeats across the whole wafer, with alignment accuracy of a few nanometres between layers (this is called <strong>overlay</strong>).</p>
+<h3 id="why-wavelength-matters">Why wavelength matters</h3>
+<p>The smallest printable feature roughly follows the <strong>Rayleigh equation</strong>:</p>
+<p>Resolution ≈ k₁ × λ / NA</p>
+<ul><li>λ = wavelength of light (smaller is better)</li><li>NA = numerical aperture of the optics (bigger is better)</li><li>k₁ = a process factor (tricks make it smaller)</li></ul>
+<h3 id="the-generations">The generations</h3>
+<div class="table-wrap"><table><thead><tr><th>Technology</th><th>Wavelength</th><th>Notes</th></tr></thead><tbody><tr><td>DUV ArF dry</td><td>193 nm</td><td>workhorse for many layers</td></tr><tr><td>DUV ArF immersion</td><td>193 nm (in water)</td><td>water raises NA to ~1.35; with multi-patterning reached 7 nm-class</td></tr><tr><td><strong>EUV</strong></td><td><strong>13.5 nm</strong></td><td>NA 0.33; used since around 7/5 nm for critical layers</td></tr><tr><td><strong>High-NA EUV</strong></td><td>13.5 nm</td><td>NA 0.55; for the 2 nm-class and beyond</td></tr></tbody></table></div>
+<p>Before EUV, fabs used <strong>multi-patterning</strong> — splitting one dense layer into two, three or four exposures. It works but adds cost, steps and error risk.</p>
+<h3 id="euv-the-most-complex-machine">EUV: the most complex machine</h3>
+<p>EUV light is absorbed by almost everything, even air, so the whole system is in vacuum and uses <strong>mirrors</strong> instead of lenses. The light is made by hitting tiny droplets of molten tin with a powerful laser, tens of thousands of times per second, creating a plasma that emits 13.5 nm light. ASML in the Netherlands is the only company that makes EUV scanners.</p>
+<figure class="figure"><img src="assets/img/euv-tool.jpg" width="713" height="605" loading="lazy" decoding="async" alt="An early extreme ultraviolet (EUV) lithography tool at a US national laboratory."><figcaption>An early extreme ultraviolet (EUV) lithography tool at a US national laboratory.<span class="credit">Image: Lawrence Livermore National Laboratory · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Extreme_ultraviolet_lithography_tool.jpg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="MiUHjLxm3V0" aria-label="Play video: The Closest Thing We Have to Alien Technology (EUV lithography)"><img src="https://i.ytimg.com/vi/MiUHjLxm3V0/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> The Closest Thing We Have to Alien Technology (EUV lithography) — Veritasium. <a href="https://www.youtube.com/watch?v=MiUHjLxm3V0" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure>
+<h3 id="high-na-euv-the-latest-step">High-NA EUV: the latest step</h3>
+<p>High-NA EUV raises NA from 0.33 to 0.55, allowing finer patterns in a single exposure. Some recent milestones:</p>
+<ul><li>July 2025: ASML confirmed shipment of the first EXE:5200B High-NA system (<a href="https://www.trendforce.com/news/2025/07/17/news-asml-confirms-first-high-na-euv-exe5200-shipment-reportedly-prepping-for-intels-14a-in-2027/" rel="noopener noreferrer">TrendForce</a>).</li><li>September 2025: SK hynix announced installing the industry&#x27;s first High-NA EUV system for mass production at its M16 fab in Korea (<a href="https://news.skhynix.com/en/sk-hynix-introduces-industrys-first-commercial-high-na-euv/" rel="noopener noreferrer">SK hynix</a>).</li><li>March 2026: imec received an EXE:5200 for its research pilot line (<a href="https://www.prnewswire.com/news-releases/imec-receives-the-worlds-most-advanced-high-na-euv-system-302717767.html" rel="noopener noreferrer">imec via PR Newswire</a>).</li><li>September 2026: reports said 10 High-NA systems were running at four customers (<a href="https://www.trendforce.com/news/2026/09/01/news-asml-advances-high-na-euv-toward-high-volume-manufacturing-as-10-systems-reportedly-go-live-at-4-customers/" rel="noopener noreferrer">TrendForce</a>).</li></ul>
+<p>These machines cost several hundred million dollars each, so fabs use them only where they save the most steps.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Lithography prints patterns using light, resist and masks; overlay accuracy is a few nm.</li><li>Resolution ≈ k₁ × λ / NA: shorter wavelength and higher NA print smaller features.</li><li>EUV uses 13.5 nm light, mirrors and vacuum; ASML is the only supplier.</li><li>High-NA EUV (NA 0.55) began shipping in 2025 and is moving towards high-volume use.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What wavelength does EUV lithography use?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">193 nm</button></li><li><button type="button" class="quiz-opt" data-correct="1">13.5 nm</button></li><li><button type="button" class="quiz-opt" data-correct="0">365 nm</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 13.5 nm. EUV&#x27;s 13.5 nm is about 14 times shorter than DUV&#x27;s 193 nm.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> In the Rayleigh equation, increasing NA:</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Improves (reduces) the smallest printable feature</button></li><li><button type="button" class="quiz-opt" data-correct="0">Makes features bigger</button></li><li><button type="button" class="quiz-opt" data-correct="0">Has no effect</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Improves (reduces) the smallest printable feature. Higher numerical aperture means finer resolution.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why does EUV use mirrors instead of lenses?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Mirrors are cheaper</button></li><li><button type="button" class="quiz-opt" data-correct="1">EUV light is absorbed by almost all materials, including glass</button></li><li><button type="button" class="quiz-opt" data-correct="0">Lenses are too heavy</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> EUV light is absorbed by almost all materials, including glass. Even air absorbs EUV, so the system runs in vacuum with special multilayer mirrors.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="vlsi/lithography">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="vlsi-nanofab-fab-loop.html"><small>← Previous</small>The cleanroom and the fab loop</a><a class="pager-next" href="vlsi-nanofab-etch-deposition.html"><small>Next →</small>Etch and deposition</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>
