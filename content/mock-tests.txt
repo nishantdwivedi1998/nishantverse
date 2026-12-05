@@ -1,0 +1,716 @@
+# Mock test banks. Each test draws `count` questions at random from its bank.
+# ## test: slug | Title | minutes | count
+# > short description
+# @include course/lesson-slug   pulls in that lesson's quiz questions
+# ? question / - wrong / + right / = explanation
+
+## test: aptitude | Aptitude | 25 | 18
+> Percentages, profit and loss, interest, time-speed-work, probability, counting, ratios and averages.
+@include interviews/aptitude-percent-profit
+@include interviews/aptitude-time-speed-work
+@include interviews/aptitude-probability-pnc
+@include interviews/aptitude-ages-ratios
+? A number increased by 25% becomes 150. What is the number?
+- 112.5
++ 120
+- 125
+- 130
+= 1.25 × n = 150, so n = 120.
+? What is 15% of 40% of 500?
++ 30
+- 60
+- 75
+- 20
+= 40% of 500 is 200, and 15% of 200 is 30.
+? An item bought for ₹250 is sold for ₹300. What is the profit percentage?
+- 16.67%
++ 20%
+- 25%
+- 50%
+= Profit is ₹50 on a cost of ₹250, which is 20%.
+? After a 16% loss, an item sells for ₹840. What was its cost price?
+- ₹974
++ ₹1,000
+- ₹1,050
+- ₹980
+= 0.84 × CP = 840, so CP = 1000.
+? What is the simple interest on ₹5,000 at 8% per year for 3 years?
+- ₹400
+- ₹1,000
++ ₹1,200
+- ₹1,260
+= SI = 5000 × 8 × 3 ÷ 100 = 1200.
+? What is the compound interest on ₹8,000 at 5% per year for 2 years?
+- ₹800
++ ₹820
+- ₹840
+- ₹8,820
+= Amount = 8000 × 1.05 × 1.05 = 8820, so the interest is 820.
+? A 300 m long train runs at 54 km/h. How long does it take to pass a pole?
+- 15 s
++ 20 s
+- 25 s
+- 30 s
+= 54 km/h = 15 m/s. Time = 300 ÷ 15 = 20 s.
+? Walking at 3/4 of his usual speed, a man reaches 20 minutes late. What is his usual time?
+- 40 minutes
++ 60 minutes
+- 80 minutes
+- 45 minutes
+= At 3/4 speed he takes 4/3 of the usual time. The extra 1/3 of the usual time is 20 minutes, so the usual time is 60 minutes.
+? A, B and C can finish a job in 10, 12 and 15 days. Working together, how many days do they take?
++ 4 days
+- 5 days
+- 6 days
+- 3.5 days
+= 1/10 + 1/12 + 1/15 = (6 + 5 + 4)/60 = 1/4 per day, so 4 days.
+? One pipe fills a tank in 4 hours and another in 6 hours. How long do both take together?
+- 2 hours
++ 2 hours 24 minutes
+- 2 hours 30 minutes
+- 5 hours
+= 1/4 + 1/6 = 5/12 per hour, so 12/5 = 2.4 hours = 2 h 24 min.
+? Downstream a boat goes at 16 km/h and upstream at 10 km/h. What is the speed of the stream?
+- 2 km/h
++ 3 km/h
+- 6 km/h
+- 13 km/h
+= Stream speed = (16 − 10) ÷ 2 = 3 km/h. (The boat's own speed is 13 km/h.)
+? 6 men can finish a job in 12 days. How many men are needed to finish it in 8 days?
+- 8
++ 9
+- 10
+- 12
+= Total work = 72 man-days. 72 ÷ 8 = 9 men.
+? One card is drawn from a 52-card deck. What is the probability that it is a king or a heart?
+- 17/52
++ 4/13
+- 1/4
+- 1/13
+= 4 kings + 13 hearts − 1 king of hearts = 16 cards. 16/52 = 4/13.
+? Two fair coins are tossed. What is the probability of exactly one head?
+- 1/4
++ 1/2
+- 3/4
+- 1/3
+= HT and TH are 2 of the 4 equally likely outcomes.
+? What is the probability that a leap year has 53 Sundays?
+- 1/7
++ 2/7
+- 3/7
+- 53/366
+= 366 days = 52 weeks + 2 extra days. Out of the 7 possible pairs of extra days, 2 contain a Sunday.
+? How many ways can a committee of 2 be chosen from 7 people?
+- 14
++ 21
+- 42
+- 49
+= C(7, 2) = 7 × 6 ÷ 2 = 21.
+? Two numbers are in the ratio 3 : 4 and add up to 63. What is the larger number?
+- 27
++ 36
+- 32
+- 40
+= One part = 63 ÷ 7 = 9, so the larger is 4 × 9 = 36.
+? What is the average of the first 10 natural numbers?
+- 5
++ 5.5
+- 6
+- 10
+= (1 + 10) ÷ 2 = 5.5.
+? A mother is 3 times as old as her daughter. In 10 years she will be twice as old. How old is the daughter now?
++ 10
+- 12
+- 15
+- 20
+= 3d + 10 = 2(d + 10), so d = 10 (the mother is 30).
+? Three-fifths of a number is 36. What is the number?
+- 48
++ 60
+- 72
+- 21.6
+= n = 36 × 5 ÷ 3 = 60.
+? The product of two numbers is 216 and their HCF is 6. What is their LCM?
+- 18
++ 36
+- 72
+- 1296
+= HCF × LCM = product, so LCM = 216 ÷ 6 = 36.
+? What is 25% of 80 plus 40% of 50?
+- 30
++ 40
+- 45
+- 50
+= 20 + 20 = 40.
+? The cost price is 80% of the selling price. What is the profit percentage?
+- 20%
++ 25%
+- 80%
+- 15%
+= SP = CP ÷ 0.8 = 1.25 × CP, so the profit is 25%.
+? A price drops by 10% and then rises by 10%. What is the net change?
+- No change
++ 1% decrease
+- 1% increase
+- 2% decrease
+= 0.9 × 1.1 = 0.99, which is 1% lower.
+
+## test: reasoning | Logical Reasoning | 25 | 18
+> Series, coding, seating, blood relations, syllogisms, directions, clocks, calendars and classic puzzles.
+@include interviews/reasoning-series-coding
+@include interviews/reasoning-seating-relations
+@include interviews/reasoning-logic-direction
+@include interviews/puzzles-weighing-measuring
+@include interviews/puzzles-timing-search
+@include interviews/puzzles-strategy-logic
+? What comes next: 5, 11, 23, 47, ?
+- 94
++ 95
+- 96
+- 71
+= Each term is double the previous one plus 1: 47 × 2 + 1 = 95.
+? What comes next: 1, 8, 27, 64, ?
+- 100
++ 125
+- 81
+- 216
+= These are cubes: 1³, 2³, 3³, 4³, so the next is 5³ = 125.
+? Which number is the odd one out: 2, 3, 5, 9, 11?
+- 2
+- 5
++ 9
+- 11
+= All the others are prime numbers. 9 = 3 × 3 is not.
+? What comes next: B, E, H, K, ?
+- M
++ N
+- O
+- L
+= Each letter moves 3 places forward: K (11) + 3 = N (14).
+? If CAT is coded as 24 (C = 3, A = 1, T = 20), what is the code for DOG?
+- 24
++ 26
+- 28
+- 30
+= D = 4, O = 15, G = 7, and 4 + 15 + 7 = 26.
+? In a code, "sky is blue" is "ta pa ka" and "blue is nice" is "pa ka ri". What is the code for "nice"?
+- ta
+- pa
+- ka
++ ri
+= "is" and "blue" are common to both sentences, so they are pa and ka. The word left in the second sentence, "nice", must be ri.
+? A man faces north. He turns 90° clockwise, and then turns 180°. Which way is he facing now?
+- North
+- East
+- South
++ West
+= North turned 90° clockwise is east. A further 180° turn from east is west.
+? I walk 3 km north and then 4 km east. How far am I from the start in a straight line?
+- 7 km
++ 5 km
+- 1 km
+- 6 km
+= By Pythagoras, √(3² + 4²) = 5 km.
+? A is the father of B. B is the sister of C. D is the mother of C. How is D related to A?
+- Sister
+- Daughter
++ Wife
+- Mother
+= A and D are the father and mother of the same children, so D is A's wife.
+? Who is my mother's only brother's son to me?
+- Brother
+- Nephew
++ Cousin
+- Uncle
+= My mother's brother is my maternal uncle, and his son is my cousin.
+? Statements: All roses are flowers. Some flowers fade quickly. Conclusion: Some roses fade quickly. Does it follow?
+- Yes, always
++ No, it does not follow
+- Only if all flowers fade
+- It is the same as the second statement
+= The flowers that fade quickly may all be non-roses. The conclusion is possible but not certain.
+? Statements: No man is perfect. Rahul is a man. Conclusion: Rahul is not perfect. Does it follow?
++ Yes, it follows
+- No, it does not follow
+- Only if Rahul is a woman
+- Cannot be decided
+= Rahul belongs to the group "men", and no member of that group is perfect.
+? What is the angle between the clock hands at 9:00?
++ 90°
+- 270°
+- 180°
+- 45°
+= The hands point at 9 and 12, which is 3 hour marks apart: 3 × 30° = 90°. (The smaller angle is used.)
+? How many times do the hour and minute hands overlap in 12 hours?
+- 12
++ 11
+- 24
+- 22
+= The minute hand gains a full lap on the hour hand every 12/11 hours, so it happens 11 times in 12 hours.
+? If 1 January 2027 is a Friday, what day is 1 January 2028?
+- Friday
++ Saturday
+- Sunday
+- Thursday
+= 2027 is not a leap year. 365 days = 52 weeks + 1 day, so the weekday moves forward by 1.
+? Is x divisible by 6? (1) x is divisible by 3. (2) x is divisible by 2. Which is true?
+- Statement 1 alone is enough
+- Statement 2 alone is enough
++ Both statements together are needed
+- Even both together are not enough
+= 6 = 2 × 3. Divisibility by 3 alone or 2 alone is not enough, but both together guarantee divisibility by 6.
+? Ravi is 7th from the top and 26th from the bottom in a class. How many students are in the class?
+- 33
++ 32
+- 31
+- 34
+= Total = 7 + 26 − 1 = 32, because Ravi is counted twice.
+
+## test: digital-vlsi | Digital Logic and VLSI | 25 | 20
+> Gates, Boolean algebra, flip-flops, counters, CMOS, timing, power and design flow.
+@include interviews/hardware-combinational-teasers
+@include interviews/hardware-sequential-teasers
+@include vlsi/boolean-logic
+@include vlsi/cmos-gates
+? What is the minimum number of 2-input NAND gates needed to build an AND gate?
++ 2
+- 1
+- 3
+- 4
+= One NAND gives (AB)', and a second NAND used as an inverter turns it back into AB.
+? What is the minimum number of 2-input NAND gates needed to build a 2-input OR gate?
+- 2
++ 3
+- 4
+- 5
+= A + B = (A' · B')'. Two NANDs make A' and B', and a third NAND combines them.
+? How many select lines does a 16:1 multiplexer need?
+- 2
+- 3
++ 4
+- 16
+= 2⁴ = 16, so 4 select lines pick one of 16 inputs.
+? How many outputs does a 3-to-8 decoder have?
+- 3
+- 6
++ 8
+- 9
+= A 3-bit input selects one of 2³ = 8 outputs.
+? Which flip-flop toggles its output when both inputs are 1?
+- SR
++ JK
+- D
+- None of these
+= In a JK flip-flop, J = K = 1 toggles the output. In an SR latch, S = R = 1 is not allowed.
+? A T flip-flop with T tied to 1 is clocked at 100 MHz. What is the frequency of its output?
+- 100 MHz
++ 50 MHz
+- 200 MHz
+- 25 MHz
+= It toggles on every clock edge it responds to, so its output completes one cycle every two clock cycles.
+? How many flip-flops does a mod-10 (decade) counter need?
+- 3
++ 4
+- 5
+- 10
+= 2³ = 8 is too few states, while 2⁴ = 16 is enough for 10.
+? How many states does a 4-bit Johnson (twisted ring) counter have?
+- 4
++ 8
+- 16
+- 15
+= A Johnson counter with n flip-flops has 2n states. A plain ring counter with 4 flip-flops has only 4.
+? What is the 4-bit two's complement of 0101?
+- 1010
++ 1011
+- 0110
+- 1101
+= Invert the bits to get 1010, then add 1 to get 1011. That is −5.
+? Which change fixes a hold violation?
+- Lowering the clock frequency
++ Adding delay buffers on the data path
+- Using a faster cell on the data path
+- Increasing the clock period
+= Hold is checked at the same clock edge, so the period does not matter. The data must arrive later, so we add delay.
+? If the supply voltage is doubled and everything else stays the same, dynamic power becomes:
+- 2×
++ 4×
+- 8×
+- the same
+= Dynamic power is proportional to α C V² f, so doubling V gives 4×.
+? Which storage element is level-sensitive?
++ Latch
+- Edge-triggered flip-flop
+- Master-slave flip-flop
+- Register file write port
+= A latch is transparent while its enable is active. A flip-flop changes only at a clock edge.
+? In a CMOS NOR gate, how are the pMOS transistors connected?
+- In parallel
++ In series
+- One pMOS only
+- They are not used
+= The pull-up of a NOR conducts only when all inputs are 0, so the pMOS are in series. That is why NOR is slower than NAND.
+? In modern chips, static power mostly comes from:
+- Charging and discharging capacitances
++ Leakage current through transistors that are off
+- Short-circuit current during switching
+- Clock frequency
+= Static power flows even when nothing switches. It is mostly leakage.
+? What is the safest way to pass a multi-bit counter value to another clock domain?
+- Two flip-flops on each bit
++ Gray-code it, or use an asynchronous FIFO or a handshake
+- Run both domains faster
+- Add a buffer on each bit
+= Separate synchronizers can resolve different bits in different cycles, giving a wrong value. Gray code changes only one bit at a time.
+? What does DRC check?
+- That the netlist matches the RTL
++ That the layout follows the foundry's manufacturing rules
+- That all timing paths meet setup
+- That the testbench has full coverage
+= Design Rule Check verifies spacing, width and other layout rules. LVS checks the layout against the netlist.
+? What does static timing analysis (STA) do?
+- Simulates the design with test vectors
++ Checks the timing of every path without needing simulation vectors
+- Measures power on silicon
+- Converts RTL to gates
+= STA adds up delays along all paths and checks setup and hold against the clock, without test vectors.
+? Clock skew is:
+- The time a flip-flop takes to change its output
++ The difference in clock arrival times at two flip-flops
+- The duty cycle of the clock
+- The jitter from the PLL
+= Skew is the difference in when the same clock edge reaches different flip-flops.
+? Which FSM state encoding uses one flip-flop per state?
+- Binary
+- Gray
++ One-hot
+- Johnson
+= In one-hot encoding, exactly one flip-flop is 1 at a time. It uses more flip-flops but simpler next-state logic.
+? Simplify F = A'B + AB.
+- A
++ B
+- A + B
+- AB
+= F = B(A' + A) = B · 1 = B.
+? By De Morgan's law, (A · B)' equals:
+- A' · B'
++ A' + B'
+- A + B
+- (A + B)'
+= Breaking the bar changes AND into OR: (AB)' = A' + B'.
+? Why is a carry-lookahead adder faster than a ripple-carry adder?
+- It uses fewer gates
++ It computes the carries in parallel from generate and propagate signals
+- It only adds even numbers
+- It runs at a lower voltage
+= Ripple carry waits for each carry in turn. Lookahead computes the carries directly, cutting the delay.
+? For an SR latch built from NOR gates, which input is not allowed?
+- S = 0, R = 0
+- S = 1, R = 0
+- S = 0, R = 1
++ S = 1, R = 1
+= With S = R = 1 both outputs are forced to 0, and releasing both at once leaves the latch in an unpredictable state.
+? Metastability is most likely when:
+- The clock is very slow
++ The data changes very close to the clock edge
+- The flip-flop has a reset
+- The design uses a single clock
+= When setup or hold time is violated, the flip-flop may hang between 0 and 1 for a while.
+? Which file format usually holds the timing constraints (clocks, I/O delays) for synthesis and STA?
+- GDSII
++ SDC
+- VCD
+- LEF
+= SDC (Synopsys Design Constraints) describes clocks and timing constraints. GDSII is layout, VCD is waveforms, LEF is the abstract cell view.
+? How many transistors does a static CMOS inverter use?
++ 2
+- 1
+- 4
+- 6
+= One pMOS pulls up and one nMOS pulls down.
+? Fan-out of a gate means:
+- The number of inputs it has
++ The number of gate inputs its output drives
+- Its power consumption
+- Its propagation delay
+= A larger fan-out means a bigger load, which slows the gate down.
+? In Verilog, `assign y = a & b;` describes:
++ Combinational logic
+- A flip-flop
+- A latch
+- A testbench delay
+= A continuous assign describes combinational logic. Here it is a 2-input AND gate.
+
+## test: comp-arch | Computer Architecture | 30 | 20
+> ISA, number formats, performance, pipelining, hazards, branch prediction, caches, virtual memory and coherence.
+@include comp-arch/number-systems
+@include comp-arch/data-representation
+@include comp-arch/what-is-an-isa
+@include comp-arch/performance-cpi
+@include comp-arch/amdahl-roofline
+@include comp-arch/pipelining-basics
+@include comp-arch/pipeline-hazards
+@include comp-arch/branch-prediction
+@include comp-arch/superscalar-ilp
+@include comp-arch/cache-basics
+@include comp-arch/cache-mapping
+@include comp-arch/replacement-write-policies
+@include comp-arch/multilevel-caches-amat
+@include comp-arch/virtual-memory-paging
+@include comp-arch/tlb
+@include comp-arch/cache-coherence-mesi
+? A 2 GHz CPU runs a program of 10⁹ instructions with an average CPI of 2. How long does it take?
+- 0.5 s
++ 1 s
+- 2 s
+- 4 s
+= Time = instructions × CPI ÷ clock rate = 10⁹ × 2 ÷ (2 × 10⁹) = 1 s.
+? An ideal 5-stage pipeline with no stalls runs 100 instructions. How many cycles does it take?
+- 100
++ 104
+- 105
+- 500
+= The first instruction takes 5 cycles, and each of the other 99 finishes one cycle later: 5 + 99 = 104.
+? Half of a program's time is sped up by 2×. What is the overall speed-up?
+- 2×
+- 1.5×
++ 1.33×
+- 1.25×
+= Amdahl's law: 1 ÷ (0.5 + 0.5/2) = 1 ÷ 0.75 ≈ 1.33.
+? A 32 KiB, 4-way set-associative cache has 64-byte lines. How many index bits does it need?
+- 6
++ 7
+- 8
+- 9
+= Sets = 32768 ÷ (64 × 4) = 128 = 2⁷, so 7 index bits.
+? With 32-bit virtual addresses and 4 KiB pages, how many virtual pages are there?
+- 2¹²
++ 2²⁰
+- 2³²
+- 2¹⁶
+= The page offset uses 12 bits, leaving 20 bits for the page number.
+? Which kind of miss does increasing associativity mainly reduce?
+- Compulsory misses
++ Conflict misses
+- Coherence misses
+- Capacity misses
+= Conflict misses happen when blocks fight for the same set. More ways per set gives them room.
+? On a little-endian machine, which byte of 0x12345678 is stored at the lowest address?
+- 0x12
+- 0x34
+- 0x56
++ 0x78
+= Little-endian stores the least significant byte first.
+? In a write-back cache, when is main memory updated?
+- On every write
++ When a dirty line is evicted
+- Never
+- On every read
+= Write-back keeps the change in the cache and writes it to memory only when the modified line leaves the cache.
+
+## test: ai-ml | AI and ML Basics | 25 | 18
+> Learning types, metrics, overfitting, neural networks, CNN maths, transformers and LLM basics.
+? Supervised learning needs:
+- Only unlabelled data
++ Labelled examples (inputs with correct outputs)
+- A reward signal from an environment
+- No data at all
+= Supervised learning learns the mapping from inputs to known labels.
+? A model has very low training error but high test error. This is:
+- Underfitting
++ Overfitting
+- A data pipeline bug only
+- Perfect generalisation
+= The model memorised the training data and does not generalise.
+? What does L2 regularisation do?
+- Adds more layers
++ Penalises large weights to reduce overfitting
+- Increases the learning rate
+- Removes features with missing values
+= It adds λ times the sum of squared weights to the loss, which keeps the weights small.
+? Precision is defined as:
++ TP ÷ (TP + FP)
+- TP ÷ (TP + FN)
+- (TP + TN) ÷ total
+- TN ÷ (TN + FP)
+= Precision: of everything predicted positive, how much really was positive.
+? Recall is defined as:
+- TP ÷ (TP + FP)
++ TP ÷ (TP + FN)
+- TN ÷ (TN + FN)
+- FP ÷ (FP + TN)
+= Recall: of all real positives, how many the model found.
+? A classifier gives 90 true positives, 10 false positives and 30 false negatives. What is its precision?
+- 0.75
++ 0.90
+- 0.82
+- 0.67
+= Precision = 90 ÷ (90 + 10) = 0.90. (Recall would be 90 ÷ 120 = 0.75.)
+? Using the same numbers (TP 90, FP 10, FN 30), what is the F1 score, approximately?
+- 0.75
+- 0.90
++ 0.82
+- 0.86
+= F1 = 2PR ÷ (P + R) = 2 × 0.9 × 0.75 ÷ 1.65 ≈ 0.82.
+? When is accuracy a misleading metric?
+- When the dataset is large
++ When the classes are very imbalanced
+- When using a neural network
+- When the test set is shuffled
+= With 99% negatives, a model that always says "negative" gets 99% accuracy but finds nothing.
+? In k-nearest neighbours, a very small k (like k = 1) tends to give:
++ High variance (overfitting)
+- High bias (underfitting)
+- No effect
+- Faster training only
+= With k = 1 the decision follows every noisy point.
+? What happens if the learning rate in gradient descent is far too high?
+- Training becomes very slow but stable
++ The loss can oscillate or diverge
+- The model always underfits
+- The gradient becomes zero
+= Big steps overshoot the minimum, so the loss bounces around or grows.
+? What is the output range of the sigmoid function?
+- −1 to 1
++ 0 to 1
+- 0 to infinity
+- Any real number
+= σ(x) = 1 ÷ (1 + e⁻ˣ) lies between 0 and 1, which is why it is used for probabilities.
+? The vanishing gradient problem in deep networks is classically linked with which activation?
+- ReLU
++ Sigmoid or tanh
+- Linear
+- Softmax at the output only
+= Sigmoid and tanh saturate, so their derivatives become tiny and gradients shrink layer after layer.
+? What do the outputs of a softmax layer always do?
+- Lie between −1 and 1
++ Add up to 1
+- Equal the inputs
+- Become integers
+= Softmax turns scores into a probability distribution.
+? Which loss is standard for multi-class classification?
+- Mean squared error
++ Cross-entropy
+- Hinge loss only
+- Mean absolute error
+= Cross-entropy compares the predicted probabilities with the true class.
+? Which loss is standard for predicting a continuous value such as a price?
++ Mean squared error
+- Cross-entropy
+- Accuracy
+- Gini impurity
+= Regression usually uses MSE (or MAE).
+? What does dropout do during training?
+- Removes bad training samples
++ Randomly switches off some neurons to reduce overfitting
+- Lowers the learning rate
+- Deletes layers permanently
+= Dropout forces the network not to rely on any single neuron. It is switched off at inference.
+? A conv layer has 16 filters of size 3×3 over a 3-channel input, each filter with one bias. How many parameters does it have?
+- 144
+- 432
++ 448
+- 160
+= Each filter has 3 × 3 × 3 = 27 weights + 1 bias = 28. 28 × 16 = 448.
+? A 32×32 image goes through a 3×3 convolution with stride 1 and no padding. What is the output size?
+- 32×32
++ 30×30
+- 29×29
+- 31×31
+= Output = (32 − 3)/1 + 1 = 30.
+? What is the validation set used for?
+- Final reporting of accuracy
++ Choosing hyperparameters and checking for overfitting during development
+- Training the model weights
+- Storing the raw data
+= The test set should be touched only at the end. The validation set guides decisions before that.
+? Why use k-fold cross-validation?
++ To get a more reliable estimate of performance by rotating which part is held out
+- To make training faster
+- To increase the dataset size
+- To remove outliers
+= Each fold takes a turn as validation data, and the scores are averaged.
+? What does PCA do?
+- Clusters the data into k groups
++ Projects data onto the directions of largest variance to reduce dimensions
+- Labels the data
+- Trains a neural network
+= Principal component analysis keeps the most informative directions.
+? What must be chosen before running k-means?
++ The number of clusters k
+- The labels of every point
+- The learning rate
+- The number of layers
+= k-means needs k in advance. Then it alternates between assigning points and moving centres.
+? A very simple model (for example, a straight line for curved data) usually has:
++ High bias
+- High variance
+- Zero error
+- Data leakage
+= It cannot capture the pattern, so it underfits.
+? How does the cost of standard self-attention grow with sequence length n?
+- Linearly, O(n)
++ Quadratically, O(n²)
+- Logarithmically
+- It is constant
+= Every token attends to every other token, so there are about n² pairs.
+? What is an embedding?
+- A compressed zip of the model
++ A dense vector that represents a token or item so that similar things are close
+- A type of GPU memory
+- A training dataset
+= Embeddings map discrete items into a continuous vector space.
+? Raising the sampling temperature of an LLM makes its output:
+- More deterministic
++ More random and varied
+- Shorter
+- Always correct
+= Temperature flattens the probability distribution, so less likely tokens are picked more often.
+? What does retrieval-augmented generation (RAG) add to an LLM?
+- More layers
++ Relevant documents fetched at answer time and placed in the prompt
+- A faster tokenizer
+- New training data every second
+= RAG grounds answers in retrieved text, which helps with private or recent information.
+? Storing weights in INT8 instead of FP32 cuts the weight memory by about:
+- 2×
++ 4×
+- 8×
+- 32×
+= 32 bits ÷ 8 bits = 4×.
+? A dataset has 1,000 samples and the batch size is 100. How many iterations make one epoch?
+- 1
++ 10
+- 100
+- 1000
+= One epoch passes over all samples once: 1000 ÷ 100 = 10 batches.
+? What does logistic regression output?
+- A cluster id
++ A probability, through a sigmoid of a linear function
+- A continuous unbounded value
+- A decision tree
+= It is a linear model followed by a sigmoid, used for classification.
+? Which criterion is commonly used to choose splits in a decision tree?
+- Mean squared error only
++ Gini impurity or entropy
+- Learning rate
+- Cosine similarity
+= Classification trees choose the split that makes the child nodes purest.
+? An ROC AUC of 0.5 means the classifier is:
+- Perfect
++ No better than random guessing
+- Always wrong
+- Overfitting
+= AUC 1.0 is perfect ranking, 0.5 is chance level.
+? Which of these is data leakage?
+- Shuffling the training data
++ Scaling features with statistics from the whole dataset before splitting train and test
+- Using dropout
+- Using a validation set
+= Test-set information leaks into training, so the test score looks better than reality.
+? In LLM pre-training, the model mainly learns to:
++ Predict the next token
+- Answer only yes or no questions
+- Classify images
+- Sort numbers
+= Pre-training is next-token prediction on large amounts of text.

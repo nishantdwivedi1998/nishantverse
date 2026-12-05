@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labs · NishantVerse</title>
+  <meta name="description" content="Interactive simulators for logic gates, number systems, caches, pipelines, branch predictors and CMOS curves.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/labs.html">
+  <meta property="og:title" content="Labs · NishantVerse">
+  <meta property="og:description" content="Interactive simulators for logic gates, number systems, caches, pipelines, branch predictors and CMOS curves.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/labs.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="labs.html" aria-current="page">Labs</a>
+        <a href="mock-tests.html">Mock Tests</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="section-kicker">Labs</p>
+        <h1>Interactive labs</h1>
+        <p class="lede">Small simulators I built to make the hard topics click. Change a setting, press Run, and see what the hardware does. Everything runs in your browser, with nothing to install and no login.</p>
+        <div class="lab-cards"><a class="lab-card" href="#lab-gates"><strong>Logic gate playground</strong><span>Gates, adders and a MUX with a live truth table.</span></a><a class="lab-card" href="#lab-bits"><strong>Number system and bit converter</strong><span>Decimal, binary, hex, two's complement, Gray code and float32.</span></a><a class="lab-card" href="#lab-cache"><strong>Cache simulator</strong><span>Direct-mapped or set-associative, LRU or FIFO, hit by hit.</span></a><a class="lab-card" href="#lab-pipe"><strong>5-stage pipeline visualizer</strong><span>IF, ID, EX, MEM, WB with stalls, hazards and CPI.</span></a><a class="lab-card" href="#lab-branch"><strong>Branch predictor</strong><span>1-bit vs 2-bit saturating counters on your own T/N pattern.</span></a><a class="lab-card" href="#lab-cmos"><strong>CMOS inverter and MOSFET curves</strong><span>Inverter transfer curve and Id–Vds curves on a canvas.</span></a></div>
+      </div>
+    </section>
+    <div class="wrap labs">
+    <section class="lab" id="lab-gates" aria-labelledby="lab-gates-h">
+      <h2 id="lab-gates-h">Logic gate playground</h2>
+      <p>I pick a gate or a small circuit, then tap the input bits to flip them. The output LEDs and the highlighted row of the truth table update immediately. This is the fastest way I know to make gate behaviour stick.</p>
+      <div class="lab-box"><div class="chip-row" data-g-pick role="group" aria-label="Choose a gate or circuit"></div><div class="gate-io"><div><p class="lab-label">Inputs (tap to flip)</p><div class="bit-row" data-g-ins></div></div><div><p class="lab-label">Outputs</p><div class="bit-row" data-g-outs></div></div></div><p class="gate-eq"><code data-g-eq></code></p><div class="table-wrap"><table class="lab-table truth" data-g-table></table></div></div>
+      <details class="lab-try" open><summary>Try this</summary><ol><li>Pick <strong>NAND</strong> and find the only input that gives 0. Then do the same for <strong>NOR</strong>.</li><li>Pick <strong>Full adder</strong> and set A = 1, B = 1, Cin = 1. Check that Sum and Cout read binary 11, which is 3.</li><li>Pick <strong>2:1 MUX</strong>, set I0 = 0 and I1 = 1. Now Y follows S, so the MUX acts like a wire. Which settings make it act like NOT S?</li><li>Compare the XOR and XNOR truth tables. XNOR is 1 when the inputs are equal, which is why it is used in comparators.</li></ol></details>
+      <p class="muted small">Read the theory: <a href="vlsi-digital-boolean-logic.html">Binary, Boolean logic and gates</a> · <a href="comp-arch-foundations-logic-building-blocks.html">Logic building blocks for architects</a> · <a href="interviews-hardware-logic-hardware-combinational-teasers.html">Gates, adders, parity and Gray code</a></p>
+    </section>
+    <section class="lab" id="lab-bits" aria-labelledby="lab-bits-h">
+      <h2 id="lab-bits-h">Number system and bit converter</h2>
+      <p>I type a number in decimal, hex (0x…) or binary (0b…), choose a bit width, and see every view of the same bits. The second box shows how a decimal number is really stored as a 32-bit IEEE-754 float.</p>
+      <div class="lab-box"><div class="lab-form"><label>Integer <input type="text" data-b-in value="-42" inputmode="text" autocomplete="off" spellcheck="false"></label><label>Bit width <select data-b-width><option value="8" selected>8-bit</option><option value="16">16-bit</option><option value="32">32-bit</option></select></label></div><div data-b-out aria-live="polite"></div><div class="lab-form"><label>Float32 value <input type="text" data-f-in value="0.1" inputmode="decimal" autocomplete="off" spellcheck="false"></label></div><p class="small muted"><span class="fs">sign</span> <span class="fe">exponent (8 bits)</span> <span class="ff">fraction (23 bits)</span></p><div data-f-out aria-live="polite"></div></div>
+      <details class="lab-try" open><summary>Try this</summary><ol><li>Type <code>-1</code> in 8-bit mode. Why is it 1111 1111? Now try <code>-128</code> and <code>127</code>.</li><li>Type <code>0x3C</code>. You should get 60. Switch to 16-bit and see the extra zeros on the left.</li><li>Count from 5 to 8 and watch the Gray code: only one bit changes each step.</li><li>Type <code>0.1</code> in the float box. The stored value is not exactly 0.1. Then try <code>0.5</code>, which is exact. Why?</li><li>Try <code>1e-40</code> to see a subnormal number, and <code>1e39</code> to see infinity.</li></ol></details>
+      <p class="muted small">Read the theory: <a href="comp-arch-foundations-number-systems.html">Number systems: binary, hex and friends</a> · <a href="comp-arch-foundations-data-representation.html">Data representation: integers, floats and text</a> · <a href="vlsi-digital-boolean-logic.html">Binary, Boolean logic and gates</a></p>
+    </section>
+    <section class="lab" id="lab-cache" aria-labelledby="lab-cache-h">
+      <h2 id="lab-cache-h">Cache simulator</h2>
+      <p>I choose the cache shape and a list of byte addresses. For every access the simulator splits the 16-bit address into tag, index and offset, says hit or miss, and shows what was evicted. At the end it shows the cache contents and the hit rate.</p>
+      <div class="lab-box"><div class="lab-form"><label>Cache size <select data-c-size><option value="32">32 B</option><option value="64">64 B</option><option value="128">128 B</option><option value="256" selected>256 B</option><option value="512">512 B</option><option value="1024">1 KiB</option><option value="4096">4 KiB</option></select></label><label>Block size <select data-c-block><option value="4">4 B</option><option value="8">8 B</option><option value="16" selected>16 B</option><option value="32">32 B</option><option value="64">64 B</option></select></label><label>Associativity <select data-c-ways><option value="1" selected>Direct-mapped</option><option value="2">2-way</option><option value="4">4-way</option><option value="full">Fully associative</option></select></label><label>Replacement <select data-c-policy><option value="LRU">LRU</option><option value="FIFO">FIFO</option></select></label><label>Preset <select data-c-preset><option value="">Choose…</option><option value="walk">Array walk (spatial locality)</option><option value="conflict">Ping-pong conflict, direct-mapped</option><option value="conflict2">Same addresses, 2-way</option><option value="lrufifo">LRU vs FIFO (switch policy)</option><option value="thrash">5 blocks in 4 lines (LRU thrash)</option></select></label></div><label class="block-label">Addresses (decimal or hex, separated by spaces)<textarea data-c-addrs rows="2" spellcheck="false">0 4 8 12 16 20 24 28 32 36 40 44 48 52 56 60</textarea></label><p><button type="button" class="btn btn-primary" data-c-run>Run</button></p><div data-c-out aria-live="polite"></div></div>
+      <details class="lab-try" open><summary>Try this</summary><ol><li>Run the <strong>array walk</strong> preset. With 16-byte blocks and 4-byte steps, why are exactly 3 out of every 4 accesses hits?</li><li>Load <strong>Ping-pong conflict</strong>. Both addresses land in set 0 of a direct-mapped cache, so every access misses. Then load the 2-way preset and see the misses disappear.</li><li>Load <strong>LRU vs FIFO</strong>, run it, then switch the policy to FIFO. Which policy wins on this sequence, and why?</li><li>Load the <strong>thrash</strong> preset. Five blocks cycle through a 4-line LRU cache and every access misses. Change the size to 128 B and run again.</li><li>Make the block size 64 B in a 256 B cache and work out by hand how many offset and index bits you expect before you press Run.</li></ol></details>
+      <p class="muted small">Read the theory: <a href="comp-arch-caches-cache-basics.html">Why caches work</a> · <a href="comp-arch-caches-cache-mapping.html">Cache organisation: direct-mapped to fully associative</a> · <a href="comp-arch-caches-replacement-write-policies.html">Replacement and write policies</a></p>
+    </section>
+    <section class="lab" id="lab-pipe" aria-labelledby="lab-pipe-h">
+      <h2 id="lab-pipe-h">5-stage pipeline visualizer</h2>
+      <p>I type a few RISC-V style instructions and the visualizer draws the classic IF, ID, EX, MEM, WB diagram. Stall cycles are shown in red, and a held fetch is shown in grey. I can switch forwarding on and off to see the difference. The register file writes in the first half of a cycle and reads in the second half, as in the textbook design. Branches are not modelled here.</p>
+      <div class="lab-box"><div class="lab-form"><label>Preset <select data-p-preset><option value="">Choose…</option><option value="loaduse">Load-use hazard</option><option value="chain">Chain of dependent ALU ops</option><option value="independent">Independent instructions</option><option value="reorder">Two loads then an add</option><option value="reordered">Same work, reordered by hand</option></select></label><label class="check"><input type="checkbox" data-p-fwd checked> Forwarding on</label></div><label class="block-label">Program (add, sub, and, or, xor, addi, lw, sw, nop)<textarea data-p-prog rows="5" spellcheck="false">lw x1, 0(x2)
+add x3, x1, x4
+sub x5, x3, x6
+sw x5, 8(x2)</textarea></label><p><button type="button" class="btn btn-primary" data-p-run>Run</button></p><div data-p-out aria-live="polite"></div></div>
+      <details class="lab-try" open><summary>Try this</summary><ol><li>With the default program and forwarding on, find the single load-use stall. Why can't forwarding remove it?</li><li>Turn forwarding off. How many stall cycles appear now, and which instructions cause them?</li><li>Load <strong>Chain of dependent ALU ops</strong>. With forwarding there are no stalls; without it, every instruction waits 2 cycles.</li><li>Compare <strong>Two loads then an add</strong> with the <strong>reordered</strong> version. Moving an independent load into the gap hides the load-use stall. This is what compilers do.</li><li>Write your own program where an instruction uses a register written 2 instructions earlier. Without forwarding, it should need exactly 1 stall.</li></ol></details>
+      <p class="muted small">Read the theory: <a href="comp-arch-pipelining-pipelining-basics.html">Pipelining basics</a> · <a href="comp-arch-pipelining-pipeline-hazards.html">Hazards, forwarding and stalls</a> · <a href="comp-arch-performance-power-performance-cpi.html">Measuring performance</a></p>
+    </section>
+    <section class="lab" id="lab-branch" aria-labelledby="lab-branch-h">
+      <h2 id="lab-branch-h">Branch predictor</h2>
+      <p>I type a pattern of branch outcomes, T for taken and N for not taken, and compare a 1-bit predictor with a 2-bit saturating counter. Green means the guess was right and red means it was wrong.</p>
+      <div class="lab-box"><div class="lab-form"><label>Outcomes <input type="text" data-br-in value="TTTN TTTN TTTN" autocomplete="off" spellcheck="false"></label><label>2-bit start state <select data-br-init><option value="0">0 strong N</option><option value="1" selected>1 weak N</option><option value="2">2 weak T</option><option value="3">3 strong T</option></select></label></div><p class="chip-row"><button type="button" class="chip-btn" data-br-preset="TTTN TTTN TTTN">Loop of 4</button><button type="button" class="chip-btn" data-br-preset="TTTTTTTTN TTTTTTTTN">Loop of 9</button><button type="button" class="chip-btn" data-br-preset="TNTNTNTNTNTN">Alternating</button><button type="button" class="chip-btn" data-br-preset="TTTTTTTTTTTT">Always taken</button></p><div data-br-out aria-live="polite"></div></div>
+      <details class="lab-try" open><summary>Try this</summary><ol><li>On the loop of 4 pattern, the 1-bit predictor is wrong twice per loop (at the exit and again at the re-entry). The 2-bit counter is wrong only once. Check this in the table.</li><li>Try the alternating pattern. Both simple predictors do badly here. What kind of predictor would do better? (Hint: one that remembers history.)</li><li>Change the 2-bit start state to strong T and see how the first few guesses change.</li><li>Make a long loop such as 19 T's and one N. What accuracy does the 2-bit predictor approach?</li></ol></details>
+      <p class="muted small">Read the theory: <a href="comp-arch-pipelining-branch-prediction.html">Branch prediction</a> · <a href="comp-arch-pipelining-pipeline-hazards.html">Hazards, forwarding and stalls</a></p>
+    </section>
+    <section class="lab" id="lab-cmos" aria-labelledby="lab-cmos-h">
+      <h2 id="lab-cmos-h">CMOS inverter and MOSFET curves</h2>
+      <p>This lab draws curves from the simple long-channel square-law model, so the shapes are right even though real transistors have more effects. VDD is 1.2 V. In inverter mode I can make the pMOS stronger or weaker and watch the switching point move.</p>
+      <div class="lab-box"><div class="lab-form"><label>Plot <select data-m-mode><option value="vtc">Inverter transfer curve (VTC)</option><option value="idvd">nMOS Id–Vds curves</option></select></label><label>pMOS / nMOS strength (kp/kn) <span data-m-ratio-v></span><input type="range" min="0.2" max="3" step="0.1" value="1" data-m-ratio></label><label>Threshold |Vt| <span data-m-vt-v></span><input type="range" min="0.2" max="0.6" step="0.01" value="0.4" data-m-vt></label></div><canvas class="lab-canvas" width="1200" height="720" aria-label="Transistor curve plot"></canvas><p class="small" data-m-info aria-live="polite"></p></div>
+      <details class="lab-try" open><summary>Try this</summary><ol><li>Set kp/kn to 1. The green dot (VM) should sit at 0.6 V, exactly half of VDD.</li><li>Lower kp/kn to 0.4, which is a weak pMOS. VM moves left. This is why pMOS transistors are usually drawn about 2 to 3 times wider than nMOS.</li><li>Switch to Id–Vds curves and raise |Vt|. The currents drop, and the curve for Vgs = 0.6 V disappears once Vt reaches 0.6 V.</li><li>In Id–Vds mode, find where each curve stops rising steeply. That knee is Vds = Vgs − Vt, the start of saturation.</li></ol></details>
+      <p class="muted small">Read the theory: <a href="vlsi-devices-mosfet.html">How a MOSFET works</a> · <a href="vlsi-digital-cmos-gates.html">CMOS inverter and logic gates</a> · <a href="vlsi-digital-power-and-timing.html">Power, delay and timing basics</a></p>
+    </section>
+      <noscript><p class="note">The labs need JavaScript. The lessons linked under each lab explain the same ideas in text.</p></noscript>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/labs-core.js"></script>
+  <script src="js/labs.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

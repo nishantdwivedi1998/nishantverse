@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import json
+import re
 import sys
 import courses as course_engine
 from diagrams import DIAGRAMS
@@ -42,6 +43,8 @@ NAV = [
     ("Courses", "explore.html"),
     ("News", "news.html"),
     ("Glossary", "glossary.html"),
+    ("Labs", "labs.html"),
+    ("Mock Tests", "mock-tests.html"),
     ("Search", "search.html"),
     ("Projects", "projects.html"),
     ("About", "about.html"),
@@ -144,7 +147,7 @@ def card(href, icon, title, text, badge=None):
     return f'<article class="card">{inner}</article>'
 
 
-def page(filename, title, active, body, description, extra_head=""):
+def page(filename, title, active, body, description, extra_head="", scripts=()):
     full_title = f"{title} · {SITE_NAME}" if title != SITE_NAME else f"{SITE_NAME} · {TAGLINE}"
     url = f"{BASE}/{filename if filename != 'index.html' else ''}"
     html = f"""<!DOCTYPE html>
@@ -232,7 +235,7 @@ def page(filename, title, active, body, description, extra_head=""):
     </footer>
   </div>
   <script src="js/main.js"></script>
-  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+  {"".join(f'<script src="js/{s}"></script>' + chr(10) + "  " for s in scripts)}<script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
 </body>
 </html>
 """
@@ -1182,6 +1185,219 @@ unit-b,1.11
     )
 
 
+# ---------------------------------------------------------------- labs
+LABS = [
+    ("lab-gates", "Logic gate playground", "Gates, adders and a MUX with a live truth table."),
+    ("lab-bits", "Number system and bit converter", "Decimal, binary, hex, two's complement, Gray code and float32."),
+    ("lab-cache", "Cache simulator", "Direct-mapped or set-associative, LRU or FIFO, hit by hit."),
+    ("lab-pipe", "5-stage pipeline visualizer", "IF, ID, EX, MEM, WB with stalls, hazards and CPI."),
+    ("lab-branch", "Branch predictor", "1-bit vs 2-bit saturating counters on your own T/N pattern."),
+    ("lab-cmos", "CMOS inverter and MOSFET curves", "Inverter transfer curve and Id–Vds curves on a canvas."),
+]
+
+
+def lab_section(lid, title, intro, controls, tries, lessons):
+    tries_html = "".join(f"<li>{t}</li>" for t in tries)
+    links = " · ".join(lesson_link(l) for l in lessons)
+    return f'''
+    <section class="lab" id="{lid}" aria-labelledby="{lid}-h">
+      <h2 id="{lid}-h">{title}</h2>
+      <p>{intro}</p>
+      <div class="lab-box">{controls}</div>
+      <details class="lab-try" open><summary>Try this</summary><ol>{tries_html}</ol></details>
+      <p class="muted small">Read the theory: {links}</p>
+    </section>'''
+
+
+def build_labs():
+    opts = lambda vals, sel=None: "".join(f'<option value="{v}"{" selected" if str(v) == str(sel) else ""}>{lab}</option>' for v, lab in vals)
+    sections = [
+        lab_section("lab-gates", "Logic gate playground",
+            "I pick a gate or a small circuit, then tap the input bits to flip them. The output LEDs and the highlighted row of the truth table update immediately. This is the fastest way I know to make gate behaviour stick.",
+            '<div class="chip-row" data-g-pick role="group" aria-label="Choose a gate or circuit"></div>'
+            '<div class="gate-io"><div><p class="lab-label">Inputs (tap to flip)</p><div class="bit-row" data-g-ins></div></div>'
+            '<div><p class="lab-label">Outputs</p><div class="bit-row" data-g-outs></div></div></div>'
+            '<p class="gate-eq"><code data-g-eq></code></p>'
+            '<div class="table-wrap"><table class="lab-table truth" data-g-table></table></div>',
+            ["Pick <strong>NAND</strong> and find the only input that gives 0. Then do the same for <strong>NOR</strong>.",
+             "Pick <strong>Full adder</strong> and set A = 1, B = 1, Cin = 1. Check that Sum and Cout read binary 11, which is 3.",
+             "Pick <strong>2:1 MUX</strong>, set I0 = 0 and I1 = 1. Now Y follows S, so the MUX acts like a wire. Which settings make it act like NOT S?",
+             "Compare the XOR and XNOR truth tables. XNOR is 1 when the inputs are equal, which is why it is used in comparators."],
+            ["vlsi/boolean-logic", "comp-arch/logic-building-blocks", "interviews/hardware-combinational-teasers"]),
+        lab_section("lab-bits", "Number system and bit converter",
+            "I type a number in decimal, hex (0x…) or binary (0b…), choose a bit width, and see every view of the same bits. The second box shows how a decimal number is really stored as a 32-bit IEEE-754 float.",
+            '<div class="lab-form"><label>Integer <input type="text" data-b-in value="-42" inputmode="text" autocomplete="off" spellcheck="false"></label>'
+            f'<label>Bit width <select data-b-width>{opts([(8, "8-bit"), (16, "16-bit"), (32, "32-bit")], 8)}</select></label></div>'
+            '<div data-b-out aria-live="polite"></div>'
+            '<div class="lab-form"><label>Float32 value <input type="text" data-f-in value="0.1" inputmode="decimal" autocomplete="off" spellcheck="false"></label></div>'
+            '<p class="small muted"><span class="fs">sign</span> <span class="fe">exponent (8 bits)</span> <span class="ff">fraction (23 bits)</span></p>'
+            '<div data-f-out aria-live="polite"></div>',
+            ["Type <code>-1</code> in 8-bit mode. Why is it 1111 1111? Now try <code>-128</code> and <code>127</code>.",
+             "Type <code>0x3C</code>. You should get 60. Switch to 16-bit and see the extra zeros on the left.",
+             "Count from 5 to 8 and watch the Gray code: only one bit changes each step.",
+             "Type <code>0.1</code> in the float box. The stored value is not exactly 0.1. Then try <code>0.5</code>, which is exact. Why?",
+             "Try <code>1e-40</code> to see a subnormal number, and <code>1e39</code> to see infinity."],
+            ["comp-arch/number-systems", "comp-arch/data-representation", "vlsi/boolean-logic"]),
+        lab_section("lab-cache", "Cache simulator",
+            "I choose the cache shape and a list of byte addresses. For every access the simulator splits the 16-bit address into tag, index and offset, says hit or miss, and shows what was evicted. At the end it shows the cache contents and the hit rate.",
+            '<div class="lab-form">'
+            f'<label>Cache size <select data-c-size>{opts([(32, "32 B"), (64, "64 B"), (128, "128 B"), (256, "256 B"), (512, "512 B"), (1024, "1 KiB"), (4096, "4 KiB")], 256)}</select></label>'
+            f'<label>Block size <select data-c-block>{opts([(4, "4 B"), (8, "8 B"), (16, "16 B"), (32, "32 B"), (64, "64 B")], 16)}</select></label>'
+            f'<label>Associativity <select data-c-ways>{opts([(1, "Direct-mapped"), (2, "2-way"), (4, "4-way"), ("full", "Fully associative")], 1)}</select></label>'
+            f'<label>Replacement <select data-c-policy>{opts([("LRU", "LRU"), ("FIFO", "FIFO")])}</select></label>'
+            f'<label>Preset <select data-c-preset>{opts([("", "Choose…"), ("walk", "Array walk (spatial locality)"), ("conflict", "Ping-pong conflict, direct-mapped"), ("conflict2", "Same addresses, 2-way"), ("lrufifo", "LRU vs FIFO (switch policy)"), ("thrash", "5 blocks in 4 lines (LRU thrash)")])}</select></label>'
+            '</div>'
+            '<label class="block-label">Addresses (decimal or hex, separated by spaces)<textarea data-c-addrs rows="2" spellcheck="false">0 4 8 12 16 20 24 28 32 36 40 44 48 52 56 60</textarea></label>'
+            '<p><button type="button" class="btn btn-primary" data-c-run>Run</button></p>'
+            '<div data-c-out aria-live="polite"></div>',
+            ["Run the <strong>array walk</strong> preset. With 16-byte blocks and 4-byte steps, why are exactly 3 out of every 4 accesses hits?",
+             "Load <strong>Ping-pong conflict</strong>. Both addresses land in set 0 of a direct-mapped cache, so every access misses. Then load the 2-way preset and see the misses disappear.",
+             "Load <strong>LRU vs FIFO</strong>, run it, then switch the policy to FIFO. Which policy wins on this sequence, and why?",
+             "Load the <strong>thrash</strong> preset. Five blocks cycle through a 4-line LRU cache and every access misses. Change the size to 128 B and run again.",
+             "Make the block size 64 B in a 256 B cache and work out by hand how many offset and index bits you expect before you press Run."],
+            ["comp-arch/cache-basics", "comp-arch/cache-mapping", "comp-arch/replacement-write-policies"]),
+        lab_section("lab-pipe", "5-stage pipeline visualizer",
+            "I type a few RISC-V style instructions and the visualizer draws the classic IF, ID, EX, MEM, WB diagram. Stall cycles are shown in red, and a held fetch is shown in grey. I can switch forwarding on and off to see the difference. The register file writes in the first half of a cycle and reads in the second half, as in the textbook design. Branches are not modelled here.",
+            '<div class="lab-form">'
+            f'<label>Preset <select data-p-preset>{opts([("", "Choose…"), ("loaduse", "Load-use hazard"), ("chain", "Chain of dependent ALU ops"), ("independent", "Independent instructions"), ("reorder", "Two loads then an add"), ("reordered", "Same work, reordered by hand")])}</select></label>'
+            '<label class="check"><input type="checkbox" data-p-fwd checked> Forwarding on</label></div>'
+            '<label class="block-label">Program (add, sub, and, or, xor, addi, lw, sw, nop)<textarea data-p-prog rows="5" spellcheck="false">lw x1, 0(x2)\nadd x3, x1, x4\nsub x5, x3, x6\nsw x5, 8(x2)</textarea></label>'
+            '<p><button type="button" class="btn btn-primary" data-p-run>Run</button></p>'
+            '<div data-p-out aria-live="polite"></div>',
+            ["With the default program and forwarding on, find the single load-use stall. Why can't forwarding remove it?",
+             "Turn forwarding off. How many stall cycles appear now, and which instructions cause them?",
+             "Load <strong>Chain of dependent ALU ops</strong>. With forwarding there are no stalls; without it, every instruction waits 2 cycles.",
+             "Compare <strong>Two loads then an add</strong> with the <strong>reordered</strong> version. Moving an independent load into the gap hides the load-use stall. This is what compilers do.",
+             "Write your own program where an instruction uses a register written 2 instructions earlier. Without forwarding, it should need exactly 1 stall."],
+            ["comp-arch/pipelining-basics", "comp-arch/pipeline-hazards", "comp-arch/performance-cpi"]),
+        lab_section("lab-branch", "Branch predictor",
+            "I type a pattern of branch outcomes, T for taken and N for not taken, and compare a 1-bit predictor with a 2-bit saturating counter. Green means the guess was right and red means it was wrong.",
+            '<div class="lab-form"><label>Outcomes <input type="text" data-br-in value="TTTN TTTN TTTN" autocomplete="off" spellcheck="false"></label>'
+            f'<label>2-bit start state <select data-br-init>{opts([(0, "0 strong N"), (1, "1 weak N"), (2, "2 weak T"), (3, "3 strong T")], 1)}</select></label></div>'
+            '<p class="chip-row"><button type="button" class="chip-btn" data-br-preset="TTTN TTTN TTTN">Loop of 4</button><button type="button" class="chip-btn" data-br-preset="TTTTTTTTN TTTTTTTTN">Loop of 9</button><button type="button" class="chip-btn" data-br-preset="TNTNTNTNTNTN">Alternating</button><button type="button" class="chip-btn" data-br-preset="TTTTTTTTTTTT">Always taken</button></p>'
+            '<div data-br-out aria-live="polite"></div>',
+            ["On the loop of 4 pattern, the 1-bit predictor is wrong twice per loop (at the exit and again at the re-entry). The 2-bit counter is wrong only once. Check this in the table.",
+             "Try the alternating pattern. Both simple predictors do badly here. What kind of predictor would do better? (Hint: one that remembers history.)",
+             "Change the 2-bit start state to strong T and see how the first few guesses change.",
+             "Make a long loop such as 19 T's and one N. What accuracy does the 2-bit predictor approach?"],
+            ["comp-arch/branch-prediction", "comp-arch/pipeline-hazards"]),
+        lab_section("lab-cmos", "CMOS inverter and MOSFET curves",
+            "This lab draws curves from the simple long-channel square-law model, so the shapes are right even though real transistors have more effects. VDD is 1.2 V. In inverter mode I can make the pMOS stronger or weaker and watch the switching point move.",
+            '<div class="lab-form">'
+            f'<label>Plot <select data-m-mode>{opts([("vtc", "Inverter transfer curve (VTC)"), ("idvd", "nMOS Id–Vds curves")])}</select></label>'
+            '<label>pMOS / nMOS strength (kp/kn) <span data-m-ratio-v></span><input type="range" min="0.2" max="3" step="0.1" value="1" data-m-ratio></label>'
+            '<label>Threshold |Vt| <span data-m-vt-v></span><input type="range" min="0.2" max="0.6" step="0.01" value="0.4" data-m-vt></label></div>'
+            '<canvas class="lab-canvas" width="1200" height="720" aria-label="Transistor curve plot"></canvas>'
+            '<p class="small" data-m-info aria-live="polite"></p>',
+            ["Set kp/kn to 1. The green dot (VM) should sit at 0.6 V, exactly half of VDD.",
+             "Lower kp/kn to 0.4, which is a weak pMOS. VM moves left. This is why pMOS transistors are usually drawn about 2 to 3 times wider than nMOS.",
+             "Switch to Id–Vds curves and raise |Vt|. The currents drop, and the curve for Vgs = 0.6 V disappears once Vt reaches 0.6 V.",
+             "In Id–Vds mode, find where each curve stops rising steeply. That knee is Vds = Vgs − Vt, the start of saturation."],
+            ["vlsi/mosfet", "vlsi/cmos-gates", "vlsi/power-and-timing"]),
+    ]
+    cards = "".join(f'<a class="lab-card" href="#{lid}"><strong>{t}</strong><span>{d}</span></a>' for lid, t, d in LABS)
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="section-kicker">Labs</p>
+        <h1>Interactive labs</h1>
+        <p class="lede">Small simulators I built to make the hard topics click. Change a setting, press Run, and see what the hardware does. Everything runs in your browser, with nothing to install and no login.</p>
+        <div class="lab-cards">{cards}</div>
+      </div>
+    </section>
+    <div class="wrap labs">{"".join(sections)}
+      <noscript><p class="note">The labs need JavaScript. The lessons linked under each lab explain the same ideas in text.</p></noscript>
+    </div>"""
+    page("labs.html", "Labs", "Labs", body, "Interactive simulators for logic gates, number systems, caches, pipelines, branch predictors and CMOS curves.", scripts=("labs-core.js", "labs.js"))
+
+
+# ---------------------------------------------------------------- mock tests
+def load_mock_tests():
+    index = {le["id"]: le for c in COURSES for le in c["lessons"]}
+    tests, cur, q = [], None, None
+    for raw in (ROOT / "content" / "mock-tests.txt").read_text(encoding="utf-8").splitlines():
+        line = raw.rstrip()
+        if not line or (line.startswith("# ") or line == "#"):
+            continue
+        m = re.match(r"^## test:\s*([a-z0-9-]+)\s*\|\s*(.+?)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*$", line)
+        if m:
+            cur = {"slug": m.group(1), "title": m.group(2), "minutes": int(m.group(3)), "count": int(m.group(4)), "blurb": "", "qs": []}
+            tests.append(cur); q = None
+            continue
+        if line.startswith("> "):
+            cur["blurb"] = line[2:].strip(); continue
+        if line.startswith("@include "):
+            lid = line.split(None, 1)[1].strip()
+            if lid not in index:
+                raise SystemExit(f"mock-tests.txt: unknown lesson {lid}")
+            for item in index[lid]["quiz"]:
+                if "above" in item["q"]:
+                    continue  # needs the lesson's context
+                cur["qs"].append({"q": item["q"], "opts": [o for o, _ in item["opts"]], "a": next(i for i, (_, ok) in enumerate(item["opts"]) if ok), "exp": item["exp"], "src": lid})
+            continue
+        if line.startswith("? "):
+            q = {"q": line[2:].strip(), "opts": [], "a": None, "exp": "", "src": ""}
+            cur["qs"].append(q); continue
+        if line.startswith(("- ", "+ ")) and q is not None:
+            if line[0] == "+":
+                q["a"] = len(q["opts"])
+            q["opts"].append(line[2:].strip()); continue
+        if line.startswith("= ") and q is not None:
+            q["exp"] = line[2:].strip(); continue
+        raise SystemExit(f"mock-tests.txt: cannot read line: {line}")
+    for t in tests:
+        seen = set()
+        for x in t["qs"]:
+            assert x["a"] is not None and 2 <= len(x["opts"]) <= 5 and x["exp"], f"{t['slug']}: bad question {x['q']}"
+            assert len(set(x["opts"])) == len(x["opts"]), f"{t['slug']}: duplicate options in {x['q']}"
+            assert x["q"] not in seen, f"{t['slug']}: duplicate question {x['q']}"
+            seen.add(x["q"])
+        assert len(t["qs"]) >= 30, f"{t['slug']}: bank has only {len(t['qs'])} questions"
+        assert t["count"] <= len(t["qs"])
+    return tests
+
+
+def build_mock_tests():
+    tests = load_mock_tests()
+    bank = [{"slug": t["slug"], "title": t["title"], "minutes": t["minutes"], "count": t["count"],
+             "qs": [[x["q"], x["opts"], x["a"], x["exp"]] for x in t["qs"]]} for t in tests]
+    (ROOT / "js" / "mock-bank.js").write_text(
+        "/* Generated by build.py from content/mock-tests.txt. Do not edit by hand. */\nwindow.MOCK_TESTS=" +
+        json.dumps(bank, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    STATS["mock"] = {t["slug"]: len(t["qs"]) for t in tests}
+    cards = "".join(
+        f'''<article class="card mock-card" data-mock="{t['slug']}">
+          <h3>{esc(t['title'])}</h3>
+          <p>{esc(t['blurb'])}</p>
+          <p class="mock-meta"><span>{t['count']} questions</span><span>{t['minutes']} minutes</span><span>Bank of {len(t['qs'])}</span></p>
+          <p class="mock-best muted" data-best="{t['slug']}">Not attempted yet</p>
+          <button type="button" class="btn btn-primary" data-start="{t['slug']}">Start test</button>
+        </article>''' for t in tests)
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="section-kicker">Practice</p>
+        <h1>Mock tests</h1>
+        <p class="lede">Timed tests like the online rounds that many companies use for freshers and early-career roles. Every attempt picks a fresh random set of questions from a bigger bank, so you can retake them.</p>
+        <ul class="mock-rules">
+          <li>The timer starts when you press Start. The test submits itself when the time runs out.</li>
+          <li>There is no negative marking. You can change answers until you submit.</li>
+          <li>At the end you get your score, your time, and the correct answer with a short explanation for every question.</li>
+          <li>Your best score is saved only in this browser.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="grid grid-3 mock-list" data-mock-list>{cards}</div>
+        <div class="mock-run" data-mock-run hidden></div>
+        <noscript><p class="note">The mock tests need JavaScript. The practice questions in the <a href="interviews.html">Interview Preparation</a> course work without it.</p></noscript>
+        <p class="muted small mock-foot">Want to learn before testing? Work through the <a href="interviews.html">Interview Preparation</a> course, the <a href="comp-arch.html">Computer Architecture</a> course, and the <a href="labs.html">Labs</a>.</p>
+      </div>
+    </section>"""
+    page("mock-tests.html", "Mock Tests", "Mock Tests", body, "Timed mock tests for aptitude, logical reasoning, digital logic and VLSI, computer architecture and AI/ML, with answers and explanations.", scripts=("mock-bank.js", "mock-tests.js"))
+
+
 def build_search():
     entries = list(SEARCH)
     for t, e, m, lid in GLOSSARY_ALL:
@@ -1192,6 +1408,10 @@ def build_search():
         entries.append({"t": r["title"] + " roadmap", "u": r["file"], "c": "Roadmaps", "h": [x for x, _ in r["steps"]], "x": r["blurb"]})
     for title, href, cat, desc in ARTICLES:
         entries.append({"t": title, "u": href, "c": "Articles", "h": [cat], "x": desc})
+    for lid, title, desc in LABS:
+        entries.append({"t": title, "u": f"labs.html#{lid}", "c": "Labs", "h": ["simulator", "interactive"], "x": desc})
+    entries.append({"t": "Mock tests", "u": "mock-tests.html", "c": "Practice", "h": ["Aptitude", "Logical Reasoning", "Digital Logic and VLSI", "Computer Architecture", "AI and ML"],
+                    "x": "Timed mock tests with random questions, answers and explanations, and your best score saved in the browser."})
     (ROOT / "search-index.json").write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     body = """
     <section class="page-hero">
@@ -1247,6 +1467,8 @@ def main():
     build_articles_index()
     build_glossary()
     build_article_pages()
+    build_labs()
+    build_mock_tests()
     build_search()
     build_robots()
     html_files = sorted(ROOT.glob("*.html"))

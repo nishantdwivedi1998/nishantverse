@@ -46,6 +46,8 @@ In the pipeline diagram above, look at **cycle 5**: instruction 1 is in WB, 2 in
 
 !note **Common confusion:** pipelining does *not* make one instruction finish faster. A single instruction still takes about 5 × 220 = 1,100 ps (actually a bit *slower* than 1,000). The win is entirely in throughput.
 
+!tip Try it yourself: draw the IF, ID, EX, MEM, WB diagram for your own instructions in the [Pipeline visualizer](labs.html#lab-pipe).
+
 @takeaways
 - Pipelining overlaps instructions like an assembly line.
 - It improves throughput, not the latency of one instruction.
@@ -152,6 +154,8 @@ A data hazard is like a relay race where the next runner can't start until they 
 
 !note **Common confusion:** forwarding does not remove the dependence — the `sub` still needs the `add`'s result. It just delivers the result earlier, from a pipeline register instead of the register file.
 
+!tip Try it yourself: turn forwarding on and off and count the stalls in the [Pipeline visualizer](labs.html#lab-pipe).
+
 @takeaways
 - Hazards: structural (resource clash), data (needs an earlier result), control (branches).
 - Forwarding sends ALU results directly to dependent instructions.
@@ -241,6 +245,8 @@ A loop runs 4 times, then exits; the whole loop is run twice. The branch outcome
 Going from 95% to 99% accurate makes the whole program about **23% faster** (0.65 → 0.53). That's why predictor teams fight for every fraction of a percent.
 
 !note **Common confusion:** the predictor doesn't "know" the future or run the code early. It only looks at past behaviour of branches (and their addresses) and guesses. Wrong guesses are always caught and fixed; they cost time, never correctness.
+
+!tip Try it yourself: race a 1-bit predictor against a 2-bit counter on your own T/N pattern in the [Branch predictor lab](labs.html#lab-branch).
 
 @takeaways
 - Predictors guess branch direction (counters, history) and target (BTB, RAS).

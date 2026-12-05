@@ -110,6 +110,8 @@ https://nishantdwivedi1998.github.io/nishantverse/interviews-technical-ai-ml-que
 https://nishantdwivedi1998.github.io/nishantverse/interviews-technical-dv-validation-questions.html
 https://nishantdwivedi1998.github.io/nishantverse/interviews-technical-vlsi-questions.html
 https://nishantdwivedi1998.github.io/nishantverse/interviews.html
+https://nishantdwivedi1998.github.io/nishantverse/labs.html
+https://nishantdwivedi1998.github.io/nishantverse/mock-tests.html
 https://nishantdwivedi1998.github.io/nishantverse/news.html
 https://nishantdwivedi1998.github.io/nishantverse/programming-c-cpp-c-essentials.html
 https://nishantdwivedi1998.github.io/nishantverse/programming-c-cpp-modern-cpp.html

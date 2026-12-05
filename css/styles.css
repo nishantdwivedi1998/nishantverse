@@ -757,3 +757,110 @@ svg.diagram .l { stroke: #9dc5ff; stroke-width: 1.5; fill: none; }
   .qcard { padding: 0.85rem 0.8rem 0.95rem; }
   .qcard .qhead { flex-direction: column-reverse; align-items: flex-start; gap: 0.35rem; }
 }
+
+/* Labs */
+[data-mock-list][hidden], [data-mock-run][hidden] { display: none !important; }
+.small { font-size: 0.85rem; }
+.lab-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin-top: 1.6rem; }
+.lab-card { display: grid; gap: 0.2rem; padding: 0.85rem 1rem; border: 1px solid var(--line-soft); border-radius: var(--radius-sm); background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.lab-card strong { color: var(--white); font-family: var(--font-display); font-weight: 600; }
+.lab-card span { font-size: 0.88rem; color: var(--text-soft); }
+.lab-card:hover { border-color: var(--accent); }
+.labs { padding-bottom: 2rem; }
+.lab { padding-top: 3rem; scroll-margin-top: 4.5rem; }
+.lab h2 { color: var(--white); font-family: var(--font-display); }
+.lab-box { border: 1px solid var(--line-soft); background: var(--bg-elev); border-radius: var(--radius); padding: 1.1rem; margin: 1rem 0; }
+.lab-box h4 { color: var(--white); margin: 1.2rem 0 0.2rem; }
+.lab-form { display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; align-items: flex-end; margin-bottom: 0.8rem; }
+.lab-form label { display: grid; gap: 0.3rem; min-width: 9rem; flex: 1 1 9rem; }
+.lab-form label.check { display: flex; align-items: center; gap: 0.5rem; flex: 0 0 auto; min-width: 0; }
+.lab-form input[type=checkbox] { width: auto; }
+.lab-form input[type=range] { padding: 0; }
+.block-label { display: grid; gap: 0.3rem; }
+.block-label textarea { min-height: 4.5rem; font-family: var(--font-mono); font-size: 0.9rem; }
+.lab-label { margin: 0 0 0.35rem; font-size: 0.85rem; color: var(--text-soft); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+.chip-btn { border: 1px solid var(--line); background: var(--bg); color: var(--text-nav); border-radius: 999px; padding: 0.35rem 0.8rem; font: inherit; font-size: 0.88rem; cursor: pointer; }
+.chip-btn:hover, .chip-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-dim); color: var(--white); }
+.gate-io { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.bit-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.bit-btn, .led { display: grid; place-items: center; min-width: 3.6rem; padding: 0.4rem 0.6rem; border-radius: 12px; font-family: var(--font-mono); font-size: 1.3rem; font-weight: 500; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.bit-btn { cursor: pointer; }
+.bit-btn small, .led small { font-family: var(--font-sans); font-size: 0.72rem; color: var(--text-soft); }
+.bit-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.led.on { border-color: rgba(142, 240, 179, 0.6); color: var(--success); background: var(--success-bg); }
+.gate-eq { margin: 0.9rem 0; }
+.lab-table, .lab-kv, .pipe-grid, .bp-grid { border-collapse: collapse; font-size: 0.9rem; }
+.lab-table th, .lab-table td, .lab-kv th, .lab-kv td, .pipe-grid th, .pipe-grid td, .bp-grid th, .bp-grid td { border: 1px solid var(--line-soft); padding: 0.35rem 0.55rem; text-align: center; }
+.lab-kv th { text-align: left; color: var(--text-soft); font-weight: 500; }
+.lab-kv td { text-align: left; word-break: break-all; }
+.truth th.out, .truth td.out { background: rgba(157, 197, 255, 0.06); }
+.truth tr.is-current td { background: var(--accent-dim); color: var(--white); font-weight: 600; }
+.lab-table tr.hit td:nth-child(6) { color: var(--success); font-weight: 600; }
+.lab-table tr.miss td:nth-child(6) { color: #f4a3a3; font-weight: 600; }
+.a-tag { color: #f0d48e; } .a-idx { color: #9dc5ff; } .a-off { color: #8ef0b3; }
+.addr-split { font-size: 0.82rem; }
+.lab-stats { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0.4rem 0 0.8rem; }
+.lab-stats b { color: var(--white); }
+.lab-error { color: #f4a3a3; }
+.lab-notes { margin: 0.8rem 0 0; padding-left: 1.2rem; font-size: 0.92rem; }
+.float-bits { font-family: var(--font-mono); font-size: 1rem; word-break: break-all; letter-spacing: 0.04em; }
+.fs, .fe, .ff { border-radius: 4px; padding: 0 0.15rem; }
+.fs { background: rgba(240, 142, 142, 0.18); color: #f4a3a3; }
+.fe { background: rgba(240, 212, 142, 0.16); color: var(--warn); }
+.ff { background: rgba(157, 197, 255, 0.14); color: var(--accent); }
+.pipe-grid th:first-child { text-align: left; white-space: nowrap; }
+.pipe-grid td { min-width: 2.6rem; font-family: var(--font-mono); font-size: 0.78rem; }
+.st-if, .st-hold { background: rgba(157, 197, 255, 0.14); }
+.st-hold { color: var(--text-soft); background: rgba(139, 155, 176, 0.14); }
+.st-id { background: rgba(157, 197, 255, 0.22); }
+.st-ex { background: rgba(142, 240, 179, 0.18); }
+.st-mem { background: rgba(240, 212, 142, 0.18); }
+.st-wb { background: rgba(197, 208, 223, 0.16); }
+.st-stall { background: rgba(240, 142, 142, 0.28); color: #f4a3a3; font-weight: 600; }
+.bp-grid th { text-align: left; white-space: nowrap; }
+.bp-grid td { min-width: 1.6rem; font-family: var(--font-mono); }
+.bp-grid td.ok { background: var(--success-bg); color: var(--success); }
+.bp-grid td.bad { background: rgba(240, 142, 142, 0.18); color: #f4a3a3; }
+.lab-canvas { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line-soft); }
+.lab-try { margin-top: 0.4rem; border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 0.4rem 1rem; }
+.lab-try summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 0.3rem 0; }
+.lab-try ol { margin: 0.3rem 0 0.6rem; padding-left: 1.2rem; }
+.lab-try li { margin: 0.3rem 0; }
+
+/* Mock tests */
+.mock-card { display: flex; flex-direction: column; gap: 0.4rem; }
+.mock-card .btn { margin-top: auto; align-self: flex-start; }
+.mock-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.85rem; color: var(--text-nav); margin: 0; }
+.mock-best { font-size: 0.85rem; margin: 0 0 0.6rem; }
+.mock-rules { margin: 1rem 0 0; padding-left: 1.2rem; color: var(--text); }
+.mock-foot { margin-top: 1.6rem; }
+.mock-bar { position: sticky; top: 4.2rem; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(11, 18, 32, 0.96); }
+.mock-bar strong { color: var(--white); margin-right: auto; }
+.mock-progress { font-size: 0.88rem; color: var(--text-soft); }
+.mock-timer { font-family: var(--font-mono); font-size: 1.15rem; color: var(--accent); }
+.mock-timer.is-low { color: #f4a3a3; }
+.mock-qs { padding-left: 1.4rem; }
+.mock-q, .mock-review { margin: 1.2rem 0; padding: 0.9rem 1rem; border: 1px solid var(--line-soft); border-radius: var(--radius-sm); background: var(--bg-elev); }
+.mock-review.ok { border-color: rgba(142, 240, 179, 0.35); }
+.mock-review.bad { border-color: rgba(240, 142, 142, 0.35); }
+.mock-review p { margin: 0.35rem 0; }
+.mock-question { color: var(--white); margin: 0 0 0.6rem; }
+.mock-opts { display: grid; gap: 0.45rem; }
+.mock-opt { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0.7rem; border: 1px solid var(--line-soft); border-radius: 10px; cursor: pointer; color: var(--text); font-size: 0.95rem; }
+.mock-opt input { width: auto; margin-top: 0.25rem; }
+.mock-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-dim); }
+.mock-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0; }
+.mock-result h2 { color: var(--white); }
+.tag { display: inline-block; border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.78rem; font-weight: 600; margin-right: 0.4rem; }
+.tag-ok { background: var(--success-bg); color: var(--success); }
+.tag-bad { background: rgba(240, 142, 142, 0.16); color: #f4a3a3; }
+@media (max-width: 860px) {
+  .lab-cards { grid-template-columns: 1fr 1fr; }
+  .mock-bar { top: 3.8rem; }
+}
+@media (max-width: 560px) {
+  .lab-cards { grid-template-columns: 1fr; }
+  .lab-box { padding: 0.8rem; }
+  .lab-form label { flex-basis: 100%; }
+}

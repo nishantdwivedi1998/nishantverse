@@ -10,3 +10,5 @@ This course gives you that plan. It starts with how to prepare and how to write 
 The practice set has five parts: quantitative aptitude, logical reasoning, classic puzzles, digital logic brain teasers for chip roles, and coding-logic questions with bit tricks. Each question has a hint, a step-by-step solution, a key idea, and a difficulty tag (Easy, Medium or Hard). Try the question first, open the hint only if you are stuck, and read the solution after you have given it a real try.
 
 !tip Don't memorize answers word for word. Understand them well enough to explain in your own words, with an example from your own projects.
+
+!tip When you feel ready, take a timed test on the [Mock Tests](mock-tests.html) page. Each attempt draws a fresh set of questions and shows the answers with explanations at the end.

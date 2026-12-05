@@ -107,6 +107,8 @@ In a code language, TABLE is written as UBCMF. How is CHAIR written in the same 
 !key Test the rule on every letter of the given example before using it on the new word.
 !endq
 
+!tip When you have practised these, take a timed [Logical Reasoning mock test](mock-tests.html).
+
 @takeaways
 - Check differences, ratios, squares, cubes, primes and Fibonacci in that order.
 - If the pattern is unclear, split the series into odd and even positions.

@@ -70,6 +70,8 @@ Your desk is the cache, the library is main memory. When you need one page from 
 
 !note **Common confusion:** the cache doesn't store "variables". It stores fixed-size, aligned **lines** of memory. A variable can even be split across two lines if it is misaligned.
 
+!tip Try it yourself: run an array walk and watch spatial locality turn misses into hits in the [Cache simulator](labs.html#lab-cache).
+
 @takeaways
 - Caches are small fast SRAM copies of memory near the core.
 - They work because of temporal and spatial locality.
@@ -163,6 +165,8 @@ A direct-mapped cache is a car park where your number plate decides your **one**
 
 !note **Common confusion:** the *index* is not stored in the cache — it's implied by *where* the line sits. Only the *tag* (plus valid/dirty bits) is stored and compared.
 
+!tip Try it yourself: change the size, block size and ways, and see the tag, index and offset bits in the [Cache simulator](labs.html#lab-cache).
+
 @takeaways
 - Addresses split into tag, index and offset.
 - Direct-mapped: one place per address; fully associative: anywhere; set-associative: in between.
@@ -244,6 +248,8 @@ A loop updates one counter 1,000 times, and the line stays in L1 the whole time.
 Write-through is like saving your document to the cloud after every keystroke. Write-back is like editing locally and uploading only when you close the file — much less traffic, but if you forget to upload (or another person needs it now), you need extra rules. Those rules are what coherence (chapter 8) is about.
 
 !note **Common confusion:** "dirty" doesn't mean wrong or corrupted. It just means "this copy is newer than the one in the next level".
+
+!tip Try it yourself: compare LRU and FIFO on the same address list in the [Cache simulator](labs.html#lab-cache).
 
 @takeaways
 - LRU evicts the least recently used line; real caches use pseudo-LRU or adaptive schemes.

@@ -92,6 +92,8 @@ How many 2:1 MUXes do I need to build an 8:1 MUX? And how many transistors are i
 !key For N inputs, a tree of 2:1 MUXes needs N − 1 of them. A static CMOS gate with k inputs uses 2k transistors.
 !endq
 
+!tip Check your answers in the [Logic gate playground](labs.html#lab-gates), then time yourself in the [Digital Logic and VLSI mock test](mock-tests.html).
+
 @takeaways
 - A 2:1 MUX with constants can build NOT, AND, OR and XOR. So it is a universal block.
 - XOR needs 4 NAND gates. The trick is to reuse the first NAND output.

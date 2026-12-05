@@ -86,6 +86,8 @@ Even when "off", a tiny current still leaks. As transistors shrank, the gate str
 
 !img mosfet-ic | Cross-section of a MOSFET inside a real integrated circuit, with contacts and metal layers above it.
 
+!tip Try it yourself: draw Id–Vds curves and change the threshold voltage in the [MOSFET curves lab](labs.html#lab-cmos).
+
 @takeaways
 - A MOSFET has a source, drain, gate and body. The gate is insulated from the channel.
 - In an nMOS, a gate voltage above the threshold voltage forms an electron channel and turns it on.

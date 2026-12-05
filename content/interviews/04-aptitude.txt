@@ -125,6 +125,8 @@ A trader sells two-thirds of his goods at a 6% profit. At what profit percentage
 !key Work with the total selling price you need, then subtract what you already have. Do not average 6% and some other number.
 !endq
 
+!tip When you have practised these, take a timed [Aptitude mock test](mock-tests.html).
+
 @takeaways
 - Convert percentages to multipliers: a 20% rise is × 1.2, a 20% fall is × 0.8.
 - Profit is on cost price. Discount is on marked price. Never mix the bases.

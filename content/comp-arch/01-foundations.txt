@@ -149,6 +149,8 @@ An odometer in a car rolls each digit from 9 back to 0 and carries 1 to the next
 
 !note **Common confusion:** hex is not a different kind of data — it's just a shorter way of *writing* the same bits. 0xFF, 255 and 1111 1111 are the exact same 8-bit value.
 
+!tip Try it yourself: convert between decimal, binary, hex and Gray code in the [bit converter lab](labs.html#lab-bits).
+
 @takeaways
 - Each binary digit is a power of 2; n bits give 2ⁿ patterns.
 - One hex digit = 4 bits, so hex is a compact way to write binary.
@@ -244,6 +246,8 @@ Two's complement is like a clock face. On a 12-hour clock, going back 1 hour is 
 
 !note **Common confusion:** a float doesn't have "more precision" just because it can hold huge numbers. FP32 has only about 7 decimal digits of precision; 16,777,217 can't be stored exactly in FP32 at all.
 
+!tip Try it yourself: see two's complement and the IEEE-754 float32 fields of any number in the [bit converter lab](labs.html#lab-bits).
+
 @takeaways
 - Two's complement lets one adder handle signed and unsigned numbers.
 - IEEE 754 floats are sign × 1.fraction × 2^exponent and are approximations.
@@ -318,6 +322,8 @@ Result read from bit 3 down: **1101** = 13 ✓. Notice bit 2 couldn't finish unt
 - A **register file** is a small cabinet of labelled notepads with two reading windows and one writing window.
 
 !note **Common confusion:** combinational logic has no memory at all — if the inputs change, the outputs change (after a small delay). Anything that must *remember* a value between cycles needs flip-flops.
+
+!tip Try it yourself: play with gates, adders and a 2:1 MUX in the [Logic gate playground](labs.html#lab-gates).
 
 @takeaways
 - Muxes, decoders, adders and shifters are the combinational toolbox.

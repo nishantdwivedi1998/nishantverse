@@ -53,6 +53,8 @@ A MOSFET is just a voltage-controlled switch, so we can build these gates in sil
 
 AND, OR and XOR are just clever arrangements of the same idea — usually built from NAND or NOR, the natural, cheap gates in CMOS. We build these properly in [CMOS logic gates](@vlsi/cmos-gates).
 
+!tip Try it yourself: flip the inputs of every gate in the [Logic gate playground](labs.html#lab-gates), and convert numbers in the [bit converter](labs.html#lab-bits).
+
 @takeaways
 - Digital chips work with bits; hex is a compact way to write binary.
 - Two's complement lets the same adder hardware handle negative numbers.
@@ -107,6 +109,8 @@ In real chip design, nobody draws each gate by hand. The foundry or a library ve
 
 - **Noise margin** is how much noise a signal can have before the next gate misreads it.
 - **Drive strength** is how much current a cell can push. Bigger cells (like INV_X4) drive long wires faster but take more area and power.
+
+!tip Try it yourself: see how pMOS strength moves the switching point in the [CMOS inverter lab](labs.html#lab-cmos), and check gate truth tables in the [Logic gate playground](labs.html#lab-gates).
 
 @takeaways
 - A CMOS inverter uses one pMOS (pull-up) and one nMOS (pull-down).
