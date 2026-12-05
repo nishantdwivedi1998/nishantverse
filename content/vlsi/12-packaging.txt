@@ -91,6 +91,9 @@ Other approaches:
 
 For chiplets from different companies to work together, they need a common language. **UCIe (Universal Chiplet Interconnect Express)** is an open standard for die-to-die links, backed by many major companies.
 
+
+!tip Why architects split chips into chiplets, with a yield calculation, is in the [AMD EPYC and Intel case study](@comp-arch/x86-zen-and-intel).
+
 @takeaways
 - Chiplets improve yield, allow mixing process nodes, and break the reticle size limit.
 - 2.5D packaging places dies side by side on a silicon interposer for dense connections.

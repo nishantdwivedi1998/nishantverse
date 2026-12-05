@@ -152,6 +152,9 @@ A **finite state machine (FSM)** is a design pattern for control logic. It has a
 
 Almost all chips use **synchronous design**: everything is clocked by a common clock (or a few clocks), and combinational logic sits between flip-flops. The longest path between two flip-flops sets the maximum clock frequency. That idea leads straight into timing analysis, which we will meet in the ASIC flow chapter.
 
+
+!tip Flip-flops and registers are the building blocks of CPU pipelines. See [pipelining basics](@comp-arch/pipelining-basics) in the Computer Architecture course.
+
 @takeaways
 - Sequential logic remembers state; the D flip-flop captures data on a clock edge.
 - Setup and hold times must be respected, or the flip-flop can become metastable.

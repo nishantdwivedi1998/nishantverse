@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading assembly: a first RISC-V program · NishantVerse</title>
+  <meta name="description" content="Reading assembly: a first RISC-V program — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-isa-assembly-basics.html">
+  <meta property="og:title" content="Reading assembly: a first RISC-V program · NishantVerse">
+  <meta property="og:description" content="Reading assembly: a first RISC-V program — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-isa-assembly-basics.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics" aria-current="page" class="is-current">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/assembly-basics" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Instruction sets and assembly · Lesson 5</p>
+        <h1>Reading assembly: a first RISC-V program</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>I think everyone studying architecture should read a little assembly. You don&#x27;t have to write big programs in it; you just need to see what the hardware actually runs.</p>
+<h3 id="registers-by-name">Registers by name</h3>
+<p>RISC-V registers have numbers (x0–x31) and <strong>ABI names</strong> that hint at their job:</p>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Register</th><th>Use</th></tr></thead><tbody><tr><td>zero</td><td>x0</td><td>always 0</td></tr><tr><td>ra</td><td>x1</td><td>return address</td></tr><tr><td>sp</td><td>x2</td><td>stack pointer</td></tr><tr><td>t0–t6</td><td>x5–7, x28–31</td><td>temporaries</td></tr><tr><td>s0–s11</td><td>x8–9, x18–27</td><td>saved registers</td></tr><tr><td>a0–a7</td><td>x10–17</td><td>arguments and return values</td></tr></tbody></table></div>
+<h3 id="a-loop-sum-an-array">A loop: sum an array</h3>
+<p>C code:</p>
+<pre><span class="code-lang">c</span><button class="copy-btn" type="button">Copy</button><code>long sum(long *a, long n) {
+    long s = 0;
+    for (long i = 0; i &lt; n; i++) s += a[i];
+    return s;
+}</code></pre>
+<p>One possible RV64 translation:</p>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>sum:                    # a0 = pointer a, a1 = n
+    li   t0, 0          # s = 0
+    beqz a1, done       # if n == 0, skip
+loop:
+    ld   t1, 0(a0)      # t1 = *a
+    add  t0, t0, t1     # s += t1
+    addi a0, a0, 8      # a++ (8 bytes per long)
+    addi a1, a1, -1     # n--
+    bnez a1, loop       # repeat while n != 0
+done:
+    mv   a0, t0         # return value in a0
+    ret</code></pre>
+<p>Each loop iteration is 5 instructions: one load, three ALU operations and one branch. Already you can see the architecture questions coming: how fast can we do the load? Can we start the next iteration before this one finishes? Can we guess the branch correctly? That&#x27;s what the pipelining and out-of-order chapters answer.</p>
+<h3 id="pseudo-instructions">Pseudo-instructions</h3>
+<p><code>li</code>, <code>mv</code>, <code>beqz</code>, <code>bnez</code> and <code>ret</code> are <strong>pseudo-instructions</strong> — the assembler turns them into real ones. For example <code>mv a0, t0</code> becomes <code>addi a0, t0, 0</code>, and <code>ret</code> becomes <code>jalr x0, 0(ra)</code>.</p>
+<h3 id="try-it-yourself">Try it yourself</h3>
+<ul><li><strong>Compiler Explorer</strong> (godbolt.org) lets you type C and see the assembly for RISC-V, Arm and x86 side by side.</li><li><strong>RARS</strong> and <strong>Venus</strong> are free RISC-V simulators where you can step through instructions and watch registers change.</li><li>On Linux, <code>gcc -O2 -S file.c</code> writes the assembly to <code>file.s</code>, and <code>objdump -d</code> disassembles a compiled program.</li></ul>
+<h3 id="worked-example-trace-the-loop-with-real-numbers">Worked example: trace the loop with real numbers</h3>
+<p>Array = [5, 7, 9] at address 0x2000, so a0 = 0x2000 and a1 = 3 on entry.</p>
+<div class="table-wrap"><table><thead><tr><th>Iteration</th><th>t1 loaded</th><th>t0 (sum) after add</th><th>a0 after</th><th>a1 after</th><th>bnez?</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>5</td><td>0x2008</td><td>2</td><td>jump back</td></tr><tr><td>2</td><td>7</td><td>12</td><td>0x2010</td><td>1</td><td>jump back</td></tr><tr><td>3</td><td>9</td><td>21</td><td>0x2018</td><td>0</td><td>fall through</td></tr></tbody></table></div>
+<p>Then <code>mv a0, t0</code> puts 21 in a0 and <code>ret</code> returns. Total dynamic instructions: 2 (before the loop) + 3 × 5 (loop) + 2 (after) = <strong>19</strong>. Counting instructions like this is the first step of the iron law.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>Reading assembly is like reading the recipe a robot chef actually follows: not &quot;make tea&quot; but &quot;pick up kettle, fill to line, press switch, wait for click...&quot;. Boring step by step, but it&#x27;s the only level where you can see exactly where time goes.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> register names like <code>t0</code> and <code>a0</code> are just nicknames from the calling convention. The hardware only knows x5 and x10; the assembler converts names to numbers.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>RISC-V registers have ABI names: a0–a7 for arguments, t for temporaries, s for saved.</li><li>A simple loop is loads, ALU ops and a branch — exactly what pipelines optimise.</li><li>Pseudo-instructions like mv and ret expand to real instructions.</li><li>Compiler Explorer is the easiest way to compare ISAs.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> In the RISC-V calling convention, where is the first function argument passed?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">a0 (x10)</button></li><li><button type="button" class="quiz-opt" data-correct="0">sp (x2)</button></li><li><button type="button" class="quiz-opt" data-correct="0">zero (x0)</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> a0 (x10). Arguments go in a0–a7, and a0 also holds the return value.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why does the loop add 8 to a0 each time?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Because there are 8 registers</button></li><li><button type="button" class="quiz-opt" data-correct="1">Because each long is 8 bytes on RV64</button></li><li><button type="button" class="quiz-opt" data-correct="0">To skip every other element</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Because each long is 8 bytes on RV64. Pointer arithmetic: moving to the next 64-bit element means adding 8 bytes.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What does `ret` expand to in RISC-V?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">ecall</button></li><li><button type="button" class="quiz-opt" data-correct="1">jalr x0, 0(ra)</button></li><li><button type="button" class="quiz-opt" data-correct="0">beq ra, x0</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> jalr x0, 0(ra). Return jumps to the address in ra and discards the link (writes x0).</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/assembly-basics">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-isa-addressing-modes.html"><small>← Previous</small>Addressing modes</a><a class="pager-next" href="comp-arch-isa-calling-conventions.html"><small>Next →</small>Function calls, the stack and calling conventions</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

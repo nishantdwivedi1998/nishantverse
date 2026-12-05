@@ -239,3 +239,175 @@ _fix("attention", [
     ('viewBox="0 0 640 220"', 'viewBox="0 0 640 236"'),
     ('<text class="s" x="320" y="115" text-anchor="middle">', '<text class="s" x="320" y="226" text-anchor="middle">'),
 ])
+
+
+# ---- Computer Architecture course diagrams (original work) ------------------
+def _box(x, y, w, h, title, sub="", cls="b", rx=10):
+    out = f'<rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}"/>'
+    if sub:
+        out += f'<text class="h" x="{x+w/2}" y="{y+h/2-3}" text-anchor="middle">{title}</text>'
+        out += f'<text class="s" x="{x+w/2}" y="{y+h/2+13}" text-anchor="middle">{sub}</text>'
+    else:
+        out += f'<text class="h" x="{x+w/2}" y="{y+h/2+5}" text-anchor="middle">{title}</text>'
+    return out
+
+
+def _arrow(d):
+    return f'<path class="l" d="{d}" marker-end="url(#ar)"/>'
+
+
+DIAGRAMS["ca-cpu-core"] = _svg("A modern out-of-order CPU core: front end, out-of-order engine, and memory system", 760, 330, "".join([
+    _box(20, 20, 150, 54, "Branch predictor", "BTB, history, RAS", "w"),
+    _box(210, 20, 150, 54, "Fetch", "L1 I-cache + I-TLB"),
+    _box(400, 20, 150, 54, "Decode", "instructions → µops"),
+    _box(590, 20, 150, 54, "Rename / allocate", "RAT, ROB entry"),
+    _arrow("M170 47 H208"), _arrow("M360 47 H398"), _arrow("M550 47 H588"),
+    _box(590, 120, 150, 54, "Schedulers", "wait for operands"),
+    _arrow("M665 74 V118"),
+    '<rect class="a" x="210" y="106" width="340" height="80" rx="12"/>',
+    '<text class="h" x="380" y="126" text-anchor="middle">Execution units (out of order)</text>',
+    "".join(f'<rect class="b" x="{218+i*55}" y="138" width="49" height="34" rx="6"/><text class="s" x="{242.5+i*55}" y="159" text-anchor="middle">{n}</text>'
+            for i, n in enumerate(["ALU", "ALU", "MUL", "BR", "LD/ST", "VEC"])),
+    _arrow("M590 147 H552"),
+    _box(20, 120, 150, 54, "Reorder buffer", "commit in order", "w"),
+    _arrow("M210 147 H172"),
+    _arrow("M462 172 V238"),
+    _box(387, 240, 150, 50, "L1 D-cache", "+ D-TLB"),
+    _arrow("M537 265 H568"),
+    _box(570, 240, 170, 50, "L2 → L3 → DRAM", "bigger and slower"),
+    '<text class="s" x="20" y="222">In-order front end → out-of-order execution → in-order commit</text>',
+    '<text class="s" x="20" y="240">The ROB tracks every in-flight µop</text>',
+    '<text class="s" x="20" y="258">from rename until it retires.</text>',
+]))
+
+DIAGRAMS["ca-datapath"] = _svg("Simplified single-cycle CPU datapath", 760, 260, "".join([
+    _box(420, 10, 150, 40, "Control unit", "", "w"),
+    '<path class="l" d="M165 90 V30 H418" stroke-dasharray="4 3" marker-end="url(#ar)"/>',
+    '<text class="s" x="180" y="24">opcode</text>',
+    _box(20, 90, 70, 60, "PC"),
+    _box(120, 90, 110, 60, "Instr. memory", "read at PC"),
+    _box(265, 90, 120, 60, "Register file", "rs1, rs2 → rd"),
+    _box(420, 90, 90, 60, "ALU", "", "a"),
+    _box(550, 90, 110, 60, "Data memory", "lw / sw"),
+    '<path class="b" d="M690 92 L722 104 V136 L690 148 Z"/><text class="s" x="705" y="124" text-anchor="middle">mux</text>',
+    _arrow("M90 120 H118"), _arrow("M230 120 H263"), _arrow("M385 120 H418"), _arrow("M510 120 H548"),
+    _arrow("M660 128 H688"),
+    _arrow("M510 100 H530 V72 H706 V96"),
+    '<text class="s" x="600" y="66" text-anchor="middle">ALU result (add, addi)</text>',
+    _arrow("M722 120 H745 V242 H250 V140 H263"),
+    '<text class="s" x="560" y="236" text-anchor="middle">write back to rd</text>',
+    _box(265, 176, 120, 34, "Imm gen", "", "b", 8),
+    _arrow("M175 150 V193 H263"),
+    _arrow("M385 193 H402 V140 H418"),
+    _box(20, 176, 120, 34, "PC + 4 / branch", "", "w", 8),
+    _arrow("M55 176 V152"),
+    '<text class="s" x="20" y="232">next PC: PC + 4, or the branch target</text>',
+]))
+
+_stages = [("IF", "b"), ("ID", "b"), ("EX", "a"), ("MEM", "w"), ("WB", "b")]
+_instrs = ["lw x5, 0(x6)", "add x7, x8, x9", "sub x10, x11, x12", "and x13, x14, x15", "or x16, x17, x18"]
+DIAGRAMS["ca-pipeline"] = _svg("Five instructions flowing through a five-stage pipeline over nine cycles", 760, 260, "".join(
+    [f'<text class="s" x="{154+c*68}" y="30" text-anchor="middle">cycle {c+1}</text>' for c in range(9)]
+    + [f'<text class="t" x="16" y="{64+i*38}">{n}</text>' for i, n in enumerate(_instrs)]
+    + [f'<rect class="{cls}" x="{122+(i+s)*68}" y="{44+i*38}" width="64" height="30" rx="6"/>'
+       f'<text class="h" x="{154+(i+s)*68}" y="{64+i*38}" text-anchor="middle">{st}</text>'
+       for i in range(5) for s, (st, cls) in enumerate(_stages)]
+    + ['<text class="s" x="122" y="250">Each instruction still takes 5 cycles, but from cycle 5 on, one instruction finishes every cycle.</text>']))
+
+DIAGRAMS["ca-forwarding"] = _svg("Forwarding paths from later pipeline stages back to the ALU input", 760, 230, "".join(
+    [_box(20 + i * 140, 80, 110, 60, n, s, c) for i, (n, s, c) in enumerate([
+        ("IF", "fetch", "b"), ("ID", "read registers", "b"), ("EX", "ALU", "a"), ("MEM", "data memory", "w"), ("WB", "write register", "b")])]
+    + [_arrow(f"M{130+i*140} 110 H{158+i*140}") for i in range(4)]
+    + ['<text class="t" x="355" y="66" text-anchor="middle">sub x8, x5, x9</text>',
+       '<text class="t" x="495" y="66" text-anchor="middle">add x5, x6, x7</text>',
+       '<text class="s" x="355" y="50" text-anchor="middle">needs x5 now</text>',
+       '<text class="s" x="495" y="50" text-anchor="middle">x5 just computed</text>',
+       _arrow("M480 140 V168 H345 V142"),
+       '<path class="l" d="M630 140 V190 H330 V142" stroke-dasharray="5 3" marker-end="url(#ar)"/>',
+       '<text class="s" x="410" y="162" text-anchor="middle">EX/MEM → ALU (forward)</text>',
+       '<text class="s" x="480" y="206" text-anchor="middle">MEM/WB → ALU (forward from two instructions back)</text>']))
+
+DIAGRAMS["ca-tomasulo"] = _svg("Sketch of Tomasulo's algorithm: reservation stations, functional units and the common data bus", 760, 320, "".join([
+    _box(20, 20, 170, 54, "Instruction queue", "issue in program order"),
+    _box(560, 20, 180, 54, "Registers + status", "e.g. f2 ← Load1, f8 ← Add1", "w"),
+    '<path class="l" d="M105 74 V96 H535"/>',
+    _arrow("M95 96 V118"), _arrow("M320 96 V118"), _arrow("M535 96 V118"),
+    '<rect class="b" x="20" y="120" width="150" height="74" rx="10"/><text class="h" x="95" y="140" text-anchor="middle">Load buffers</text>',
+    '<text class="s" x="34" y="162">Load1  addr</text><text class="s" x="34" y="180">Load2  addr</text>',
+    '<rect class="b" x="220" y="120" width="200" height="74" rx="10"/><text class="h" x="320" y="140" text-anchor="middle">Add reservation stations</text>',
+    '<text class="s" x="234" y="160">Add1  fadd  Vj  Vk</text><text class="s" x="234" y="176">Add2  fsub  Qj=Add1</text><text class="s" x="234" y="190">Add3  (free)</text>',
+    '<rect class="b" x="450" y="120" width="170" height="74" rx="10"/><text class="h" x="535" y="140" text-anchor="middle">Mult stations</text>',
+    '<text class="s" x="464" y="162">Mult1  fmul  Qj=Load1</text><text class="s" x="464" y="180">Mult2  (free)</text>',
+    _arrow("M95 194 V213"), _arrow("M320 194 V213"), _arrow("M535 194 V213"),
+    _box(20, 215, 150, 34, "Memory unit", "", "a", 8),
+    _box(245, 215, 150, 34, "FP adder", "", "a", 8),
+    _box(460, 215, 150, 34, "FP multiplier", "", "a", 8),
+    _arrow("M95 249 V280"), _arrow("M320 249 V280"), _arrow("M535 249 V280"),
+    '<path d="M20 286 H740" stroke="#8ef0b3" stroke-width="4"/>',
+    '<text class="h" x="380" y="308" text-anchor="middle">Common data bus: broadcasts (tag, value) to everyone waiting</text>',
+    _arrow("M205 284 V160 H218"), _arrow("M436 284 V160 H448"), _arrow("M700 284 V76"),
+]))
+
+DIAGRAMS["ca-cache-address"] = _svg("Address split into tag, index and offset for a 4-way set-associative cache", 760, 290, "".join([
+    '<text class="s" x="40" y="16">31</text><text class="s" x="404" y="16" text-anchor="end">13</text><text class="s" x="424" y="16">12</text>',
+    '<text class="s" x="586" y="16" text-anchor="end">6</text><text class="s" x="594" y="16">5</text><text class="s" x="720" y="16" text-anchor="end">0</text>',
+    _box(40, 20, 370, 40, "Tag (19 bits)", "", "w", 6), _box(410, 20, 180, 40, "Index (7 bits)", "", "a", 6), _box(590, 20, 130, 40, "Offset (6)", "", "b", 6),
+    '<path class="l" d="M225 60 V84 H700 V250 H110"/>',
+    "".join(f'<path class="l" d="M{110+k*160} 250 V240" marker-end="url(#ar)"/>' for k in range(4)),
+    _arrow("M500 60 V92 H25 V173 H38"),
+    "".join(
+        f'<text class="h" x="{110+k*160}" y="108" text-anchor="middle">Way {k}</text>'
+        f'<rect class="b" x="{40+k*160}" y="116" width="140" height="22" rx="4"/><text class="s" x="{110+k*160}" y="131" text-anchor="middle">set 0: tag | 64 B</text>'
+        f'<text class="s" x="{110+k*160}" y="152" text-anchor="middle">…</text>'
+        f'<rect class="a" x="{40+k*160}" y="162" width="140" height="22" rx="4"/><text class="s" x="{110+k*160}" y="177" text-anchor="middle">set i: tag | 64 B</text>'
+        f'<path class="l" d="M{110+k*160} 184 V206" marker-end="url(#ar)"/>'
+        f'<rect class="w" x="{85+k*160}" y="208" width="50" height="28" rx="6"/><text class="h" x="{110+k*160}" y="227" text-anchor="middle">=?</text>'
+        for k in range(4)),
+    '<text class="s" x="40" y="270">Index picks set i. All 4 stored tags are compared with the address tag at once (=?).</text>',
+    '<text class="s" x="40" y="285">A match is a hit; the offset then picks the byte inside the 64-byte line.</text>',
+]))
+
+DIAGRAMS["ca-addr-translation"] = _svg("Virtual to physical address translation through the TLB and page table", 760, 230, "".join([
+    _box(40, 20, 360, 40, "Virtual page number (VPN)", "", "w", 6), _box(400, 20, 160, 40, "Page offset (12 bits)", "", "b", 6),
+    '<text class="s" x="580" y="45">Virtual address</text>',
+    _arrow("M220 60 V98"),
+    _box(110, 100, 220, 54, "TLB", "hit: VPN → PFN in ~1 cycle", "a"),
+    _arrow("M330 127 H588"),
+    '<text class="s" x="372" y="120">miss</text>',
+    _box(590, 100, 160, 54, "Page table walk", "in memory; refills TLB", "w"),
+    _arrow("M220 154 V178"),
+    '<path class="l" d="M480 60 V178" stroke-dasharray="4 3" marker-end="url(#ar)"/>',
+    '<text class="s" x="488" y="170">copied unchanged</text>',
+    _box(40, 180, 360, 36, "Physical frame number (PFN)", "", "a", 6), _box(400, 180, 160, 36, "Page offset", "", "b", 6),
+    '<text class="s" x="580" y="203">Physical address</text>',
+]))
+
+DIAGRAMS["ca-mesi"] = _svg("MESI states for one cache line and the main transitions", 640, 320, "".join([
+    _box(270, 20, 110, 46, "E", "exclusive, clean", "a"),
+    _box(30, 125, 110, 46, "I", "invalid", "b"),
+    _box(510 - 10, 125, 120, 46, "M", "modified, dirty", "w"),
+    _box(270, 225, 110, 46, "S", "shared, clean", "b"),
+    _arrow("M140 135 L268 55"), '<text class="s" x="190" y="78" text-anchor="end">read, no other copy</text>',
+    _arrow("M140 160 L268 240"), '<text class="s" x="196" y="232" text-anchor="end">read, others have it</text>',
+    _arrow("M380 50 L498 135"), '<text class="s" x="450" y="80">local write (silent)</text>',
+    _arrow("M380 245 L498 165"), '<text class="s" x="448" y="222">local write:</text><text class="s" x="448" y="236">invalidate others</text>',
+    '<text class="s" x="20" y="296">Another core writes the line → this copy goes to I (snooped invalidate).</text>',
+    '<text class="s" x="20" y="312">Another core reads it → M or E drop to S (M also supplies the dirty data).</text>',
+]))
+
+_noc = []
+for _r in range(4):
+    for _c in range(4):
+        _x, _y = 40 + _c * 145, 20 + _r * 68
+        _cls = "a" if (_r, _c) in ((0, 0), (2, 3)) else "b"
+        _noc.append(f'<rect class="{_cls}" x="{_x}" y="{_y}" width="100" height="44" rx="8"/>'
+                    f'<text class="s" x="{_x+50}" y="{_y+19}" text-anchor="middle">core + L2</text>'
+                    f'<text class="s" x="{_x+50}" y="{_y+34}" text-anchor="middle">L3 slice</text>'
+                    f'<circle cx="{_x+100}" cy="{_y+44}" r="6" fill="#6ea8ff"/>')
+        if _c < 3:
+            _noc.append(f'<path class="l" d="M{_x+106} {_y+44} H{_x+239}"/>')
+        if _r < 3:
+            _noc.append(f'<path class="l" d="M{_x+100} {_y+50} V{_y+106}"/>')
+_noc.append('<path d="M146 64 H575 V196" stroke="#8ef0b3" stroke-width="3" fill="none" stroke-dasharray="6 4"/>')
+_noc.append('<text class="s" x="40" y="292">Each tile has a router (dot) linked to its neighbours. Green path: X-then-Y routing, 3 hops across then 2 down.</text>')
+DIAGRAMS["ca-noc"] = _svg("A 4 by 4 mesh network-on-chip", 640, 300, "".join(_noc))

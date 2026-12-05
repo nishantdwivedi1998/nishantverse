@@ -1,0 +1,244 @@
+# Parallelism: SIMD, threads and multicore
+> Flynn's taxonomy, data-level parallelism with SIMD and vector units, multithreading and SMT, and how multicore chips connect cores with networks-on-chip.
+
+## lesson: Flynn's taxonomy, SIMD and vectors | flynn-simd-vector
+There are three main kinds of parallelism a computer can exploit:
+
+- **ILP** (instruction-level): independent instructions in one thread — superscalar and OoO cores (chapter 5).
+- **DLP** (data-level): the same operation on many data items — SIMD, vectors, GPUs.
+- **TLP** (thread-level): several threads or programs at once — multithreading and multicore.
+
+### Flynn's taxonomy (1966)
+
+| | Single data | Multiple data |
+|---|---|---|
+| **Single instruction** | SISD — a classic scalar CPU | SIMD — vector/SIMD units, GPUs (roughly) |
+| **Multiple instruction** | MISD — rare | MIMD — multicore CPUs, clusters |
+
+### SIMD: packed registers
+
+A **SIMD** instruction works on a wide register holding several values. A 256-bit register holds eight 32-bit floats, so one `vaddps` adds eight pairs at once.
+
+!img ca-simd | SIMD: one register holds several small values, and one instruction operates on all of them together.
+
+| ISA | SIMD/vector extension | Width |
+|---|---|---|
+| x86 | SSE / AVX / AVX-512 | 128 / 256 / 512 bits |
+| Arm | NEON / SVE, SVE2 | 128 bits / implementation-chosen 128–2048 bits |
+| RISC-V | V extension | implementation-chosen (VLEN) |
+
+### Vector machines: an older, elegant idea
+
+Classic **vector supercomputers** like the Cray-1 (1976) had vector registers holding many elements and **pipelined functional units** that streamed through them. The same instruction ran for a whole vector, with no loop overhead per element.
+
+!img ca-cray1 | A Cray-1 vector supercomputer (1976) at the Deutsches Museum. Its famous shape left room for wiring and cooling.
+
+Modern **vector-length-agnostic** ISAs — Arm **SVE** and **RISC-V V** — bring this back. Code asks the hardware how many elements it can handle (`vsetvli` in RISC-V) and loops in chunks of that size. The same binary runs efficiently on a chip with 128-bit vectors or one with 1024-bit vectors.
+
+```text
+# RISC-V V: c[i] = a[i] + b[i]   (a0 = n, a1 = a, a2 = b, a3 = c)
+loop:
+  vsetvli t0, a0, e32, m1, ta, ma   # t0 = how many 32-bit elements this pass
+  vle32.v v1, (a1)
+  vle32.v v2, (a2)
+  vadd.vv v3, v1, v2
+  vse32.v v3, (a3)
+  sub     a0, a0, t0
+  slli    t1, t0, 2
+  add     a1, a1, t1
+  add     a2, a2, t1
+  add     a3, a3, t1
+  bnez    a0, loop
+```
+
+### Getting SIMD in your code
+
+- **Auto-vectorisation**: compilers vectorise simple loops at `-O2`/`-O3` (check with `-fopt-info-vec` in GCC).
+- **Intrinsics**: C functions like `_mm256_add_ps` map to specific instructions.
+- **Libraries**: NumPy, BLAS, oneDNN and similar already use SIMD inside — see [NumPy and pandas](@programming/numpy-pandas).
+
+
+### Worked example: how much can SIMD help?
+
+Add two arrays of 1,024 floats.
+
+| Version | Add instructions | Ideal speed-up |
+|---|---|---|
+| Scalar | 1,024 | 1× |
+| SSE (128-bit, 4 floats) | 256 | 4× |
+| AVX (256-bit, 8 floats) | 128 | 8× |
+| AVX-512 (16 floats) | 64 | 16× |
+
+In practice, an array add moves 12 bytes for every single addition, so it quickly becomes **memory-bound** — once the data doesn't fit in cache, wider SIMD stops helping. That's the [roofline model](@comp-arch/amdahl-roofline) at work. SIMD shines most on data that's already in cache or on compute-heavy kernels.
+
+### An everyday analogy
+
+Scalar code is a cashier scanning items one at a time. SIMD is a scanner that reads a whole tray of 8 identical-size items at once — great if everything comes in neat trays, less useful for a messy mixed basket (branchy, irregular code).
+
+!note **Common confusion:** SIMD is not multithreading. It's one instruction, one thread, many data elements. You can (and often do) use both together: several threads, each running SIMD instructions.
+
+@takeaways
+- Three parallelism types: ILP, DLP and TLP.
+- Flynn: SISD, SIMD, MISD, MIMD.
+- SIMD packs several values in one register; vector ISAs (SVE, RISC-V V) are length-agnostic.
+- Compilers and libraries do most vectorisation for you.
+@quiz
+? A 512-bit AVX-512 register can hold how many 32-bit floats?
+- 8
++ 16
+- 32
+= 512 / 32 = 16.
+? What does vector-length-agnostic mean?
++ The same code adapts to whatever vector width the hardware has
+- Vectors have no length
+- It only works with 128-bit vectors
+= SVE and RISC-V V code queries the hardware width at run time, e.g. with vsetvli.
+? In Flynn's taxonomy, a multicore CPU is:
+- SISD
+- SIMD
++ MIMD
+= Each core runs its own instruction stream on its own data.
+
+## lesson: Multithreading and SMT | multithreading-smt
+A big out-of-order core often has idle execution units — waiting on a cache miss, or just not finding enough independent instructions in one thread. **Hardware multithreading** fills those gaps with instructions from **other threads**.
+
+### Three flavours
+
+- **Coarse-grained**: run one thread until it hits a long stall (like a cache miss), then switch.
+- **Fine-grained**: switch threads every cycle in round-robin. Hides latency well but each thread runs slower. Used in some throughput processors and, in spirit, GPUs.
+- **Simultaneous multithreading (SMT)**: in the **same cycle**, issue instructions from several threads into a superscalar OoO core.
+
+!img ca-hyperthreading | SMT: instructions from two threads (different colours) share one core's front end and execution units in the same cycles.
+
+### SMT in practice
+
+Intel calls its SMT **Hyper-Threading** (first shipped in 2002); AMD's Zen cores support 2-way SMT; IBM POWER processors go up to 8 threads per core. Each hardware thread has its own architectural state (registers, PC); most other resources — caches, execution units, branch predictors — are shared or partitioned.
+
+The operating system sees each hardware thread as a **logical CPU**. That's why a 16-core chip with SMT shows 32 CPUs in Task Manager or `lscpu`.
+
+### How much does it help?
+
+- Workloads with many cache misses or low ILP (databases, web servers) often gain noticeably.
+- Workloads that already saturate the core (dense math) may gain little, and two threads compete for cache.
+- Some security-sensitive environments disable SMT, because threads sharing a core can leak information through shared structures (more in [side channels](@comp-arch/side-channels-tees)).
+
+Interestingly, some recent client CPU designs have dropped SMT on their performance cores, preferring to spend the area and power elsewhere — a reminder that every feature is a trade-off.
+
+
+### Worked example: filling empty issue slots
+
+Imagine a 4-wide core over 4 cycles (16 issue slots). Thread A alone often waits on memory:
+
+| Cycle | Thread A only | With SMT (A + B) |
+|---|---|---|
+| 1 | A A _ _ | A A B B |
+| 2 | _ _ _ _ (cache miss) | B B B _ |
+| 3 | _ _ _ _ (still waiting) | B B _ _ |
+| 4 | A A A _ | A A A B |
+| Slots used | 5 of 16 | 13 of 16 |
+
+The core did more than two and a half times as much total work (13 vs 5 slots). But thread A alone may run a little slower with SMT, because B competes for slots and cache space. SMT improves **throughput**, not single-thread speed. (This is an illustrative pattern, not a measurement.)
+
+### An everyday analogy
+
+SMT is a two-person kitchen sharing one stove. When one cook is waiting for water to boil, the other uses the free burners. More meals per hour overall, though each cook sometimes waits for a burner.
+
+!note **Common confusion:** a logical CPU from SMT is not a full extra core. Two SMT threads on one core usually give much less than 2× the performance of one thread.
+
+@takeaways
+- Multithreading fills idle core resources with work from other threads.
+- Coarse, fine-grained and simultaneous (SMT) are the main styles.
+- SMT threads share caches and execution units but have separate registers and PCs.
+- Benefit depends on the workload; SMT can also widen side-channel risks.
+@quiz
+? What makes SMT different from fine-grained multithreading?
++ SMT issues instructions from several threads in the same cycle
+- SMT switches threads only on cache misses
+- SMT needs several cores
+= SMT mixes threads within a cycle on a superscalar core.
+? Each SMT hardware thread has its own:
+- L1 cache
++ Architectural registers and program counter
+- Execution units
+= State is per thread; most microarchitectural resources are shared.
+? A chip has 8 cores with 2-way SMT. How many logical CPUs does the OS see?
+- 8
++ 16
+- 4
+= 8 cores × 2 threads = 16 logical CPUs.
+
+## lesson: Multicore chips and networks-on-chip | multicore-noc
+For decades, every new process node made transistors smaller, faster and lower-voltage, so power density stayed about the same — this was **Dennard scaling**. Around the mid-2000s it broke down: voltages couldn't keep dropping because of leakage, so higher clock speeds meant too much heat. The industry's answer was to use the extra transistors for **more cores** instead of faster single cores.
+
+### Multicore basics
+
+- Each core has private L1 (and usually L2) caches.
+- A shared **last-level cache** and memory controllers serve all cores.
+- **Coherence** (chapter 8) keeps caches consistent.
+- Software must be **parallel** to benefit — the hard part, as [Amdahl's law](@comp-arch/amdahl-roofline) shows.
+
+### Homogeneous vs heterogeneous
+
+**Heterogeneous** chips mix core types. Arm introduced big.LITTLE in 2011, and today phones and laptops commonly combine **performance cores** with **efficiency cores**. Apple's M-series and Intel's recent client chips do this. The OS scheduler (with hardware hints) places demanding threads on big cores and background tasks on small ones.
+
+### Connecting the cores: networks-on-chip
+
+With a few cores, a shared bus works. With dozens, you need a **network-on-chip (NoC)**:
+
+| Topology | How it works | Typical use |
+|---|---|---|
+| Bus | one shared medium | very small systems |
+| Crossbar | every input can reach every output | small clusters, very fast but grows quadratically |
+| Ring | cores and cache slices on a loop | mid-size chips |
+| 2D mesh | grid of routers, each linked to neighbours | large server chips with many cores |
+
+!svg ca-noc | A 4×4 mesh network-on-chip: each tile (core + cache slice) has a router linked to its neighbours; messages hop across the grid.
+
+NoC design questions include **routing** (e.g. dimension-order "X then Y"), **flow control**, avoiding **deadlock**, and quality of service. Latency grows with the number of hops, which is why software that keeps threads and their data close together runs faster.
+
+### Beyond one die: chiplets
+
+Large CPUs are now often built from several dies (**chiplets**) in one package, linked by on-package fabrics. This improves yield and lets different parts use different process nodes. Open standards like **UCIe** aim to let chiplets from different vendors work together. Details in the VLSI lesson on [chiplets and 2.5D packaging](@vlsi/chiplets-2-5d).
+
+!img ca-zen2-die | Close-up of the I/O die from an AMD Ryzen 5 3600 (Zen 2). In this chiplet design the memory controllers and I/O sit on a separate die, while the cores live on compute chiplets.
+
+
+### Worked example: hops cost time
+
+In the 4×4 mesh above, the farthest pair of tiles is corner to corner: 3 hops across + 3 hops down = **6 hops**. If each hop takes 2 cycles (illustrative), that's 12 cycles one way, 24 for a request and reply — before even touching the cache.
+
+| From tile (0,0) to | Hops | Round trip at 2 cycles/hop |
+|---|---|---|
+| (0,1) neighbour | 1 | 4 cycles |
+| (2,3) — the green path | 5 | 20 cycles |
+| (3,3) far corner | 6 | 24 cycles |
+
+This is why chips spread L3 slices across all tiles (so some data is always near), and why the OS and runtimes try to keep threads close to the memory they use.
+
+### An everyday analogy
+
+A NoC is a city's road grid. Each crossing (router) passes cars (packets) along to the next one. Short trips to the neighbour are quick; crossing the city takes many crossings, and rush-hour traffic (congestion) makes it worse.
+
+!note **Common confusion:** more cores don't automatically mean faster programs. A single-threaded program uses one core; the others sit idle unless the software is parallel.
+
+@takeaways
+- The end of Dennard scaling pushed chips from faster cores to more cores.
+- Heterogeneous chips mix performance and efficiency cores.
+- NoCs (rings, meshes) connect many cores, caches and memory controllers.
+- Chiplets split big designs into smaller dies linked inside the package.
+@quiz
+? Why did the industry switch to multicore in the mid-2000s?
++ Dennard scaling ended, so higher clocks caused too much power and heat
+- Single cores could not run operating systems
+- Memory became faster than CPUs
+= Without voltage scaling, frequency increases became too power-hungry.
+? Which topology is common in large many-core server chips?
+- A single shared bus
++ A 2D mesh
+- A daisy chain
+= Meshes scale to many tiles with each router linked only to neighbours.
+? What does a heterogeneous multicore contain?
+- Only identical cores
++ Different types of cores, such as performance and efficiency cores
+- Cores without caches
+= Mixing core types improves energy efficiency across light and heavy work.

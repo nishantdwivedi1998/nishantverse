@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCIe and CXL · NishantVerse</title>
+  <meta name="description" content="PCIe and CXL — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-io-pcie-cxl.html">
+  <meta property="og:title" content="PCIe and CXL · NishantVerse">
+  <meta property="og:description" content="PCIe and CXL — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-io-pcie-cxl.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl" aria-current="page" class="is-current">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/pcie-cxl" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 11</span></nav>
+        <p class="section-kicker">Chapter 11: Input/output: interrupts, DMA, PCIe and CXL · Lesson 2</p>
+        <h1>PCIe and CXL</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p><strong>PCI Express (PCIe)</strong> is the main high-speed link inside computers. GPUs, NVMe SSDs, network cards and accelerators all plug into it. <strong>CXL</strong> (Compute Express Link) reuses PCIe&#x27;s physical layer to add <strong>cache-coherent</strong> memory and device sharing.</p>
+<figure class="figure"><img src="assets/img/ca-pcie-slots.jpg" width="720" height="472" loading="lazy" decoding="async" alt="PCIe expansion slots on a desktop motherboard. A long x16 slot is typically used for a graphics card."><figcaption>PCIe expansion slots on a desktop motherboard. A long x16 slot is typically used for a graphics card.<span class="credit">Image: TheStriker · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:GigabyteH170-HD3-PCH-and-Slots.jpg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="pcie-in-a-nutshell">PCIe in a nutshell</h3>
+<ul><li><strong>Point-to-point serial links</strong> made of <strong>lanes</strong>; each lane is a pair of differential signals in each direction. Links come as x1, x4, x8, x16.</li><li><strong>Layered protocol</strong>: physical layer, data link layer (retries with sequence numbers and CRC) and transaction layer (memory reads/writes, messages, completions).</li><li><strong>Root complex</strong> in the CPU, <strong>switches</strong> to fan out, and <strong>endpoints</strong> (devices).</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Generation</th><th>Data rate per lane</th><th>x16 bandwidth (one direction, approx.)</th></tr></thead><tbody><tr><td>PCIe 3.0</td><td>8 GT/s</td><td>~16 GB/s</td></tr><tr><td>PCIe 4.0</td><td>16 GT/s</td><td>~32 GB/s</td></tr><tr><td>PCIe 5.0</td><td>32 GT/s</td><td>~64 GB/s</td></tr><tr><td>PCIe 6.0</td><td>64 GT/s (PAM4, FLIT mode)</td><td>~128 GB/s</td></tr><tr><td>PCIe 7.0</td><td>128 GT/s (released June 2025)</td><td>~256 GB/s</td></tr></tbody></table></div>
+<p>Each generation roughly doubles the per-lane rate. PCIe 6.0 moved to <strong>PAM4</strong> signalling (4 voltage levels, 2 bits per symbol) and fixed-size <strong>FLITs</strong> with forward error correction — see <a href="vlsi-analog-pll-serdes.html">PLLs and SerDes</a> for the circuit side.</p>
+<h3 id="why-cxl">Why CXL?</h3>
+<p>PCIe is great for moving blocks of data, but a device can&#x27;t simply <strong>cache</strong> host memory coherently, and the CPU can&#x27;t easily treat device memory as normal memory. AI and big-memory servers want both. CXL, first released in 2019, adds three protocols on top of the PCIe physical layer:</p>
+<ul><li><strong>CXL.io</strong>: basically PCIe — discovery, configuration, DMA.</li><li><strong>CXL.cache</strong>: lets a device coherently cache host memory.</li><li><strong>CXL.mem</strong>: lets the host access device-attached memory with ordinary loads and stores.</li></ul>
+<p>Device types:</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Protocols</th><th>Example</th></tr></thead><tbody><tr><td>Type 1</td><td>io + cache</td><td>SmartNIC that caches host data</td></tr><tr><td>Type 2</td><td>io + cache + mem</td><td>accelerator with its own memory</td></tr><tr><td>Type 3</td><td>io + mem</td><td><strong>memory expander</strong> — add DRAM capacity via a CXL card or module</td></tr></tbody></table></div>
+<h3 id="cxl-versions">CXL versions</h3>
+<ul><li><strong>CXL 1.x (2019)</strong>: direct attach.</li><li><strong>CXL 2.0</strong>: switching and <strong>memory pooling</strong> across hosts.</li><li><strong>CXL 3.x</strong>: fabrics, memory sharing and 64 GT/s.</li><li><strong>CXL 4.0</strong> (released 18 November 2025): doubles bandwidth to 128 GT/s, adds bundled ports and memory RAS improvements, and stays backward compatible (<a href="https://computeexpresslink.org/news/cxl-consortium-releases-the-compute-express-link-4-0-specification-increasing-speed-and-bandwidth/" rel="noopener noreferrer">CXL Consortium</a>).</li></ul>
+<h3 id="what-architects-worry-about-with-cxl">What architects worry about with CXL</h3>
+<p>CXL memory has higher latency than local DRAM (it&#x27;s another hop away, more like a remote NUMA node). Operating systems treat it as a separate <strong>memory tier</strong> and try to keep hot pages in local DRAM and colder pages on CXL. The SSD course covers <a href="ssd-interfaces-form-factors-cxl.html">form factors and CXL</a> from the storage angle.</p>
+<h3 id="worked-example-why-fast-gen4-ssds-top-out-around-7-gb-s">Worked example: why fast Gen4 SSDs top out around 7 GB/s</h3>
+<p>An NVMe SSD on a PCIe 4.0 x4 link:</p>
+<ol><li>Per lane: 16 GT/s.</li><li>PCIe 3.0–5.0 use 128b/130b encoding: 128 data bits for every 130 bits sent → 16 × 128/130 ≈ 15.75 Gb/s of data per lane.</li><li>4 lanes: 15.75 × 4 = 63 Gb/s.</li><li>÷ 8 bits per byte ≈ <strong>7.9 GB/s</strong> per direction, before protocol overhead.</li></ol>
+<p>So the fastest PCIe 4.0 x4 drives are limited to roughly 7 GB/s by the link itself. Moving to PCIe 5.0 x4 doubles the ceiling. See also <a href="ssd-storage-basics-ssd-performance.html">SSD performance</a>.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>PCIe lanes are like lanes on a motorway: x16 is a 16-lane motorway, x1 a single lane. Each new generation raises the speed limit on every lane. CXL adds a rule that lets the trucks (devices) share a common warehouse inventory (coherent memory) instead of just dropping off sealed boxes.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> &quot;GT/s&quot; (giga-transfers per second) is the raw signalling rate per lane, not GB/s of useful data. You must account for lanes, encoding and protocol overhead to get real bandwidth.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>PCIe is a layered, lane-based serial link; each generation doubles the per-lane rate.</li><li>PCIe 6.0 uses PAM4 and FLITs; PCIe 7.0 reaches 128 GT/s.</li><li>CXL adds coherent caching (CXL.cache) and memory access (CXL.mem) on the PCIe PHY.</li><li>CXL memory expanders add capacity but behave like a slower memory tier.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is the per-lane data rate of PCIe 5.0?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">8 GT/s</button></li><li><button type="button" class="quiz-opt" data-correct="1">32 GT/s</button></li><li><button type="button" class="quiz-opt" data-correct="0">128 GT/s</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 32 GT/s. PCIe 5.0 runs at 32 GT/s per lane; 6.0 doubles it to 64 GT/s.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which CXL protocol lets the host load and store to device memory?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">CXL.io</button></li><li><button type="button" class="quiz-opt" data-correct="0">CXL.cache</button></li><li><button type="button" class="quiz-opt" data-correct="1">CXL.mem</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> CXL.mem. CXL.mem exposes device-attached memory to the host&#x27;s normal memory accesses.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> A CXL Type 3 device is typically:</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">A memory expander</button></li><li><button type="button" class="quiz-opt" data-correct="0">A CPU</button></li><li><button type="button" class="quiz-opt" data-correct="0">A network switch</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A memory expander. Type 3 devices provide memory using CXL.io and CXL.mem.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/pcie-cxl">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-io-interrupts-dma.html"><small>← Previous</small>Memory-mapped I/O, interrupts and DMA</a><a class="pager-next" href="comp-arch-performance-power-performance-cpi.html"><small>Next →</small>Measuring performance</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+# Building a CPU: datapath and control
+> How instructions flow through hardware in a single-cycle CPU, why multi-cycle designs exist, and how microprogramming controls complex machines.
+
+## lesson: A single-cycle CPU | single-cycle-cpu
+Now we build a processor — on paper. The easiest design runs every instruction in exactly **one long clock cycle**. It's not fast, but it shows clearly how the pieces connect. I'll use a small subset of RISC-V: `add`, `addi`, `lw`, `sw` and `beq`.
+
+!svg ca-datapath | A simplified single-cycle datapath: the PC fetches an instruction, registers are read, the ALU computes, data memory is accessed, and the result is written back.
+
+### The datapath pieces
+
+1. **PC (program counter)**: a register holding the address of the current instruction.
+2. **Instruction memory**: given the PC, outputs the 32-bit instruction.
+3. **Register file**: two read ports (rs1, rs2) and one write port (rd).
+4. **Immediate generator**: pulls the immediate bits out of the instruction and sign-extends them.
+5. **ALU**: adds, subtracts, compares, and so on.
+6. **Data memory**: used by loads and stores.
+7. **Muxes**: choose between register or immediate for the ALU, between ALU result or memory data for write-back, and between PC + 4 or the branch target for the next PC.
+
+### Following each instruction
+
+| Instruction | Path through the datapath |
+|---|---|
+| `add x5, x6, x7` | fetch → read x6, x7 → ALU add → write x5 |
+| `addi x5, x6, 10` | fetch → read x6 → ALU add with immediate → write x5 |
+| `lw x5, 8(x6)` | fetch → read x6 → ALU computes x6 + 8 → read data memory → write x5 |
+| `sw x5, 8(x6)` | fetch → read x6, x5 → ALU computes x6 + 8 → write data memory |
+| `beq x5, x6, L` | fetch → read x5, x6 → ALU compares → if equal, PC = PC + offset |
+
+### The control unit
+
+The **control unit** looks at the opcode (and funct fields) and sets control signals: `RegWrite`, `ALUSrc` (register or immediate), `MemRead`, `MemWrite`, `MemToReg`, `Branch` and the ALU operation. In a single-cycle CPU this is pure combinational logic — basically a truth table from opcode to signals.
+
+### The problem: one cycle fits the slowest instruction
+
+The clock period must be long enough for the **slowest** instruction, which is usually `lw`: instruction memory + register read + ALU + data memory + register write. A simple `add` finishes early but still waits for the whole cycle.
+
+CPI is exactly 1, but the clock period is long. Using the iron law, performance is limited by that long period. This is the motivation for multi-cycle and pipelined designs.
+
+!tip If you know Verilog, building this single-cycle RISC-V core is one of the best learning projects you can do. Start with the [Verilog basics](@vlsi/verilog-basics) lesson, then run real RISC-V programs on your design in a simulator.
+
+
+### Worked example: how long must one cycle be?
+
+Assume these delays (made-up, but typical in textbook style):
+
+| Unit | Delay |
+|---|---|
+| Instruction memory | 200 ps |
+| Register read | 100 ps |
+| ALU | 200 ps |
+| Data memory | 200 ps |
+| Register write | 100 ps |
+
+| Instruction | Units used | Total |
+|---|---|---|
+| `add` | Imem + Reg read + ALU + Reg write | 600 ps |
+| `beq` | Imem + Reg read + ALU | 500 ps |
+| `sw` | Imem + Reg read + ALU + Dmem | 700 ps |
+| `lw` | Imem + Reg read + ALU + Dmem + Reg write | **800 ps** |
+
+The clock must fit the worst case, so the period is **800 ps** (1.25 GHz) — even though `add` only needed 600 ps. That wasted 200 ps on every `add` is the problem the next lessons solve.
+
+### An everyday analogy
+
+A single-cycle CPU is like a bus timetable where every stop gets the same 10 minutes, because the busiest stop needs 10. Quiet stops just wait.
+
+!note **Common confusion:** "single-cycle" does *not* mean "fast". CPI = 1 sounds great, but the cycle is so long that a pipelined design with CPI ≈ 1 and a 5× shorter cycle beats it easily.
+
+@takeaways
+- A datapath is PC, instruction memory, register file, ALU, data memory and muxes.
+- The control unit turns the opcode into control signals.
+- Single-cycle CPUs have CPI = 1 but a clock period set by the slowest instruction.
+@quiz
+? Which instruction usually sets the clock period in a single-cycle CPU?
+- add
++ lw (load)
+- beq
+= A load uses every stage including data memory, so it is the longest path.
+? What does the ALUSrc control signal choose?
++ Whether the ALU's second input is a register or an immediate
+- Which memory to use
+- The next PC
+= addi and lw use an immediate; add uses a second register.
+? In a single-cycle design, what is the CPI?
+- 5
++ 1
+- It depends on the cache
+= Every instruction completes in one (long) cycle.
+
+## lesson: Multi-cycle CPUs | multi-cycle-cpu
+The single-cycle design wastes time: short instructions wait for the slowest one. A **multi-cycle** CPU breaks each instruction into steps and uses **one short clock cycle per step**. Each instruction takes only as many cycles as it needs.
+
+### Typical steps
+
+1. **IF** — instruction fetch: read memory at PC, compute PC + 4.
+2. **ID** — decode and read registers.
+3. **EX** — ALU operation, or compute a memory address, or resolve a branch.
+4. **MEM** — access data memory (loads and stores only).
+5. **WB** — write the result to the register file.
+
+| Instruction | Steps used | Cycles |
+|---|---|---|
+| `beq` | IF, ID, EX | 3 |
+| `add`, `addi` | IF, ID, EX, WB | 4 |
+| `sw` | IF, ID, EX, MEM | 4 |
+| `lw` | IF, ID, EX, MEM, WB | 5 |
+
+### Sharing hardware
+
+Because steps happen in different cycles, one unit can be reused. Classic multi-cycle designs use **one memory** for both instructions and data, and **one ALU** for PC + 4, address calculation and arithmetic. Extra internal registers (instruction register, memory data register, ALU output register) hold values between cycles.
+
+### Control becomes a state machine
+
+The control unit is now a **finite state machine**: each state corresponds to a step, and the opcode decides which state comes next. For example, after EX, a `beq` goes back to fetch while a `lw` goes to MEM.
+
+### Is it faster?
+
+Average CPI is now more than 1 (between 3 and 5, depending on the mix of instructions), but the clock period is roughly one-fifth as long. Whether it wins depends on the instruction mix. Here's an example with made-up but reasonable numbers:
+
+- Single-cycle: period 800 ps, CPI 1 → 800 ps per instruction.
+- Multi-cycle: period 200 ps, average CPI 4.1 → 820 ps per instruction.
+
+In this example multi-cycle is not faster at all! It mainly saves hardware. The real speed-up comes when we **overlap** steps of different instructions — that's pipelining, the next chapter.
+
+
+### Where the 4.1 came from
+
+Say a program is 25% loads, 10% stores, 15% branches and 50% ALU instructions. Using the cycle counts from the table above:
+
+CPI = 0.25×5 + 0.10×4 + 0.15×3 + 0.50×4 = 1.25 + 0.40 + 0.45 + 2.00 = **4.1**.
+
+With a 200 ps clock: 4.1 × 200 = 820 ps per instruction on average, versus 800 ps for single-cycle. Change the mix (more branches, fewer loads) and multi-cycle can win slightly — but never by much.
+
+### An everyday analogy
+
+Multi-cycle is a bus timetable where each stop gets exactly as many 2-minute slots as it needs. Better than 10 minutes everywhere — but the bus still carries only one passenger group at a time. Pipelining (next chapter) runs several buses on the route at once.
+
+!note **Common confusion:** multi-cycle CPUs were not mainly about speed. Their big advantage was **sharing hardware** (one memory, one ALU), which mattered when transistors were expensive.
+
+@takeaways
+- Multi-cycle CPUs split instructions into steps with a short clock.
+- Instructions use different numbers of cycles (3 to 5 in the classic design).
+- Hardware like the ALU and memory can be shared across steps.
+- Control becomes a finite state machine.
+@quiz
+? Why can a multi-cycle CPU use one ALU for several jobs?
++ Each job happens in a different clock cycle
+- The ALU is very large
+- It doesn't need an ALU
+= PC + 4, address calculation and arithmetic happen in separate cycles, so one ALU is enough.
+? How many cycles does a load take in the classic 5-step design?
+- 3
+- 4
++ 5
+= IF, ID, EX, MEM and WB.
+? What does the multi-cycle control unit look like?
+- A single truth table
++ A finite state machine
+- A cache
+= Each step is a state; the opcode chooses the next state.
+
+## lesson: Microprogramming and microcode | microprogramming
+For a small RISC CPU, the control FSM is easy to write by hand. For a CISC machine with hundreds of complex instructions, it gets huge. In 1951 Maurice Wilkes proposed a neat idea: **implement the control unit as a tiny program**. Each machine instruction is carried out by a sequence of **microinstructions** stored in a **control store** (a ROM or RAM inside the CPU).
+
+### How it works
+
+- Each **microinstruction** is a wide word whose bits directly drive control signals ("read register A", "ALU add", "write memory"), plus a field saying which microinstruction comes next.
+- A **micro-PC** steps through the microcode, much like a normal PC steps through a program.
+- The opcode of the machine instruction is used to jump to the right microcode routine.
+
+### Why it was popular
+
+- **Easier design**: changing an instruction means editing microcode, not redesigning logic.
+- **Compatibility across a family**: IBM's System/360 (1964) used microcode so cheap and expensive models could run the same ISA with very different hardware.
+- **Complex instructions** (string copies, decimal arithmetic) become just longer microcode routines.
+
+### Hardwired vs microprogrammed
+
+| | Hardwired control | Microprogrammed control |
+|---|---|---|
+| Speed | faster | slower (control store lookups) |
+| Flexibility | hard to change | easy to change |
+| Best for | simple, regular ISAs (RISC) | large, complex ISAs (CISC) |
+
+RISC designers argued that if instructions are simple, hardwired control is faster and microcode isn't needed. That was one of the core RISC arguments.
+
+### Microcode today
+
+Modern x86 processors are mostly hardwired: common instructions decode directly into micro-ops. But rare or complex instructions are still handled by a **microcode sequencer**. Microcode can also be **updated** after the chip ships — the operating system or firmware loads a patch at boot. Vendors have used microcode updates to fix bugs and to add mitigations for security problems such as Spectre.
+
+Note the naming: **microcode** (control store routines) and **micro-ops** (the decoded internal operations) are related but not the same thing.
+
+
+### Worked example: a microprogram for `lw`
+
+In a microprogrammed multi-cycle CPU, `lw x5, 8(x6)` might be carried out by a routine like this (each line is one microinstruction, one cycle):
+
+| µPC | Control signals (simplified) | Next |
+|---|---|---|
+| 0 | read memory at PC → IR; ALU: PC + 4 → PC | 1 |
+| 1 | read registers rs1, rs2; decode | jump by opcode → 10 |
+| 10 | ALU: rs1 + immediate → ALUOut | 11 |
+| 11 | read memory at ALUOut → MDR | 12 |
+| 12 | write MDR → register rd | 0 (fetch next) |
+
+Each row is just a wide word of bits stored in the control store. Adding a new instruction means writing new rows, not redesigning gates.
+
+### An everyday analogy
+
+Hardwired control is a music box: the tune is built into the metal pins — fast, but fixed. Microprogrammed control is a player piano reading a paper roll: swap the roll and it plays a new tune.
+
+!note **Common confusion:** microcode is not "software running on the CPU" in the normal sense. Programs and the OS can't see or call it; it lives below the ISA and is only updated by vendor-signed patches.
+
+@takeaways
+- Microprogramming implements control as a small program in a control store.
+- It made complex ISAs and compatible product families practical.
+- Hardwired control is faster; microcode is more flexible.
+- Modern x86 still uses microcode for complex instructions and for field updates.
+@quiz
+? Who proposed microprogramming?
++ Maurice Wilkes, in 1951
+- John von Neumann, in 1945
+- The RISC-V team, in 2010
+= Wilkes proposed storing control sequences as microinstructions.
+? Why did IBM System/360 use microcode?
+- To avoid using memory
++ So models with very different hardware could run the same ISA
+- Because it had no control unit
+= Microcode let cheap and expensive models implement one common instruction set.
+? What can a microcode update do on a modern CPU?
+- Add more cores
++ Fix some bugs and add mitigations after the chip ships
+- Change the transistor size
+= Microcode patches loaded at boot can change how some instructions behave.

@@ -1,0 +1,447 @@
+# Foundations: bits, logic and the stored-program computer
+> What computer architecture means, how computers represent numbers and text, the logic blocks every CPU is built from, and the von Neumann idea.
+
+## lesson: What is computer architecture? | what-is-computer-architecture
+When people say "computer architecture" they usually mean three related things. I find it easiest to keep them separate from day one.
+
+1. **Instruction set architecture (ISA).** The contract between software and hardware. It lists the instructions, registers, data types and memory model that a program can rely on. RISC-V, Arm and x86 are ISAs.
+2. **Microarchitecture.** How one particular chip implements that contract: how many pipeline stages, how big the caches are, how branches are predicted. Two chips can run the same ISA with very different microarchitectures.
+3. **System architecture.** How cores, memory, accelerators and I/O are connected: buses, interconnects, coherence, PCIe and so on.
+
+A simple way to remember it: the ISA is *what* the machine promises, the microarchitecture is *how* one design keeps that promise, and the system is *what it is connected to*.
+
+### Layers of abstraction
+
+A computer is a tower of layers. Each layer hides the details of the one below it:
+
+| Layer | Example |
+|---|---|
+| Application | a web browser, a Python script |
+| Operating system | Linux, Windows, Android |
+| ISA | RISC-V RV64, Armv9-A, x86-64 |
+| Microarchitecture | pipeline, caches, branch predictor |
+| Logic | adders, multiplexers, flip-flops |
+| Circuits | CMOS gates, SRAM cells |
+| Devices | MOSFETs, FinFETs, nanosheets |
+
+Computer architecture lives in the middle of this tower. Above it, compilers and operating systems. Below it, the VLSI world of [logic gates](@vlsi/cmos-gates) and [transistors](@vlsi/mosfet).
+
+### What architects optimise
+
+Architects juggle a few big goals at once:
+
+- **Performance**: how fast programs finish.
+- **Power and energy**: how much heat the chip makes and how long the battery lasts.
+- **Area and cost**: how much silicon it needs.
+- **Compatibility**: old software must keep running.
+- **Security and reliability**: the machine must not leak secrets or silently corrupt data.
+
+These goals fight each other. A bigger cache is faster but costs area and power. Most of this course is about smart ways to win on one goal without losing too much on the others.
+
+!tip A great habit: whenever you meet a new idea in this course, ask "which goal does this help, and what does it cost?" That one question explains most design decisions.
+
+
+### An everyday analogy
+
+Think of a car. The **ISA** is like the driver's controls: steering wheel, pedals, gear stick. Every driver knows them, and they stay the same across models. The **microarchitecture** is the engine under the bonnet: petrol, diesel, hybrid or electric. Very different inside, but you drive them all the same way. The **system architecture** is the road network, fuel stations and parking: how the car connects to everything else.
+
+### A tiny worked example
+
+Say two laptops both run the same x86-64 program of 1 billion instructions.
+
+| | Laptop A | Laptop B |
+|---|---|---|
+| ISA | x86-64 | x86-64 |
+| Clock | 3 GHz | 3 GHz |
+| Average cycles per instruction (CPI) | 1.0 | 0.5 |
+| Time = instructions × CPI ÷ clock | 1×10⁹ × 1.0 ÷ 3×10⁹ = 0.33 s | 1×10⁹ × 0.5 ÷ 3×10⁹ = 0.17 s |
+
+Same ISA, same clock, same program — yet B is twice as fast. That speed-up comes purely from **microarchitecture** (better caches, wider core, smarter prediction). That's what most of this course explains.
+
+!note **Common confusion:** "Architecture" in job titles (CPU architect) usually means *microarchitecture* work, while "architecture" in a manual (Arm Architecture Reference Manual) means the *ISA*. Always check which one people mean.
+
+@takeaways
+- The ISA is the software-visible contract; the microarchitecture is one implementation of it.
+- Many different chips can implement the same ISA.
+- Architects balance performance, power, area, compatibility and security.
+@quiz
+? Which of these is part of the ISA, not the microarchitecture?
+- The number of pipeline stages
++ The list of instructions and registers a program can use
+- The size of the L2 cache
+= The ISA is what software can see. Pipeline depth and cache size are implementation choices.
+? Two chips run the same x86-64 programs but one has a much bigger cache. They differ in:
+- Their ISA
++ Their microarchitecture
+- Their programming language
+= Same ISA, different implementation details means different microarchitectures.
+? Why can't an architect just make every cache huge?
+- Caches don't affect speed
++ Bigger caches cost area and power and can be slower to access
+- The ISA forbids it
+= Every choice trades one goal against others: area, power and access time all grow with size.
+
+## lesson: Number systems: binary, hex and friends | number-systems
+Computers store everything as **bits**: 0 or 1. A group of 8 bits is a **byte**. Before we can talk about instructions or memory, we need to be comfortable reading numbers in binary and hexadecimal.
+
+### Positional number systems
+
+In decimal, each digit is worth a power of 10: 352 = 3×100 + 5×10 + 2×1. Binary works the same way with powers of 2.
+
+| Binary | Calculation | Decimal |
+|---|---|---|
+| 0101 | 0×8 + 1×4 + 0×2 + 1×1 | 5 |
+| 1010 | 1×8 + 0×4 + 1×2 + 0×1 | 10 |
+| 1111 1111 | 128+64+32+16+8+4+2+1 | 255 |
+
+With *n* bits you can make 2ⁿ different patterns. 8 bits gives 256 patterns, 32 bits gives about 4.29 billion, and 64 bits gives about 1.8 × 10¹⁹.
+
+### Hexadecimal
+
+Long binary strings are hard to read, so engineers use **hexadecimal** (base 16). Each hex digit is exactly 4 bits, using 0–9 and A–F.
+
+| Hex | Binary | Decimal |
+|---|---|---|
+| 0x9 | 1001 | 9 |
+| 0xA | 1010 | 10 |
+| 0xF | 1111 | 15 |
+| 0x2F | 0010 1111 | 47 |
+| 0xFF | 1111 1111 | 255 |
+
+The `0x` prefix just means "this is hex". When you look at a memory address like `0x7FFE_1A40` in a debugger, you're reading 32 bits in a friendlier form.
+
+### Converting quickly
+
+- **Binary → hex:** group bits in fours from the right, convert each group.
+- **Hex → binary:** expand each hex digit to 4 bits.
+- **Decimal → binary:** keep dividing by 2 and read the remainders bottom-up, or subtract the largest power of 2 that fits.
+
+```python
+n = 202
+print(bin(n), hex(n))      # 0b11001010 0xca
+print(int("11001010", 2))  # 202
+print(int("ca", 16))       # 202
+```
+
+### Units that confuse everyone
+
+Memory sizes use powers of 2: 1 KiB = 1024 bytes, 1 MiB = 1024 KiB, 1 GiB = 1024 MiB. Storage makers and network speeds usually use powers of 10: 1 KB = 1000 bytes, 1 GB = 10⁹ bytes. This is why a "1 TB" drive shows up as about 931 GiB in your operating system.
+
+!video 1GSjbWt0c9M | Representing Numbers and Letters with Binary | CrashCourse
+
+
+### Worked example: converting 202 to binary, step by step
+
+Divide by 2 and write down each remainder:
+
+| Step | Number ÷ 2 | Quotient | Remainder |
+|---|---|---|---|
+| 1 | 202 ÷ 2 | 101 | 0 |
+| 2 | 101 ÷ 2 | 50 | 1 |
+| 3 | 50 ÷ 2 | 25 | 0 |
+| 4 | 25 ÷ 2 | 12 | 1 |
+| 5 | 12 ÷ 2 | 6 | 0 |
+| 6 | 6 ÷ 2 | 3 | 0 |
+| 7 | 3 ÷ 2 | 1 | 1 |
+| 8 | 1 ÷ 2 | 0 | 1 |
+
+Read the remainders from the bottom up: **1100 1010**. Group into fours: 1100 = C, 1010 = A, so 202 = **0xCA**. Check: 12×16 + 10 = 202 ✓.
+
+### An everyday analogy
+
+An odometer in a car rolls each digit from 9 back to 0 and carries 1 to the next digit. A binary odometer does the same, but each digit only goes 0 → 1 before rolling over. That's all binary counting is: 0, 1, 10, 11, 100, 101...
+
+!note **Common confusion:** hex is not a different kind of data — it's just a shorter way of *writing* the same bits. 0xFF, 255 and 1111 1111 are the exact same 8-bit value.
+
+@takeaways
+- Each binary digit is a power of 2; n bits give 2ⁿ patterns.
+- One hex digit = 4 bits, so hex is a compact way to write binary.
+- KiB/MiB/GiB are powers of 2; KB/MB/GB are often powers of 10.
+@quiz
+? What is 0x3C in decimal?
+- 36
++ 60
+- 312
+= 3×16 + 12 = 60.
+? How many different values can 10 bits represent?
+- 100
+- 512
++ 1024
+= 2¹⁰ = 1024.
+? Why does a "1 TB" SSD show about 931 GiB?
++ The drive uses 10¹² bytes but the OS counts in powers of 1024
+- Part of the drive is broken
+- Hex digits take extra space
+= 10¹² ÷ 1024³ ≈ 931. It's a unit difference, not missing space.
+
+## lesson: Data representation: integers, floats and text | data-representation
+Bits have no meaning on their own. The same 32 bits can be an integer, a floating-point number, four characters or an instruction. The ISA and the program decide how to interpret them.
+
+### Unsigned and signed integers
+
+An **unsigned** n-bit integer goes from 0 to 2ⁿ − 1. For signed numbers, almost every modern machine uses **two's complement**:
+
+- The top bit has a negative weight. In 8 bits, it is worth −128.
+- To negate a number: invert all bits, then add 1.
+- The range of n bits is −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits, that's −128 to 127.
+
+| 8-bit pattern | Unsigned | Two's complement |
+|---|---|---|
+| 0000 0101 | 5 | 5 |
+| 1111 1011 | 251 | −5 |
+| 1000 0000 | 128 | −128 |
+| 0111 1111 | 127 | 127 |
+
+The beauty of two's complement is that the **same adder** works for signed and unsigned numbers. The hardware doesn't care; only the interpretation changes.
+
+**Overflow** happens when a result doesn't fit. 127 + 1 in signed 8-bit wraps to −128. Some languages trap on this, many just wrap, and in C signed overflow is undefined behaviour.
+
+### Floating point (IEEE 754)
+
+Real numbers like 3.14 or 6.02 × 10²³ use **floating point**, standardised by IEEE 754. A 32-bit float has three fields:
+
+!img ca-ieee754 | IEEE 754 single precision: 1 sign bit, 8 exponent bits and 23 fraction bits. This pattern encodes 0.15625.
+
+- **Sign**: 0 for positive, 1 for negative.
+- **Exponent**: stored with a bias of 127, so it can be negative or positive.
+- **Fraction (mantissa)**: the digits after an implied leading 1.
+
+Value = (−1)^sign × 1.fraction × 2^(exponent − 127).
+
+Floats are approximations. `0.1 + 0.2` is not exactly `0.3` in binary floating point, which surprises everyone once.
+
+```python
+print(0.1 + 0.2)          # 0.30000000000000004
+print(0.1 + 0.2 == 0.3)   # False
+```
+
+AI hardware has made smaller formats popular: **FP16**, **BF16** (bfloat16, same exponent range as FP32 with fewer fraction bits), **FP8** and even 4-bit formats. Fewer bits mean more numbers per second and less memory traffic, at the cost of precision.
+
+### Text
+
+Characters are stored as numbers too. **ASCII** uses 7 bits for English letters, digits and symbols ('A' = 65). **Unicode** covers every script, and **UTF-8** encodes it using 1 to 4 bytes per character, staying compatible with ASCII. Hindi text in UTF-8 typically takes 3 bytes per character.
+
+### Endianness
+
+A 32-bit value takes 4 bytes in memory. **Little-endian** machines store the least significant byte first; **big-endian** store the most significant byte first. x86, and Arm and RISC-V as normally used, are little-endian. Network protocols traditionally use big-endian ("network byte order").
+
+
+### Worked example: decoding a float by hand
+
+The bit pattern in the IEEE 754 picture above is `0 01111100 01000000000000000000000`.
+
+1. **Sign** = 0 → positive.
+2. **Exponent bits** = 0111 1100 = 124. Subtract the bias 127 → 124 − 127 = **−3**.
+3. **Fraction bits** = 0100 0000... → the value after the binary point is .01 in binary = 0.25. Add the hidden leading 1 → **1.25**.
+4. Value = +1.25 × 2⁻³ = 1.25 ÷ 8 = **0.15625** ✓.
+
+### Worked example: −5 in two's complement
+
+1. Write +5 in 8 bits: 0000 0101.
+2. Invert every bit: 1111 1010.
+3. Add 1: **1111 1011**.
+
+Check by adding +5: 0000 0101 + 1111 1011 = 1 0000 0000. The 9th bit falls off the end, leaving 0000 0000 = 0 ✓. That's why one adder works for signed numbers.
+
+### An everyday analogy
+
+Two's complement is like a clock face. On a 12-hour clock, going back 1 hour is the same as going forward 11. In 8-bit numbers, subtracting 1 is the same as adding 255 — the value "wraps around" at 256.
+
+!note **Common confusion:** a float doesn't have "more precision" just because it can hold huge numbers. FP32 has only about 7 decimal digits of precision; 16,777,217 can't be stored exactly in FP32 at all.
+
+@takeaways
+- Two's complement lets one adder handle signed and unsigned numbers.
+- IEEE 754 floats are sign × 1.fraction × 2^exponent and are approximations.
+- Small formats like BF16 and FP8 matter a lot for AI hardware.
+- Endianness is the byte order of multi-byte values in memory.
+@quiz
+? What is −1 in 8-bit two's complement?
+- 1000 0001
++ 1111 1111
+- 0111 1111
+= Invert 0000 0001 to get 1111 1110, then add 1 to get 1111 1111.
+? Why is BF16 popular for AI training?
++ It keeps FP32's exponent range while using half the bits
+- It is more precise than FP32
+- It stores integers only
+= BF16 keeps 8 exponent bits like FP32, so it rarely overflows, while halving memory and bandwidth.
+? On a little-endian machine, the 32-bit value 0x11223344 is stored starting with byte:
+- 0x11
++ 0x44
+- 0x22
+= Little-endian stores the least significant byte (0x44) at the lowest address.
+
+## lesson: Logic building blocks for architects | logic-building-blocks
+You don't need to design transistors to study architecture, but you do need a small toolbox of logic blocks. Every CPU is built from these pieces. If you want the circuit-level view, see [Boolean logic](@vlsi/boolean-logic) and [CMOS gates](@vlsi/cmos-gates) in the VLSI course.
+
+### Combinational blocks (no memory)
+
+The output depends only on the current inputs.
+
+- **Gates**: AND, OR, NOT, XOR, NAND, NOR.
+- **Multiplexer (mux)**: picks one of several inputs using select bits. CPUs are full of muxes: "use the register value or the forwarded value?"
+- **Decoder**: turns an n-bit code into one of 2ⁿ outputs. Used to decode instructions and select memory rows.
+- **Adder**: a full adder adds 3 bits (a, b, carry-in). Chain them to add wider numbers.
+- **Comparator** and **shifter**: compare values; shift bits left or right.
+
+!img ca-ripple-adder | A 4-bit ripple-carry adder: four 1-bit full adders chained by their carry signals.
+
+A ripple-carry adder is simple but slow, because the carry has to ripple through every bit. Real CPUs use faster designs such as **carry-lookahead** or **prefix adders** (Kogge-Stone and others) that compute carries in parallel. This is a nice early example of trading area for speed.
+
+### The ALU
+
+The **arithmetic logic unit** combines an adder, logic gates, a shifter and a mux. A few control bits choose the operation: add, subtract, AND, OR, shift, compare. Subtraction is just addition with the second input inverted and carry-in set to 1 — thanks, two's complement!
+
+### Sequential blocks (with memory)
+
+The output depends on inputs *and* stored state. These need a **clock**.
+
+- **Flip-flop**: stores 1 bit and updates on a clock edge.
+- **Register**: a group of flip-flops, for example 64 of them for a 64-bit value.
+- **Register file**: a small, fast array of registers with read and write ports. A RISC-V core has 32 integer registers.
+- **Finite state machine (FSM)**: state register plus logic that decides the next state. Control units are often FSMs.
+
+Timing matters too: a flip-flop needs its input stable for a **setup time** before the clock edge and a **hold time** after it. The slowest path of logic between two registers sets the maximum clock frequency. The VLSI lessons on [sequential logic](@vlsi/sequential-logic) and [timing](@vlsi/power-and-timing) go deeper.
+
+!video 1I5ZMmrOfnA | How Computers Calculate - the ALU | CrashCourse
+
+
+### Worked example: a 4-bit addition, bit by bit
+
+Add 0110 (6) and 0111 (7) with a ripple-carry adder, starting from the right (bit 0):
+
+| Bit | a | b | carry in | sum | carry out |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 1 |
+| 2 | 1 | 1 | 1 | 1 | 1 |
+| 3 | 0 | 0 | 1 | 1 | 0 |
+
+Result read from bit 3 down: **1101** = 13 ✓. Notice bit 2 couldn't finish until bit 1 produced its carry — that waiting chain is exactly why ripple adders are slow for 64 bits.
+
+### An everyday analogy
+
+- A **mux** is a railway switch: several tracks come in, one goes out, and a lever (select bits) decides which.
+- A **register** is a notepad you're only allowed to rewrite when a bell rings (the clock edge).
+- A **register file** is a small cabinet of labelled notepads with two reading windows and one writing window.
+
+!note **Common confusion:** combinational logic has no memory at all — if the inputs change, the outputs change (after a small delay). Anything that must *remember* a value between cycles needs flip-flops.
+
+@takeaways
+- Muxes, decoders, adders and shifters are the combinational toolbox.
+- The ALU is a few blocks plus a mux that picks the operation.
+- Registers and register files store state between clock edges.
+- The slowest logic path between registers limits clock speed.
+@quiz
+? What does a multiplexer do?
++ Selects one of several inputs based on control bits
+- Stores one bit of data
+- Adds two numbers
+= A mux is a selector; CPUs use them everywhere to choose data sources.
+? Why is a ripple-carry adder slow for 64 bits?
+- It uses too much memory
++ Each carry must wait for the carry from the previous bit
+- It can only add positive numbers
+= The carry chain is the critical path. Lookahead and prefix adders compute carries in parallel.
+? What mainly limits the maximum clock frequency?
+- The number of registers
++ The slowest combinational path between two flip-flops
+- The size of the hard disk
+= The clock period must be longer than the longest register-to-register delay (plus setup time).
+
+## lesson: Von Neumann vs Harvard, and a little history | von-neumann-harvard
+In 1945, the "First Draft of a Report on the EDVAC" described a machine where **programs and data live in the same memory**. We now call this the **von Neumann architecture** (although many people contributed to it, including Eckert and Mauchly). It is still the basic model of almost every general-purpose computer.
+
+!img ca-von-neumann | The von Neumann model: a CPU (control unit and ALU), one memory for both instructions and data, and input/output.
+
+### The stored-program idea
+
+Before this, machines like the early ENIAC were "programmed" by rewiring cables and setting switches. Storing the program in memory meant you could load a new program as easily as new data. It also means programs can treat other programs as data — that's how compilers, loaders and operating systems work.
+
+!img ca-eniac | ENIAC, completed in 1945, was programmed with cables and switches before stored-program ideas were adopted.
+
+### The fetch–decode–execute cycle
+
+A von Neumann CPU repeats one loop forever:
+
+1. **Fetch** the instruction at the address in the program counter (PC).
+2. **Decode** it to work out the operation and operands.
+3. **Execute** it in the ALU, or access memory.
+4. **Write back** the result and update the PC (usually PC + instruction size, or a branch target).
+
+### The von Neumann bottleneck
+
+Instructions and data share one path to memory, and memory is much slower than the CPU. This gap is called the **von Neumann bottleneck** or the **memory wall**. A huge part of modern architecture — caches, prefetchers, HBM, near-memory computing — exists to work around it.
+
+### Harvard architecture
+
+A **Harvard architecture** uses separate memories (and buses) for instructions and data, so it can fetch an instruction and read data at the same time.
+
+!img ca-harvard | Harvard architecture: separate instruction memory and data memory around the control unit and ALU.
+
+| | Von Neumann | Harvard |
+|---|---|---|
+| Memory | one shared for code and data | separate code and data memories |
+| Simultaneous fetch + data access | no (one path) | yes |
+| Flexibility | very flexible | less flexible |
+| Where used | general-purpose computers (main memory) | many microcontrollers, DSPs |
+
+Modern CPUs are a **modified Harvard** design: main memory is shared (von Neumann), but the L1 cache is split into an instruction cache and a data cache (Harvard). You get the flexibility of one memory and the bandwidth of two paths.
+
+### A tiny timeline
+
+- **1945**: EDVAC report; ENIAC completed.
+- **1971**: Intel 4004, often called the first commercial single-chip microprocessor, with about 2,300 transistors.
+- **1980s**: RISC research at Berkeley and Stanford.
+- **2000s**: clock speeds stop climbing; multicore takes over.
+- **2010s–2020s**: RISC-V, Arm in laptops and servers, GPUs and AI accelerators, chiplets.
+
+!img ca-intel-4004 | An opened Intel 4004 package, a 4-bit processor from 1971.
+
+!video FZGugFqdr60 | The Central Processing Unit (CPU) | CrashCourse
+
+
+### Worked example: running three instructions by hand
+
+Memory holds both code and data (that's the von Neumann idea):
+
+| Address | Contents |
+|---|---|
+| 100 | `lw x5, 200(x0)` (load the word at address 200) |
+| 104 | `addi x5, x5, 1` |
+| 108 | `sw x5, 200(x0)` (store it back) |
+| 200 | the number 41 (data) |
+
+1. PC = 100. **Fetch** `lw` from memory. **Decode**: it's a load. **Execute**: address = 0 + 200. **Memory**: read 41. **Write back**: x5 = 41. PC = 104.
+2. PC = 104. Fetch `addi`, decode, execute 41 + 1 = 42, write x5 = 42. PC = 108.
+3. PC = 108. Fetch `sw`, compute address 200, write 42 to memory. PC = 112.
+
+Count the memory trips: 3 instruction fetches + 1 data read + 1 data write = **5 trips over one shared path**. That's the von Neumann bottleneck in miniature.
+
+### An everyday analogy
+
+A von Neumann machine is a cook with **one** shelf for both recipe cards and ingredients, reachable by one narrow door. A Harvard machine has two shelves and two doors — the cook can grab the next recipe card and an ingredient at the same time.
+
+!note **Common confusion:** "Harvard vs von Neumann" isn't an either/or for modern PCs. They're both: split L1 caches (Harvard-style) in front of one shared main memory (von Neumann-style).
+
+@takeaways
+- Von Neumann: one memory holds both instructions and data (stored program).
+- The CPU loops through fetch, decode, execute and write back.
+- The shared path to slow memory is the von Neumann bottleneck.
+- Modern CPUs are "modified Harvard": shared main memory, split L1 caches.
+@quiz
+? What is the key idea of the stored-program (von Neumann) computer?
++ Instructions are stored in memory just like data
+- The CPU has no memory
+- Programs are wired with cables
+= Storing the program in memory made computers reprogrammable and allowed programs to process programs.
+? Why do modern CPUs split the L1 cache into I-cache and D-cache?
+- To save power only
++ So an instruction fetch and a data access can happen at the same time
+- Because instructions are larger than data
+= Separate L1 caches give Harvard-style bandwidth while main memory stays unified.
+? The "memory wall" refers to:
+- A physical wall around RAM chips
++ The growing speed gap between processors and memory
+- A security feature
+= CPUs got faster much more quickly than memory, so feeding the CPU became the main problem.

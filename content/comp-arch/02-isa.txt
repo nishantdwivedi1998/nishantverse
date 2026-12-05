@@ -1,0 +1,520 @@
+# Instruction sets and assembly
+> What an ISA defines, RISC vs CISC, the big three ISAs today (RISC-V, Arm, x86), addressing modes, reading assembly and how function calls work.
+
+## lesson: What an ISA defines | what-is-an-isa
+The **instruction set architecture** is the part of the processor a programmer (or compiler) can see. If you wrote a compiler backend, the ISA manual is the document you would live in. It defines:
+
+- **Instructions**: arithmetic, logic, loads/stores, branches, jumps, system calls.
+- **Registers**: how many, how wide, and which ones are special (stack pointer, program counter, zero register).
+- **Data types**: 8/16/32/64-bit integers, floats, vectors.
+- **Memory model**: byte addressing, alignment rules, endianness, and how memory ordering works between cores.
+- **Encoding**: how each instruction is laid out in bits.
+- **Privilege levels**: user mode vs kernel mode vs hypervisor, plus exceptions and interrupts.
+
+### Instruction classes
+
+| Class | Examples (RISC-V) | What it does |
+|---|---|---|
+| Arithmetic / logic | `add`, `sub`, `and`, `slli` | compute on registers |
+| Data transfer | `lw`, `sd` | load from / store to memory |
+| Control flow | `beq`, `jal`, `jalr` | branch, jump, call, return |
+| System | `ecall`, `csrrw` | talk to the OS, control registers |
+
+### Load–store vs register–memory
+
+In a **load–store** ISA (RISC-V, Arm), only load and store instructions touch memory. Arithmetic works only on registers. In a **register–memory** ISA (x86), an `add` can read one operand straight from memory. Load–store designs are simpler to pipeline, which is a big reason RISC took off.
+
+### How instructions are encoded
+
+RISC-V base instructions are 32 bits. For example, the R-type format used by `add x5, x6, x7` looks like this:
+
+| funct7 | rs2 | rs1 | funct3 | rd | opcode |
+|---|---|---|---|---|---|
+| 7 bits | 5 bits | 5 bits | 3 bits | 5 bits | 7 bits |
+
+Five bits per register field gives 2⁵ = 32 registers. Notice the register fields are in the same place in every format. That lets the hardware start reading registers before it has fully decoded the instruction — a small detail with a big speed payoff.
+
+### Why ISAs last so long
+
+Software is expensive to rewrite, so ISAs are designed to live for decades. x86 traces back to 1978, and programs from long ago can still run on new x86 chips. New features are added as **extensions** (vector, crypto, AI matrix instructions) instead of breaking old code.
+
+!video zltgXvg6r3k | Instructions & Programs | CrashCourse
+
+
+### Worked example: encoding `add x5, x6, x7`
+
+From the RISC-V spec, `add` uses opcode 0110011, funct3 000 and funct7 0000000.
+
+| Field | Value | Bits |
+|---|---|---|
+| funct7 | 0 | 0000000 |
+| rs2 = x7 | 7 | 00111 |
+| rs1 = x6 | 6 | 00110 |
+| funct3 | 0 | 000 |
+| rd = x5 | 5 | 00101 |
+| opcode | OP | 0110011 |
+
+Joined together: `0000000 00111 00110 000 00101 0110011` = **0x007302B3**. Change `add` to `sub` and only funct7 changes (to 0100000). This is exactly what an assembler does for every line.
+
+### An everyday analogy
+
+An ISA is like a restaurant menu. The menu (ISA) lists what you can order and how to ask for it. The kitchen (microarchitecture) can be rebuilt, get new ovens or more cooks — the menu stays the same, so customers (programs) don't have to change.
+
+!note **Common confusion:** assembly language and machine code are not the same thing. Assembly is the human-readable text (`add x5, x6, x7`); machine code is the bits (0x007302B3). The assembler translates one into the other.
+
+@takeaways
+- The ISA defines instructions, registers, data types, memory model, encoding and privilege levels.
+- Load–store ISAs only touch memory through loads and stores.
+- Fixed register-field positions make decoding faster.
+- ISAs grow through extensions to keep old software working.
+@quiz
+? In a load–store ISA, which instruction can access memory?
+- add
++ lw (load word)
+- beq
+= Only loads and stores move data between registers and memory.
+? Why does RISC-V have 5-bit register fields?
++ To select one of 32 registers
+- Because instructions are 5 bytes long
+- To store immediate values only
+= 2⁵ = 32, matching the 32 integer registers.
+? Which is NOT normally defined by the ISA?
+- Privilege levels
+- Instruction encoding
++ The size of the L3 cache
+= Cache sizes are microarchitecture choices that software can't rely on.
+
+## lesson: RISC vs CISC | risc-vs-cisc
+In the 1970s, memory was expensive and compilers were weak, so ISAs grew rich, complex instructions that did a lot of work each. This style is called **CISC** — complex instruction set computer. VAX and x86 are classic examples.
+
+In the early 1980s, researchers at Berkeley (David Patterson's RISC project) and Stanford (John Hennessy's MIPS project) argued the opposite: keep instructions simple and regular so the hardware can run them very fast, and let the compiler do the clever work. This is **RISC** — reduced instruction set computer. Hennessy and Patterson later shared the 2017 Turing Award for this work.
+
+### The classic differences
+
+| | RISC | CISC |
+|---|---|---|
+| Instruction length | fixed (usually 32 bits) | variable (x86: 1 to 15 bytes) |
+| Memory access | loads/stores only | many instructions can access memory |
+| Addressing modes | few, simple | many, complex |
+| Registers | many (often 32) | fewer historically (x86-64: 16 general-purpose) |
+| Decoding | simple | complex |
+| Code size | larger | denser |
+
+### The performance equation
+
+The famous "iron law" explains the trade-off:
+
+**CPU time = instruction count × CPI × clock period**
+
+CISC tries to reduce *instruction count*. RISC accepts a few more instructions but lowers *CPI* (cycles per instruction) and allows a faster clock, mainly because simple instructions pipeline well.
+
+### Today, the line is blurry
+
+Modern x86 chips decode complex instructions into simple internal **micro-operations (µops)** and then run those on a RISC-like out-of-order engine. Many also keep a **µop cache** so hot code doesn't need to be decoded again. Meanwhile, RISC ISAs have added complex instructions for vectors, crypto and matrices.
+
+So the honest modern view is: the ISA still matters for decoder complexity, code density, power and the software ecosystem, but the microarchitecture behind it matters even more for raw performance.
+
+!note Arm's name originally stood for Acorn RISC Machine (later Advanced RISC Machines). RISC-V is literally the fifth RISC ISA from Berkeley.
+
+
+### Worked example: the iron law with real-looking numbers
+
+The same task compiled for two imaginary machines:
+
+| | CISC-style | RISC-style |
+|---|---|---|
+| Instructions executed | 800 million | 1,000 million |
+| Average CPI | 2.0 | 1.2 |
+| Clock | 3 GHz | 3 GHz |
+| Time | 0.8×10⁹ × 2.0 ÷ 3×10⁹ = **0.53 s** | 1.0×10⁹ × 1.2 ÷ 3×10⁹ = **0.40 s** |
+
+RISC ran 25% more instructions but still won, because each instruction was cheaper. Change the CPI numbers and CISC could win instead — which is the honest point: neither label guarantees speed.
+
+### An everyday analogy
+
+CISC is a Swiss-army knife: one tool does many jobs, but it's bulky to handle. RISC is a set of simple, separate tools: you use more of them, but each one is quick to pick up and use. A modern x86 chip is a Swiss-army knife that secretly takes itself apart into simple tools (micro-ops) before using them.
+
+!note **Common confusion:** "RISC" means *reduced* (simple, regular) instructions — not necessarily *fewer* instructions. RISC-V with its extensions has hundreds of instructions.
+
+@takeaways
+- CISC: rich, variable-length instructions; RISC: simple, fixed-length, load–store.
+- CPU time = instruction count × CPI × clock period.
+- Modern x86 cracks instructions into RISC-like micro-ops internally.
+- Today, microarchitecture often matters more than the RISC/CISC label.
+@quiz
+? Which part of the iron law does RISC mainly aim to improve?
+- Instruction count
++ CPI and clock period
+- Program size
+= Simple, regular instructions pipeline well, lowering CPI and allowing higher clock rates.
+? What do modern x86 processors do with complex instructions?
++ Decode them into simpler micro-operations
+- Execute them directly in one cycle
+- Send them to a separate CISC chip
+= x86 front ends translate instructions into µops that a RISC-like back end executes.
+? A typical feature of CISC ISAs is:
+- Fixed 32-bit instructions
++ Variable-length instructions with memory operands
+- Exactly 32 registers
+= x86 instructions range from 1 to 15 bytes and can operate on memory directly.
+
+## lesson: RISC-V, Arm and x86 today | risc-v-arm-x86
+Three ISA families dominate today. Knowing their basic personality helps you read any datasheet or news article.
+
+### RISC-V
+
+- Started at UC Berkeley in 2010; now run by **RISC-V International**, a non-profit.
+- **Open standard**: anyone can build a RISC-V core without paying ISA licence fees. (Cores themselves can still be commercial products.)
+- **Modular**: a small base (RV32I or RV64I) plus lettered extensions — M (multiply/divide), A (atomics), F/D (floating point), C (16-bit compressed instructions), V (vector) and many more.
+- 32 integer registers, with `x0` always reading zero.
+- **Profiles** like RVA23 (ratified in October 2024) bundle the extensions an application processor must support, so Linux distributions and Android can target one common baseline. RVA23 makes Vector and Hypervisor mandatory.
+
+### Arm
+
+- Designed by Arm, licensed to chip makers. Companies either license Arm's ready-made cores or get an architecture licence to design their own (Apple does this).
+- **AArch64** (64-bit Arm) has 31 general-purpose 64-bit registers (X0–X30), fixed 32-bit instructions and a load–store design.
+- Versions: Armv8-A introduced AArch64; Armv9-A (2021) added features like SVE2 vectors, and later versions add matrix extensions (SME/SME2) for AI.
+- Dominates phones, and is now big in laptops (Apple M-series, Windows on Arm) and servers (AWS Graviton, NVIDIA Grace, and others).
+
+### x86-64
+
+- Originated with Intel's 8086 (1978); 64-bit extension (AMD64) introduced by AMD around 2003. Made by Intel and AMD.
+- CISC, variable-length instructions, 16 general-purpose registers in 64-bit mode.
+- Huge software base on PCs and servers; strong vector extensions (SSE, AVX, AVX-512).
+- Intel has published **APX**, an extension that grows the general-purpose registers to 32.
+
+### Comparison
+
+| | RISC-V | Arm (AArch64) | x86-64 |
+|---|---|---|---|
+| Model | open standard | licensed | proprietary (Intel, AMD) |
+| Instruction length | 32-bit (+16-bit compressed) | 32-bit | 1–15 bytes |
+| Integer registers | 32 (x0 = 0) | 31 + zero/SP | 16 (32 with APX) |
+| Vector | V extension | NEON, SVE/SVE2 | SSE, AVX, AVX-512 |
+| Typical use | embedded, growing in PCs and servers | phones, laptops, servers | PCs, servers |
+
+### Same code, three ISAs
+
+A C line `a = b + c;` with values already in registers:
+
+```text
+RISC-V:  add  a0, a1, a2
+AArch64: add  x0, x1, x2
+x86-64:  mov  rax, rsi
+         add  rax, rdx      ; x86 'add' has only two operands
+```
+
+x86's two-operand form (destination is also a source) is one of the small things that makes it feel different.
+
+
+### An everyday analogy
+
+Think of the three ISAs as three ways of publishing a language:
+
+- **x86** is like a language owned by two publishers. Huge library of books (software), but only they can print dictionaries (chips).
+- **Arm** is like a language you license: pay the publisher, and you may print your own dictionaries, either their standard edition (Cortex/Neoverse cores) or your own design (an architecture licence).
+- **RISC-V** is like an open language standard: anyone may write a dictionary for free. Some dictionaries are free too; others are sold.
+
+### Quick check: decode the personality
+
+Look at one line of disassembly and guess the ISA:
+
+| Line | Clue | ISA |
+|---|---|---|
+| `addi a0, a0, 8` | ABI names like a0, three operands | RISC-V |
+| `ldr x0, [x1, #8]` | x registers, square brackets, # immediates | AArch64 |
+| `mov rax, qword ptr [rbx+8]` | rax/rbx, "qword ptr", two operands | x86-64 |
+
+!note **Common confusion:** "Arm chip" doesn't mean "made by Arm". Arm mostly licenses designs and the ISA; Apple, Qualcomm, NVIDIA, AWS, MediaTek and others design or build the actual chips.
+
+@takeaways
+- RISC-V is an open, modular ISA; profiles like RVA23 give software a stable target.
+- Arm is licensed; AArch64 has 31 GPRs and fixed 32-bit instructions.
+- x86-64 is CISC with variable-length instructions and a huge software base.
+@quiz
+? What makes RISC-V different from Arm and x86 commercially?
++ The ISA is an open standard with no ISA licence fee
+- It can only be used in universities
+- It has no 64-bit version
+= Anyone can implement RISC-V; Arm licenses its ISA and x86 is controlled by Intel and AMD.
+? What does a RISC-V profile such as RVA23 provide?
+- A specific chip design
++ A standard set of mandatory extensions software can rely on
+- A new programming language
+= Profiles define a common baseline so OSes and apps can target many RISC-V chips.
+? In 64-bit mode, how many general-purpose registers does classic x86-64 have?
+- 8
++ 16
+- 64
+= x86-64 has 16 GPRs (RAX–R15); Intel's APX extension grows this to 32.
+
+## lesson: Addressing modes | addressing-modes
+An **addressing mode** is the way an instruction says where its operand is. More modes make assembly shorter; fewer modes make hardware simpler.
+
+### The common modes
+
+| Mode | Example | Meaning |
+|---|---|---|
+| Immediate | `addi x5, x5, 4` | the value 4 is inside the instruction |
+| Register | `add x5, x6, x7` | operands are in registers |
+| Base + offset | `lw x5, 8(x6)` | address = x6 + 8 |
+| PC-relative | `beq x5, x6, label` | target = PC + offset |
+| Register indirect | `jalr x0, 0(x1)` | jump to the address in a register |
+| Indexed (x86) | `mov eax, [rbx + rcx*4 + 16]` | base + index × scale + displacement |
+| Pre/post-index (Arm) | `ldr x0, [x1], #8` | load, then add 8 to x1 |
+
+### Why base + offset is so common
+
+Most data lives in structures, arrays and the stack. If register `x6` holds the start of a struct, then `8(x6)` reaches the field 8 bytes in. If `sp` holds the stack pointer, `16(sp)` reaches a local variable. RISC-V loads and stores use **only** this mode — the compiler builds anything fancier out of simple adds and shifts.
+
+### Arrays in each style
+
+Reading `A[i]` for an array of 4-byte integers:
+
+```text
+RISC-V (A in a0, i in a1):
+    slli t0, a1, 2        # t0 = i * 4
+    add  t0, a0, t0       # t0 = &A[i]
+    lw   t1, 0(t0)        # t1 = A[i]
+
+x86-64 (A in rdi, i in rsi):
+    mov  eax, [rdi + rsi*4]
+```
+
+x86 does it in one instruction thanks to the scaled-index mode. RISC-V takes three simple instructions, each easy to pipeline. Neither is "wrong" — they make different trade-offs.
+
+### PC-relative addressing
+
+Branches and many data references use offsets from the program counter. This makes code **position-independent**: the same machine code works wherever the loader places it in memory. Shared libraries depend on this.
+
+### Immediates have limits
+
+A 32-bit instruction can't hold a full 32-bit constant plus an opcode. RISC-V uses `lui` (load upper immediate) to set the top 20 bits and `addi` for the lower 12 bits. Assemblers hide this behind the pseudo-instruction `li`.
+
+
+### Worked example: computing addresses
+
+Suppose x6 = 0x1000, x7 = 3, and we have an array of 8-byte values starting at 0x1000.
+
+| Instruction / mode | Address calculation | Address |
+|---|---|---|
+| `ld x5, 0(x6)` (base + offset) | 0x1000 + 0 | 0x1000 → element 0 |
+| `ld x5, 16(x6)` | 0x1000 + 16 | 0x1010 → element 2 |
+| x86 `mov rax, [rbx + rcx*8]` with rbx = 0x1000, rcx = 3 | 0x1000 + 3×8 | 0x1018 → element 3 |
+| RISC-V equivalent: `slli t0, x7, 3`; `add t0, x6, t0`; `ld x5, 0(t0)` | 3×8 = 24 → 0x1000 + 24 | 0x1018 |
+
+Same address either way; x86 uses one instruction with a scaled-index mode, RISC-V uses three simple ones.
+
+### An everyday analogy
+
+Addressing modes are like ways of giving directions: "this house" (immediate — the value is right here), "the house in my pocket notebook" (register), "5 houses past the post office" (base + offset), "3 streets ahead of where you're standing" (PC-relative).
+
+!note **Common confusion:** in `lw x5, 8(x6)`, the 8 is **not** multiplied by anything. It's a byte offset. To reach element *i* of a 4-byte array, *you* (or the compiler) multiply *i* by 4.
+
+@takeaways
+- Addressing modes say where operands are: immediate, register, memory, PC-relative.
+- Base + offset covers structs, arrays and the stack.
+- x86 has rich modes like base + index × scale + displacement; RISC-V keeps only base + offset.
+- PC-relative addressing makes position-independent code possible.
+@quiz
+? In `lw x5, 12(x6)`, what address is read?
+- 12
+- the value in x5 + 12
++ the value in x6 + 12
+= Base + offset: address = register x6 + 12.
+? Why does PC-relative addressing help shared libraries?
++ Code works no matter where it is loaded in memory
+- It makes code larger
+- It removes the need for branches
+= Offsets from the PC stay valid wherever the code is placed.
+? How does RISC-V usually load a large 32-bit constant?
+- With one 32-bit immediate instruction
++ With lui for the upper bits plus addi for the lower bits
+- It cannot use large constants
+= The `li` pseudo-instruction expands to lui + addi when needed.
+
+## lesson: Reading assembly: a first RISC-V program | assembly-basics
+I think everyone studying architecture should read a little assembly. You don't have to write big programs in it; you just need to see what the hardware actually runs.
+
+### Registers by name
+
+RISC-V registers have numbers (x0–x31) and **ABI names** that hint at their job:
+
+| Name | Register | Use |
+|---|---|---|
+| zero | x0 | always 0 |
+| ra | x1 | return address |
+| sp | x2 | stack pointer |
+| t0–t6 | x5–7, x28–31 | temporaries |
+| s0–s11 | x8–9, x18–27 | saved registers |
+| a0–a7 | x10–17 | arguments and return values |
+
+### A loop: sum an array
+
+C code:
+
+```c
+long sum(long *a, long n) {
+    long s = 0;
+    for (long i = 0; i < n; i++) s += a[i];
+    return s;
+}
+```
+
+One possible RV64 translation:
+
+```text
+sum:                    # a0 = pointer a, a1 = n
+    li   t0, 0          # s = 0
+    beqz a1, done       # if n == 0, skip
+loop:
+    ld   t1, 0(a0)      # t1 = *a
+    add  t0, t0, t1     # s += t1
+    addi a0, a0, 8      # a++ (8 bytes per long)
+    addi a1, a1, -1     # n--
+    bnez a1, loop       # repeat while n != 0
+done:
+    mv   a0, t0         # return value in a0
+    ret
+```
+
+Each loop iteration is 5 instructions: one load, three ALU operations and one branch. Already you can see the architecture questions coming: how fast can we do the load? Can we start the next iteration before this one finishes? Can we guess the branch correctly? That's what the pipelining and out-of-order chapters answer.
+
+### Pseudo-instructions
+
+`li`, `mv`, `beqz`, `bnez` and `ret` are **pseudo-instructions** — the assembler turns them into real ones. For example `mv a0, t0` becomes `addi a0, t0, 0`, and `ret` becomes `jalr x0, 0(ra)`.
+
+### Try it yourself
+
+- **Compiler Explorer** (godbolt.org) lets you type C and see the assembly for RISC-V, Arm and x86 side by side.
+- **RARS** and **Venus** are free RISC-V simulators where you can step through instructions and watch registers change.
+- On Linux, `gcc -O2 -S file.c` writes the assembly to `file.s`, and `objdump -d` disassembles a compiled program.
+
+
+### Worked example: trace the loop with real numbers
+
+Array = [5, 7, 9] at address 0x2000, so a0 = 0x2000 and a1 = 3 on entry.
+
+| Iteration | t1 loaded | t0 (sum) after add | a0 after | a1 after | bnez? |
+|---|---|---|---|---|---|
+| 1 | 5 | 5 | 0x2008 | 2 | jump back |
+| 2 | 7 | 12 | 0x2010 | 1 | jump back |
+| 3 | 9 | 21 | 0x2018 | 0 | fall through |
+
+Then `mv a0, t0` puts 21 in a0 and `ret` returns. Total dynamic instructions: 2 (before the loop) + 3 × 5 (loop) + 2 (after) = **19**. Counting instructions like this is the first step of the iron law.
+
+### An everyday analogy
+
+Reading assembly is like reading the recipe a robot chef actually follows: not "make tea" but "pick up kettle, fill to line, press switch, wait for click...". Boring step by step, but it's the only level where you can see exactly where time goes.
+
+!note **Common confusion:** register names like `t0` and `a0` are just nicknames from the calling convention. The hardware only knows x5 and x10; the assembler converts names to numbers.
+
+@takeaways
+- RISC-V registers have ABI names: a0–a7 for arguments, t for temporaries, s for saved.
+- A simple loop is loads, ALU ops and a branch — exactly what pipelines optimise.
+- Pseudo-instructions like mv and ret expand to real instructions.
+- Compiler Explorer is the easiest way to compare ISAs.
+@quiz
+? In the RISC-V calling convention, where is the first function argument passed?
++ a0 (x10)
+- sp (x2)
+- zero (x0)
+= Arguments go in a0–a7, and a0 also holds the return value.
+? Why does the loop add 8 to a0 each time?
+- Because there are 8 registers
++ Because each long is 8 bytes on RV64
+- To skip every other element
+= Pointer arithmetic: moving to the next 64-bit element means adding 8 bytes.
+? What does `ret` expand to in RISC-V?
+- ecall
++ jalr x0, 0(ra)
+- beq ra, x0
+= Return jumps to the address in ra and discards the link (writes x0).
+
+## lesson: Function calls, the stack and calling conventions | calling-conventions
+When one function calls another, both must agree on where arguments go, where the result comes back, and which registers the callee is allowed to destroy. This agreement is the **calling convention**, part of the platform's **ABI** (application binary interface). Without it, code from different compilers or libraries couldn't call each other.
+
+### Caller-saved vs callee-saved
+
+- **Caller-saved** (temporary) registers: the callee may overwrite them. If the caller needs the value after the call, *the caller* must save it first.
+- **Callee-saved** registers: the callee must restore them before returning. If it wants to use one, *the callee* saves the old value on the stack and restores it.
+
+Having both kinds is a compromise: short leaf functions can use temporaries freely, and long-lived values can sit in saved registers across many calls.
+
+### The conventions you'll meet
+
+| | Arguments | Return | Return address | Callee-saved |
+|---|---|---|---|---|
+| RISC-V | a0–a7 | a0, a1 | ra (x1) | s0–s11, sp |
+| AArch64 | X0–X7 | X0 | X30 (LR) | X19–X28, SP |
+| x86-64 System V (Linux, macOS) | RDI, RSI, RDX, RCX, R8, R9 | RAX | pushed on stack by `call` | RBX, RBP, R12–R15 |
+| x86-64 Windows | RCX, RDX, R8, R9 | RAX | pushed on stack by `call` | RBX, RBP, RDI, RSI, R12–R15 |
+
+### The stack frame
+
+The stack grows downward in memory (towards smaller addresses) on all three. A function that needs space does this:
+
+```text
+func:
+    addi sp, sp, -16     # make room (keep sp 16-byte aligned)
+    sd   ra, 8(sp)       # save return address (we will call others)
+    sd   s0, 0(sp)       # save a callee-saved register we use
+    ...                  # body: may call other functions
+    ld   s0, 0(sp)
+    ld   ra, 8(sp)
+    addi sp, sp, 16      # free the frame
+    ret
+```
+
+A stack frame typically holds the saved return address, saved registers, local variables and extra arguments that didn't fit in registers.
+
+### Why architects care
+
+- **Calls and returns are very common**, so CPUs have a **return address stack** predictor that guesses where `ret` goes.
+- **Register count matters**: more argument registers means fewer slow stack accesses.
+- **Security**: many attacks overwrite the saved return address on the stack. Hardware defences like Arm's pointer authentication, Intel CET shadow stacks and RISC-V's control-flow integrity extensions protect it. We'll come back to this in the security chapter.
+
+
+### Worked example: who saves what?
+
+```c
+long f(long x) {
+    long keep = x * 3;   // needed after the call
+    long r = g(x);       // call another function
+    return keep + r;
+}
+```
+
+1. `keep` must survive the call to `g`. If the compiler put it in a **temporary** (t0), `g` could destroy it — so either save t0 on the stack before the call (caller-saved), or put `keep` in a **saved** register like s0.
+2. Using s0 means `f` itself must save the *old* s0 at the start and restore it at the end — because `f`'s own caller expects s0 untouched.
+3. `f` calls `g`, which overwrites ra. So `f` must also save ra.
+
+Result: `f` saves **ra and s0** in its stack frame (16 bytes), exactly like the frame example above.
+
+### An everyday analogy
+
+A calling convention is like the rules for borrowing a shared desk at work. Some drawers (temporaries) are "anyone can empty these". Some drawers (callee-saved) are "if you use these, put everything back exactly as you found it". Without agreed rules, everyone's papers would get lost.
+
+!note **Common confusion:** "callee-saved" doesn't mean the callee *must* save those registers. It only has to save the ones it actually uses. A tiny leaf function that touches only temporaries saves nothing at all.
+
+@takeaways
+- The calling convention is part of the ABI: argument, return and saved registers.
+- Caller-saved registers may be destroyed by the callee; callee-saved must be restored.
+- Stack frames hold the return address, saved registers and locals.
+- Hardware predicts returns and can protect return addresses from attacks.
+@quiz
+? On Linux x86-64, which register holds the first integer argument?
+- RAX
++ RDI
+- RCX
+= The System V ABI passes the first six integer arguments in RDI, RSI, RDX, RCX, R8, R9. (Windows uses RCX first.)
+? If a callee wants to use a callee-saved register, it must:
++ Save the old value and restore it before returning
+- Never use it
+- Ask the caller to save it
+= Callee-saved means the callee is responsible for preserving the value.
+? Why does a non-leaf function save ra on the stack?
+- To make the program faster
++ Because its own calls will overwrite ra
+- Because the OS requires it
+= Calling another function writes a new return address into ra, so the old one must be saved first.

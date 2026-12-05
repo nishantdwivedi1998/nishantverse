@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measuring performance · NishantVerse</title>
+  <meta name="description" content="Measuring performance — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-performance-power-performance-cpi.html">
+  <meta property="og:title" content="Measuring performance · NishantVerse">
+  <meta property="og:description" content="Measuring performance — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-performance-power-performance-cpi.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi" aria-current="page" class="is-current">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/performance-cpi" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 12</span></nav>
+        <p class="section-kicker">Chapter 12: Performance and power · Lesson 1</p>
+        <h1>Measuring performance</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>&quot;Which chip is faster?&quot; sounds simple. It isn&#x27;t. The only honest measure is <strong>time to run the work you care about</strong>. Everything else is a proxy.</p>
+<h3 id="the-iron-law-again">The iron law (again)</h3>
+<p><strong>CPU time = instructions × CPI × clock period</strong> = instructions × CPI / frequency.</p>
+<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Influenced by</th></tr></thead><tbody><tr><td>Instruction count</td><td>algorithm, compiler, ISA</td></tr><tr><td>CPI (or 1/IPC)</td><td>microarchitecture, caches, branch prediction, the program&#x27;s behaviour</td></tr><tr><td>Clock frequency</td><td>circuit design, process technology, power limits</td></tr></tbody></table></div>
+<h3 id="worked-example">Worked example</h3>
+<p>Program: 10 billion instructions. Machine A: 3 GHz, CPI 1.2. Machine B: 4 GHz, CPI 1.8.</p>
+<ul><li>A: 10¹⁰ × 1.2 / (3 × 10⁹) = <strong>4.0 s</strong></li><li>B: 10¹⁰ × 1.8 / (4 × 10⁹) = <strong>4.5 s</strong></li></ul>
+<p>The higher-clocked machine is slower. Frequency alone tells you very little.</p>
+<h3 id="weighted-cpi">Weighted CPI</h3>
+<p>If a program is 50% ALU (CPI 1), 30% loads/stores (CPI 2.5) and 20% branches (CPI 1.5): CPI = 0.5×1 + 0.3×2.5 + 0.2×1.5 = 0.5 + 0.75 + 0.3 = <strong>1.55</strong>.</p>
+<h3 id="misleading-metrics">Misleading metrics</h3>
+<ul><li><strong>MIPS</strong> (million instructions per second) ignores how much work each instruction does — comparing MIPS across ISAs is meaningless.</li><li><strong>Peak FLOPS / TOPS</strong> are theoretical maximums; real programs often reach a fraction of them.</li><li><strong>Single benchmarks</strong> can be tuned for. Look at suites.</li></ul>
+<h3 id="benchmarks">Benchmarks</h3>
+<ul><li><strong>SPEC CPU 2017</strong>: integer and floating-point suites, reported as ratios to a reference machine and combined with a <strong>geometric mean</strong> (so no single program dominates).</li><li><strong>MLPerf</strong> (MLCommons): training and inference for AI systems.</li><li><strong>STREAM</strong>: memory bandwidth.</li><li>Real application tests are best of all.</li></ul>
+<h3 id="profiling-the-hardware">Profiling the hardware</h3>
+<p>CPUs have <strong>performance counters</strong> for cycles, instructions, cache misses, branch misses and much more. On Linux:</p>
+<pre><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button><code>perf stat -e cycles,instructions,cache-misses,branch-misses ./my_program</code></pre>
+<p><code>perf stat</code> prints IPC directly. For deeper analysis, Intel&#x27;s <strong>Top-down Microarchitecture Analysis</strong> method splits lost cycles into front-end bound, bad speculation, back-end (memory or core) bound and retiring — a very practical way to find the bottleneck.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>Comparing chips by clock speed is like comparing runners by how fast they move their legs. A runner with fewer, longer strides (lower CPI, more work per instruction) can beat someone with quick little steps. What matters is the finishing time.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> higher IPC doesn&#x27;t always mean faster either. A design that reaches high IPC by lowering the clock, or a program that runs many useless instructions very quickly, can still lose. Always come back to <em>total time</em>.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Real performance is time on your workload.</li><li>CPU time = instructions × CPI / frequency; all three matter.</li><li>MIPS and peak FLOPS can mislead; benchmark suites use geometric means.</li><li>Performance counters and top-down analysis show where cycles go.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Machine X: 2 GHz, CPI 1.0. Machine Y: 3 GHz, CPI 2.0. Same program. Which is faster?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">X</button></li><li><button type="button" class="quiz-opt" data-correct="0">Y</button></li><li><button type="button" class="quiz-opt" data-correct="0">They are equal</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> X. Time ∝ CPI / f: X = 0.5 ns per instruction, Y ≈ 0.67 ns.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why does SPEC use a geometric mean?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">It is easier to compute</button></li><li><button type="button" class="quiz-opt" data-correct="1">So no single benchmark dominates the overall score</button></li><li><button type="button" class="quiz-opt" data-correct="0">To hide slow results</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> So no single benchmark dominates the overall score. Geometric means of ratios are consistent regardless of the reference machine.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why is MIPS a poor way to compare different ISAs?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Instructions do different amounts of work on different ISAs</button></li><li><button type="button" class="quiz-opt" data-correct="0">MIPS is only for MIPS processors</button></li><li><button type="button" class="quiz-opt" data-correct="0">It ignores the clock</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Instructions do different amounts of work on different ISAs. A CISC instruction may do the work of several RISC instructions.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/performance-cpi">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-io-pcie-cxl.html"><small>← Previous</small>PCIe and CXL</a><a class="pager-next" href="comp-arch-performance-power-amdahl-roofline.html"><small>Next →</small>Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+title: Computer Architecture
+icon: cpu
+kicker: Course · Computer Architecture
+level: Beginner to advanced
+blurb: How a processor really works, from bits and logic gates to pipelines, out-of-order cores, caches, coherence, GPUs, accelerators and today's chips.
+Every program you write ends up as a stream of tiny instructions that a processor fetches, decodes and executes billions of times a second. Computer architecture is the study of how that machine is organised: what instructions it understands, how it runs them fast, how it feeds itself with data, and how it does all this inside a power budget.
+
+I've arranged this course as one long climb. We start with number systems, logic and the von Neumann model. Then we learn instruction sets (RISC-V, Arm, x86) and build a simple CPU datapath. From there we make it fast with pipelining, branch prediction, out-of-order execution and caches. Later chapters cover virtual memory, multicore coherence, SIMD and GPUs, AI accelerators, I/O, performance and power, hardware security, and finally real chips like Apple M-series, AMD EPYC and NVIDIA Grace.
+
+!svg ca-cpu-core | A modern CPU core in one picture: a front end that fetches and predicts, an out-of-order engine that runs instructions in parallel, and a memory system of caches that keeps it fed.
+
+!video 16zrEPOsIcI | How do CPUs Work? | Branch Education
+
+!tip This course pairs well with the VLSI course. Computer architecture decides *what* the chip should do; VLSI is *how* it is built in silicon. Good places to cross over are [CMOS gates](@vlsi/cmos-gates), [sequential logic](@vlsi/sequential-logic), [SRAM](@vlsi/sram) and [DRAM and HBM](@vlsi/dram-hbm).
+
+!note Product details in the case-study lessons come from the companies' own public announcements and documentation, with dates and links. Numbers like "peak TFLOPS" are vendor claims, not independent benchmarks.

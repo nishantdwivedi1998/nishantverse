@@ -1,0 +1,245 @@
+# GPUs and AI accelerators
+> How GPUs run thousands of threads with SIMT, how TPUs and NPUs use systolic arrays for matrix math, and why domain-specific architecture is the big trend.
+
+## lesson: GPU architecture and SIMT | gpu-simt
+A CPU core is built to make **one thread fast**: big caches, branch prediction, out-of-order execution. A GPU is built to make **many threads fast together**: thousands of simple lanes, hiding latency by always having other work ready. Graphics needed this first; AI and scientific computing took it further.
+
+### SIMT: single instruction, multiple threads
+
+You write a program (a **kernel**) for *one* thread. The GPU launches it for thousands or millions of threads. Hardware groups threads into bundles — a **warp** of 32 threads on NVIDIA GPUs, a **wavefront** on AMD (64 or 32 threads depending on the architecture) — that execute the same instruction together on SIMD-style lanes.
+
+```cpp
+// CUDA: each thread adds one element
+__global__ void add(const float *a, const float *b, float *c, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) c[i] = a[i] + b[i];
+}
+```
+
+### Inside a GPU
+
+- Many **streaming multiprocessors** (NVIDIA SMs; AMD calls them compute units). Each has schedulers, register files, ALUs, special-function units and **tensor/matrix cores**.
+- A huge **register file** so many warps can be resident at once.
+- **Shared memory** (a programmer-managed scratchpad) plus L1/L2 caches.
+- **High-bandwidth memory**: GDDR on gaming cards, HBM on data-centre accelerators.
+
+### Latency hiding
+
+When a warp waits for memory, the scheduler simply issues from another ready warp — often in the very next cycle. With enough warps resident (**occupancy**), memory latency disappears behind useful work. That's the opposite strategy to a CPU's big caches and OoO.
+
+### Things that slow GPUs down
+
+- **Branch divergence**: if threads in a warp take different branches, both paths run one after the other with some lanes masked off.
+- **Uncoalesced memory access**: when the 32 threads in a warp touch scattered addresses instead of one contiguous chunk, bandwidth is wasted.
+- **Low occupancy**: too many registers or too much shared memory per thread limits how many warps can be resident.
+
+### Tensor cores
+
+Since NVIDIA's Volta generation (2017), GPUs include **tensor cores**: units that do small matrix multiply-accumulate operations in one go, in formats like FP16, BF16, FP8 and lower. Most AI throughput today comes from these units, not the regular lanes. Apple's M5 (October 2025) similarly added a "Neural Accelerator" inside each GPU core ([Apple Newsroom](https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/)).
+
+!video h9Z4oGN89MU | How do Graphics Cards Work? Exploring GPU Architecture | Branch Education
+
+
+### Worked example: how many warps hide the latency?
+
+Each warp does **4 cycles** of maths, then issues a memory load that takes **400 cycles** to return.
+
+- While one warp waits 400 cycles, the scheduler needs other warps to keep busy.
+- Each warp keeps the unit busy for only 4 cycles before it, too, waits.
+- So roughly 400 ÷ 4 = **100 warps' worth of work** is needed to cover the gap completely.
+
+Real GPUs can't hold that many warps per scheduler, so they *also* use caches, more maths per load (higher arithmetic intensity) and several independent loads per warp. But the idea is clear: **GPUs trade single-thread speed for having lots of work in flight**. (Numbers here are illustrative.)
+
+### Worked example: divergence cost
+
+A warp of 32 threads hits `if (threadIdx.x < 8) A(); else B();`. Both A and B take 10 cycles.
+
+- No divergence: 10 cycles.
+- Divergence: A runs for 8 threads (24 lanes idle), then B for 24 threads (8 lanes idle) → **20 cycles**, half the throughput.
+
+### An everyday analogy
+
+A CPU is a few expert chefs who each cook a complex dish fast. A GPU is a huge canteen kitchen with hundreds of cooks all doing the same step together ("everyone chop onions now"). Perfect for 1,000 identical plates; awkward if every plate is different.
+
+!note **Common confusion:** a GPU "core" (CUDA core) is not like a CPU core. It's closer to one SIMD lane. The thing comparable to a CPU core is the SM (streaming multiprocessor).
+
+@takeaways
+- GPUs run thousands of threads; warps of threads execute in lock-step (SIMT).
+- Latency is hidden by switching between many resident warps.
+- Divergence, uncoalesced access and low occupancy hurt performance.
+- Tensor/matrix cores provide most AI throughput.
+@quiz
+? How does a GPU mainly hide memory latency?
+- With very large out-of-order windows
++ By switching to other ready warps while some wait
+- By avoiding memory completely
+= Many resident warps keep the execution units busy during memory stalls.
+? What is branch divergence?
++ Threads in one warp take different paths, so the paths run one after another
+- Two GPUs disagree on a result
+- A branch mispredict in a CPU
+= The warp executes each path with inactive lanes masked, wasting throughput.
+? What do tensor cores accelerate?
+- Branch prediction
++ Small matrix multiply-accumulate operations
+- Video output
+= They perform matrix math in reduced-precision formats used by AI.
+
+## lesson: TPUs, NPUs and systolic arrays | tpu-systolic
+Neural networks spend most of their time on **matrix multiplication**. If you know the workload is mostly matrix math, you can build hardware that does almost nothing else — and does it with far less energy per operation than a CPU or even a GPU.
+
+### Systolic arrays
+
+A **systolic array** is a grid of simple **processing elements (PEs)**, each doing a multiply-accumulate (MAC). Data flows through the grid in a rhythmic way, like blood pumped by a heart (that's where "systolic" comes from). Each value fetched from memory is reused by many PEs as it passes through, so memory traffic is low.
+
+!img ca-systolic | A weight-stationary systolic array: weights stay in the processing elements while input values flow across, and partial sums flow down, cycle by cycle.
+
+Common dataflows:
+
+- **Weight-stationary**: weights stay in the PEs; inputs stream through.
+- **Output-stationary**: each PE accumulates one output.
+- **Row-stationary** and others, explored in research accelerators.
+
+### Google's TPU
+
+Google described its first **Tensor Processing Unit** in a 2017 paper (Jouppi et al., ISCA 2017); it had been deployed in Google's data centres since 2015. Its heart was a **256 × 256 systolic array** of 8-bit MAC units — 65,536 MACs — built for inference.
+
+Later generations added training, BF16 support, HBM and fast chip-to-chip links. The seventh generation, **Ironwood**, was announced in April 2025. Google's public documentation lists, per chip: two TensorCores and four SparseCores, 192 GiB of HBM at about 7.4 TB/s, and 4,614 peak FP8 TFLOPS; a pod scales to 9,216 chips ([Google Cloud TPU7x docs](https://docs.cloud.google.com/tpu/docs/tpu7x), [Google blog](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/)). These are vendor peak figures.
+
+!img ca-tpu-v4 | A TPU v4 board with four liquid-cooled TPU chips (image from Jouppi et al.).
+
+### NPUs in your phone and laptop
+
+**NPUs** (neural processing units) bring the same idea to small devices: Apple's Neural Engine, Qualcomm's Hexagon NPU, Intel and AMD NPUs in laptop chips, and many others. They run on-device AI (photo processing, speech, small language models) at very low power. See also [edge AI](@future/edge-ai).
+
+### Why they're efficient
+
+- **Reuse**: each operand is used many times inside the array.
+- **Low precision**: INT8, FP8 and smaller formats need less energy and area per MAC.
+- **Simple control**: no branch prediction or OoO machinery per MAC.
+- **Big on-chip buffers and HBM**: keep the array fed.
+
+The flip side: they're only great at what they were designed for. Workloads that don't map well to dense matrix math can run poorly.
+
+
+### Worked example: where "92 TOPS" came from
+
+The first TPU's matrix unit: 256 × 256 = **65,536** MACs, at **700 MHz** (from the 2017 paper).
+
+- Each MAC does 2 operations per cycle (one multiply, one add).
+- 65,536 × 2 × 700,000,000 ≈ **92 × 10¹²** operations per second = 92 TOPS.
+
+That matches the peak figure in the paper. Real models reach a fraction of peak, depending on how well they keep the array full.
+
+### Worked example: reuse inside the array
+
+Multiply two 256 × 256 matrices. That's 256³ ≈ 16.8 million MACs, but only 2 × 256² ≈ 131,000 input values. Each input value is used **256 times**. A systolic array exploits that: every value is read from memory once and then passed from PE to PE instead of being re-fetched.
+
+### An everyday analogy
+
+A systolic array is a bucket brigade: instead of every person running to the well (memory), buckets are passed hand to hand, and each person does a small job as the bucket goes by.
+
+!note **Common confusion:** "TOPS" numbers from different chips aren't comparable unless the number format matches (INT8 vs FP8 vs FP16), and they're peak, not achieved, performance.
+
+@takeaways
+- AI is dominated by matrix multiplication, which systolic arrays do efficiently.
+- Data reuse inside the array cuts memory traffic and energy.
+- Google's first TPU used a 256 × 256 8-bit systolic array; Ironwood is the 7th generation.
+- NPUs bring similar ideas to phones and laptops.
+@quiz
+? What does each processing element in a systolic array typically do?
++ A multiply-accumulate (MAC)
+- Branch prediction
+- Instruction decoding
+= PEs multiply incoming values and add to a running sum.
+? Why do systolic arrays need less memory bandwidth?
+- They don't use data
++ Each fetched value is reused by many PEs as it flows through
+- They use only SRAM
+= Operand reuse is the key to their energy efficiency.
+? How many MAC units did the first TPU's matrix unit have?
+- 4,096
++ 65,536
+- 1 million
+= 256 × 256 = 65,536 8-bit MACs.
+
+## lesson: Domain-specific architecture | domain-specific-architecture
+In their 2018 Turing lecture, later published as "A New Golden Age for Computer Architecture" (Communications of the ACM, 2019), John Hennessy and David Patterson argued that with Moore's law slowing and Dennard scaling over, the biggest gains would come from **domain-specific architectures (DSAs)**: hardware tailored to one class of problems.
+
+### General-purpose vs domain-specific
+
+| | General-purpose CPU | Domain-specific accelerator |
+|---|---|---|
+| Programs | anything | one domain (AI, video, crypto, networking...) |
+| Energy per useful operation | high (control overhead) | low |
+| Flexibility | maximum | limited |
+| Programming | C, Python, anything | domain languages / frameworks |
+
+### Principles of a good DSA
+
+Hennessy and Patterson listed a few guidelines (paraphrased):
+
+1. Use **dedicated memories** (scratchpads, buffers) to minimise data movement.
+2. Spend transistors on **more arithmetic units** instead of caches, branch predictors and OoO logic.
+3. Use the **simplest form of parallelism** that matches the domain (SIMD, VLIW, systolic).
+4. Use **smaller data types** where the domain allows (INT8, BF16, FP8).
+5. Use a **domain-specific language** or framework (TensorFlow, PyTorch, Halide, P4) so programmers can target it.
+
+### DSAs are everywhere
+
+- **AI**: TPUs, NPUs, GPU tensor cores, and SparseCore-style units for embeddings in recommendation models.
+- **Media**: video encode/decode engines in every phone, laptop and GPU.
+- **Security**: AES and SHA engines, secure enclaves.
+- **Networking and storage**: SmartNICs and DPUs; SSD controllers with ECC engines (see [SSD ECC](@ssd/ssd-ecc)).
+- **Image signal processors** in camera pipelines.
+
+### Hardware–software co-design
+
+A DSA only wins if the software stack can use it. Compilers like XLA and MLIR, kernel libraries, and model formats matter as much as the silicon. That's why accelerator teams include compiler engineers from day one — and why "full-stack" skills (architecture + software) are valuable in this field.
+
+### The cost side
+
+A new chip costs a lot to design and verify, and a DSA serves a narrower market. Chiplets help by letting companies reuse standard dies (I/O, memory interfaces) and add one custom accelerator die.
+
+
+### Worked example: why data movement dominates
+
+Mark Horowitz's widely quoted ISSCC 2014 keynote ("Computing's energy problem") gave rough energy figures for a 45 nm process:
+
+| Operation | Approximate energy |
+|---|---|
+| 32-bit integer add | 0.1 pJ |
+| 32-bit float add | 0.9 pJ |
+| 32-bit float multiply | 3.7 pJ |
+| 32-bit read from a small (8 KB) SRAM | 5 pJ |
+| 32-bit read from DRAM | 640 pJ |
+
+Fetching one number from DRAM costs about as much energy as **700 float adds**. A CPU also spends energy on fetching, decoding and scheduling every instruction. A DSA wins by keeping data in small local memories and spending its energy on the arithmetic itself. (Exact numbers differ for newer processes; the ratios are the lesson.)
+
+### An everyday analogy
+
+A general-purpose CPU is a handyman with a big van of tools who can fix anything. A DSA is a specialist with one perfect tool: far quicker at that one job, useless for others.
+
+!note **Common confusion:** "accelerator" doesn't mean the CPU becomes unnecessary. The CPU still runs the OS, prepares work, and handles everything the accelerator can't do.
+
+@takeaways
+- DSAs tailor hardware to a domain for big gains in efficiency.
+- Principles: dedicated memories, more ALUs, matching parallelism, smaller types, domain languages.
+- Examples: AI accelerators, video engines, crypto, SmartNICs, ISPs.
+- Software stacks and co-design decide whether a DSA succeeds.
+@quiz
+? Why do DSAs use less energy per operation than CPUs?
++ They spend fewer resources on general-purpose control and more on useful arithmetic
+- They run at higher voltage
+- They have no memory
+= Removing branch prediction, OoO and big caches leaves more energy for real work.
+? Which is a principle from Hennessy and Patterson's DSA guidelines?
+- Use the biggest possible data types
++ Use dedicated memories to reduce data movement
+- Avoid parallelism
+= Moving data costs much more energy than computing on it.
+? Why does a DSA team need compiler engineers?
+- To design transistors
++ Because software must map real programs onto the hardware efficiently
+- To write the datasheet
+= Without a good compiler and framework support, the accelerator goes unused.

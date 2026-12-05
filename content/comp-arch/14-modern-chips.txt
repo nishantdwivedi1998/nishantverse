@@ -1,0 +1,400 @@
+# Modern chips, trends and your next steps
+> Case studies of real processors — Apple M-series, AMD EPYC and Intel, Arm server chips like NVIDIA Grace — the big trends (chiplets, RISC-V, CXL, near-memory compute), plus interview questions and a learning path.
+
+## lesson: Case study: Apple M-series | apple-m-series
+Apple's switch from Intel to its own Arm-based chips for the Mac, starting with the **M1** in November 2020, is one of the best real-world examples of architecture choices paying off. Let's look at it through the ideas in this course.
+
+!img ca-apple-m1 | An Apple M1 package. The SoC and its LPDDR memory sit together on one package, which is how Apple builds its unified memory.
+
+### Key architecture ideas
+
+- **A system on a chip (SoC)**: CPU, GPU, Neural Engine, media engines, image processor and security processor on one die (or a few dies for the biggest versions).
+- **Heterogeneous CPU**: high-performance cores plus efficiency cores ([multicore lesson](@comp-arch/multicore-noc)).
+- **Unified memory architecture**: CPU, GPU and Neural Engine share one pool of LPDDR memory in the package. No copying data between "CPU RAM" and "GPU RAM" — great for apps that mix CPU, GPU and AI work.
+- **Many domain-specific accelerators**: video encode/decode, ProRes engines, the Neural Engine ([domain-specific architecture](@comp-arch/domain-specific-architecture)).
+- **Rosetta 2**: translates x86-64 apps to Arm so old software kept working during the transition.
+
+### M5 (October 2025)
+
+According to Apple's announcement of **M5** on 15 October 2025 ([Apple Newsroom](https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/)):
+
+| Feature | M5 (as announced by Apple) |
+|---|---|
+| Process | third-generation 3-nanometre technology |
+| CPU | up to 10 cores: up to 4 performance + 6 efficiency |
+| GPU | 10 cores, each with a **Neural Accelerator** |
+| Neural Engine | 16-core |
+| Unified memory bandwidth | 153 GB/s (Apple says nearly 30% more than M4) |
+| Apple's claims vs M4 | over 4× peak GPU compute for AI; up to 15% faster multithreaded CPU |
+
+The architectural headline is putting **matrix-math units inside every GPU core**, the same direction as tensor cores in NVIDIA GPUs. Apple's developer talk on M5 describes these Neural Accelerators as dedicated hardware for matrix multiplication built into each shader core.
+
+### What to learn from it
+
+1. Controlling the **whole stack** (chip, OS, compilers, frameworks) lets you use specialised hardware fully.
+2. **Memory bandwidth** and unified memory matter as much as core counts.
+3. **Performance per watt** wins in laptops, where battery life and fan noise are part of the product.
+
+!note Figures above are Apple's own claims from its announcement. Independent reviews may measure different results for specific workloads.
+
+
+### Worked example: why unified memory helps
+
+Suppose an app needs to move a 4 GB AI model between CPU memory and a discrete GPU over PCIe 4.0 x16 (~32 GB/s per direction):
+
+- 4 GB ÷ 32 GB/s = **0.125 s** each time the data crosses.
+
+With unified memory, the CPU and GPU simply use the same physical memory, so that copy disappears. The trade-off: GPU and CPU share one bandwidth budget (153 GB/s on M5, per Apple), while a big discrete GPU has its own, usually larger, dedicated bandwidth.
+
+!note **Common confusion:** "unified memory" doesn't mean the memory is faster or that caches disappear. It means one shared physical pool, so data doesn't need to be copied between separate CPU and GPU memories.
+
+@takeaways
+- Apple M-series are Arm-based SoCs with heterogeneous cores and unified memory.
+- Many accelerators (Neural Engine, media engines) do work at low power.
+- M5 (Oct 2025) adds a Neural Accelerator in each GPU core and 153 GB/s memory bandwidth.
+@quiz
+? What does Apple's unified memory architecture mean?
++ CPU, GPU and Neural Engine share one memory pool
+- Every core has its own private DRAM
+- Memory is on a separate PCIe card
+= Sharing one pool avoids copies between CPU and GPU memory.
+? What new block did Apple add to each GPU core in M5?
+- A second CPU
++ A Neural Accelerator for matrix math
+- An x86 decoder
+= Apple describes per-core Neural Accelerators that speed up AI workloads on the GPU.
+? Which feature let Intel-based Mac apps run on M1?
+- SMT
++ Rosetta 2 binary translation
+- CXL
+= Rosetta 2 translates x86-64 code to Arm.
+
+## lesson: Case study: AMD EPYC chiplets and Intel's hybrid cores | x86-zen-and-intel
+The two x86 companies took different paths in recent years, and both illustrate key ideas from this course.
+
+### AMD: chiplets at scale
+
+With the Zen 2 generation (EPYC "Rome", 2019), AMD split its server processors into:
+
+- Several small **compute dies (CCDs)** on an advanced node, each with cores and L3 cache.
+- One **I/O die (IOD)** with memory controllers, PCIe and the Infinity Fabric links, often on an older, cheaper node.
+
+Why? Small dies have much better **yield** (see [yield](@vlsi/yield)), the same CCD can be reused across desktop and server products, and I/O circuits don't benefit much from the newest node.
+
+!img ca-zen2-die | The I/O die from an AMD Zen 2 desktop processor: memory controllers and I/O sit here, separate from the compute chiplets.
+
+AMD also introduced **3D V-Cache**, stacking extra L3 SRAM on top of the CCD using hybrid bonding — a direct use of [3D stacking](@vlsi/3d-hybrid-bonding) to fight the memory wall.
+
+### AMD Zen 6: EPYC "Venice" (2026)
+
+- On **21 May 2026**, AMD announced that its 6th Gen EPYC "Venice" processor was ramping production on **TSMC's 2 nm** process, calling it the industry's first HPC product to reach production on that node ([AMD press release](https://ir.amd.com/news-events/press-releases/detail/1287/amd-announces-production-ramp-of-next-generation-amd-epyc-processor-venice-on-tsmc-2nm-process-technology)).
+- AMD's July 2026 blog on the **EPYC 9006 Series** describes the **Zen 6** core, up to **256 cores and 512 threads per socket**, up to **16 DDR5 channels**, JEDEC-standard **MRDIMM** support up to 12,800 MT/s, and **PCIe Gen 6** ([AMD blog](https://www.amd.com/en/blogs/2026/agentic-ai-amd-epyc-9005-cpus-wins-today-epyc-9006.html)).
+
+Notice how the headline numbers are about **cores, memory channels and I/O** — server performance is as much about feeding cores as about the cores themselves.
+
+### Intel: hybrid cores and new process tech
+
+- Since Alder Lake (2021), Intel client chips mix **performance cores (P-cores)** and **efficiency cores (E-cores)**, with a hardware **Thread Director** that gives the OS hints about where threads should run.
+- Intel's recent client designs are also built from several **tiles** (Intel's word for chiplets) using its Foveros 3D packaging.
+- In January 2026 Intel launched **Core Ultra Series 3** (Panther Lake), the first products on its **18A** process, which uses RibbonFET gate-all-around transistors and PowerVia backside power delivery — see the [news page](news.html) and the VLSI lesson on [FinFET, GAA and CFET](@vlsi/finfet-gaa-cfet).
+
+
+### Worked example: why chiplets improve yield
+
+A common simple yield model is **Y = e^(−D × A)**, where D is defect density and A is die area. Take an illustrative D = 0.1 defects per cm².
+
+| Design | Die area | Yield per die |
+|---|---|---|
+| One big monolithic die | 8 cm² (800 mm²) | e^(−0.8) ≈ **45%** |
+| One small chiplet | 0.8 cm² (80 mm²) | e^(−0.08) ≈ **92%** |
+
+With chiplets, a defect throws away only one small die instead of a giant one — and you can test dies before packaging so only good ones are used. (Real defect densities vary by process and maturity; this is just to show the effect.)
+
+### An everyday analogy
+
+Baking one huge cake is risky: one burnt corner ruins the whole thing. Baking many cupcakes means a burnt one is just thrown away and the rest are fine.
+
+!note **Common confusion:** chiplets aren't automatically faster. Talking between dies costs more latency and energy than talking within one die, so the package-level interconnect design is critical.
+
+@takeaways
+- AMD's chiplet approach splits compute dies from an I/O die for yield and reuse.
+- 3D V-Cache stacks extra L3 SRAM on compute dies.
+- Zen 6 EPYC "Venice" scales to 256 cores with 16 DDR5 channels and PCIe Gen 6 (per AMD).
+- Intel mixes P-cores and E-cores and builds chips from tiles; 18A brings GAA and backside power.
+@quiz
+? Why did AMD put memory controllers and PCIe on a separate I/O die?
++ I/O doesn't gain much from the newest node, and small compute dies yield better
+- Because cores can't talk to memory
+- To make the chip bigger
+= Splitting by function lets each die use the most suitable, cost-effective process.
+? What is AMD's 3D V-Cache?
+- A new instruction set
++ Extra L3 cache stacked on top of the compute die
+- A GPU memory type
+= Stacked SRAM increases L3 capacity, helping memory-sensitive workloads.
+? What does Intel's Thread Director do?
+- Predicts branches
++ Gives the OS hints for placing threads on P-cores or E-cores
+- Encrypts memory
+= Hardware telemetry helps the scheduler use hybrid cores well.
+
+## lesson: Case study: Arm in the data centre and NVIDIA Grace | arm-servers-grace
+For a long time, servers were almost all x86. Today Arm-based server CPUs are common in big clouds, and AI systems often pair an Arm CPU with GPUs. **NVIDIA Grace** is a good example to study because NVIDIA publishes detailed specifications.
+
+### NVIDIA Grace at a glance
+
+From NVIDIA's published specifications ([Grace CPU Superchip page](https://www.nvidia.com/en-us/data-center/grace-cpu-superchip/), [Grace performance tuning guide](https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/)):
+
+| Feature | Grace CPU (one chip) |
+|---|---|
+| Cores | 72 Arm Neoverse V2 cores, each with 4×128-bit SVE2 |
+| L1 / L2 | 64 KB I + 64 KB D per core; 1 MB L2 per core |
+| L3 | 114 MB shared |
+| Memory | up to 480 GB LPDDR5X with ECC, up to ~500 GB/s |
+| On-chip network | NVIDIA Scalable Coherency Fabric (a mesh), 3.2 TB/s bisection bandwidth |
+| Chip-to-chip | NVLink-C2C, 900 GB/s (Grace Superchip = 2 Grace chips, 144 cores) |
+| PCIe | Gen 5 |
+
+### Architecture ideas in action
+
+- **Wide SIMD**: SVE2 vector units ([SIMD lesson](@comp-arch/flynn-simd-vector)).
+- **Mesh NoC with a distributed L3** ([NoC lesson](@comp-arch/multicore-noc)).
+- **LPDDR5X in a server**: NVIDIA says it gives high bandwidth at much lower power than conventional DDR5, trading off some capacity flexibility. A nice example of the memory choices from the [DRAM lesson](@comp-arch/dram-hbm-organization).
+- **Coherent CPU–GPU link**: in Grace Hopper and Grace Blackwell systems, NVLink-C2C connects the CPU and GPU coherently, so both can access each other's memory — avoiding many explicit copies over PCIe.
+
+NVIDIA's next platform, **Vera Rubin**, was presented at GTC 2026 (see the [news page](news.html)).
+
+### Arm's own roadmap
+
+Arm designs the **Neoverse** cores used in many server chips, and **Cortex/C-series** cores for phones and PCs. In September 2025 Arm announced its **Lumex** compute subsystem with the **C1** CPU cluster, which Arm describes as the first built on the **Armv9.3** architecture, with **SME2** matrix extensions for on-device AI ([Arm Newsroom](https://newsroom.arm.com/blog/arm-c1-cpu-cluster-on-device-ai-performance)).
+
+
+### Worked example: bandwidth per core
+
+Grace has up to about 500 GB/s of memory bandwidth (NVIDIA's figure) shared by 72 cores:
+
+- 500 ÷ 72 ≈ **6.9 GB/s per core** if all cores stream at once.
+
+That number is what really matters for memory-bound server work — and it's why server designers care as much about memory channels and bandwidth as about core count.
+
+!note **Common confusion:** "Arm server" doesn't mean "slow phone chip in a server". Neoverse V-series cores are wide out-of-order designs built for data-centre performance.
+
+@takeaways
+- Arm-based server CPUs are now mainstream in clouds and AI systems.
+- Grace: 72 Neoverse V2 cores, 114 MB L3, LPDDR5X, a mesh fabric and 900 GB/s NVLink-C2C.
+- Coherent CPU–GPU links reduce copying in AI systems.
+- Arm's Lumex/C1 (2025) brings Armv9.3 and SME2 to client devices.
+@quiz
+? What memory type does NVIDIA Grace use?
+- HBM3
++ LPDDR5X
+- GDDR7
+= NVIDIA chose server-class LPDDR5X with ECC for bandwidth per watt.
+? What is NVLink-C2C used for in Grace systems?
++ A high-bandwidth coherent link between chips, such as Grace and a GPU
+- Connecting SSDs
+- Branch prediction
+= NVLink-C2C links two Grace chips or a Grace CPU and GPU at 900 GB/s.
+? What does SME2 in Arm's C1 CPUs target?
+- Disk encryption
++ Matrix operations for AI
+- Networking
+= SME stands for Scalable Matrix Extension, aimed at matrix-heavy AI work.
+
+## lesson: Trends: chiplets, RISC-V, CXL and near-memory compute | architecture-trends
+Here are the big directions I'd watch, with dated, sourced examples. The [news page](news.html) tracks new items as they appear.
+
+### 1. Chiplets and open die-to-die standards
+
+Big chips are increasingly built from several dies. To let dies from different companies work together, the industry created **UCIe** (Universal Chiplet Interconnect Express). The **UCIe 3.0** specification, announced 5 August 2025, raised data rates to 48 and 64 GT/s ([UCIe Consortium press release](https://www.businesswire.com/news/home/20250805909613/en/UCIe-Consortium-Introduces-3.0-Specification-With-64-GTs-Performance-and-Enhanced-Manageability)). Packaging is covered in the VLSI lesson on [chiplets and 2.5D](@vlsi/chiplets-2-5d).
+
+### 2. RISC-V moving up from embedded to servers
+
+- **RVA23** (ratified October 2024) gives application processors a standard baseline with mandatory Vector and Hypervisor extensions ([RISC-V International](https://riscv.org/blog/risc-v-announces-ratification-of-the-rva23-profile-standard/)).
+- In October 2026, SpacemiT announced the **V100**, a 46-core RISC-V server CPU that it says fully complies with the RISC-V server specifications, combining six XiangShan Kunminghu cores with 40 of its own X100 cores, with eight DDR5 channels and 52 PCIe 5.0 lanes ([press release](https://www.globenewswire.com/news-release/2026/10/20/3384813/0/en/spacemit-launches-46-core-v100-risc-v-server-cpu.html)).
+- The open-source **XiangShan** project is a good example of high-performance open hardware you can study.
+
+### 3. CXL and memory tiering
+
+With **CXL 4.0** released in November 2025 at 128 GT/s ([CXL Consortium](https://computeexpresslink.org/news/cxl-consortium-releases-the-compute-express-link-4-0-specification-increasing-speed-and-bandwidth/)), servers can add memory capacity and pool it between hosts. Expect more work on OS memory tiering and on CXL-attached memory for AI inference. See [PCIe and CXL](@comp-arch/pcie-cxl).
+
+### 4. Memory bandwidth for AI: HBM4 and beyond
+
+AI accelerators are often limited by memory, not compute (remember the [roofline](@comp-arch/amdahl-roofline)). HBM4, with a 2,048-bit interface per stack as described in SK hynix's September 2025 announcement, is one response. More on the [DRAM and HBM](@vlsi/dram-hbm) page.
+
+### 5. Near-memory and in-memory computing
+
+Since moving data costs more energy than computing on it, researchers and companies are putting simple compute **next to or inside memory**: logic in the base die of memory stacks, processing-in-memory DRAM prototypes, and analog compute-in-memory for AI. The future-tech lesson on [in-memory and photonic computing](@future/in-memory-photonic) goes further.
+
+### 6. Matrix units everywhere
+
+Matrix engines are spreading into every kind of processor: Arm SME2 in CPUs, Neural Accelerators in Apple's M5 GPU cores, tensor cores in GPUs, and systolic arrays in TPUs and NPUs. Number formats keep shrinking (FP8, FP4 and block-scaled formats) to fit more math into the same power.
+
+### 7. Security by design
+
+After Spectre, new predictors and buffers are designed with leakage in mind, and confidential computing features (TDX, SEV-SNP, Arm CCA, GPU confidential computing) are standard in data-centre chips.
+
+
+### An everyday analogy
+
+Old chip progress was like getting a free, faster car every two years (Moore's law + Dennard scaling). Now the free upgrades are smaller, so engineers build *better roads* (interconnects, CXL), *bigger fuel tanks next to the engine* (HBM, stacked caches), *specialised vehicles* (accelerators), and *modular trains* (chiplets).
+
+!note **Common confusion:** "Moore's law is dead" is too simple. Transistor density still improves, just more slowly and at higher cost per new node — which is exactly why packaging, specialisation and architecture now matter so much.
+
+@takeaways
+- Chiplets with open links like UCIe 3.0 let designs mix and match dies.
+- RISC-V is reaching servers, helped by the RVA23 profile.
+- CXL 4.0 and HBM4 target the memory wall for AI and big-memory servers.
+- Matrix units, near-memory compute and security-by-design shape new chips.
+@quiz
+? What problem does UCIe address?
++ A standard die-to-die link so chiplets from different vendors can interoperate
+- Faster SSDs
+- Branch prediction accuracy
+= UCIe defines an open interconnect between chiplets in a package.
+? Why is RVA23 important for RISC-V servers?
+- It doubles the clock speed
++ It defines a common baseline (including Vector and Hypervisor) for software to target
+- It is a new chip
+= Profiles let operating systems and applications run across many RISC-V chips.
+? Why does near-memory computing save energy?
+- It removes the need for memory
++ It reduces costly data movement between memory and processors
+- It uses higher voltages
+= Data movement often costs far more energy than arithmetic.
+
+## lesson: Computer architecture interview questions | comp-arch-interview-questions
+These are the kinds of questions that come up for CPU/GPU architecture, performance modelling, design verification and SoC roles. Try answering each one out loud before reading my short hint. For more general prep, see the [interview course](@interviews/prep-plan) and [VLSI questions](@interviews/vlsi-questions).
+
+### Fundamentals
+
+1. **What's the difference between ISA and microarchitecture?** ISA = software contract; microarchitecture = one implementation. ([lesson](@comp-arch/what-is-computer-architecture))
+2. **Explain the iron law of performance.** Time = instructions × CPI × cycle time; give an example where a higher clock loses. ([lesson](@comp-arch/performance-cpi))
+3. **RISC vs CISC — does it still matter?** Mention µops, decoder complexity, code density, ecosystem. ([lesson](@comp-arch/risc-vs-cisc))
+
+### Pipelines and OoO
+
+4. **Draw a 5-stage pipeline and show a load-use hazard.** Show the bubble and where forwarding comes from. ([lesson](@comp-arch/pipeline-hazards))
+5. **How does a 2-bit branch predictor work? Why is it better than 1-bit?** ([lesson](@comp-arch/branch-prediction))
+6. **What does the ROB do? How do you get precise exceptions?** Execute out of order, commit in order. ([lesson](@comp-arch/rob-renaming-speculation))
+7. **What are WAR and WAW hazards and how does renaming remove them?** ([lesson](@comp-arch/tomasulo))
+
+### Memory
+
+8. **Given cache size, associativity and line size, compute tag/index/offset bits.** Practise until it's instant. ([lesson](@comp-arch/cache-mapping))
+9. **Calculate AMAT for a two-level cache.** ([lesson](@comp-arch/multilevel-caches-amat))
+10. **Write-back vs write-through; write-allocate vs no-write-allocate.** ([lesson](@comp-arch/replacement-write-policies))
+11. **What happens on a TLB miss? On a page fault?** Walk through every step. ([lesson](@comp-arch/tlb))
+12. **Explain MESI. What is false sharing and how do you fix it?** ([lesson](@comp-arch/cache-coherence-mesi))
+13. **Coherence vs consistency. Why does x86 code sometimes break on Arm?** ([lesson](@comp-arch/memory-consistency))
+
+### Parallelism, accelerators, power
+
+14. **Amdahl's law: 90% parallel, 16 cores — speed-up?** 1 / (0.1 + 0.9/16) = 6.4×. ([lesson](@comp-arch/amdahl-roofline))
+15. **Is this kernel compute- or memory-bound?** Use arithmetic intensity and the roofline.
+16. **How does a GPU hide latency differently from a CPU?** ([lesson](@comp-arch/gpu-simt))
+17. **Why are systolic arrays efficient for matrix multiply?** ([lesson](@comp-arch/tpu-systolic))
+18. **Why does lowering voltage save so much power?** P ∝ C·V²·f. ([lesson](@comp-arch/power-dvfs-dark-silicon))
+19. **Explain Spectre variant 1 in simple words.** ([lesson](@comp-arch/spectre-meltdown))
+
+### Design and coding questions
+
+- Write a **Verilog/SystemVerilog** module for a FIFO, a round-robin arbiter, or a simple cache controller FSM.
+- Write a **C/C++ or Python cache simulator** that reads an address trace and reports the hit rate for different configurations — a very common take-home exercise.
+- Write code that shows **false sharing** and fix it with padding; measure the difference.
+
+!tip Interviewers care about your reasoning more than memorised numbers. Say your assumptions out loud ("assume 64-byte lines, 4 KiB pages"), draw diagrams, and check your answer with a quick sanity estimate.
+
+
+### How to structure any answer
+
+1. **Restate** the question and your assumptions.
+2. **Draw** (pipeline table, cache address split, MESI states).
+3. **Compute** a small example (AMAT, tag bits, speed-up).
+4. **Trade-off**: say what it costs (area, power, complexity).
+5. **Real-world link**: mention where it shows up in real chips.
+
+!note **Common confusion:** interviewers rarely want trivia like "how many entries is chip X's ROB". They want to see that you can reason from first principles and do the arithmetic correctly.
+
+@takeaways
+- Practise drawing pipelines, computing cache fields and AMAT, and explaining MESI.
+- Link every answer to a trade-off: performance, power, area, complexity.
+- Small coding projects (cache simulator, FIFO, false-sharing demo) make strong talking points.
+@quiz
+? 32 KiB, 8-way cache, 64-byte lines, 48-bit addresses. How many index bits?
+- 7
++ 6
+- 9
+= 32768 / 64 = 512 lines; 512 / 8 = 64 sets → 6 index bits.
+? Amdahl: 95% parallel, 20 cores. Approximate speed-up?
+- 19×
++ About 10×
+- 20×
+= 1 / (0.05 + 0.95/20) = 1 / 0.0975 ≈ 10.3×.
+? Which project best demonstrates cache understanding in an interview?
++ A trace-driven cache simulator comparing configurations
+- A web page about CPUs
+- Memorising cache sizes of popular chips
+= It shows you understand mapping, replacement and hit-rate trade-offs in practice.
+
+## lesson: How to keep learning computer architecture | comp-arch-learning-path
+Computer architecture is deep, and the best way to learn it is to **read, build and measure**. Here's the path I'd suggest after this course. There's also a step-by-step [computer architecture roadmap](roadmap-comp-arch.html) that links the lessons in order.
+
+### Books (classic and widely used)
+
+- **"Computer Organization and Design"** by Patterson and Hennessy (RISC-V edition available) — the friendly starting point.
+- **"Computer Architecture: A Quantitative Approach"** by Hennessy and Patterson — the advanced follow-up.
+- **"Digital Design and Computer Architecture"** by Harris and Harris (RISC-V edition available) — great for the hardware side with HDL.
+- **"A Primer on Memory Consistency and Cache Coherence"** (Nagarajan, Sorin, Hill, Wood) — for coherence and consistency in depth.
+
+### Free lectures
+
+- **Onur Mutlu's lectures** (ETH Zürich and Carnegie Mellon) on YouTube — full courses from digital design to advanced memory systems.
+- **MIT OpenCourseWare** and many university courses publish slides and labs.
+
+### Build things
+
+1. Write a **single-cycle RISC-V core** in Verilog, then pipeline it and add forwarding. Test it with real compiled programs. ([Verilog basics](@vlsi/verilog-basics))
+2. Write a **cache simulator** in Python or C++ and run it on real address traces.
+3. Try **architectural simulators** used in research and industry, such as **gem5** (full-system simulator) or **ChampSim** (used for branch-prediction and cache-replacement studies).
+4. Study an **open-source core**: for example the small RISC-V cores used in teaching, or larger open designs such as XiangShan or the BOOM out-of-order core.
+
+### Measure things
+
+- Use `perf stat` and `perf record` on your own programs. Watch IPC, cache misses and branch misses change as you change the code.
+- Run **Compiler Explorer** to see how code turns into instructions for each ISA.
+- Benchmark memory bandwidth with a STREAM-style test and compare with the roofline.
+
+### Careers that use this
+
+- **CPU/GPU/accelerator architect** and **performance modelling** engineer.
+- **RTL design** and **design verification** for cores, caches and interconnects ([roadmap](roadmap-verification.html)).
+- **Post-silicon validation** and **performance analysis** ([roadmap](roadmap-validation.html)).
+- **Compiler**, **kernel/driver** and **HPC/AI performance** engineering.
+
+!tip Keep a small "lab notebook": every experiment, what you expected, and what you measured. Explaining these results is one of the best ways to show real understanding in interviews.
+
+
+!note **Common confusion:** you don't need to finish the big textbooks cover to cover before building things. Read a chapter, then implement or measure something from it. That loop is where real understanding comes from.
+
+@takeaways
+- Read Patterson & Hennessy, then the quantitative approach; add coherence/consistency books later.
+- Build a RISC-V core and a cache simulator; try gem5 or ChampSim.
+- Measure real programs with perf and Compiler Explorer.
+- Architecture skills open doors in design, verification, validation, compilers and performance work.
+@quiz
+? Which tool is a full-system architecture simulator used in research?
++ gem5
+- Git
+- Excel
+= gem5 models CPUs, caches and memory systems in detail.
+? What's a good first hardware project after this course?
+- Designing a 3 nm process
++ A single-cycle RISC-V core in Verilog, then pipelining it
+- Writing a new ISA from scratch
+= It connects ISA, datapath, control and hazards in one project.
+? Why keep a lab notebook of experiments?
++ Explaining expected vs measured results builds and shows deep understanding
+- It's required by law
+- It makes programs run faster
+= Reasoning about measurements is exactly what architects do every day.

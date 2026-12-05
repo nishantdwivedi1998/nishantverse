@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data representation: integers, floats and text · NishantVerse</title>
+  <meta name="description" content="Data representation: integers, floats and text — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-foundations-data-representation.html">
+  <meta property="og:title" content="Data representation: integers, floats and text · NishantVerse">
+  <meta property="og:description" content="Data representation: integers, floats and text — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-foundations-data-representation.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation" aria-current="page" class="is-current">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/data-representation" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 1</span></nav>
+        <p class="section-kicker">Chapter 1: Foundations: bits, logic and the stored-program computer · Lesson 3</p>
+        <h1>Data representation: integers, floats and text</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Bits have no meaning on their own. The same 32 bits can be an integer, a floating-point number, four characters or an instruction. The ISA and the program decide how to interpret them.</p>
+<h3 id="unsigned-and-signed-integers">Unsigned and signed integers</h3>
+<p>An <strong>unsigned</strong> n-bit integer goes from 0 to 2ⁿ − 1. For signed numbers, almost every modern machine uses <strong>two&#x27;s complement</strong>:</p>
+<ul><li>The top bit has a negative weight. In 8 bits, it is worth −128.</li><li>To negate a number: invert all bits, then add 1.</li><li>The range of n bits is −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits, that&#x27;s −128 to 127.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>8-bit pattern</th><th>Unsigned</th><th>Two&#x27;s complement</th></tr></thead><tbody><tr><td>0000 0101</td><td>5</td><td>5</td></tr><tr><td>1111 1011</td><td>251</td><td>−5</td></tr><tr><td>1000 0000</td><td>128</td><td>−128</td></tr><tr><td>0111 1111</td><td>127</td><td>127</td></tr></tbody></table></div>
+<p>The beauty of two&#x27;s complement is that the <strong>same adder</strong> works for signed and unsigned numbers. The hardware doesn&#x27;t care; only the interpretation changes.</p>
+<p><strong>Overflow</strong> happens when a result doesn&#x27;t fit. 127 + 1 in signed 8-bit wraps to −128. Some languages trap on this, many just wrap, and in C signed overflow is undefined behaviour.</p>
+<h3 id="floating-point-ieee-754">Floating point (IEEE 754)</h3>
+<p>Real numbers like 3.14 or 6.02 × 10²³ use <strong>floating point</strong>, standardised by IEEE 754. A 32-bit float has three fields:</p>
+<figure class="figure figure-light"><img src="assets/img/ca-ieee754.png" width="720" height="146" loading="lazy" decoding="async" alt="IEEE 754 single precision: 1 sign bit, 8 exponent bits and 23 fraction bits. This pattern encodes 0.15625."><figcaption>IEEE 754 single precision: 1 sign bit, 8 exponent bits and 23 fraction bits. This pattern encodes 0.15625.<span class="credit">Image: Codekaizen · <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener noreferrer">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:IEEE_754_Single_Floating_Point_Format.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<ul><li><strong>Sign</strong>: 0 for positive, 1 for negative.</li><li><strong>Exponent</strong>: stored with a bias of 127, so it can be negative or positive.</li><li><strong>Fraction (mantissa)</strong>: the digits after an implied leading 1.</li></ul>
+<p>Value = (−1)^sign × 1.fraction × 2^(exponent − 127).</p>
+<p>Floats are approximations. <code>0.1 + 0.2</code> is not exactly <code>0.3</code> in binary floating point, which surprises everyone once.</p>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>print(0.1 + 0.2)          # 0.30000000000000004
+print(0.1 + 0.2 == 0.3)   # False</code></pre>
+<p>AI hardware has made smaller formats popular: <strong>FP16</strong>, <strong>BF16</strong> (bfloat16, same exponent range as FP32 with fewer fraction bits), <strong>FP8</strong> and even 4-bit formats. Fewer bits mean more numbers per second and less memory traffic, at the cost of precision.</p>
+<h3 id="text">Text</h3>
+<p>Characters are stored as numbers too. <strong>ASCII</strong> uses 7 bits for English letters, digits and symbols (&#x27;A&#x27; = 65). <strong>Unicode</strong> covers every script, and <strong>UTF-8</strong> encodes it using 1 to 4 bytes per character, staying compatible with ASCII. Hindi text in UTF-8 typically takes 3 bytes per character.</p>
+<h3 id="endianness">Endianness</h3>
+<p>A 32-bit value takes 4 bytes in memory. <strong>Little-endian</strong> machines store the least significant byte first; <strong>big-endian</strong> store the most significant byte first. x86, and Arm and RISC-V as normally used, are little-endian. Network protocols traditionally use big-endian (&quot;network byte order&quot;).</p>
+<h3 id="worked-example-decoding-a-float-by-hand">Worked example: decoding a float by hand</h3>
+<p>The bit pattern in the IEEE 754 picture above is <code>0 01111100 01000000000000000000000</code>.</p>
+<ol><li><strong>Sign</strong> = 0 → positive.</li><li><strong>Exponent bits</strong> = 0111 1100 = 124. Subtract the bias 127 → 124 − 127 = <strong>−3</strong>.</li><li><strong>Fraction bits</strong> = 0100 0000... → the value after the binary point is .01 in binary = 0.25. Add the hidden leading 1 → <strong>1.25</strong>.</li><li>Value = +1.25 × 2⁻³ = 1.25 ÷ 8 = <strong>0.15625</strong> ✓.</li></ol>
+<h3 id="worked-example-5-in-two-s-complement">Worked example: −5 in two&#x27;s complement</h3>
+<ol><li>Write +5 in 8 bits: 0000 0101.</li><li>Invert every bit: 1111 1010.</li><li>Add 1: <strong>1111 1011</strong>.</li></ol>
+<p>Check by adding +5: 0000 0101 + 1111 1011 = 1 0000 0000. The 9th bit falls off the end, leaving 0000 0000 = 0 ✓. That&#x27;s why one adder works for signed numbers.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>Two&#x27;s complement is like a clock face. On a 12-hour clock, going back 1 hour is the same as going forward 11. In 8-bit numbers, subtracting 1 is the same as adding 255 — the value &quot;wraps around&quot; at 256.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> a float doesn&#x27;t have &quot;more precision&quot; just because it can hold huge numbers. FP32 has only about 7 decimal digits of precision; 16,777,217 can&#x27;t be stored exactly in FP32 at all.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Two&#x27;s complement lets one adder handle signed and unsigned numbers.</li><li>IEEE 754 floats are sign × 1.fraction × 2^exponent and are approximations.</li><li>Small formats like BF16 and FP8 matter a lot for AI hardware.</li><li>Endianness is the byte order of multi-byte values in memory.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is −1 in 8-bit two&#x27;s complement?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">1000 0001</button></li><li><button type="button" class="quiz-opt" data-correct="1">1111 1111</button></li><li><button type="button" class="quiz-opt" data-correct="0">0111 1111</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 1111 1111. Invert 0000 0001 to get 1111 1110, then add 1 to get 1111 1111.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why is BF16 popular for AI training?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">It keeps FP32&#x27;s exponent range while using half the bits</button></li><li><button type="button" class="quiz-opt" data-correct="0">It is more precise than FP32</button></li><li><button type="button" class="quiz-opt" data-correct="0">It stores integers only</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It keeps FP32&#x27;s exponent range while using half the bits. BF16 keeps 8 exponent bits like FP32, so it rarely overflows, while halving memory and bandwidth.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> On a little-endian machine, the 32-bit value 0x11223344 is stored starting with byte:</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">0x11</button></li><li><button type="button" class="quiz-opt" data-correct="1">0x44</button></li><li><button type="button" class="quiz-opt" data-correct="0">0x22</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 0x44. Little-endian stores the least significant byte (0x44) at the lowest address.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/data-representation">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-foundations-number-systems.html"><small>← Previous</small>Number systems: binary, hex and friends</a><a class="pager-next" href="comp-arch-foundations-logic-building-blocks.html"><small>Next →</small>Logic building blocks for architects</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

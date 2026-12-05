@@ -1,0 +1,243 @@
+# Virtual memory and main memory
+> How virtual addresses become physical ones (paging and page tables), why the TLB is critical, and how DRAM and HBM are organised.
+
+## lesson: Virtual memory and paging | virtual-memory-paging
+Every program on your computer thinks it has a huge, private, contiguous memory starting at address 0. That's an illusion called **virtual memory**, created by the hardware and the operating system together.
+
+### Why virtual memory?
+
+- **Isolation**: one program can't read or corrupt another's memory.
+- **Simplicity**: every program can be linked as if it owns the whole address space.
+- **More than physical RAM**: rarely used pages can live on disk (swap).
+- **Sharing**: libraries and copy-on-write pages can be shared safely.
+- **Protection bits**: pages can be read-only, non-executable, or kernel-only.
+
+### Pages and frames
+
+Memory is divided into fixed-size **pages** — 4 KiB is the standard size on x86, and common on Arm and RISC-V. A virtual address is split into a **virtual page number (VPN)** and a **page offset**. The OS keeps a **page table** that maps each VPN to a **physical frame number (PFN)**.
+
+!svg ca-addr-translation | Address translation: the virtual page number is looked up (TLB first, then the page table) to get the physical frame; the page offset is copied unchanged.
+
+With 4 KiB pages the offset is 12 bits (2¹² = 4096), and it passes through untranslated.
+
+### Multi-level page tables
+
+A flat table for a 48-bit address space would be enormous, so page tables are **trees**. x86-64 uses 4 levels for 48-bit virtual addresses (and optionally 5 levels for 57-bit). RISC-V defines Sv39, Sv48 and Sv57 schemes with 3, 4 and 5 levels. Each level uses 9 bits of the VPN to index a 4 KiB table of 512 entries. Unused parts of the tree simply don't exist, which saves a lot of memory.
+
+The hardware **page table walker** follows this tree on a TLB miss — up to 4 or 5 memory accesses for one translation!
+
+### Page table entries
+
+Each entry holds the frame number plus bits like:
+
+| Bit | Meaning |
+|---|---|
+| Valid / present | is the page in memory? |
+| Read / write / execute | what's allowed |
+| User / supervisor | can user programs touch it? |
+| Accessed / dirty | used by the OS to decide what to evict |
+
+### Page faults
+
+If the entry isn't valid, the CPU raises a **page fault** exception. The OS handles it: load the page from disk, allocate a fresh zeroed page, or kill the program if the access was illegal ("segmentation fault"). Then the faulting instruction is restarted — which only works because of **precise exceptions** (see [the ROB lesson](@comp-arch/rob-renaming-speculation)).
+
+!img ca-page-table | Translation flow: try the TLB; on a miss, walk the page table; if the page isn't present, the page fault handler brings it in from disk.
+
+### Huge pages
+
+Besides 4 KiB, CPUs support **huge pages** like 2 MiB and 1 GiB on x86-64. One TLB entry then covers much more memory, which helps databases, VMs and AI workloads with big working sets.
+
+
+### Worked example: translating an address by hand
+
+4 KiB pages, 32-bit virtual address **0x00403ABC**.
+
+1. The offset is the low 12 bits (3 hex digits): **0xABC**.
+2. The VPN is everything above: **0x00403**.
+3. The page table says VPN 0x00403 → PFN **0x1F2**.
+4. Physical address = PFN followed by the offset = **0x1F2ABC**.
+
+The offset never changes — byte 0xABC inside the page is byte 0xABC inside the frame. Only the page number is swapped.
+
+### An everyday analogy
+
+Virtual memory is like flat numbers in an apartment block. Every family calls their own rooms "room 1, room 2, room 3" (virtual addresses). The building manager (OS) keeps a list that says "family A's room 1 is actually unit 512" (page table). Families don't need to know the real unit numbers, and they can't walk into each other's units.
+
+!note **Common confusion:** virtual memory is not the same as swap. Virtual memory is the whole translation-and-protection system, and it's always on. Swap is just one optional feature: moving rarely used pages to disk.
+
+@takeaways
+- Virtual memory gives each process a private, protected address space.
+- Pages (often 4 KiB) map to physical frames through multi-level page tables.
+- A TLB miss triggers a page table walk; an invalid entry triggers a page fault.
+- Huge pages cut translation overhead for large memory footprints.
+@quiz
+? With 4 KiB pages, how many address bits are the page offset?
+- 9
++ 12
+- 20
+= 2¹² = 4096 bytes.
+? Why are page tables built as multi-level trees?
++ To avoid storing entries for the huge unused parts of the address space
+- To make each lookup faster
+- Because pages are different sizes
+= Only the parts of the tree that are actually used need to exist.
+? What happens on a page fault for a valid but swapped-out page?
+- The CPU ignores it
++ The OS loads the page from disk and restarts the instruction
+- The program always crashes
+= The OS fixes the mapping, then the faulting instruction runs again.
+
+## lesson: The TLB | tlb
+Walking a 4-level page table for *every* memory access would multiply memory traffic. The **translation lookaside buffer (TLB)** is a small cache of recent translations: VPN → PFN plus permission bits.
+
+### TLB basics
+
+- **L1 TLBs**: separate instruction and data TLBs, tens of entries up to around a hundred or so, often highly or fully associative, checked every access.
+- **L2 TLB**: a larger shared TLB, often with a thousand or a few thousand entries.
+- On a miss in both, the **page table walker** reads the page tables (and those reads can hit in the data caches). Many CPUs also cache upper levels of the page table to speed up walks.
+
+**TLB reach** = number of entries × page size. 64 entries × 4 KiB = only 256 KiB! With 2 MiB huge pages, the same 64 entries reach 128 MiB. That's why huge pages matter so much for large workloads.
+
+!img ca-virtual-memory | Virtual pages of a process map to scattered physical frames in RAM, and some pages may be on disk.
+
+### TLB and cache together: VIPT
+
+To avoid waiting for translation before starting a cache access, many L1 caches are **virtually indexed, physically tagged (VIPT)**:
+
+1. Use the untranslated page-offset bits to pick the cache set (start right away).
+2. In parallel, the TLB translates the page number.
+3. Compare the physical tag from the TLB with the cache tags.
+
+This works cleanly when the index bits fit within the page offset, which is one reason L1 caches are often sized as (page size × associativity), for example 4 KiB × 12 ways = 48 KiB.
+
+### Context switches and ASIDs
+
+Each process has its own page table, so TLB entries from one process are wrong for another. Instead of flushing the whole TLB on every switch, entries are tagged with an **ASID** (address space ID; x86 calls it PCID). Virtual machines add another layer: **nested paging** (Intel EPT, AMD NPT) translates guest-physical to host-physical addresses in hardware.
+
+### TLB shootdowns
+
+When the OS changes a mapping that other cores might have cached, it must tell them to invalidate it — a **TLB shootdown**, usually done with inter-processor interrupts. On big multicore machines this can be a noticeable cost.
+
+
+### Worked example: what TLB misses cost
+
+Assume a TLB hit adds nothing, and a miss triggers a page walk costing 30 cycles on average (the page-table entries are usually found in the caches).
+
+| TLB hit rate | Average extra cycles per memory access |
+|---|---|
+| 99.9% | 0.001 × 30 = 0.03 |
+| 99% | 0.01 × 30 = 0.3 |
+| 95% | 0.05 × 30 = 1.5 |
+
+If an L1 cache hit takes 4 cycles, a 95% TLB hit rate makes the average access about 37% slower (5.5 vs 4 cycles). Programs that jump around a huge memory area (graphs, big hash tables) can suffer exactly this — and huge pages are often the fix.
+
+### An everyday analogy
+
+The TLB is the speed-dial list on your phone. Looking up a number in the full contacts book (page walk) works, but it's slow; speed-dial (TLB) remembers the few numbers you use all the time.
+
+!note **Common confusion:** the TLB caches *translations*, not *data*. After a TLB hit you still have to access the data cache — which may itself hit or miss.
+
+@takeaways
+- The TLB caches page translations so most accesses skip the page walk.
+- TLB reach = entries × page size; huge pages increase it greatly.
+- VIPT caches overlap cache indexing with translation.
+- ASIDs avoid full flushes on context switches; shootdowns keep cores consistent.
+@quiz
+? A TLB has 1,536 entries with 4 KiB pages. What is its reach?
+- 1.5 MiB
++ 6 MiB
+- 64 MiB
+= 1536 × 4 KiB = 6144 KiB = 6 MiB.
+? What does VIPT let the L1 cache do?
++ Start indexing with page-offset bits while the TLB translates
+- Skip translation completely
+- Store virtual tags only
+= Indexing uses untranslated bits, so cache and TLB lookups overlap.
+? What is an ASID for?
+- Selecting a cache way
++ Tagging TLB entries per process to avoid flushing on context switch
+- Numbering cores
+= With ASIDs, entries from different processes can live in the TLB together.
+
+## lesson: DRAM organisation, DDR and HBM | dram-hbm-organization
+Main memory is **DRAM**: one transistor and one capacitor per bit, very dense but slower than SRAM and in need of regular **refresh**. The cell-level details are in the VLSI lesson on [DRAM and HBM](@vlsi/dram-hbm). Here we look at how architects see it.
+
+### The hierarchy inside memory
+
+- **Channel**: an independent connection between the memory controller and memory. More channels means more bandwidth.
+- **DIMM / rank**: a module and a set of chips that respond together.
+- **Bank**: an independent array inside each chip; several banks can work in parallel.
+- **Row and column**: each bank is a 2D array. Opening a row copies it into the **row buffer**; columns are then read from the row buffer.
+
+### Row buffer hits and misses
+
+| Case | What happens | Speed |
+|---|---|---|
+| Row hit | the needed row is already open | fastest |
+| Row closed | activate the row, then read | medium |
+| Row conflict | precharge (close) the old row, activate the new one, then read | slowest |
+
+Key timing parameters you'll see on spec sheets: **CL** (CAS latency), **tRCD** (row-to-column delay) and **tRP** (row precharge). The **memory controller** reorders requests to get more row hits — a common policy is FR-FCFS (first-ready, first-come-first-served).
+
+### Bandwidth vs latency
+
+DRAM latency (~tens of ns at the chip, ~100 ns end-to-end as seen by software) has improved slowly over decades, while bandwidth has grown a lot. Each DDR generation roughly raises data rates:
+
+!img ca-ddr5 | DDR5 SO-DIMM laptop memory modules. DDR5 splits each module into two independent subchannels.
+
+- **DDR5** (desktop/server DIMMs) splits each module into two independent 32-bit subchannels and moves voltage regulation onto the module.
+- **LPDDR5/5X** is the low-power version used in phones and laptops, and in some servers — for example NVIDIA's Grace CPU uses LPDDR5X.
+- **GDDR6/GDDR7** trade some efficiency for very high per-pin speed on graphics cards.
+
+### HBM: stacking for bandwidth
+
+**High Bandwidth Memory** stacks several DRAM dies on top of each other, connected with through-silicon vias, and places the stack right next to the processor on an interposer. Instead of a narrow, very fast bus, HBM uses a **very wide** interface — 1024 bits per stack in HBM3, and SK hynix's HBM4 announcement (September 2025) cites 2,048 I/O terminals.
+
+That's why AI accelerators use HBM: Google's Ironwood TPU, for instance, lists 192 GiB of HBM per chip at about 7.4 TB/s ([Google Cloud TPU docs](https://docs.cloud.google.com/tpu/docs/tpu7x)). The trade-offs are cost, capacity per stack and the advanced packaging needed — see [chiplets and 2.5D](@vlsi/chiplets-2-5d).
+
+### Memory-level thinking for programmers
+
+- Access data sequentially when you can; it gets row hits and prefetching.
+- Be aware of **NUMA** on multi-socket or multi-chiplet machines: memory attached to another socket is slower.
+- Measure with tools such as `perf`, Intel VTune, AMD uProf or STREAM-style bandwidth benchmarks.
+
+
+### Worked example: the cost of row conflicts
+
+Say CL, tRCD and tRP are each **14 ns** (a round, illustrative number).
+
+| Case | Steps | Time |
+|---|---|---|
+| Row hit | read column | 14 ns |
+| Row closed | activate row + read column | 14 + 14 = 28 ns |
+| Row conflict | precharge + activate + read | 14 + 14 + 14 = 42 ns |
+
+A row conflict costs **3×** a row hit. Streaming through an array hits the same row again and again; jumping randomly causes conflicts. That's one hardware reason sequential access beats random access, even before caches are considered.
+
+### An everyday analogy
+
+A DRAM bank is like a big filing cabinet with one desk in front of it. To read a page, you must first take the right folder (row) out and open it on the desk (row buffer). Reading another page from the same open folder is quick. Needing a different folder means putting the current one back (precharge) and taking out the new one (activate).
+
+!note **Common confusion:** "DDR5-6400" means 6,400 mega-transfers per second, not 6,400 MHz clock. DDR transfers data on both clock edges, so the I/O clock is half that.
+
+@takeaways
+- DRAM is organised in channels, ranks, banks, rows and columns.
+- Row buffer hits are fast; row conflicts are slow; controllers reorder requests for hits.
+- Bandwidth has grown much faster than latency.
+- HBM stacks DRAM next to the processor with a very wide interface for AI and HPC.
+@quiz
+? What is the fastest DRAM access case?
++ A row buffer hit
+- A row conflict
+- A refresh cycle
+= The row is already open, so only the column access is needed.
+? How does HBM achieve high bandwidth?
+- With a very high clock on a narrow bus
++ With a very wide interface from stacked dies placed next to the processor
+- By using SRAM cells
+= HBM3 uses 1024 bits per stack; HBM4 doubles the interface width.
+? Why do memory controllers reorder requests?
+- To save capacity
++ To increase row buffer hits and use banks in parallel
+- To avoid refresh
+= Policies like FR-FCFS serve requests to open rows first.

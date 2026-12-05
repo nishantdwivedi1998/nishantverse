@@ -1,0 +1,260 @@
+# Cache coherence and memory consistency
+> Keeping many private caches in agreement (snooping, MESI, MOESI), scaling with directories, and the memory-ordering rules that multithreaded programs depend on.
+
+## lesson: Cache coherence and MESI | cache-coherence-mesi
+In a multicore chip, each core has private L1 and L2 caches. If core 0 and core 1 both cache the same address and core 0 writes it, core 1 must not keep reading the old value forever. Making all caches agree is **cache coherence**.
+
+!img ca-coherency | Two clients each with a private cache in front of a shared memory. Coherence keeps the cached copies consistent.
+
+### What coherence guarantees
+
+Informally, for **each single address**:
+
+1. **Write propagation**: a write eventually becomes visible to all other cores.
+2. **Write serialisation**: all cores see writes to that address in the same order.
+
+The most common way to enforce this is the **single-writer, multiple-reader** rule: at any moment, a line is either writable by exactly one cache, or readable by any number of caches — never both.
+
+### Snooping protocols
+
+In a **snooping** protocol, every cache watches ("snoops") a shared bus or broadcast network. When a core wants to write a line, it broadcasts an **invalidate**; every other cache holding that line drops its copy.
+
+### The MESI states
+
+Each cache line has one of four states:
+
+| State | Meaning | Can read? | Can write? |
+|---|---|---|---|
+| **M**odified | only copy, dirty (differs from memory) | yes | yes |
+| **E**xclusive | only copy, clean | yes | yes (silently becomes M) |
+| **S**hared | maybe in other caches too, clean | yes | no — must invalidate others first |
+| **I**nvalid | not usable | no | no |
+
+!svg ca-mesi | MESI state changes for one cache line. Local reads and writes move it up; other cores' reads and writes (snooped) move it down.
+
+### A short story
+
+1. Core 0 reads X: no one else has it → **E**.
+2. Core 1 reads X: core 0 sees the snoop, both go to **S**.
+3. Core 1 writes X: it broadcasts an invalidate; core 0 → **I**, core 1 → **M**.
+4. Core 0 reads X again: core 1 supplies the data (and writes it back or shares it); both end up **S**.
+
+The **E** state is a nice optimisation: if you read data no one else has and then write it (very common for private data), you don't need any bus traffic for the write.
+
+### MOESI and MESIF
+
+- **MOESI** adds **Owned**: a dirty line that's shared. The owner supplies data to others without writing back to memory first. AMD has long used MOESI-style protocols.
+- **MESIF** adds **Forward**: one of the sharers is chosen to answer requests, avoiding many caches answering at once. Intel introduced it.
+
+### False sharing: a performance trap
+
+Coherence works on whole **lines**, not variables. If two threads write *different* variables that happen to sit in the same 64-byte line, the line keeps bouncing between their caches. This is **false sharing**, and it can make a parallel program slower than the serial one. The fix: pad or align hot per-thread data to separate cache lines.
+
+
+### Worked example: false sharing step by step
+
+```c
+struct { long a; long b; } counters;   // a and b sit in the SAME 64-byte line
+// Thread 1 (core 0): loop: counters.a++
+// Thread 2 (core 1): loop: counters.b++
+```
+
+1. Core 0 writes `a` → line becomes **M** in core 0; core 1's copy → **I**.
+2. Core 1 writes `b` → must get the line: invalidate core 0, now **M** in core 1.
+3. Core 0 writes `a` again → line moves back to core 0...
+
+Every increment drags the whole line between the cores, even though the threads never touch each other's variable. The fix:
+
+```c
+struct { alignas(64) long a; alignas(64) long b; } counters;  // separate lines
+```
+
+Now each core keeps its own line in **M** and writes at full L1 speed.
+
+### An everyday analogy
+
+Each core's cache is a photocopy of a shared notice. Coherence is the rule: before you write on your copy, everyone else must throw their copies away. If two people keep writing different sentences on the *same sheet*, the sheet keeps being recalled and re-copied — that's false sharing.
+
+!note **Common confusion:** coherence doesn't make multithreaded code correct by itself. Two threads doing `count++` on the same variable can still lose updates, because `++` is a read, an add and a write. You need atomic operations or locks for that.
+
+@takeaways
+- Coherence keeps every core's view of each address consistent.
+- Single writer or many readers per line at any time.
+- MESI uses Modified, Exclusive, Shared and Invalid states; MOESI and MESIF add Owned and Forward.
+- False sharing happens when unrelated data shares a cache line.
+@quiz
+? A line is in state E. The core writes it. What happens?
++ It silently becomes M with no bus traffic
+- It must broadcast an invalidate first
+- It becomes S
+= E means no other cache has a copy, so the write needs no communication.
+? What does the Owned state in MOESI allow?
+- Two caches to write at once
++ A dirty line to be shared without writing it back to memory first
+- Skipping coherence entirely
+= The owner supplies the dirty data to readers and is responsible for the eventual write-back.
+? Two threads update different counters that sit in the same cache line. This causes:
+- True sharing
++ False sharing
+- A TLB miss
+= The line ping-pongs between caches even though the data isn't actually shared.
+
+## lesson: Directory-based coherence | directory-protocols
+Snooping needs every request to reach every cache. With 4 or 8 cores on a bus that's fine. With 64, 128 or more cores, broadcasting every miss wastes enormous bandwidth and power. **Directory protocols** fix this by keeping track of **who has each line**.
+
+### The directory
+
+For each memory line (or each line cached anywhere), a **directory** stores:
+
+- The state (uncached, shared, or exclusive/modified).
+- A **sharer list** saying which caches hold it, often a bit-vector with one bit per core (or per cluster).
+
+Requests go **point-to-point** to the line's **home node** (the directory slice responsible for that address) instead of being broadcast.
+
+### Example: a write to a shared line
+
+1. Core 5 wants to write line X, currently shared by cores 2 and 9.
+2. Core 5 sends a request to X's home directory.
+3. The directory sends invalidations only to cores 2 and 9.
+4. They acknowledge; the directory grants core 5 exclusive ownership.
+
+Only the caches that actually matter get messages. Traffic scales with the number of sharers, not the number of cores.
+
+### Costs and tricks
+
+- **Storage**: a full bit-vector for hundreds of cores is big. Designs use coarse vectors (one bit per group), limited pointers, or **snoop filters** that track only lines currently in private caches.
+- **Latency**: a miss may take 3 "hops" (requester → home → owner → requester).
+- **Races**: messages can cross in the network; protocols need transient states to handle them correctly. Coherence protocols are a classic target for **formal verification** — see [formal verification and emulation](@vlsi/formal-emulation).
+
+### Where you'll see directories
+
+Large server CPUs with many cores and chiplets use directory-like structures or snoop filters distributed across a mesh or ring. Coherence also extends **between chips**: AMD's Infinity Fabric, NVIDIA's NVLink-C2C (used to link Grace and Hopper or Blackwell coherently) and **CXL** all carry coherence traffic beyond one die. We'll meet CXL again in the [I/O chapter](@comp-arch/pcie-cxl).
+
+
+### Worked example: counting messages
+
+64 cores. Core 5 wants to write a line that cores 2 and 9 are sharing.
+
+| Protocol | Messages |
+|---|---|
+| Snooping (broadcast) | 1 broadcast that all **63** other caches must check, plus replies |
+| Directory | request (1) + invalidations to 2 and 9 (2) + acks (2) + grant (1) = **6** point-to-point messages |
+
+As core counts grow, the broadcast cost grows with every core, while the directory cost grows only with the number of actual sharers — which is usually small.
+
+### An everyday analogy
+
+Snooping is shouting "who has the red book?" across a huge office. A directory is a librarian with a register: you ask the librarian, who knows exactly which two desks have copies and goes only to them.
+
+!note **Common confusion:** the directory doesn't hold the data itself — only who has it and in what state. The data still comes from memory, the L3 or the owning cache.
+
+@takeaways
+- Directories track which caches hold each line, avoiding broadcasts.
+- Requests go to the line's home node; only real sharers get invalidations.
+- Directory storage and race handling are the main costs.
+- Coherence now spans chiplets and chips via fabrics like Infinity Fabric, NVLink-C2C and CXL.
+@quiz
+? Why do many-core chips use directories instead of snooping?
++ Broadcasting every request to every cache doesn't scale
+- Directories need no storage
+- Snooping can't handle reads
+= Directories send messages only to caches that actually hold the line.
+? What does a directory's sharer bit-vector record?
+- The data in the line
++ Which caches currently hold a copy of the line
+- The line's age for LRU
+= One bit per core (or group) marks who has a copy.
+? Why are coherence protocols often formally verified?
+- They are written in Python
++ Message races create subtle corner cases that simulation can miss
+- They have no states
+= Transient states and crossing messages make exhaustive checking very valuable.
+
+## lesson: Memory consistency models | memory-consistency
+Coherence talks about **one address**. **Consistency** answers a harder question: in what order can a core see reads and writes to **different** addresses made by other cores? This matters to anyone writing lock-free code, operating systems or language runtimes.
+
+### The classic puzzle
+
+Initially `x = 0` and `y = 0`.
+
+| Core 0 | Core 1 |
+|---|---|
+| x = 1 | y = 1 |
+| r1 = y | r2 = x |
+
+Can both r1 and r2 end up 0? Under the most intuitive model, no. On real x86, Arm and RISC-V machines, **yes** — because each core's store can sit in its **store buffer** while the following load runs ahead.
+
+### Sequential consistency (SC)
+
+Defined by Leslie Lamport in 1979: the result is as if all operations from all cores ran in **some single interleaved order**, and each core's operations appear in program order. Easy to reason about, but it blocks many hardware optimisations, so mainstream CPUs don't provide plain SC.
+
+### Real models
+
+| Model | Used by | Key relaxation |
+|---|---|---|
+| **TSO** (total store order) | x86 (and SPARC TSO) | a later load may pass an earlier store (store buffer) |
+| **Weak / relaxed** | Arm, RISC-V (RVWMO), POWER | most reorderings allowed unless you add ordering instructions |
+
+x86 TSO is relatively strong — which is why porting multithreaded code from x86 to Arm sometimes exposes hidden bugs.
+
+### Tools to restore order
+
+- **Fences / barriers**: `mfence` (x86), `dmb` (Arm), `fence` (RISC-V) stop reordering across them.
+- **Acquire / release** semantics: a release store makes all earlier writes visible before it; an acquire load prevents later accesses from moving before it. Arm's `ldar`/`stlr` and RISC-V's `.aq`/`.rl` bits do this.
+- **Atomic read-modify-write**: compare-and-swap (`lock cmpxchg` on x86, `CAS` on Arm), or **load-reserved / store-conditional** (`lr`/`sc` on RISC-V, `ldxr`/`stxr` on Arm).
+
+### What programmers should actually do
+
+Use your language's memory model: `std::atomic` in C++, `_Atomic` in C, `java.util.concurrent` in Java, `atomic` in Go and Rust. The compiler then emits the right fences for each ISA. Hand-written fences are for library and kernel experts.
+
+```cpp
+std::atomic<bool> ready{false};
+int data;
+// producer
+data = 42;
+ready.store(true, std::memory_order_release);
+// consumer
+while (!ready.load(std::memory_order_acquire)) {}
+assert(data == 42);   // guaranteed by acquire/release
+```
+
+
+### Step by step: how both loads can return 0
+
+Each core has a **store buffer**: a queue of its own writes that haven't reached the cache yet.
+
+| Time | Core 0 | Core 1 | Memory sees |
+|---|---|---|---|
+| 1 | `x = 1` goes into core 0's store buffer | `y = 1` goes into core 1's store buffer | x = 0, y = 0 |
+| 2 | `r1 = y` reads memory → **0** | `r2 = x` reads memory → **0** | x = 0, y = 0 |
+| 3 | store buffer drains: x = 1 | store buffer drains: y = 1 | x = 1, y = 1 |
+
+Each core did its own operations "in order" from its own point of view, yet the result r1 = r2 = 0 is impossible under sequential consistency. A fence between the store and the load on each core forces the store buffer to drain first and rules this out.
+
+### An everyday analogy
+
+Two friends each post a letter and then immediately phone the other to ask "did you get my letter?" Both say "no" — the letters are still in the post. Nobody lied; the letters were simply in flight. The store buffer is the postal system.
+
+!note **Common confusion:** `volatile` in C/C++ does **not** give you memory ordering between threads. It only stops the compiler from removing or merging accesses. Use `std::atomic` (C++) or `_Atomic` (C).
+
+@takeaways
+- Coherence is about one address; consistency is about ordering across addresses.
+- Sequential consistency is intuitive but limits hardware.
+- x86 uses TSO; Arm and RISC-V use weaker models that need fences or acquire/release.
+- Use language atomics instead of guessing about hardware ordering.
+@quiz
+? Which reordering does x86 TSO allow?
++ A load passing an earlier store to a different address
+- Any reordering at all
+- Stores passing earlier stores
+= The store buffer lets later loads run before earlier stores become visible.
+? What does a release store guarantee?
+- Later operations run first
++ All earlier memory operations are visible before the store
+- The store is never seen
+= Release orders everything before it; acquire orders everything after it.
+? Why can x86 code break when ported to Arm?
+- Arm has no atomics
++ Arm's weaker model allows reorderings x86 forbids, exposing missing fences
+- Arm is big-endian
+= Code that accidentally relied on TSO may need proper atomics on Arm.

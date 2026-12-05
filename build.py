@@ -68,6 +68,7 @@ LESSON_TITLES = {}
 LESSON_COURSE = {}
 
 ICON = {
+    "cpu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
     "ai": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="7" r="1.4"/><circle cx="19" cy="7" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/><path d="M10.3 11 6.2 7.9M13.7 11l4.1-3.1M10.5 13.2 6.8 17M13.5 13.2l3.7 3.8"/></svg>',
     "vlsi": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/></svg>',
     "ssd": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M16 10h.01M16 14h.01"/></svg>',
@@ -208,6 +209,7 @@ def page(filename, title, active, body, description, extra_head=""):
           <div class="footer-links">
             <a href="explore.html">All courses</a>
             <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
             <a href="ai-ml.html">AI &amp; ML</a>
             <a href="ssd.html">SSD &amp; Storage</a>
             <a href="roadmaps.html">Learning roadmaps</a>
@@ -292,7 +294,7 @@ def build_home():
           <div>
             <p class="section-kicker">Courses</p>
             <h2>Learn step by step</h2>
-            <p class="muted">Six free courses, each split into chapters and short lessons with diagrams, videos, key takeaways and a quick quiz. Your progress is saved in your own browser.</p>
+            <p class="muted">Seven free courses, each split into chapters and short lessons with diagrams, videos, key takeaways and a quick quiz. Your progress is saved in your own browser.</p>
           </div>
           <a class="btn btn-ghost" href="explore.html">All courses</a>
         </div>
@@ -380,7 +382,7 @@ def build_home():
     </section>
     """
     page("index.html", SITE_NAME, "Home", body,
-         "NishantVerse is a personal knowledge hub for AI/ML, VLSI, semiconductors, interview preparation and emerging technology.")
+         "NishantVerse is a personal knowledge hub for AI/ML, VLSI, computer architecture, semiconductors, interview preparation and emerging technology.")
 
 
 def course_card(c):
@@ -617,6 +619,16 @@ def related_articles(slugs):
 
 
 ROADMAPS = [
+    {"file": "roadmap-comp-arch.html", "icon": "cpu", "title": "Computer architecture",
+     "blurb": "From bits and ISAs to pipelines, out-of-order cores, caches, coherence, GPUs and accelerators.",
+     "steps": [("Foundations", ["comp-arch/what-is-computer-architecture", "comp-arch/number-systems", "comp-arch/data-representation", "comp-arch/logic-building-blocks", "comp-arch/von-neumann-harvard"]),
+               ("Instruction sets", ["comp-arch/what-is-an-isa", "comp-arch/risc-vs-cisc", "comp-arch/risc-v-arm-x86", "comp-arch/assembly-basics", "comp-arch/calling-conventions"]),
+               ("Build and pipeline a CPU", ["comp-arch/single-cycle-cpu", "comp-arch/pipelining-basics", "comp-arch/pipeline-hazards", "comp-arch/branch-prediction", "vlsi/verilog-basics"]),
+               ("Out-of-order cores", ["comp-arch/superscalar-ilp", "comp-arch/tomasulo", "comp-arch/rob-renaming-speculation"]),
+               ("Memory systems", ["comp-arch/cache-basics", "comp-arch/cache-mapping", "comp-arch/multilevel-caches-amat", "comp-arch/virtual-memory-paging", "comp-arch/tlb", "comp-arch/dram-hbm-organization"]),
+               ("Multicore and parallelism", ["comp-arch/cache-coherence-mesi", "comp-arch/memory-consistency", "comp-arch/flynn-simd-vector", "comp-arch/multicore-noc"]),
+               ("Accelerators, performance and power", ["comp-arch/gpu-simt", "comp-arch/tpu-systolic", "comp-arch/amdahl-roofline", "comp-arch/power-dvfs-dark-silicon"]),
+               ("Real chips and interviews", ["comp-arch/spectre-meltdown", "comp-arch/architecture-trends", "comp-arch/comp-arch-interview-questions"])]},
     {"file": "roadmap-vlsi-design.html", "icon": "vlsi", "title": "Digital design and physical design",
      "blurb": "From semiconductor basics to RTL, synthesis, timing and place-and-route.",
      "steps": [("Understand the physics", ["vlsi/what-is-a-semiconductor", "vlsi/doping", "vlsi/mosfet", "vlsi/finfet-gaa-cfet"]),
@@ -669,7 +681,7 @@ def build_roadmaps():
     <section class="section"><div class="wrap"><div class="grid grid-3">{cards}{card("article-vlsi-roadmap.html", "book", "VLSI careers: short overview", "A one-page article on VLSI career paths.")}</div></div></section>
     """
     page("roadmaps.html", "Learning Roadmaps", "Courses", body,
-         "Step-by-step learning roadmaps on NishantVerse for VLSI design, verification, validation, SSD storage and AI/ML.")
+         "Step-by-step learning roadmaps on NishantVerse for computer architecture, VLSI design, verification, validation, SSD storage and AI/ML.")
     for r in ROADMAPS:
         steps = []
         for i, (title, ids) in enumerate(r["steps"], 1):

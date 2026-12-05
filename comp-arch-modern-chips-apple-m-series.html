@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: Apple M-series · NishantVerse</title>
+  <meta name="description" content="Case study: Apple M-series — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-modern-chips-apple-m-series.html">
+  <meta property="og:title" content="Case study: Apple M-series · NishantVerse">
+  <meta property="og:description" content="Case study: Apple M-series — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-modern-chips-apple-m-series.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series" aria-current="page" class="is-current">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/apple-m-series" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 14</span></nav>
+        <p class="section-kicker">Chapter 14: Modern chips, trends and your next steps · Lesson 1</p>
+        <h1>Case study: Apple M-series</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Apple&#x27;s switch from Intel to its own Arm-based chips for the Mac, starting with the <strong>M1</strong> in November 2020, is one of the best real-world examples of architecture choices paying off. Let&#x27;s look at it through the ideas in this course.</p>
+<figure class="figure"><img src="assets/img/ca-apple-m1.jpg" width="720" height="859" loading="lazy" decoding="async" alt="An Apple M1 package. The SoC and its LPDDR memory sit together on one package, which is how Apple builds its unified memory."><figcaption>An Apple M1 package. The SoC and its LPDDR memory sit together on one package, which is how Apple builds its unified memory.<span class="credit">Image: Henriok · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener noreferrer">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Apple_M1.jpg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="key-architecture-ideas">Key architecture ideas</h3>
+<ul><li><strong>A system on a chip (SoC)</strong>: CPU, GPU, Neural Engine, media engines, image processor and security processor on one die (or a few dies for the biggest versions).</li><li><strong>Heterogeneous CPU</strong>: high-performance cores plus efficiency cores (<a href="comp-arch-parallelism-multicore-noc.html">multicore lesson</a>).</li><li><strong>Unified memory architecture</strong>: CPU, GPU and Neural Engine share one pool of LPDDR memory in the package. No copying data between &quot;CPU RAM&quot; and &quot;GPU RAM&quot; — great for apps that mix CPU, GPU and AI work.</li><li><strong>Many domain-specific accelerators</strong>: video encode/decode, ProRes engines, the Neural Engine (<a href="comp-arch-accelerators-domain-specific-architecture.html">domain-specific architecture</a>).</li><li><strong>Rosetta 2</strong>: translates x86-64 apps to Arm so old software kept working during the transition.</li></ul>
+<h3 id="m5-october-2025">M5 (October 2025)</h3>
+<p>According to Apple&#x27;s announcement of <strong>M5</strong> on 15 October 2025 (<a href="https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/" rel="noopener noreferrer">Apple Newsroom</a>):</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>M5 (as announced by Apple)</th></tr></thead><tbody><tr><td>Process</td><td>third-generation 3-nanometre technology</td></tr><tr><td>CPU</td><td>up to 10 cores: up to 4 performance + 6 efficiency</td></tr><tr><td>GPU</td><td>10 cores, each with a <strong>Neural Accelerator</strong></td></tr><tr><td>Neural Engine</td><td>16-core</td></tr><tr><td>Unified memory bandwidth</td><td>153 GB/s (Apple says nearly 30% more than M4)</td></tr><tr><td>Apple&#x27;s claims vs M4</td><td>over 4× peak GPU compute for AI; up to 15% faster multithreaded CPU</td></tr></tbody></table></div>
+<p>The architectural headline is putting <strong>matrix-math units inside every GPU core</strong>, the same direction as tensor cores in NVIDIA GPUs. Apple&#x27;s developer talk on M5 describes these Neural Accelerators as dedicated hardware for matrix multiplication built into each shader core.</p>
+<h3 id="what-to-learn-from-it">What to learn from it</h3>
+<ol><li>Controlling the <strong>whole stack</strong> (chip, OS, compilers, frameworks) lets you use specialised hardware fully.</li><li><strong>Memory bandwidth</strong> and unified memory matter as much as core counts.</li><li><strong>Performance per watt</strong> wins in laptops, where battery life and fan noise are part of the product.</li></ol>
+<p class="callout callout-note"><strong>Note:</strong> Figures above are Apple&#x27;s own claims from its announcement. Independent reviews may measure different results for specific workloads.</p>
+<h3 id="worked-example-why-unified-memory-helps">Worked example: why unified memory helps</h3>
+<p>Suppose an app needs to move a 4 GB AI model between CPU memory and a discrete GPU over PCIe 4.0 x16 (~32 GB/s per direction):</p>
+<ul><li>4 GB ÷ 32 GB/s = <strong>0.125 s</strong> each time the data crosses.</li></ul>
+<p>With unified memory, the CPU and GPU simply use the same physical memory, so that copy disappears. The trade-off: GPU and CPU share one bandwidth budget (153 GB/s on M5, per Apple), while a big discrete GPU has its own, usually larger, dedicated bandwidth.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> &quot;unified memory&quot; doesn&#x27;t mean the memory is faster or that caches disappear. It means one shared physical pool, so data doesn&#x27;t need to be copied between separate CPU and GPU memories.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Apple M-series are Arm-based SoCs with heterogeneous cores and unified memory.</li><li>Many accelerators (Neural Engine, media engines) do work at low power.</li><li>M5 (Oct 2025) adds a Neural Accelerator in each GPU core and 153 GB/s memory bandwidth.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does Apple&#x27;s unified memory architecture mean?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">CPU, GPU and Neural Engine share one memory pool</button></li><li><button type="button" class="quiz-opt" data-correct="0">Every core has its own private DRAM</button></li><li><button type="button" class="quiz-opt" data-correct="0">Memory is on a separate PCIe card</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> CPU, GPU and Neural Engine share one memory pool. Sharing one pool avoids copies between CPU and GPU memory.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What new block did Apple add to each GPU core in M5?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">A second CPU</button></li><li><button type="button" class="quiz-opt" data-correct="1">A Neural Accelerator for matrix math</button></li><li><button type="button" class="quiz-opt" data-correct="0">An x86 decoder</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A Neural Accelerator for matrix math. Apple describes per-core Neural Accelerators that speed up AI workloads on the GPU.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Which feature let Intel-based Mac apps run on M1?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">SMT</button></li><li><button type="button" class="quiz-opt" data-correct="1">Rosetta 2 binary translation</button></li><li><button type="button" class="quiz-opt" data-correct="0">CXL</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Rosetta 2 binary translation. Rosetta 2 translates x86-64 code to Arm.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/apple-m-series">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-security-side-channels-tees.html"><small>← Previous</small>Side channels, Rowhammer and trusted execution</a><a class="pager-next" href="comp-arch-modern-chips-x86-zen-and-intel.html"><small>Next →</small>Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -197,3 +197,99 @@ Edge AI | On-device AI | Running AI models locally on devices instead of the clo
 TinyML | ML on microcontrollers | Running small models on very low-power devices. | future/edge-ai
 BCI | Brain-computer interface | A system that translates brain signals into computer commands. | future/bci-6g
 6G | Sixth-generation wireless | The next mobile network generation, expected around 2030. | future/bci-6g
+ISA | Instruction set architecture | The contract between software and hardware: instructions, registers, data types and memory rules a program can rely on. | comp-arch/what-is-an-isa
+Microarchitecture | How one chip implements an ISA | Pipeline depth, caches, branch predictors and other internal design choices that software can't directly see. | comp-arch/what-is-computer-architecture
+RISC | Reduced instruction set computer | ISA style with simple, fixed-length instructions and load–store memory access, designed to pipeline well. | comp-arch/risc-vs-cisc
+CISC | Complex instruction set computer | ISA style with rich, variable-length instructions that can access memory directly; x86 is the main example. | comp-arch/risc-vs-cisc
+RISC-V | Open RISC instruction set | An open, modular ISA standard that anyone can implement without ISA licence fees. | comp-arch/risc-v-arm-x86
+RVA23 | RISC-V application profile | A ratified (2024) set of mandatory RISC-V extensions, including Vector and Hypervisor, for application processors. | comp-arch/risc-v-arm-x86
+AArch64 | 64-bit Arm execution state | Arm's 64-bit ISA with 31 general-purpose registers and fixed 32-bit instructions. | comp-arch/risc-v-arm-x86
+x86-64 | 64-bit x86 ISA | The 64-bit extension of Intel's x86 architecture, used by Intel and AMD PC and server processors. | comp-arch/risc-v-arm-x86
+Opcode | Operation code | The bits of an instruction that say which operation to perform. | comp-arch/what-is-an-isa
+Program counter | PC | The register holding the address of the instruction being fetched. | comp-arch/single-cycle-cpu
+Register file | Small fast register array | The CPU's set of architectural registers, with read and write ports used every cycle. | comp-arch/logic-building-blocks
+ALU | Arithmetic logic unit | The block that adds, subtracts, compares and does logic operations. | comp-arch/logic-building-blocks
+Multiplexer | Mux | A selector that passes one of several inputs to its output, based on control bits. | comp-arch/logic-building-blocks
+IEEE 754 | Floating-point standard | The standard format for floating-point numbers: sign, exponent and fraction fields. | comp-arch/data-representation
+BF16 | bfloat16 | A 16-bit floating-point format with FP32's exponent range, popular in AI training. | comp-arch/data-representation
+Endianness | Byte order | Whether the lowest memory address holds the least significant byte (little-endian) or the most significant (big-endian). | comp-arch/data-representation
+Von Neumann architecture | Stored-program computer | A design where instructions and data share one memory, executed by a fetch–decode–execute loop. | comp-arch/von-neumann-harvard
+Harvard architecture | Split code and data memories | A design with separate instruction and data memories so both can be accessed at once. | comp-arch/von-neumann-harvard
+Addressing mode | How an operand is located | The rule an instruction uses to find its operand: immediate, register, base + offset, PC-relative and others. | comp-arch/addressing-modes
+ABI | Application binary interface | Platform rules for binaries, including calling conventions, data layout and system calls. | comp-arch/calling-conventions
+Calling convention | Function call rules | Which registers hold arguments and return values, and which must be preserved across calls. | comp-arch/calling-conventions
+Stack frame | A function's stack area | The block of stack memory holding a function's return address, saved registers and local variables. | comp-arch/calling-conventions
+Datapath | The data-moving hardware | Registers, ALU, memories and muxes that instructions flow through. | comp-arch/single-cycle-cpu
+Control unit | Instruction decoder and sequencer | Logic that turns opcodes into control signals for the datapath. | comp-arch/single-cycle-cpu
+Microcode | Control-store programs | Sequences of microinstructions inside a CPU that implement complex instructions; can be updated in the field. | comp-arch/microprogramming
+Micro-op | µop | A simple internal operation that a CPU decodes complex instructions into before executing. | comp-arch/risc-vs-cisc
+Pipelining | Overlapping instruction stages | Running different stages of several instructions at once, like an assembly line, to raise throughput. | comp-arch/pipelining-basics
+Pipeline hazard | Something that stalls a pipeline | A structural, data or control conflict that stops the next instruction from proceeding on time. | comp-arch/pipeline-hazards
+Forwarding | Bypassing | Sending a result directly from a later pipeline stage to an instruction that needs it, skipping the register file. | comp-arch/pipeline-hazards
+Pipeline stall | Bubble | A cycle where the pipeline inserts a no-op because an instruction can't proceed yet. | comp-arch/pipeline-hazards
+Branch prediction | Guessing branch outcomes | Hardware that predicts branch direction and target so fetch can continue without waiting. | comp-arch/branch-prediction
+BTB | Branch target buffer | A cache of recent branch target addresses, indexed by the branch's PC. | comp-arch/branch-prediction
+CPI | Cycles per instruction | Average number of clock cycles each instruction takes; lower is better. | comp-arch/performance-cpi
+IPC | Instructions per cycle | Average instructions completed per cycle; the inverse of CPI. | comp-arch/superscalar-ilp
+ILP | Instruction-level parallelism | Independent instructions within one thread that can run at the same time. | comp-arch/superscalar-ilp
+Superscalar | Multiple-issue processor | A CPU that can issue and execute several instructions per cycle. | comp-arch/superscalar-ilp
+Out-of-order execution | OoO | Running instructions as soon as their inputs are ready rather than strictly in program order, while committing in order. | comp-arch/rob-renaming-speculation
+Tomasulo's algorithm | Dynamic scheduling algorithm | A 1967 scheme using reservation stations, tags and a common data bus to run instructions out of order. | comp-arch/tomasulo
+Reservation station | Instruction waiting slot | A buffer where an instruction waits for its operands before going to a functional unit. | comp-arch/tomasulo
+Reorder buffer | ROB | A queue that lets instructions finish out of order but commit in program order, giving precise exceptions. | comp-arch/rob-renaming-speculation
+Register renaming | Mapping to physical registers | Giving each register write a fresh physical register to remove WAR and WAW hazards. | comp-arch/rob-renaming-speculation
+Speculative execution | Running ahead on a guess | Executing instructions before knowing they are needed (for example past a predicted branch), undoing them if wrong. | comp-arch/rob-renaming-speculation
+Precise exception | Clean fault state | An exception where all earlier instructions have completed and no later ones have changed state. | comp-arch/rob-renaming-speculation
+VLIW | Very long instruction word | A design where the compiler packs several independent operations into one wide instruction. | comp-arch/vliw
+Cache | Small fast memory | SRAM close to the core holding copies of recently used memory lines. | comp-arch/cache-basics
+Cache line | Cache block | The fixed-size unit (commonly 64 bytes) moved between cache levels. | comp-arch/cache-basics
+Locality | Access pattern regularity | Temporal (reuse soon) and spatial (nearby addresses soon) patterns that make caches effective. | comp-arch/cache-basics
+Set-associative cache | N-way cache | A cache where each address maps to one set and may be placed in any of that set's N ways. | comp-arch/cache-mapping
+Direct-mapped cache | One-way cache | A cache where each address can be stored in exactly one location. | comp-arch/cache-mapping
+Cache tag | Address identifier | The upper address bits stored with a line to check whether it is the one requested. | comp-arch/cache-mapping
+LRU | Least recently used | A replacement policy that evicts the line not used for the longest time. | comp-arch/replacement-write-policies
+Write-back | Lazy write policy | Writes update only the cache and mark the line dirty; memory is updated on eviction. | comp-arch/replacement-write-policies
+Write-through | Eager write policy | Every write updates both the cache and the next level. | comp-arch/replacement-write-policies
+AMAT | Average memory access time | Hit time + miss rate × miss penalty, applied level by level. | comp-arch/multilevel-caches-amat
+Prefetching | Fetching before it's asked | Bringing lines into the cache ahead of use, by hardware pattern detection or software hints. | comp-arch/multilevel-caches-amat
+Virtual memory | Per-process address spaces | Hardware and OS translation that gives each program a private, protected view of memory. | comp-arch/virtual-memory-paging
+Page table | Address translation table | The OS-managed tree that maps virtual page numbers to physical frames, with permission bits. | comp-arch/virtual-memory-paging
+Page fault | Missing or illegal page | An exception raised when a page isn't present or access isn't allowed; handled by the OS. | comp-arch/virtual-memory-paging
+TLB | Translation lookaside buffer | A small cache of recent virtual-to-physical page translations. | comp-arch/tlb
+Huge page | Large page | A page much bigger than 4 KiB (for example 2 MiB or 1 GiB) that increases TLB reach. | comp-arch/tlb
+Row buffer | Open DRAM row | The latch inside a DRAM bank holding the currently open row; hits to it are fastest. | comp-arch/dram-hbm-organization
+Memory controller | DRAM scheduler | The on-chip block that turns memory requests into DRAM commands and reorders them for efficiency. | comp-arch/dram-hbm-organization
+Cache coherence | Keeping caches in agreement | Rules that ensure every core sees a consistent value for each memory address. | comp-arch/cache-coherence-mesi
+MESI | Modified, Exclusive, Shared, Invalid | A common coherence protocol defining four states for each cache line. | comp-arch/cache-coherence-mesi
+False sharing | Unintended line sharing | Slowdown when threads write different variables that sit in the same cache line. | comp-arch/cache-coherence-mesi
+Directory protocol | Tracked coherence | Coherence that records which caches hold each line, sending messages only to them instead of broadcasting. | comp-arch/directory-protocols
+Memory consistency model | Memory ordering rules | The rules for how reads and writes to different addresses may appear reordered to other cores. | comp-arch/memory-consistency
+TSO | Total store order | x86's memory model: a load may pass an earlier store, but otherwise order is preserved. | comp-arch/memory-consistency
+Memory fence | Barrier | An instruction that stops memory operations from being reordered across it. | comp-arch/memory-consistency
+SIMD | Single instruction, multiple data | One instruction operating on several data elements packed in a wide register. | comp-arch/flynn-simd-vector
+Flynn's taxonomy | SISD, SIMD, MISD, MIMD | A 1966 classification of computers by instruction and data streams. | comp-arch/flynn-simd-vector
+SMT | Simultaneous multithreading | Running instructions from several threads in the same cycle on one core (Intel calls it Hyper-Threading). | comp-arch/multithreading-smt
+Dennard scaling | Constant power density scaling | The historical trend where smaller transistors also ran at lower voltage, keeping power density flat; it ended in the mid-2000s. | comp-arch/multicore-noc
+NoC | Network-on-chip | The on-chip network (ring, mesh) connecting cores, caches and memory controllers. | comp-arch/multicore-noc
+NUMA | Non-uniform memory access | Systems where memory attached to another socket or die is slower to reach than local memory. | comp-arch/dram-hbm-organization
+SIMT | Single instruction, multiple threads | GPU model where groups of threads (warps) execute the same instruction together. | comp-arch/gpu-simt
+Warp | GPU thread group | A group of threads (32 on NVIDIA GPUs) that execute in lock-step on a GPU. | comp-arch/gpu-simt
+Tensor core | Matrix unit in a GPU | Hardware that performs small matrix multiply-accumulate operations in reduced precision. | comp-arch/gpu-simt
+MAC | Multiply-accumulate | The operation a = a + b × c, the basic step of matrix multiplication and neural networks. | comp-arch/tpu-systolic
+DSA | Domain-specific architecture | Hardware tailored to one class of workloads, such as AI or video, for much better efficiency. | comp-arch/domain-specific-architecture
+MMIO | Memory-mapped I/O | Controlling a device by reading and writing its registers at special memory addresses. | comp-arch/interrupts-dma
+Interrupt | Device-to-CPU signal | A signal that makes the CPU pause, run a handler and then resume. | comp-arch/interrupts-dma
+DMA | Direct memory access | A device reading or writing main memory itself, without the CPU copying the data. | comp-arch/interrupts-dma
+IOMMU | I/O memory management unit | Hardware that translates and checks device memory accesses, like an MMU for devices. | comp-arch/interrupts-dma
+Amdahl's law | Limit of speed-up | Overall speed-up is limited by the part of the work that isn't sped up. | comp-arch/amdahl-roofline
+Gustafson's law | Scaled speed-up | With problem size growing alongside the machine, parallel speed-up can keep growing. | comp-arch/amdahl-roofline
+Roofline model | Compute vs bandwidth bound | A plot showing attainable performance as min(peak compute, arithmetic intensity × bandwidth). | comp-arch/amdahl-roofline
+Arithmetic intensity | Operations per byte | How many operations a kernel does per byte moved from memory. | comp-arch/amdahl-roofline
+Dark silicon | Unpowered chip area | The share of a chip that can't be powered at full speed at once because of power limits. | comp-arch/power-dvfs-dark-silicon
+Spectre | Speculative execution attack family | Attacks that trick predictors so a program speculatively leaks its own secrets through side channels. | comp-arch/spectre-meltdown
+Meltdown | Speculative kernel-read attack | A 2018 attack that read kernel memory through out-of-order execution on affected CPUs; fixed by KPTI and hardware changes. | comp-arch/spectre-meltdown
+KPTI | Kernel page-table isolation | An OS mitigation that unmaps kernel memory while user code runs. | comp-arch/spectre-meltdown
+Side-channel attack | Leak through indirect effects | Learning secrets from timing, power, emissions or shared hardware state rather than direct access. | comp-arch/side-channels-tees
+Rowhammer | DRAM disturbance error | Repeatedly activating a DRAM row to flip bits in neighbouring rows. | comp-arch/side-channels-tees
+TEE | Trusted execution environment | Hardware-protected area (enclave or confidential VM) that guards code and data even from the OS. | comp-arch/side-channels-tees
+Unified memory | Shared CPU–GPU memory | One physical memory pool used by CPU, GPU and accelerators, avoiding copies between them. | comp-arch/apple-m-series

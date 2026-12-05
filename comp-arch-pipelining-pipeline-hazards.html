@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hazards, forwarding and stalls · NishantVerse</title>
+  <meta name="description" content="Hazards, forwarding and stalls — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-pipelining-pipeline-hazards.html">
+  <meta property="og:title" content="Hazards, forwarding and stalls · NishantVerse">
+  <meta property="og:description" content="Hazards, forwarding and stalls — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-pipelining-pipeline-hazards.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards" aria-current="page" class="is-current">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/pipeline-hazards" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 4</span></nav>
+        <p class="section-kicker">Chapter 4: Pipelining · Lesson 2</p>
+        <h1>Hazards, forwarding and stalls</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>A pipeline only runs at full speed if every instruction can enter on time. A <strong>hazard</strong> is anything that stops this. There are three kinds.</p>
+<h3 id="1-structural-hazards">1. Structural hazards</h3>
+<p>Two instructions need the same hardware in the same cycle. Example: if instructions and data share one memory port, an instruction fetch and a load collide. Fix: duplicate the resource — split instruction and data caches, or give the register file enough ports.</p>
+<h3 id="2-data-hazards">2. Data hazards</h3>
+<p>An instruction needs a result that an earlier instruction hasn&#x27;t written yet. The most common type is <strong>read after write (RAW)</strong>:</p>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>add  x5, x6, x7     # writes x5 in WB (cycle 5)
+sub  x8, x5, x9     # wants x5 in ID (cycle 3)  -&gt; too early!</code></pre>
+<p><strong>Forwarding (bypassing)</strong> solves most of these. The <code>add</code> result exists at the end of its EX stage, so we add wires and muxes that send it straight from the EX/MEM pipeline register into the ALU input for <code>sub</code>. No waiting.</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 760 230" role="img" aria-label="Forwarding paths from later pipeline stages back to the ALU input" xmlns="http://www.w3.org/2000/svg"><title>Forwarding paths from later pipeline stages back to the ALU input</title><style>.b{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}.a{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}.w{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}.t{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}.s{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}.h{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}.l{stroke:#9dc5ff;stroke-width:1.5;fill:none}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><rect class="b" x="20" y="80" width="110" height="60" rx="10"/><text class="h" x="75.0" y="107.0" text-anchor="middle">IF</text><text class="s" x="75.0" y="123.0" text-anchor="middle">fetch</text><rect class="b" x="160" y="80" width="110" height="60" rx="10"/><text class="h" x="215.0" y="107.0" text-anchor="middle">ID</text><text class="s" x="215.0" y="123.0" text-anchor="middle">read registers</text><rect class="a" x="300" y="80" width="110" height="60" rx="10"/><text class="h" x="355.0" y="107.0" text-anchor="middle">EX</text><text class="s" x="355.0" y="123.0" text-anchor="middle">ALU</text><rect class="w" x="440" y="80" width="110" height="60" rx="10"/><text class="h" x="495.0" y="107.0" text-anchor="middle">MEM</text><text class="s" x="495.0" y="123.0" text-anchor="middle">data memory</text><rect class="b" x="580" y="80" width="110" height="60" rx="10"/><text class="h" x="635.0" y="107.0" text-anchor="middle">WB</text><text class="s" x="635.0" y="123.0" text-anchor="middle">write register</text><path class="l" d="M130 110 H158" marker-end="url(#ar)"/><path class="l" d="M270 110 H298" marker-end="url(#ar)"/><path class="l" d="M410 110 H438" marker-end="url(#ar)"/><path class="l" d="M550 110 H578" marker-end="url(#ar)"/><text class="t" x="355" y="66" text-anchor="middle">sub x8, x5, x9</text><text class="t" x="495" y="66" text-anchor="middle">add x5, x6, x7</text><text class="s" x="355" y="50" text-anchor="middle">needs x5 now</text><text class="s" x="495" y="50" text-anchor="middle">x5 just computed</text><path class="l" d="M480 140 V168 H345 V142" marker-end="url(#ar)"/><path class="l" d="M630 140 V190 H330 V142" stroke-dasharray="5 3" marker-end="url(#ar)"/><text class="s" x="410" y="162" text-anchor="middle">EX/MEM → ALU (forward)</text><text class="s" x="480" y="206" text-anchor="middle">MEM/WB → ALU (forward from two instructions back)</text></svg><figcaption>Forwarding: the result leaves the ALU and is fed straight back into the next instruction&#x27;s ALU input, skipping the register file.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<h3 id="the-load-use-hazard">The load-use hazard</h3>
+<p>Forwarding can&#x27;t fix everything. A load&#x27;s data only arrives at the end of MEM:</p>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>lw   x5, 0(x6)      # data ready after MEM
+add  x8, x5, x9     # needs x5 at the start of EX -&gt; one cycle too early</code></pre>
+<p>The pipeline must <strong>stall</strong> for one cycle — insert a <strong>bubble</strong> (a no-op) — and then forward. A <strong>hazard detection unit</strong> in ID spots this pattern and freezes the PC and IF/ID register for a cycle. Compilers help by <strong>scheduling</strong> an independent instruction into that slot.</p>
+<h3 id="3-control-hazards">3. Control hazards</h3>
+<p>After a branch, which instruction should we fetch next? In the classic 5-stage design the branch outcome isn&#x27;t known until EX, so two following instructions may already be in the pipeline. Options:</p>
+<ul><li><strong>Stall</strong> until the branch resolves (simple, slow).</li><li><strong>Resolve earlier</strong>, e.g. compare in ID to cut the penalty to 1 cycle.</li><li><strong>Predict</strong> the outcome and fetch from the predicted path; if wrong, <strong>flush</strong> the wrong instructions. This is what every modern CPU does (next lesson).</li><li><strong>Delay slots</strong>: early MIPS always executed the instruction after a branch. It seemed clever but became a burden for later designs, so modern ISAs like RISC-V don&#x27;t have them.</li></ul>
+<h3 id="other-data-dependences">Other data dependences</h3>
+<p>Two more hazard types appear when instructions can run out of order:</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Name</th><th>Example</th></tr></thead><tbody><tr><td>RAW</td><td>true dependence</td><td><code>add x5,...</code> then <code>sub ..., x5</code></td></tr><tr><td>WAR</td><td>anti-dependence</td><td>read x5, then a later write to x5</td></tr><tr><td>WAW</td><td>output dependence</td><td>two writes to x5</td></tr></tbody></table></div>
+<p>In a simple in-order 5-stage pipeline, WAR and WAW can&#x27;t cause trouble. They matter for out-of-order cores, where <strong>register renaming</strong> removes them (chapter 5).</p>
+<h3 id="worked-example-counting-stalls">Worked example: counting stalls</h3>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>lw   x5, 0(x6)
+add  x7, x5, x8     # uses x5 right after the load
+lw   x9, 4(x6)
+sub  x10, x9, x11   # uses x9 right after the load</code></pre>
+<p>With forwarding, each load immediately followed by a use costs <strong>1 bubble</strong>. So 4 instructions take 4 + 2 = 6 issue cycles instead of 4.</p>
+<p>Now let the compiler reorder (it&#x27;s allowed — the meaning doesn&#x27;t change):</p>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>lw   x5, 0(x6)
+lw   x9, 4(x6)      # moved up: independent work fills the gap
+add  x7, x5, x8     # x5 is ready now (forwarded)
+sub  x10, x9, x11   # x9 is ready now</code></pre>
+<p><strong>0 bubbles.</strong> Same work, 33% fewer cycles. This is called <strong>instruction scheduling</strong>.</p>
+<h3 id="cost-of-control-hazards-in-cpi">Cost of control hazards in CPI</h3>
+<p>If 20% of instructions are branches and each costs 2 bubbles when we just stall, the CPI becomes 1 + 0.2 × 2 = <strong>1.4</strong> — a 40% slowdown. That number is why branch prediction (next lesson) is so important.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>A data hazard is like a relay race where the next runner can&#x27;t start until they get the baton. Forwarding is the next runner reaching back to grab it a bit earlier instead of waiting for it to be placed on a table (the register file).</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> forwarding does not remove the dependence — the <code>sub</code> still needs the <code>add</code>&#x27;s result. It just delivers the result earlier, from a pipeline register instead of the register file.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Hazards: structural (resource clash), data (needs an earlier result), control (branches).</li><li>Forwarding sends ALU results directly to dependent instructions.</li><li>A load followed by a dependent use still needs a one-cycle stall in the classic pipeline.</li><li>Control hazards are handled by prediction and flushing.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Which hazard does forwarding solve?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Most RAW data hazards between ALU instructions</button></li><li><button type="button" class="quiz-opt" data-correct="0">Structural hazards on memory</button></li><li><button type="button" class="quiz-opt" data-correct="0">All branch hazards</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Most RAW data hazards between ALU instructions. Forwarding routes a result directly to the next instruction&#x27;s ALU input.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why does a load followed immediately by a dependent add still stall?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The ALU is busy</button></li><li><button type="button" class="quiz-opt" data-correct="1">The loaded data is only ready after MEM, one cycle too late for EX</button></li><li><button type="button" class="quiz-opt" data-correct="0">Loads are illegal before adds</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The loaded data is only ready after MEM, one cycle too late for EX. Even with forwarding, the data arrives a cycle late, so one bubble is needed.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What does register renaming remove?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">RAW (true) dependences</button></li><li><button type="button" class="quiz-opt" data-correct="1">WAR and WAW (false) dependences</button></li><li><button type="button" class="quiz-opt" data-correct="0">Structural hazards</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> WAR and WAW (false) dependences. WAR and WAW are only name clashes; renaming gives each write a fresh physical register.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/pipeline-hazards">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-pipelining-pipelining-basics.html"><small>← Previous</small>Pipelining basics</a><a class="pager-next" href="comp-arch-pipelining-branch-prediction.html"><small>Next →</small>Branch prediction</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

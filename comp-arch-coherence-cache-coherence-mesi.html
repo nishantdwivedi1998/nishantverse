@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cache coherence and MESI · NishantVerse</title>
+  <meta name="description" content="Cache coherence and MESI — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-coherence-cache-coherence-mesi.html">
+  <meta property="og:title" content="Cache coherence and MESI · NishantVerse">
+  <meta property="og:description" content="Cache coherence and MESI — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-coherence-cache-coherence-mesi.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi" aria-current="page" class="is-current">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/cache-coherence-mesi" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 8</span></nav>
+        <p class="section-kicker">Chapter 8: Cache coherence and memory consistency · Lesson 1</p>
+        <h1>Cache coherence and MESI</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>In a multicore chip, each core has private L1 and L2 caches. If core 0 and core 1 both cache the same address and core 0 writes it, core 1 must not keep reading the old value forever. Making all caches agree is <strong>cache coherence</strong>.</p>
+<figure class="figure figure-light"><img src="assets/img/ca-coherency.png" width="720" height="297" loading="lazy" decoding="async" alt="Two clients each with a private cache in front of a shared memory. Coherence keeps the cached copies consistent."><figcaption>Two clients each with a private cache in front of a shared memory. Coherence keeps the cached copies consistent.<span class="credit">Image: David Futcher · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Cache_Coherency_Generic.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="what-coherence-guarantees">What coherence guarantees</h3>
+<p>Informally, for <strong>each single address</strong>:</p>
+<ol><li><strong>Write propagation</strong>: a write eventually becomes visible to all other cores.</li><li><strong>Write serialisation</strong>: all cores see writes to that address in the same order.</li></ol>
+<p>The most common way to enforce this is the <strong>single-writer, multiple-reader</strong> rule: at any moment, a line is either writable by exactly one cache, or readable by any number of caches — never both.</p>
+<h3 id="snooping-protocols">Snooping protocols</h3>
+<p>In a <strong>snooping</strong> protocol, every cache watches (&quot;snoops&quot;) a shared bus or broadcast network. When a core wants to write a line, it broadcasts an <strong>invalidate</strong>; every other cache holding that line drops its copy.</p>
+<h3 id="the-mesi-states">The MESI states</h3>
+<p>Each cache line has one of four states:</p>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Meaning</th><th>Can read?</th><th>Can write?</th></tr></thead><tbody><tr><td><strong>M</strong>odified</td><td>only copy, dirty (differs from memory)</td><td>yes</td><td>yes</td></tr><tr><td><strong>E</strong>xclusive</td><td>only copy, clean</td><td>yes</td><td>yes (silently becomes M)</td></tr><tr><td><strong>S</strong>hared</td><td>maybe in other caches too, clean</td><td>yes</td><td>no — must invalidate others first</td></tr><tr><td><strong>I</strong>nvalid</td><td>not usable</td><td>no</td><td>no</td></tr></tbody></table></div>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 640 320" role="img" aria-label="MESI states for one cache line and the main transitions" xmlns="http://www.w3.org/2000/svg"><title>MESI states for one cache line and the main transitions</title><style>.b{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}.a{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}.w{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}.t{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}.s{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}.h{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}.l{stroke:#9dc5ff;stroke-width:1.5;fill:none}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><rect class="a" x="270" y="20" width="110" height="46" rx="10"/><text class="h" x="325.0" y="40.0" text-anchor="middle">E</text><text class="s" x="325.0" y="56.0" text-anchor="middle">exclusive, clean</text><rect class="b" x="30" y="125" width="110" height="46" rx="10"/><text class="h" x="85.0" y="145.0" text-anchor="middle">I</text><text class="s" x="85.0" y="161.0" text-anchor="middle">invalid</text><rect class="w" x="500" y="125" width="120" height="46" rx="10"/><text class="h" x="560.0" y="145.0" text-anchor="middle">M</text><text class="s" x="560.0" y="161.0" text-anchor="middle">modified, dirty</text><rect class="b" x="270" y="225" width="110" height="46" rx="10"/><text class="h" x="325.0" y="245.0" text-anchor="middle">S</text><text class="s" x="325.0" y="261.0" text-anchor="middle">shared, clean</text><path class="l" d="M140 135 L268 55" marker-end="url(#ar)"/><text class="s" x="190" y="78" text-anchor="end">read, no other copy</text><path class="l" d="M140 160 L268 240" marker-end="url(#ar)"/><text class="s" x="196" y="232" text-anchor="end">read, others have it</text><path class="l" d="M380 50 L498 135" marker-end="url(#ar)"/><text class="s" x="450" y="80">local write (silent)</text><path class="l" d="M380 245 L498 165" marker-end="url(#ar)"/><text class="s" x="448" y="222">local write:</text><text class="s" x="448" y="236">invalidate others</text><text class="s" x="20" y="296">Another core writes the line → this copy goes to I (snooped invalidate).</text><text class="s" x="20" y="312">Another core reads it → M or E drop to S (M also supplies the dirty data).</text></svg><figcaption>MESI state changes for one cache line. Local reads and writes move it up; other cores&#x27; reads and writes (snooped) move it down.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<h3 id="a-short-story">A short story</h3>
+<ol><li>Core 0 reads X: no one else has it → <strong>E</strong>.</li><li>Core 1 reads X: core 0 sees the snoop, both go to <strong>S</strong>.</li><li>Core 1 writes X: it broadcasts an invalidate; core 0 → <strong>I</strong>, core 1 → <strong>M</strong>.</li><li>Core 0 reads X again: core 1 supplies the data (and writes it back or shares it); both end up <strong>S</strong>.</li></ol>
+<p>The <strong>E</strong> state is a nice optimisation: if you read data no one else has and then write it (very common for private data), you don&#x27;t need any bus traffic for the write.</p>
+<h3 id="moesi-and-mesif">MOESI and MESIF</h3>
+<ul><li><strong>MOESI</strong> adds <strong>Owned</strong>: a dirty line that&#x27;s shared. The owner supplies data to others without writing back to memory first. AMD has long used MOESI-style protocols.</li><li><strong>MESIF</strong> adds <strong>Forward</strong>: one of the sharers is chosen to answer requests, avoiding many caches answering at once. Intel introduced it.</li></ul>
+<h3 id="false-sharing-a-performance-trap">False sharing: a performance trap</h3>
+<p>Coherence works on whole <strong>lines</strong>, not variables. If two threads write <em>different</em> variables that happen to sit in the same 64-byte line, the line keeps bouncing between their caches. This is <strong>false sharing</strong>, and it can make a parallel program slower than the serial one. The fix: pad or align hot per-thread data to separate cache lines.</p>
+<h3 id="worked-example-false-sharing-step-by-step">Worked example: false sharing step by step</h3>
+<pre><span class="code-lang">c</span><button class="copy-btn" type="button">Copy</button><code>struct { long a; long b; } counters;   // a and b sit in the SAME 64-byte line
+// Thread 1 (core 0): loop: counters.a++
+// Thread 2 (core 1): loop: counters.b++</code></pre>
+<ol><li>Core 0 writes <code>a</code> → line becomes <strong>M</strong> in core 0; core 1&#x27;s copy → <strong>I</strong>.</li><li>Core 1 writes <code>b</code> → must get the line: invalidate core 0, now <strong>M</strong> in core 1.</li><li>Core 0 writes <code>a</code> again → line moves back to core 0...</li></ol>
+<p>Every increment drags the whole line between the cores, even though the threads never touch each other&#x27;s variable. The fix:</p>
+<pre><span class="code-lang">c</span><button class="copy-btn" type="button">Copy</button><code>struct { alignas(64) long a; alignas(64) long b; } counters;  // separate lines</code></pre>
+<p>Now each core keeps its own line in <strong>M</strong> and writes at full L1 speed.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>Each core&#x27;s cache is a photocopy of a shared notice. Coherence is the rule: before you write on your copy, everyone else must throw their copies away. If two people keep writing different sentences on the <em>same sheet</em>, the sheet keeps being recalled and re-copied — that&#x27;s false sharing.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> coherence doesn&#x27;t make multithreaded code correct by itself. Two threads doing <code>count++</code> on the same variable can still lose updates, because <code>++</code> is a read, an add and a write. You need atomic operations or locks for that.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Coherence keeps every core&#x27;s view of each address consistent.</li><li>Single writer or many readers per line at any time.</li><li>MESI uses Modified, Exclusive, Shared and Invalid states; MOESI and MESIF add Owned and Forward.</li><li>False sharing happens when unrelated data shares a cache line.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> A line is in state E. The core writes it. What happens?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">It silently becomes M with no bus traffic</button></li><li><button type="button" class="quiz-opt" data-correct="0">It must broadcast an invalidate first</button></li><li><button type="button" class="quiz-opt" data-correct="0">It becomes S</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It silently becomes M with no bus traffic. E means no other cache has a copy, so the write needs no communication.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What does the Owned state in MOESI allow?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Two caches to write at once</button></li><li><button type="button" class="quiz-opt" data-correct="1">A dirty line to be shared without writing it back to memory first</button></li><li><button type="button" class="quiz-opt" data-correct="0">Skipping coherence entirely</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A dirty line to be shared without writing it back to memory first. The owner supplies the dirty data to readers and is responsible for the eventual write-back.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Two threads update different counters that sit in the same cache line. This causes:</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">True sharing</button></li><li><button type="button" class="quiz-opt" data-correct="1">False sharing</button></li><li><button type="button" class="quiz-opt" data-correct="0">A TLB miss</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> False sharing. The line ping-pongs between caches even though the data isn&#x27;t actually shared.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/cache-coherence-mesi">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-memory-dram-hbm-organization.html"><small>← Previous</small>DRAM organisation, DDR and HBM</a><a class="pager-next" href="comp-arch-coherence-directory-protocols.html"><small>Next →</small>Directory-based coherence</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

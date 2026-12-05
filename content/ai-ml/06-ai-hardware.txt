@@ -41,6 +41,9 @@ Going from FP32 to BF16 to FP8 to FP4 halves memory and roughly doubles throughp
 
 Large AI data centres need enormous amounts of electricity and cooling (liquid cooling is now common). Performance per watt is often the key metric, not just raw speed.
 
+
+!tip For a deeper look at how GPUs, TPUs and systolic arrays work inside, see [GPU architecture and SIMT](@comp-arch/gpu-simt) and [TPUs, NPUs and systolic arrays](@comp-arch/tpu-systolic).
+
 @takeaways
 - AI needs massive parallel matrix math; GPUs with tensor cores lead, with CUDA as a key advantage.
 - TPUs use systolic arrays; cloud companies build custom AI ASICs; NPUs run AI on devices.

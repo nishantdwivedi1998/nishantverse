@@ -36,6 +36,9 @@ Processor speed grew much faster than memory speed for decades. This gap is call
 - **Volatile:** loses data without power (SRAM, DRAM).
 - **Non-volatile:** keeps data without power (NAND flash, NOR flash, and emerging memories like MRAM, ReRAM, PCM, FeRAM).
 
+
+!tip For how CPUs actually use this hierarchy — cache mapping, AMAT, the TLB and coherence — see the Computer Architecture course: [why caches work](@comp-arch/cache-basics) and [multilevel caches and AMAT](@comp-arch/multilevel-caches-amat).
+
 @takeaways
 - The memory hierarchy balances speed, size and cost.
 - Caches (SRAM) exploit temporal and spatial locality.
@@ -81,6 +84,9 @@ Processor speed grew much faster than memory speed for decades. This gap is call
 ### Memory compilers and BIST
 
 Designers don't draw SRAM arrays by hand. They use **memory compilers** (from foundries or IP vendors) to generate arrays of the size they need. Every SRAM gets **memory BIST** and often **redundancy** (spare rows/columns) for repair, as we saw in [DFT](@vlsi/dft).
+
+
+!tip SRAM arrays become CPU caches. The architecture side — tags, sets, ways and replacement — is in [cache organisation](@comp-arch/cache-mapping).
 
 @takeaways
 - SRAM stores a bit in two cross-coupled inverters; the classic cell has 6 transistors.
@@ -139,6 +145,9 @@ In September 2025, SK hynix announced it had completed HBM4 development and was 
 - Capacitors are hard to shrink; DRAM scaling is slowing.
 - **Row hammer:** repeatedly accessing one row can flip bits in neighbouring rows — a real security issue that needs mitigation.
 - Future ideas include 3D DRAM (stacking cells vertically, similar to 3D NAND).
+
+
+!tip How the memory controller schedules DRAM rows and banks, and why AI chips use HBM, is covered in [DRAM organisation, DDR and HBM](@comp-arch/dram-hbm-organization).
 
 @takeaways
 - DRAM stores bits as charge in a 1T1C cell and must be refreshed.

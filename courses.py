@@ -28,7 +28,7 @@ CONTENT = ROOT / "content"
 IMAGES = json.loads((ROOT / "content_images.json").read_text(encoding="utf-8"))
 UPDATED = "December 2026"
 
-COURSE_ORDER = ["vlsi", "ai-ml", "ssd", "programming", "interviews", "future"]
+COURSE_ORDER = ["vlsi", "comp-arch", "ai-ml", "ssd", "programming", "interviews", "future"]
 
 
 def esc(s):

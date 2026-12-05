@@ -38,6 +38,9 @@ This is the biggest beginner trap. In C, lines run one after another. In an HDL,
 
 Also, not all HDL code can become hardware. Code that can be turned into gates is called **synthesizable**. Delays like `#10`, file reads and `$display` are only for simulation.
 
+
+!tip Want to know what CPU you could write in RTL? The Computer Architecture course builds one step by step: [a single-cycle CPU](@comp-arch/single-cycle-cpu).
+
 @takeaways
 - RTL describes registers and the logic between them, cycle by cycle.
 - Synthesis turns RTL into a gate-level netlist using a standard cell library.

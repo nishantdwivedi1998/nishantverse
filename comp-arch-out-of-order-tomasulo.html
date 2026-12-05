@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomasulo's algorithm · NishantVerse</title>
+  <meta name="description" content="Tomasulo's algorithm — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-out-of-order-tomasulo.html">
+  <meta property="og:title" content="Tomasulo's algorithm · NishantVerse">
+  <meta property="og:description" content="Tomasulo's algorithm — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-out-of-order-tomasulo.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo" aria-current="page" class="is-current">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/tomasulo" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 5</span></nav>
+        <p class="section-kicker">Chapter 5: Superscalar and out-of-order execution · Lesson 2</p>
+        <h1>Tomasulo&#x27;s algorithm</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>In 1967, Robert Tomasulo published an algorithm for the floating-point unit of the IBM System/360 Model 91. It let instructions execute out of order as soon as their operands were ready. More than 50 years later, the core ideas are still inside every out-of-order CPU.</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 760 320" role="img" aria-label="Sketch of Tomasulo's algorithm: reservation stations, functional units and the common data bus" xmlns="http://www.w3.org/2000/svg"><title>Sketch of Tomasulo's algorithm: reservation stations, functional units and the common data bus</title><style>.b{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}.a{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}.w{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}.t{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}.s{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}.h{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}.l{stroke:#9dc5ff;stroke-width:1.5;fill:none}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><rect class="b" x="20" y="20" width="170" height="54" rx="10"/><text class="h" x="105.0" y="44.0" text-anchor="middle">Instruction queue</text><text class="s" x="105.0" y="60.0" text-anchor="middle">issue in program order</text><rect class="w" x="560" y="20" width="180" height="54" rx="10"/><text class="h" x="650.0" y="44.0" text-anchor="middle">Registers + status</text><text class="s" x="650.0" y="60.0" text-anchor="middle">e.g. f2 ← Load1, f8 ← Add1</text><path class="l" d="M105 74 V96 H535"/><path class="l" d="M95 96 V118" marker-end="url(#ar)"/><path class="l" d="M320 96 V118" marker-end="url(#ar)"/><path class="l" d="M535 96 V118" marker-end="url(#ar)"/><rect class="b" x="20" y="120" width="150" height="74" rx="10"/><text class="h" x="95" y="140" text-anchor="middle">Load buffers</text><text class="s" x="34" y="162">Load1  addr</text><text class="s" x="34" y="180">Load2  addr</text><rect class="b" x="220" y="120" width="200" height="74" rx="10"/><text class="h" x="320" y="140" text-anchor="middle">Add reservation stations</text><text class="s" x="234" y="160">Add1  fadd  Vj  Vk</text><text class="s" x="234" y="176">Add2  fsub  Qj=Add1</text><text class="s" x="234" y="190">Add3  (free)</text><rect class="b" x="450" y="120" width="170" height="74" rx="10"/><text class="h" x="535" y="140" text-anchor="middle">Mult stations</text><text class="s" x="464" y="162">Mult1  fmul  Qj=Load1</text><text class="s" x="464" y="180">Mult2  (free)</text><path class="l" d="M95 194 V213" marker-end="url(#ar)"/><path class="l" d="M320 194 V213" marker-end="url(#ar)"/><path class="l" d="M535 194 V213" marker-end="url(#ar)"/><rect class="a" x="20" y="215" width="150" height="34" rx="8"/><text class="h" x="95.0" y="237.0" text-anchor="middle">Memory unit</text><rect class="a" x="245" y="215" width="150" height="34" rx="8"/><text class="h" x="320.0" y="237.0" text-anchor="middle">FP adder</text><rect class="a" x="460" y="215" width="150" height="34" rx="8"/><text class="h" x="535.0" y="237.0" text-anchor="middle">FP multiplier</text><path class="l" d="M95 249 V280" marker-end="url(#ar)"/><path class="l" d="M320 249 V280" marker-end="url(#ar)"/><path class="l" d="M535 249 V280" marker-end="url(#ar)"/><path d="M20 286 H740" stroke="#8ef0b3" stroke-width="4"/><text class="h" x="380" y="308" text-anchor="middle">Common data bus: broadcasts (tag, value) to everyone waiting</text><path class="l" d="M205 284 V160 H218" marker-end="url(#ar)"/><path class="l" d="M436 284 V160 H448" marker-end="url(#ar)"/><path class="l" d="M700 284 V76" marker-end="url(#ar)"/></svg><figcaption>Tomasulo&#x27;s design: instructions wait in reservation stations, functional units broadcast results on a common data bus, and waiting instructions grab the values they need.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<h3 id="the-three-big-ideas">The three big ideas</h3>
+<ol><li><strong>Reservation stations.</strong> Each functional unit (adder, multiplier, load unit) has a few slots. An issued instruction sits in a slot holding either the actual operand values or <strong>tags</strong> saying &quot;I&#x27;m waiting for the result of station Mult1.&quot;</li><li><strong>Common data bus (CDB).</strong> When a unit finishes, it broadcasts the result <em>and its tag</em> on a shared bus. Every waiting station compares tags and grabs the value if it matches. The register file listens too.</li><li><strong>Register renaming by tags.</strong> The register status table records which station will produce each register&#x27;s next value. Later instructions refer to that tag, not the register name. This removes WAR and WAW hazards automatically.</li></ol>
+<h3 id="a-short-walk-through">A short walk-through</h3>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>1: fld   f2, 0(x1)      # load
+2: fmul  f4, f2, f6     # needs f2 from 1
+3: fadd  f8, f6, f10    # independent!
+4: fsub  f2, f8, f12    # needs f8 from 3, and writes f2 again</code></pre>
+<ul><li>Instruction 2 waits in a multiply station with tag &quot;Load1&quot; for f2.</li><li>Instruction 3 has its operands, so it runs <em>before</em> instruction 2.</li><li>Instruction 4 waits for tag &quot;Add1&quot; (instruction 3). It also renames f2, so its write can&#x27;t confuse instruction 2, which is still holding the <em>old</em> tag for f2 (WAR solved).</li></ul>
+<h3 id="the-stages">The stages</h3>
+<ol><li><strong>Issue</strong>: take the next instruction in order; if a station is free, put it there with values or tags.</li><li><strong>Execute</strong>: when all operands are present, start the functional unit.</li><li><strong>Write result</strong>: broadcast on the CDB; free the station.</li></ol>
+<h3 id="what-s-missing">What&#x27;s missing</h3>
+<p>Original Tomasulo lets instructions <strong>complete</strong> out of order. If an instruction faults (page fault, divide by zero) after a later one already wrote its result, you can&#x27;t recover a clean state — exceptions are <strong>imprecise</strong>. And you can&#x27;t safely speculate past branches. The fix is the <strong>reorder buffer</strong>, in the next lesson.</p>
+<p class="callout callout-tip"><strong>Tip:</strong> Draw the reservation station and register status tables by hand for 5 or 6 instructions, cycle by cycle. It&#x27;s a classic exam and interview exercise, and doing it once makes OoO execution click.</p>
+<h3 id="step-by-step-who-waits-for-whom">Step by step: who waits for whom</h3>
+<p>Let&#x27;s follow the 4 instructions above. Assume the load takes 2 cycles, add/sub take 2, and multiply takes 4.</p>
+<div class="table-wrap"><table><thead><tr><th>Cycle</th><th>What happens</th></tr></thead><tbody><tr><td>1</td><td>Issue 1 (<code>fld f2</code>) → Load1. Register status: f2 ← Load1.</td></tr><tr><td>2</td><td>Issue 2 (<code>fmul f4, f2, f6</code>) → Mult1, with Qj = Load1 (f2 not ready), Vk = f6. Load1 starts.</td></tr><tr><td>3</td><td>Issue 3 (<code>fadd f8, f6, f10</code>) → Add1, both operands ready → starts at once.</td></tr><tr><td>4</td><td>Issue 4 (<code>fsub f2, f8, f12</code>) → Add2, Qj = Add1. Status now f2 ← Add2 (renamed!). Load1 broadcasts f2 on the CDB → Mult1 grabs it.</td></tr><tr><td>5</td><td>Mult1 starts. Add1 broadcasts f8 → Add2 grabs it.</td></tr><tr><td>6–7</td><td>Add2 runs and broadcasts the new f2; the register file takes it, because status says f2 ← Add2.</td></tr><tr><td>9</td><td>Mult1 (started in cycle 5, 4 cycles long) finishes and broadcasts f4.</td></tr></tbody></table></div>
+<p>Instruction 3 finished long before instruction 2, and instruction 4&#x27;s write to f2 never disturbed instruction 2, which captured the <em>old</em> f2 from Load1. (Exact cycle numbers vary by textbook; the order of events is what matters.)</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>Reservation stations are like tables in a restaurant where guests wait for their dishes. Each guest has a ticket number (&quot;I&#x27;m waiting for dish Load1&quot;). When the kitchen finishes a dish, it shouts the ticket number (the CDB broadcast), and whoever holds that ticket takes the plate. Nobody waits in a single line.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> in Tomasulo, the <em>register names</em> in the program (f2, f4...) are not where values wait. Values wait in reservation stations or on the CDB, identified by tags. The register file only gets the final value from the last writer.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Reservation stations hold instructions until their operands are ready.</li><li>The common data bus broadcasts results with tags to all waiting instructions.</li><li>Tags rename registers, removing WAR and WAW hazards.</li><li>Original Tomasulo has imprecise exceptions; the ROB fixes this.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is broadcast on the common data bus?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">A result value together with the tag of the station that produced it</button></li><li><button type="button" class="quiz-opt" data-correct="0">The next instruction to fetch</button></li><li><button type="button" class="quiz-opt" data-correct="0">Branch predictions</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A result value together with the tag of the station that produced it. Waiting stations compare tags and capture the matching value.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> How does Tomasulo remove WAR hazards?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">By stalling every write</button></li><li><button type="button" class="quiz-opt" data-correct="1">By renaming registers to reservation-station tags</button></li><li><button type="button" class="quiz-opt" data-correct="0">By using a bigger cache</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> By renaming registers to reservation-station tags. Instructions refer to producer tags, so a later write can&#x27;t overwrite a value an earlier reader still needs.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Which machine first used Tomasulo&#x27;s algorithm?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Intel 4004</button></li><li><button type="button" class="quiz-opt" data-correct="1">IBM System/360 Model 91</button></li><li><button type="button" class="quiz-opt" data-correct="0">ENIAC</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> IBM System/360 Model 91. It was designed for the Model 91&#x27;s floating-point unit (1967).</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/tomasulo">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-out-of-order-superscalar-ilp.html"><small>← Previous</small>Instruction-level parallelism and superscalar cores</a><a class="pager-next" href="comp-arch-out-of-order-rob-renaming-speculation.html"><small>Next →</small>Reorder buffer, renaming and speculation</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

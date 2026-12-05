@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: AMD EPYC chiplets and Intel's hybrid cores · NishantVerse</title>
+  <meta name="description" content="Case study: AMD EPYC chiplets and Intel's hybrid cores — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-modern-chips-x86-zen-and-intel.html">
+  <meta property="og:title" content="Case study: AMD EPYC chiplets and Intel's hybrid cores · NishantVerse">
+  <meta property="og:description" content="Case study: AMD EPYC chiplets and Intel's hybrid cores — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-modern-chips-x86-zen-and-intel.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel" aria-current="page" class="is-current">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/x86-zen-and-intel" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 14</span></nav>
+        <p class="section-kicker">Chapter 14: Modern chips, trends and your next steps · Lesson 2</p>
+        <h1>Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>The two x86 companies took different paths in recent years, and both illustrate key ideas from this course.</p>
+<h3 id="amd-chiplets-at-scale">AMD: chiplets at scale</h3>
+<p>With the Zen 2 generation (EPYC &quot;Rome&quot;, 2019), AMD split its server processors into:</p>
+<ul><li>Several small <strong>compute dies (CCDs)</strong> on an advanced node, each with cores and L3 cache.</li><li>One <strong>I/O die (IOD)</strong> with memory controllers, PCIe and the Infinity Fabric links, often on an older, cheaper node.</li></ul>
+<p>Why? Small dies have much better <strong>yield</strong> (see <a href="vlsi-yield-yield.html">yield</a>), the same CCD can be reused across desktop and server products, and I/O circuits don&#x27;t benefit much from the newest node.</p>
+<figure class="figure"><img src="assets/img/ca-zen2-die.jpg" width="720" height="405" loading="lazy" decoding="async" alt="The I/O die from an AMD Zen 2 desktop processor: memory controllers and I/O sit here, separate from the compute chiplets."><figcaption>The I/O die from an AMD Zen 2 desktop processor: memory controllers and I/O sit here, separate from the compute chiplets.<span class="credit">Image: Fritzchens Fritz · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener noreferrer">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Zen_2_Matisse_Ryzen-5-3600.jpg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<p>AMD also introduced <strong>3D V-Cache</strong>, stacking extra L3 SRAM on top of the CCD using hybrid bonding — a direct use of <a href="vlsi-packaging-3d-hybrid-bonding.html">3D stacking</a> to fight the memory wall.</p>
+<h3 id="amd-zen-6-epyc-venice-2026">AMD Zen 6: EPYC &quot;Venice&quot; (2026)</h3>
+<ul><li>On <strong>21 May 2026</strong>, AMD announced that its 6th Gen EPYC &quot;Venice&quot; processor was ramping production on <strong>TSMC&#x27;s 2 nm</strong> process, calling it the industry&#x27;s first HPC product to reach production on that node (<a href="https://ir.amd.com/news-events/press-releases/detail/1287/amd-announces-production-ramp-of-next-generation-amd-epyc-processor-venice-on-tsmc-2nm-process-technology" rel="noopener noreferrer">AMD press release</a>).</li><li>AMD&#x27;s July 2026 blog on the <strong>EPYC 9006 Series</strong> describes the <strong>Zen 6</strong> core, up to <strong>256 cores and 512 threads per socket</strong>, up to <strong>16 DDR5 channels</strong>, JEDEC-standard <strong>MRDIMM</strong> support up to 12,800 MT/s, and <strong>PCIe Gen 6</strong> (<a href="https://www.amd.com/en/blogs/2026/agentic-ai-amd-epyc-9005-cpus-wins-today-epyc-9006.html" rel="noopener noreferrer">AMD blog</a>).</li></ul>
+<p>Notice how the headline numbers are about <strong>cores, memory channels and I/O</strong> — server performance is as much about feeding cores as about the cores themselves.</p>
+<h3 id="intel-hybrid-cores-and-new-process-tech">Intel: hybrid cores and new process tech</h3>
+<ul><li>Since Alder Lake (2021), Intel client chips mix <strong>performance cores (P-cores)</strong> and <strong>efficiency cores (E-cores)</strong>, with a hardware <strong>Thread Director</strong> that gives the OS hints about where threads should run.</li><li>Intel&#x27;s recent client designs are also built from several <strong>tiles</strong> (Intel&#x27;s word for chiplets) using its Foveros 3D packaging.</li><li>In January 2026 Intel launched <strong>Core Ultra Series 3</strong> (Panther Lake), the first products on its <strong>18A</strong> process, which uses RibbonFET gate-all-around transistors and PowerVia backside power delivery — see the <a href="news.html">news page</a> and the VLSI lesson on <a href="vlsi-devices-finfet-gaa-cfet.html">FinFET, GAA and CFET</a>.</li></ul>
+<h3 id="worked-example-why-chiplets-improve-yield">Worked example: why chiplets improve yield</h3>
+<p>A common simple yield model is <strong>Y = e^(−D × A)</strong>, where D is defect density and A is die area. Take an illustrative D = 0.1 defects per cm².</p>
+<div class="table-wrap"><table><thead><tr><th>Design</th><th>Die area</th><th>Yield per die</th></tr></thead><tbody><tr><td>One big monolithic die</td><td>8 cm² (800 mm²)</td><td>e^(−0.8) ≈ <strong>45%</strong></td></tr><tr><td>One small chiplet</td><td>0.8 cm² (80 mm²)</td><td>e^(−0.08) ≈ <strong>92%</strong></td></tr></tbody></table></div>
+<p>With chiplets, a defect throws away only one small die instead of a giant one — and you can test dies before packaging so only good ones are used. (Real defect densities vary by process and maturity; this is just to show the effect.)</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>Baking one huge cake is risky: one burnt corner ruins the whole thing. Baking many cupcakes means a burnt one is just thrown away and the rest are fine.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> chiplets aren&#x27;t automatically faster. Talking between dies costs more latency and energy than talking within one die, so the package-level interconnect design is critical.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>AMD&#x27;s chiplet approach splits compute dies from an I/O die for yield and reuse.</li><li>3D V-Cache stacks extra L3 SRAM on compute dies.</li><li>Zen 6 EPYC &quot;Venice&quot; scales to 256 cores with 16 DDR5 channels and PCIe Gen 6 (per AMD).</li><li>Intel mixes P-cores and E-cores and builds chips from tiles; 18A brings GAA and backside power.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Why did AMD put memory controllers and PCIe on a separate I/O die?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">I/O doesn&#x27;t gain much from the newest node, and small compute dies yield better</button></li><li><button type="button" class="quiz-opt" data-correct="0">Because cores can&#x27;t talk to memory</button></li><li><button type="button" class="quiz-opt" data-correct="0">To make the chip bigger</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> I/O doesn&#x27;t gain much from the newest node, and small compute dies yield better. Splitting by function lets each die use the most suitable, cost-effective process.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What is AMD&#x27;s 3D V-Cache?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">A new instruction set</button></li><li><button type="button" class="quiz-opt" data-correct="1">Extra L3 cache stacked on top of the compute die</button></li><li><button type="button" class="quiz-opt" data-correct="0">A GPU memory type</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Extra L3 cache stacked on top of the compute die. Stacked SRAM increases L3 capacity, helping memory-sensitive workloads.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What does Intel&#x27;s Thread Director do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Predicts branches</button></li><li><button type="button" class="quiz-opt" data-correct="1">Gives the OS hints for placing threads on P-cores or E-cores</button></li><li><button type="button" class="quiz-opt" data-correct="0">Encrypts memory</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Gives the OS hints for placing threads on P-cores or E-cores. Hardware telemetry helps the scheduler use hybrid cores well.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/x86-zen-and-intel">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-modern-chips-apple-m-series.html"><small>← Previous</small>Case study: Apple M-series</a><a class="pager-next" href="comp-arch-modern-chips-arm-servers-grace.html"><small>Next →</small>Case study: Arm in the data centre and NVIDIA Grace</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

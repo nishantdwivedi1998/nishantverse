@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Von Neumann vs Harvard, and a little history · NishantVerse</title>
+  <meta name="description" content="Von Neumann vs Harvard, and a little history — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-foundations-von-neumann-harvard.html">
+  <meta property="og:title" content="Von Neumann vs Harvard, and a little history · NishantVerse">
+  <meta property="og:description" content="Von Neumann vs Harvard, and a little history — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-foundations-von-neumann-harvard.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard" aria-current="page" class="is-current">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/von-neumann-harvard" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 1</span></nav>
+        <p class="section-kicker">Chapter 1: Foundations: bits, logic and the stored-program computer · Lesson 5</p>
+        <h1>Von Neumann vs Harvard, and a little history</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>In 1945, the &quot;First Draft of a Report on the EDVAC&quot; described a machine where <strong>programs and data live in the same memory</strong>. We now call this the <strong>von Neumann architecture</strong> (although many people contributed to it, including Eckert and Mauchly). It is still the basic model of almost every general-purpose computer.</p>
+<figure class="figure figure-light"><img src="assets/img/ca-von-neumann.png" width="720" height="417" loading="lazy" decoding="async" alt="The von Neumann model: a CPU (control unit and ALU), one memory for both instructions and data, and input/output."><figcaption>The von Neumann model: a CPU (control unit and ALU), one memory for both instructions and data, and input/output.<span class="credit">Image: Kapooht · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Von_Neumann_Architecture.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="the-stored-program-idea">The stored-program idea</h3>
+<p>Before this, machines like the early ENIAC were &quot;programmed&quot; by rewiring cables and setting switches. Storing the program in memory meant you could load a new program as easily as new data. It also means programs can treat other programs as data — that&#x27;s how compilers, loaders and operating systems work.</p>
+<figure class="figure"><img src="assets/img/ca-eniac.jpg" width="630" height="455" loading="lazy" decoding="async" alt="ENIAC, completed in 1945, was programmed with cables and switches before stored-program ideas were adopted."><figcaption>ENIAC, completed in 1945, was programmed with cables and switches before stored-program ideas were adopted.<span class="credit">Image: Unidentified U.S. Army photographer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Classic_shot_of_the_ENIAC.jpg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="the-fetch-decode-execute-cycle">The fetch–decode–execute cycle</h3>
+<p>A von Neumann CPU repeats one loop forever:</p>
+<ol><li><strong>Fetch</strong> the instruction at the address in the program counter (PC).</li><li><strong>Decode</strong> it to work out the operation and operands.</li><li><strong>Execute</strong> it in the ALU, or access memory.</li><li><strong>Write back</strong> the result and update the PC (usually PC + instruction size, or a branch target).</li></ol>
+<h3 id="the-von-neumann-bottleneck">The von Neumann bottleneck</h3>
+<p>Instructions and data share one path to memory, and memory is much slower than the CPU. This gap is called the <strong>von Neumann bottleneck</strong> or the <strong>memory wall</strong>. A huge part of modern architecture — caches, prefetchers, HBM, near-memory computing — exists to work around it.</p>
+<h3 id="harvard-architecture">Harvard architecture</h3>
+<p>A <strong>Harvard architecture</strong> uses separate memories (and buses) for instructions and data, so it can fetch an instruction and read data at the same time.</p>
+<figure class="figure figure-light"><img src="assets/img/ca-harvard.png" width="720" height="458" loading="lazy" decoding="async" alt="Harvard architecture: separate instruction memory and data memory around the control unit and ALU."><figcaption>Harvard architecture: separate instruction memory and data memory around the control unit and ALU.<span class="credit">Image: Nessa los · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Harvard_architecture.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th></th><th>Von Neumann</th><th>Harvard</th></tr></thead><tbody><tr><td>Memory</td><td>one shared for code and data</td><td>separate code and data memories</td></tr><tr><td>Simultaneous fetch + data access</td><td>no (one path)</td><td>yes</td></tr><tr><td>Flexibility</td><td>very flexible</td><td>less flexible</td></tr><tr><td>Where used</td><td>general-purpose computers (main memory)</td><td>many microcontrollers, DSPs</td></tr></tbody></table></div>
+<p>Modern CPUs are a <strong>modified Harvard</strong> design: main memory is shared (von Neumann), but the L1 cache is split into an instruction cache and a data cache (Harvard). You get the flexibility of one memory and the bandwidth of two paths.</p>
+<h3 id="a-tiny-timeline">A tiny timeline</h3>
+<ul><li><strong>1945</strong>: EDVAC report; ENIAC completed.</li><li><strong>1971</strong>: Intel 4004, often called the first commercial single-chip microprocessor, with about 2,300 transistors.</li><li><strong>1980s</strong>: RISC research at Berkeley and Stanford.</li><li><strong>2000s</strong>: clock speeds stop climbing; multicore takes over.</li><li><strong>2010s–2020s</strong>: RISC-V, Arm in laptops and servers, GPUs and AI accelerators, chiplets.</li></ul>
+<figure class="figure"><img src="assets/img/ca-intel-4004.jpg" width="720" height="290" loading="lazy" decoding="async" alt="An opened Intel 4004 package, a 4-bit processor from 1971."><figcaption>An opened Intel 4004 package, a 4-bit processor from 1971.<span class="credit">Image: the Science Museum · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Intel_4004_open.jpg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="FZGugFqdr60" aria-label="Play video: The Central Processing Unit (CPU)"><img src="https://i.ytimg.com/vi/FZGugFqdr60/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> The Central Processing Unit (CPU) — CrashCourse. <a href="https://www.youtube.com/watch?v=FZGugFqdr60" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure>
+<h3 id="worked-example-running-three-instructions-by-hand">Worked example: running three instructions by hand</h3>
+<p>Memory holds both code and data (that&#x27;s the von Neumann idea):</p>
+<div class="table-wrap"><table><thead><tr><th>Address</th><th>Contents</th></tr></thead><tbody><tr><td>100</td><td><code>lw x5, 200(x0)</code> (load the word at address 200)</td></tr><tr><td>104</td><td><code>addi x5, x5, 1</code></td></tr><tr><td>108</td><td><code>sw x5, 200(x0)</code> (store it back)</td></tr><tr><td>200</td><td>the number 41 (data)</td></tr></tbody></table></div>
+<ol><li>PC = 100. <strong>Fetch</strong> <code>lw</code> from memory. <strong>Decode</strong>: it&#x27;s a load. <strong>Execute</strong>: address = 0 + 200. <strong>Memory</strong>: read 41. <strong>Write back</strong>: x5 = 41. PC = 104.</li><li>PC = 104. Fetch <code>addi</code>, decode, execute 41 + 1 = 42, write x5 = 42. PC = 108.</li><li>PC = 108. Fetch <code>sw</code>, compute address 200, write 42 to memory. PC = 112.</li></ol>
+<p>Count the memory trips: 3 instruction fetches + 1 data read + 1 data write = <strong>5 trips over one shared path</strong>. That&#x27;s the von Neumann bottleneck in miniature.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>A von Neumann machine is a cook with <strong>one</strong> shelf for both recipe cards and ingredients, reachable by one narrow door. A Harvard machine has two shelves and two doors — the cook can grab the next recipe card and an ingredient at the same time.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> &quot;Harvard vs von Neumann&quot; isn&#x27;t an either/or for modern PCs. They&#x27;re both: split L1 caches (Harvard-style) in front of one shared main memory (von Neumann-style).</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Von Neumann: one memory holds both instructions and data (stored program).</li><li>The CPU loops through fetch, decode, execute and write back.</li><li>The shared path to slow memory is the von Neumann bottleneck.</li><li>Modern CPUs are &quot;modified Harvard&quot;: shared main memory, split L1 caches.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is the key idea of the stored-program (von Neumann) computer?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Instructions are stored in memory just like data</button></li><li><button type="button" class="quiz-opt" data-correct="0">The CPU has no memory</button></li><li><button type="button" class="quiz-opt" data-correct="0">Programs are wired with cables</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Instructions are stored in memory just like data. Storing the program in memory made computers reprogrammable and allowed programs to process programs.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why do modern CPUs split the L1 cache into I-cache and D-cache?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">To save power only</button></li><li><button type="button" class="quiz-opt" data-correct="1">So an instruction fetch and a data access can happen at the same time</button></li><li><button type="button" class="quiz-opt" data-correct="0">Because instructions are larger than data</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> So an instruction fetch and a data access can happen at the same time. Separate L1 caches give Harvard-style bandwidth while main memory stays unified.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> The &quot;memory wall&quot; refers to:</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">A physical wall around RAM chips</button></li><li><button type="button" class="quiz-opt" data-correct="1">The growing speed gap between processors and memory</button></li><li><button type="button" class="quiz-opt" data-correct="0">A security feature</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The growing speed gap between processors and memory. CPUs got faster much more quickly than memory, so feeding the CPU became the main problem.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/von-neumann-harvard">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-foundations-logic-building-blocks.html"><small>← Previous</small>Logic building blocks for architects</a><a class="pager-next" href="comp-arch-isa-what-is-an-isa.html"><small>Next →</small>What an ISA defines</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 # NishantVerse
 
-Personal learning website of [Nishant Dwivedi](https://www.linkedin.com/in/nishant-dwivedi-4a2036184): free, beginner-friendly courses on VLSI and semiconductors, AI/ML, SSD storage, programming, interview preparation and future technology.
+Personal learning website of [Nishant Dwivedi](https://www.linkedin.com/in/nishant-dwivedi-4a2036184): free, beginner-friendly courses on VLSI and semiconductors, computer architecture, AI/ML, SSD storage, programming, interview preparation and future technology.
 
 **Live site:** https://nishantdwivedi1998.github.io/nishantverse/
 
 ## What's inside
 
-- **6 courses → chapters → lessons.** Every lesson has a reading time, diagrams/images/videos, key takeaways, a 3-question self-check quiz, previous/next navigation and a sidebar table of contents.
+- **7 courses → chapters → lessons.** Every lesson has a reading time, diagrams/images/videos, key takeaways, a 3-question self-check quiz, previous/next navigation and a sidebar table of contents.
 - **Progress tracking** in the visitor's own browser (`localStorage`, key `nv-progress`). Nothing is sent to a server.
 - **Site-wide search** (`search.html` + generated `search-index.json`), a large **glossary**, **learning roadmaps** and a dated, sourced **news** page.
 

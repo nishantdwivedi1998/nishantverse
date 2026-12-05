@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A single-cycle CPU · NishantVerse</title>
+  <meta name="description" content="A single-cycle CPU — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-datapath-single-cycle-cpu.html">
+  <meta property="og:title" content="A single-cycle CPU · NishantVerse">
+  <meta property="og:description" content="A single-cycle CPU — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-datapath-single-cycle-cpu.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu" aria-current="page" class="is-current">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/single-cycle-cpu" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 3</span></nav>
+        <p class="section-kicker">Chapter 3: Building a CPU: datapath and control · Lesson 1</p>
+        <h1>A single-cycle CPU</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Now we build a processor — on paper. The easiest design runs every instruction in exactly <strong>one long clock cycle</strong>. It&#x27;s not fast, but it shows clearly how the pieces connect. I&#x27;ll use a small subset of RISC-V: <code>add</code>, <code>addi</code>, <code>lw</code>, <code>sw</code> and <code>beq</code>.</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 760 260" role="img" aria-label="Simplified single-cycle CPU datapath" xmlns="http://www.w3.org/2000/svg"><title>Simplified single-cycle CPU datapath</title><style>.b{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}.a{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}.w{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}.t{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}.s{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}.h{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}.l{stroke:#9dc5ff;stroke-width:1.5;fill:none}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><rect class="w" x="420" y="10" width="150" height="40" rx="10"/><text class="h" x="495.0" y="35.0" text-anchor="middle">Control unit</text><path class="l" d="M165 90 V30 H418" stroke-dasharray="4 3" marker-end="url(#ar)"/><text class="s" x="180" y="24">opcode</text><rect class="b" x="20" y="90" width="70" height="60" rx="10"/><text class="h" x="55.0" y="125.0" text-anchor="middle">PC</text><rect class="b" x="120" y="90" width="110" height="60" rx="10"/><text class="h" x="175.0" y="117.0" text-anchor="middle">Instr. memory</text><text class="s" x="175.0" y="133.0" text-anchor="middle">read at PC</text><rect class="b" x="265" y="90" width="120" height="60" rx="10"/><text class="h" x="325.0" y="117.0" text-anchor="middle">Register file</text><text class="s" x="325.0" y="133.0" text-anchor="middle">rs1, rs2 → rd</text><rect class="a" x="420" y="90" width="90" height="60" rx="10"/><text class="h" x="465.0" y="125.0" text-anchor="middle">ALU</text><rect class="b" x="550" y="90" width="110" height="60" rx="10"/><text class="h" x="605.0" y="117.0" text-anchor="middle">Data memory</text><text class="s" x="605.0" y="133.0" text-anchor="middle">lw / sw</text><path class="b" d="M690 92 L722 104 V136 L690 148 Z"/><text class="s" x="705" y="124" text-anchor="middle">mux</text><path class="l" d="M90 120 H118" marker-end="url(#ar)"/><path class="l" d="M230 120 H263" marker-end="url(#ar)"/><path class="l" d="M385 120 H418" marker-end="url(#ar)"/><path class="l" d="M510 120 H548" marker-end="url(#ar)"/><path class="l" d="M660 128 H688" marker-end="url(#ar)"/><path class="l" d="M510 100 H530 V72 H706 V96" marker-end="url(#ar)"/><text class="s" x="600" y="66" text-anchor="middle">ALU result (add, addi)</text><path class="l" d="M722 120 H745 V242 H250 V140 H263" marker-end="url(#ar)"/><text class="s" x="560" y="236" text-anchor="middle">write back to rd</text><rect class="b" x="265" y="176" width="120" height="34" rx="8"/><text class="h" x="325.0" y="198.0" text-anchor="middle">Imm gen</text><path class="l" d="M175 150 V193 H263" marker-end="url(#ar)"/><path class="l" d="M385 193 H402 V140 H418" marker-end="url(#ar)"/><rect class="w" x="20" y="176" width="120" height="34" rx="8"/><text class="h" x="80.0" y="198.0" text-anchor="middle">PC + 4 / branch</text><path class="l" d="M55 176 V152" marker-end="url(#ar)"/><text class="s" x="20" y="232">next PC: PC + 4, or the branch target</text></svg><figcaption>A simplified single-cycle datapath: the PC fetches an instruction, registers are read, the ALU computes, data memory is accessed, and the result is written back.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<h3 id="the-datapath-pieces">The datapath pieces</h3>
+<ol><li><strong>PC (program counter)</strong>: a register holding the address of the current instruction.</li><li><strong>Instruction memory</strong>: given the PC, outputs the 32-bit instruction.</li><li><strong>Register file</strong>: two read ports (rs1, rs2) and one write port (rd).</li><li><strong>Immediate generator</strong>: pulls the immediate bits out of the instruction and sign-extends them.</li><li><strong>ALU</strong>: adds, subtracts, compares, and so on.</li><li><strong>Data memory</strong>: used by loads and stores.</li><li><strong>Muxes</strong>: choose between register or immediate for the ALU, between ALU result or memory data for write-back, and between PC + 4 or the branch target for the next PC.</li></ol>
+<h3 id="following-each-instruction">Following each instruction</h3>
+<div class="table-wrap"><table><thead><tr><th>Instruction</th><th>Path through the datapath</th></tr></thead><tbody><tr><td><code>add x5, x6, x7</code></td><td>fetch → read x6, x7 → ALU add → write x5</td></tr><tr><td><code>addi x5, x6, 10</code></td><td>fetch → read x6 → ALU add with immediate → write x5</td></tr><tr><td><code>lw x5, 8(x6)</code></td><td>fetch → read x6 → ALU computes x6 + 8 → read data memory → write x5</td></tr><tr><td><code>sw x5, 8(x6)</code></td><td>fetch → read x6, x5 → ALU computes x6 + 8 → write data memory</td></tr><tr><td><code>beq x5, x6, L</code></td><td>fetch → read x5, x6 → ALU compares → if equal, PC = PC + offset</td></tr></tbody></table></div>
+<h3 id="the-control-unit">The control unit</h3>
+<p>The <strong>control unit</strong> looks at the opcode (and funct fields) and sets control signals: <code>RegWrite</code>, <code>ALUSrc</code> (register or immediate), <code>MemRead</code>, <code>MemWrite</code>, <code>MemToReg</code>, <code>Branch</code> and the ALU operation. In a single-cycle CPU this is pure combinational logic — basically a truth table from opcode to signals.</p>
+<h3 id="the-problem-one-cycle-fits-the-slowest-instruction">The problem: one cycle fits the slowest instruction</h3>
+<p>The clock period must be long enough for the <strong>slowest</strong> instruction, which is usually <code>lw</code>: instruction memory + register read + ALU + data memory + register write. A simple <code>add</code> finishes early but still waits for the whole cycle.</p>
+<p>CPI is exactly 1, but the clock period is long. Using the iron law, performance is limited by that long period. This is the motivation for multi-cycle and pipelined designs.</p>
+<p class="callout callout-tip"><strong>Tip:</strong> If you know Verilog, building this single-cycle RISC-V core is one of the best learning projects you can do. Start with the <a href="vlsi-rtl-verilog-basics.html">Verilog basics</a> lesson, then run real RISC-V programs on your design in a simulator.</p>
+<h3 id="worked-example-how-long-must-one-cycle-be">Worked example: how long must one cycle be?</h3>
+<p>Assume these delays (made-up, but typical in textbook style):</p>
+<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Delay</th></tr></thead><tbody><tr><td>Instruction memory</td><td>200 ps</td></tr><tr><td>Register read</td><td>100 ps</td></tr><tr><td>ALU</td><td>200 ps</td></tr><tr><td>Data memory</td><td>200 ps</td></tr><tr><td>Register write</td><td>100 ps</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Instruction</th><th>Units used</th><th>Total</th></tr></thead><tbody><tr><td><code>add</code></td><td>Imem + Reg read + ALU + Reg write</td><td>600 ps</td></tr><tr><td><code>beq</code></td><td>Imem + Reg read + ALU</td><td>500 ps</td></tr><tr><td><code>sw</code></td><td>Imem + Reg read + ALU + Dmem</td><td>700 ps</td></tr><tr><td><code>lw</code></td><td>Imem + Reg read + ALU + Dmem + Reg write</td><td><strong>800 ps</strong></td></tr></tbody></table></div>
+<p>The clock must fit the worst case, so the period is <strong>800 ps</strong> (1.25 GHz) — even though <code>add</code> only needed 600 ps. That wasted 200 ps on every <code>add</code> is the problem the next lessons solve.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>A single-cycle CPU is like a bus timetable where every stop gets the same 10 minutes, because the busiest stop needs 10. Quiet stops just wait.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> &quot;single-cycle&quot; does <em>not</em> mean &quot;fast&quot;. CPI = 1 sounds great, but the cycle is so long that a pipelined design with CPI ≈ 1 and a 5× shorter cycle beats it easily.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>A datapath is PC, instruction memory, register file, ALU, data memory and muxes.</li><li>The control unit turns the opcode into control signals.</li><li>Single-cycle CPUs have CPI = 1 but a clock period set by the slowest instruction.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Which instruction usually sets the clock period in a single-cycle CPU?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">add</button></li><li><button type="button" class="quiz-opt" data-correct="1">lw (load)</button></li><li><button type="button" class="quiz-opt" data-correct="0">beq</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> lw (load). A load uses every stage including data memory, so it is the longest path.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What does the ALUSrc control signal choose?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Whether the ALU&#x27;s second input is a register or an immediate</button></li><li><button type="button" class="quiz-opt" data-correct="0">Which memory to use</button></li><li><button type="button" class="quiz-opt" data-correct="0">The next PC</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Whether the ALU&#x27;s second input is a register or an immediate. addi and lw use an immediate; add uses a second register.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> In a single-cycle design, what is the CPI?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">5</button></li><li><button type="button" class="quiz-opt" data-correct="1">1</button></li><li><button type="button" class="quiz-opt" data-correct="0">It depends on the cache</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 1. Every instruction completes in one (long) cycle.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/single-cycle-cpu">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-isa-calling-conventions.html"><small>← Previous</small>Function calls, the stack and calling conventions</a><a class="pager-next" href="comp-arch-datapath-multi-cycle-cpu.html"><small>Next →</small>Multi-cycle CPUs</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

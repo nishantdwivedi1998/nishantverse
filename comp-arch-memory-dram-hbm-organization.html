@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DRAM organisation, DDR and HBM · NishantVerse</title>
+  <meta name="description" content="DRAM organisation, DDR and HBM — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-memory-dram-hbm-organization.html">
+  <meta property="og:title" content="DRAM organisation, DDR and HBM · NishantVerse">
+  <meta property="og:description" content="DRAM organisation, DDR and HBM — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-memory-dram-hbm-organization.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization" aria-current="page" class="is-current">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/dram-hbm-organization" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 7</span></nav>
+        <p class="section-kicker">Chapter 7: Virtual memory and main memory · Lesson 3</p>
+        <h1>DRAM organisation, DDR and HBM</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Main memory is <strong>DRAM</strong>: one transistor and one capacitor per bit, very dense but slower than SRAM and in need of regular <strong>refresh</strong>. The cell-level details are in the VLSI lesson on <a href="vlsi-memory-dram-hbm.html">DRAM and HBM</a>. Here we look at how architects see it.</p>
+<h3 id="the-hierarchy-inside-memory">The hierarchy inside memory</h3>
+<ul><li><strong>Channel</strong>: an independent connection between the memory controller and memory. More channels means more bandwidth.</li><li><strong>DIMM / rank</strong>: a module and a set of chips that respond together.</li><li><strong>Bank</strong>: an independent array inside each chip; several banks can work in parallel.</li><li><strong>Row and column</strong>: each bank is a 2D array. Opening a row copies it into the <strong>row buffer</strong>; columns are then read from the row buffer.</li></ul>
+<h3 id="row-buffer-hits-and-misses">Row buffer hits and misses</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>What happens</th><th>Speed</th></tr></thead><tbody><tr><td>Row hit</td><td>the needed row is already open</td><td>fastest</td></tr><tr><td>Row closed</td><td>activate the row, then read</td><td>medium</td></tr><tr><td>Row conflict</td><td>precharge (close) the old row, activate the new one, then read</td><td>slowest</td></tr></tbody></table></div>
+<p>Key timing parameters you&#x27;ll see on spec sheets: <strong>CL</strong> (CAS latency), <strong>tRCD</strong> (row-to-column delay) and <strong>tRP</strong> (row precharge). The <strong>memory controller</strong> reorders requests to get more row hits — a common policy is FR-FCFS (first-ready, first-come-first-served).</p>
+<h3 id="bandwidth-vs-latency">Bandwidth vs latency</h3>
+<p>DRAM latency (~tens of ns at the chip, ~100 ns end-to-end as seen by software) has improved slowly over decades, while bandwidth has grown a lot. Each DDR generation roughly raises data rates:</p>
+<figure class="figure"><img src="assets/img/ca-ddr5.jpg" width="720" height="720" loading="lazy" decoding="async" alt="DDR5 SO-DIMM laptop memory modules. DDR5 splits each module into two independent subchannels."><figcaption>DDR5 SO-DIMM laptop memory modules. DDR5 splits each module into two independent subchannels.<span class="credit">Image: ITEagle Europe - Sebastiaan Broekhoven · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:TWSC_8GB_DDR5-4800_SO-DIMM_memory_module_-_front_view.jpg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<ul><li><strong>DDR5</strong> (desktop/server DIMMs) splits each module into two independent 32-bit subchannels and moves voltage regulation onto the module.</li><li><strong>LPDDR5/5X</strong> is the low-power version used in phones and laptops, and in some servers — for example NVIDIA&#x27;s Grace CPU uses LPDDR5X.</li><li><strong>GDDR6/GDDR7</strong> trade some efficiency for very high per-pin speed on graphics cards.</li></ul>
+<h3 id="hbm-stacking-for-bandwidth">HBM: stacking for bandwidth</h3>
+<p><strong>High Bandwidth Memory</strong> stacks several DRAM dies on top of each other, connected with through-silicon vias, and places the stack right next to the processor on an interposer. Instead of a narrow, very fast bus, HBM uses a <strong>very wide</strong> interface — 1024 bits per stack in HBM3, and SK hynix&#x27;s HBM4 announcement (September 2025) cites 2,048 I/O terminals.</p>
+<p>That&#x27;s why AI accelerators use HBM: Google&#x27;s Ironwood TPU, for instance, lists 192 GiB of HBM per chip at about 7.4 TB/s (<a href="https://docs.cloud.google.com/tpu/docs/tpu7x" rel="noopener noreferrer">Google Cloud TPU docs</a>). The trade-offs are cost, capacity per stack and the advanced packaging needed — see <a href="vlsi-packaging-chiplets-2-5d.html">chiplets and 2.5D</a>.</p>
+<h3 id="memory-level-thinking-for-programmers">Memory-level thinking for programmers</h3>
+<ul><li>Access data sequentially when you can; it gets row hits and prefetching.</li><li>Be aware of <strong>NUMA</strong> on multi-socket or multi-chiplet machines: memory attached to another socket is slower.</li><li>Measure with tools such as <code>perf</code>, Intel VTune, AMD uProf or STREAM-style bandwidth benchmarks.</li></ul>
+<h3 id="worked-example-the-cost-of-row-conflicts">Worked example: the cost of row conflicts</h3>
+<p>Say CL, tRCD and tRP are each <strong>14 ns</strong> (a round, illustrative number).</p>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Steps</th><th>Time</th></tr></thead><tbody><tr><td>Row hit</td><td>read column</td><td>14 ns</td></tr><tr><td>Row closed</td><td>activate row + read column</td><td>14 + 14 = 28 ns</td></tr><tr><td>Row conflict</td><td>precharge + activate + read</td><td>14 + 14 + 14 = 42 ns</td></tr></tbody></table></div>
+<p>A row conflict costs <strong>3×</strong> a row hit. Streaming through an array hits the same row again and again; jumping randomly causes conflicts. That&#x27;s one hardware reason sequential access beats random access, even before caches are considered.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>A DRAM bank is like a big filing cabinet with one desk in front of it. To read a page, you must first take the right folder (row) out and open it on the desk (row buffer). Reading another page from the same open folder is quick. Needing a different folder means putting the current one back (precharge) and taking out the new one (activate).</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> &quot;DDR5-6400&quot; means 6,400 mega-transfers per second, not 6,400 MHz clock. DDR transfers data on both clock edges, so the I/O clock is half that.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>DRAM is organised in channels, ranks, banks, rows and columns.</li><li>Row buffer hits are fast; row conflicts are slow; controllers reorder requests for hits.</li><li>Bandwidth has grown much faster than latency.</li><li>HBM stacks DRAM next to the processor with a very wide interface for AI and HPC.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is the fastest DRAM access case?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">A row buffer hit</button></li><li><button type="button" class="quiz-opt" data-correct="0">A row conflict</button></li><li><button type="button" class="quiz-opt" data-correct="0">A refresh cycle</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A row buffer hit. The row is already open, so only the column access is needed.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> How does HBM achieve high bandwidth?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">With a very high clock on a narrow bus</button></li><li><button type="button" class="quiz-opt" data-correct="1">With a very wide interface from stacked dies placed next to the processor</button></li><li><button type="button" class="quiz-opt" data-correct="0">By using SRAM cells</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> With a very wide interface from stacked dies placed next to the processor. HBM3 uses 1024 bits per stack; HBM4 doubles the interface width.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why do memory controllers reorder requests?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">To save capacity</button></li><li><button type="button" class="quiz-opt" data-correct="1">To increase row buffer hits and use banks in parallel</button></li><li><button type="button" class="quiz-opt" data-correct="0">To avoid refresh</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> To increase row buffer hits and use banks in parallel. Policies like FR-FCFS serve requests to open rows first.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/dram-hbm-organization">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-memory-tlb.html"><small>← Previous</small>The TLB</a><a class="pager-next" href="comp-arch-coherence-cache-coherence-mesi.html"><small>Next →</small>Cache coherence and MESI</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+# Hardware security
+> How speculative execution leaked secrets in Spectre and Meltdown, other side channels like cache timing and Rowhammer, and how trusted execution environments protect code and data.
+
+## lesson: Spectre and Meltdown | spectre-meltdown
+On 3 January 2018, researchers publicly disclosed two families of vulnerabilities that shocked the industry: **Meltdown** and **Spectre**. They showed that performance features we studied in this course — out-of-order execution, speculation and caches — could leak secret data. Teams from Google Project Zero, several universities and independent researchers found them.
+
+!img ca-spectre | The Spectre logo. Spectre attacks trick a processor into speculatively executing code that leaves secret-dependent traces in the cache.
+
+### The key insight
+
+When a CPU speculates down the wrong path, it throws away the **architectural** results (registers, memory). But **microarchitectural** side effects remain — especially which lines are now in the cache. An attacker can measure access times to detect those lines and recover a secret one bit or byte at a time.
+
+### Meltdown (2018)
+
+On affected processors, a user-mode load of a **kernel address** would fault — but only at commit. In the meantime, the out-of-order core had already used the loaded value to touch a cache line. Then:
+
+1. Attacker reads a kernel byte speculatively (it will fault later).
+2. Uses the byte to index into a probe array: `probe[secret × 4096]`.
+3. The fault is handled, but the probe line stays cached.
+4. Timing each `probe[i × 4096]` reveals which one is fast → the secret byte.
+
+**Fixes**: operating systems separated kernel and user page tables (**KPTI**, also known as KAISER), and newer CPUs fixed the permission check in hardware.
+
+### Spectre (2018 and beyond)
+
+Spectre is broader: it tricks a program into speculatively running **its own** code in a way that leaks its own secrets.
+
+- **Variant 1 — bounds check bypass**: train the branch predictor so `if (x < size)` is predicted true, then pass an out-of-range `x`. The code speculatively reads out of bounds and leaks the value through the cache.
+- **Variant 2 — branch target injection**: poison the indirect branch predictor so a victim speculatively jumps to an attacker-chosen "gadget".
+
+```c
+if (x < array1_size)             // predicted taken, even when x is too big
+    y = array2[array1[x] * 4096]; // speculative out-of-bounds read leaks via cache
+```
+
+**Mitigations** include: speculation barriers (like `lfence`) or masking indices in sensitive code, compiler techniques such as **retpoline** for indirect branches, microcode and hardware controls for branch predictors (IBRS, IBPB, STIBP on x86), and newer hardware designs. Browsers also reduced timer precision and isolated sites into separate processes.
+
+### The bigger story
+
+Since 2018, many related issues have been found — for example L1TF/Foreshadow, MDS, and others that leaked data from various internal buffers. The lasting lesson for architects: **microarchitectural state is part of the security boundary**. Every new predictor or buffer must be designed with leakage in mind, and this is now an active area of both research and industry practice.
+
+!video I5mRwzVvFGE | Spectre & Meltdown | Computerphile
+
+
+### Step by step: how timing reveals a secret
+
+1. The attacker makes sure none of `probe[0×4096]`, `probe[1×4096]` ... `probe[255×4096]` is in the cache (flush them).
+2. The victim code speculatively reads a secret byte, say **42**, and then touches `probe[42 × 4096]`. That line is now cached.
+3. The CPU realises the speculation was wrong and throws away the *registers* — but the cached line stays.
+4. The attacker times a read of each `probe[i × 4096]`. 255 of them are slow (~hundreds of cycles, from memory); **one** is fast (~tens of cycles, from cache): i = 42.
+5. Secret byte = 42. Repeat for the next byte.
+
+The ×4096 spacing puts each probe value on a different page and cache line, so the hardware prefetcher doesn't confuse the result.
+
+### An everyday analogy
+
+A librarian refuses to give you a secret file — but before refusing, out of habit, they pull it off the shelf and leave it on the desk. You can't read it, but by noticing which shelf now has a gap, you learn which file was touched.
+
+!note **Common confusion:** Spectre doesn't let an attacker *write* memory or take over the CPU directly. It's a **read** (leak) attack, and it's slow — but leaking passwords or keys is serious enough.
+
+@takeaways
+- Speculation discards architectural results but leaves microarchitectural traces like cache state.
+- Meltdown read kernel memory speculatively; KPTI and hardware fixes address it.
+- Spectre tricks predictors so a program leaks its own data.
+- Microarchitectural state is now treated as part of the security boundary.
+@quiz
+? What do Spectre and Meltdown use to extract the secret?
+- Reading registers directly
++ Timing differences caused by cache state
+- Network packets
+= The secret selects which cache line is loaded; timing reveals that line.
+? What did KPTI change?
++ It separated kernel and user page tables so kernel memory isn't mapped in user mode
+- It disabled caches
+- It removed branch prediction
+= Without kernel mappings in user page tables, Meltdown has nothing to read.
+? Spectre variant 1 abuses which feature?
+- The TLB
++ The conditional branch predictor
+- DRAM refresh
+= Mistraining the predictor makes a bounds check speculatively pass.
+
+## lesson: Side channels, Rowhammer and trusted execution | side-channels-tees
+A **side channel** leaks information through something other than the intended output: time, power, electromagnetic emissions, or shared hardware state. Spectre is one example. Here are more, plus the hardware features that defend against attackers.
+
+### Cache timing attacks
+
+- **Flush+Reload**: attacker and victim share memory (for example a library). The attacker flushes a line, waits, then reloads it. Fast reload → the victim touched it.
+- **Prime+Probe**: the attacker fills (primes) a cache set with its own lines, waits, then times them (probes). Slow ones were evicted → the victim used that set. Works even without shared memory.
+
+These have been used against cryptography implementations, which is why crypto libraries use **constant-time** code that never branches or indexes memory based on secrets.
+
+### Rowhammer
+
+In 2014, researchers (Kim et al., ISCA 2014) showed that repeatedly activating one DRAM row could **flip bits in neighbouring rows** because of electrical interference between densely packed cells. Later work turned this into real exploits. Defences include higher refresh rates, **target row refresh** and related in-DRAM mitigations, ECC, and newer DRAM standard features that track row activations.
+
+### Other channels
+
+- **Power and EM analysis**: measuring a chip's power draw or emissions while it runs crypto. Important for smart cards and IoT devices.
+- **Shared resources in SMT**: threads on one core share ports and buffers, which is why some clouds avoid scheduling different customers on sibling hardware threads.
+- **Fault injection**: glitching voltage or clock to make a chip skip a security check.
+
+### Trusted execution environments (TEEs)
+
+A **TEE** protects code and data even from a compromised operating system or hypervisor.
+
+| Technology | Vendor | Idea |
+|---|---|---|
+| TrustZone | Arm | split the system into a "secure world" and a "normal world" |
+| SGX | Intel | small encrypted **enclaves** inside a process |
+| TDX | Intel | whole **confidential virtual machines** |
+| SEV / SEV-SNP | AMD | encrypted VMs with memory integrity protection |
+| CCA (Realms) | Arm (Armv9) | confidential "realms" isolated from the hypervisor |
+
+Common building blocks: **memory encryption** engines in the memory controller, **attestation** (cryptographic proof to a remote party of exactly what code is running), and hardware **roots of trust** for secure boot. GPUs have started to support confidential computing too, so AI models and data can be protected while running.
+
+### Memory safety in hardware
+
+- **Pointer authentication** (Arm) and **shadow stacks** (Intel CET, also in other ISAs) protect return addresses (remember the [calling conventions](@comp-arch/calling-conventions) lesson).
+- **Memory tagging** (Arm MTE) catches many use-after-free and buffer overflow bugs.
+- **CHERI** capabilities, from Cambridge research, add bounds and permissions to every pointer; Arm built an experimental prototype board called Morello.
+
+
+### Step by step: Prime+Probe on one cache set
+
+1. **Prime**: the attacker fills cache set 17 with its own 8 lines (8-way cache).
+2. **Wait**: the victim runs. If its secret-dependent code uses an address that maps to set 17, one attacker line gets evicted.
+3. **Probe**: the attacker re-reads its 8 lines and times them. One slow read → the victim used set 17.
+4. Repeat across sets and over time to learn the victim's access pattern (for example, which table entries a crypto routine used).
+
+### An everyday analogy
+
+A TEE is like a bank's safe-deposit room. The bank staff (OS and hypervisor) run the building, but they can't open your box. Attestation is the certificate that proves to you, from outside, that it really is a genuine vault and your box is in it.
+
+!note **Common confusion:** a TEE protects against a malicious OS or hypervisor, but it's not magic. Side channels and bugs inside enclaves have been found over the years, so TEEs are one layer of defence, not the only one.
+
+@takeaways
+- Side channels leak data through timing, power or shared hardware state.
+- Flush+Reload and Prime+Probe exploit cache timing; constant-time code defends crypto.
+- Rowhammer flips DRAM bits by hammering neighbouring rows.
+- TEEs (TrustZone, SGX, TDX, SEV-SNP, CCA) and memory-safety features harden systems.
+@quiz
+? Which attack works without shared memory between attacker and victim?
+- Flush+Reload
++ Prime+Probe
+- KPTI
+= Prime+Probe only needs the attacker and victim to share cache sets.
+? What does Rowhammer exploit?
++ Electrical interference between densely packed DRAM rows
+- Branch predictor training
+- Network timing
+= Repeated activations of one row can flip bits in adjacent rows.
+? What is attestation in a TEE?
+- Encrypting the disk
++ Proving to a remote party what code is running inside the protected environment
+- Making the CPU faster
+= Attestation gives cryptographic evidence of the exact software and hardware state.

@@ -1,0 +1,249 @@
+# Performance and power
+> Measuring performance with the iron law and benchmarks, Amdahl's and Gustafson's laws, the roofline model, and the power side: dynamic power, DVFS and dark silicon.
+
+## lesson: Measuring performance | performance-cpi
+"Which chip is faster?" sounds simple. It isn't. The only honest measure is **time to run the work you care about**. Everything else is a proxy.
+
+### The iron law (again)
+
+**CPU time = instructions × CPI × clock period** = instructions × CPI / frequency.
+
+| Factor | Influenced by |
+|---|---|
+| Instruction count | algorithm, compiler, ISA |
+| CPI (or 1/IPC) | microarchitecture, caches, branch prediction, the program's behaviour |
+| Clock frequency | circuit design, process technology, power limits |
+
+### Worked example
+
+Program: 10 billion instructions. Machine A: 3 GHz, CPI 1.2. Machine B: 4 GHz, CPI 1.8.
+
+- A: 10¹⁰ × 1.2 / (3 × 10⁹) = **4.0 s**
+- B: 10¹⁰ × 1.8 / (4 × 10⁹) = **4.5 s**
+
+The higher-clocked machine is slower. Frequency alone tells you very little.
+
+### Weighted CPI
+
+If a program is 50% ALU (CPI 1), 30% loads/stores (CPI 2.5) and 20% branches (CPI 1.5):
+CPI = 0.5×1 + 0.3×2.5 + 0.2×1.5 = 0.5 + 0.75 + 0.3 = **1.55**.
+
+### Misleading metrics
+
+- **MIPS** (million instructions per second) ignores how much work each instruction does — comparing MIPS across ISAs is meaningless.
+- **Peak FLOPS / TOPS** are theoretical maximums; real programs often reach a fraction of them.
+- **Single benchmarks** can be tuned for. Look at suites.
+
+### Benchmarks
+
+- **SPEC CPU 2017**: integer and floating-point suites, reported as ratios to a reference machine and combined with a **geometric mean** (so no single program dominates).
+- **MLPerf** (MLCommons): training and inference for AI systems.
+- **STREAM**: memory bandwidth.
+- Real application tests are best of all.
+
+### Profiling the hardware
+
+CPUs have **performance counters** for cycles, instructions, cache misses, branch misses and much more. On Linux:
+
+```bash
+perf stat -e cycles,instructions,cache-misses,branch-misses ./my_program
+```
+
+`perf stat` prints IPC directly. For deeper analysis, Intel's **Top-down Microarchitecture Analysis** method splits lost cycles into front-end bound, bad speculation, back-end (memory or core) bound and retiring — a very practical way to find the bottleneck.
+
+
+### An everyday analogy
+
+Comparing chips by clock speed is like comparing runners by how fast they move their legs. A runner with fewer, longer strides (lower CPI, more work per instruction) can beat someone with quick little steps. What matters is the finishing time.
+
+!note **Common confusion:** higher IPC doesn't always mean faster either. A design that reaches high IPC by lowering the clock, or a program that runs many useless instructions very quickly, can still lose. Always come back to *total time*.
+
+@takeaways
+- Real performance is time on your workload.
+- CPU time = instructions × CPI / frequency; all three matter.
+- MIPS and peak FLOPS can mislead; benchmark suites use geometric means.
+- Performance counters and top-down analysis show where cycles go.
+@quiz
+? Machine X: 2 GHz, CPI 1.0. Machine Y: 3 GHz, CPI 2.0. Same program. Which is faster?
++ X
+- Y
+- They are equal
+= Time ∝ CPI / f: X = 0.5 ns per instruction, Y ≈ 0.67 ns.
+? Why does SPEC use a geometric mean?
+- It is easier to compute
++ So no single benchmark dominates the overall score
+- To hide slow results
+= Geometric means of ratios are consistent regardless of the reference machine.
+? Why is MIPS a poor way to compare different ISAs?
++ Instructions do different amounts of work on different ISAs
+- MIPS is only for MIPS processors
+- It ignores the clock
+= A CISC instruction may do the work of several RISC instructions.
+
+## lesson: Amdahl's law, Gustafson's law and the roofline | amdahl-roofline
+Two simple models explain a huge amount about parallel performance: **Amdahl's law** for speed-up, and the **roofline** for compute vs memory limits.
+
+### Amdahl's law (1967)
+
+If a fraction **p** of a program can be sped up by a factor **s**, the overall speed-up is:
+
+**Speed-up = 1 / ((1 − p) + p / s)**
+
+With p = 0.9 (90% parallel) and infinite cores, the speed-up is at most 1 / 0.1 = **10×**. The serial 10% dominates.
+
+!img ca-amdahl | Amdahl's law: speed-up vs number of processors for different parallel fractions. Even 95% parallel code tops out at 20×.
+
+| Parallel fraction | 8 cores | 64 cores | Limit |
+|---|---|---|---|
+| 50% | 1.78× | 1.97× | 2× |
+| 90% | 4.71× | 8.77× | 10× |
+| 99% | 7.48× | 39.3× | 100× |
+
+Lesson: make the common case fast, and attack the serial part. This applies beyond cores too — speeding up a unit used 20% of the time can never give more than 1.25×.
+
+### Gustafson's law (1988)
+
+John Gustafson pointed out that in practice we often **grow the problem** with the machine: bigger simulations, bigger models. If the parallel part grows with the number of processors N while the serial part stays fixed, the scaled speed-up is roughly:
+
+**Scaled speed-up = (1 − p) + p × N**
+
+Amdahl is about fixed-size problems (strong scaling); Gustafson about growing ones (weak scaling). Both are right — for different situations.
+
+### The roofline model (2009)
+
+Proposed by Williams, Waterman and Patterson, the roofline answers: **is my kernel limited by compute or by memory bandwidth?**
+
+- **Arithmetic intensity (AI)** = floating-point operations ÷ bytes moved from memory.
+- **Attainable performance** = min(peak FLOPS, AI × memory bandwidth).
+
+!img ca-roofline | A roofline plot: the sloped part is the memory-bandwidth limit, the flat part is the peak compute limit. Kernels left of the ridge are memory-bound.
+
+Example: a chip with 1 TFLOP/s peak and 100 GB/s bandwidth has its **ridge point** at 10 FLOPs/byte.
+
+- Vector add `c[i] = a[i] + b[i]` (FP32): 1 FLOP per 12 bytes → AI ≈ 0.08 → max ~8 GFLOP/s. Totally **memory-bound**.
+- Large matrix multiply: AI can be very high with good tiling → **compute-bound**.
+
+This is exactly why AI accelerators pair huge compute with HBM, and why techniques like operator fusion and quantisation (fewer bytes per value) help so much.
+
+
+### Worked example: Amdahl step by step
+
+A program takes **100 seconds**: 20 s is serial set-up, 80 s is a loop you can parallelise.
+
+| Cores | Serial part | Parallel part | Total | Speed-up |
+|---|---|---|---|---|
+| 1 | 20 s | 80 s | 100 s | 1× |
+| 4 | 20 s | 80 ÷ 4 = 20 s | 40 s | 2.5× |
+| 16 | 20 s | 5 s | 25 s | 4× |
+| ∞ | 20 s | 0 s | 20 s | **5×** |
+
+The formula gives the same answers, but this table shows *why*: the 20 serial seconds never shrink.
+
+### An everyday analogy
+
+Amdahl's law is a road trip with 2 hours of city traffic and 8 hours of highway. A faster car only helps on the highway; you'll never get under 2 hours. The roofline is a factory: it can't produce faster than its machines (compute roof) *or* faster than trucks deliver raw material (bandwidth slope) — whichever is lower wins.
+
+!note **Common confusion:** a "memory-bound" kernel isn't necessarily missing in cache. It may be streaming perfectly — it just needs more bytes per operation than the memory system can deliver.
+
+@takeaways
+- Amdahl: speed-up = 1 / ((1 − p) + p/s); the serial part limits everything.
+- Gustafson: growing the problem lets parallel machines scale further.
+- Roofline: performance = min(peak compute, intensity × bandwidth).
+- Low-intensity kernels are memory-bound; raise intensity or bandwidth to go faster.
+@quiz
+? 80% of a program is parallel. What is the maximum speed-up with unlimited cores?
+- 8×
++ 5×
+- 80×
+= 1 / (1 − 0.8) = 5.
+? In the roofline model, a kernel left of the ridge point is:
++ Memory-bandwidth bound
+- Compute bound
+- Branch bound
+= Its arithmetic intensity is too low to reach peak compute with the available bandwidth.
+? Gustafson's law assumes that:
+- The problem size stays fixed
++ The problem size grows with the number of processors
+- There is no serial part
+= Scaling the workload keeps the parallel portion dominant.
+
+## lesson: Power, DVFS and dark silicon | power-dvfs-dark-silicon
+Today, **power and heat** limit performance more than transistor count. A phone has a few watts to spend, a laptop tens, a server CPU a few hundred, a big AI accelerator many hundreds or more. Architects have to deliver performance per watt.
+
+### Where power goes
+
+**Dynamic power** (switching):
+**P_dyn ≈ α × C × V² × f**
+- α: activity factor (how often signals toggle)
+- C: capacitance being switched
+- V: supply voltage
+- f: clock frequency
+
+**Static power** (leakage): transistors leak current even when idle, and leakage grows with temperature and at smaller nodes. The circuit side is in [power and timing](@vlsi/power-and-timing).
+
+Because of V², lowering voltage is the most powerful lever. But lower voltage also makes transistors slower, so frequency must drop too.
+
+### DVFS
+
+**Dynamic voltage and frequency scaling** changes V and f on the fly. Since frequency roughly scales with voltage over a range, dynamic power falls roughly with the **cube** of frequency in that range. Halving the clock (and lowering voltage to match) can cut dynamic power by much more than half.
+
+- **Turbo/boost**: run above base frequency while there's thermal and power headroom.
+- **Per-core or per-cluster DVFS**: busy cores run fast, idle ones slow.
+- **Race to idle**: sometimes it's more efficient to finish quickly at high speed and then sleep deeply.
+
+### Saving power when idle
+
+- **Clock gating**: stop the clock to unused blocks (kills most dynamic power there).
+- **Power gating**: cut the supply to idle blocks (kills leakage too), at the cost of wake-up time and lost state.
+- **Sleep states** (C-states on x86): progressively deeper idle modes.
+
+### Dark silicon
+
+A 2011 paper by Esmaeilzadeh and colleagues ("Dark Silicon and the End of Multicore Scaling") showed that because of power limits, a growing share of a chip **can't be switched on at full speed at the same time**. That "dark" silicon pushed designers to:
+
+- Fill chips with **specialised accelerators** that are only powered when needed (media engines, NPUs, crypto).
+- Use **heterogeneous cores** (performance + efficiency).
+- Focus on **energy per operation**, not just peak speed.
+
+### Data movement costs more than compute
+
+Moving data across a chip or to DRAM costs far more energy than doing an arithmetic operation on it. That's the deep reason behind big caches, HBM next to the processor, systolic arrays, [near-memory and in-memory computing](@future/in-memory-photonic), and 3D stacking.
+
+
+### Worked example: DVFS by the numbers
+
+Lower both voltage and frequency by 20% (scale factor 0.8).
+
+1. Dynamic power ∝ V² × f = 0.8² × 0.8 = **0.512** → about 49% less power.
+2. The task runs 1/0.8 = **1.25×** longer.
+3. Energy = power × time = 0.512 × 1.25 = **0.64** → 36% less energy for the same task.
+
+So slowing down a little saves a lot of power *and* energy (as long as leakage and the rest of the system don't dominate). That's why phones run at modest clocks most of the time and boost only briefly.
+
+### An everyday analogy
+
+Driving at 120 km/h burns far more fuel per kilometre than 90 km/h, because drag rises steeply with speed. Chips behave the same way with voltage: the last bit of speed is the most expensive.
+
+!note **Common confusion:** power and energy aren't the same. **Power** (watts) is how fast energy is used — it decides heat and cooling. **Energy** (joules) is the total for a task — it decides battery life. A faster chip can use more power but less energy if it finishes and sleeps sooner.
+
+@takeaways
+- Dynamic power ≈ α·C·V²·f; leakage adds static power.
+- DVFS trades frequency for big power savings because of the V² term.
+- Clock gating, power gating and sleep states save power when idle.
+- Dark silicon and data-movement energy drive specialisation and heterogeneity.
+@quiz
+? Which change reduces dynamic power the most?
+- Halving the activity factor
++ Lowering the supply voltage
+- Adding more cache
+= Power depends on V², so voltage has the strongest effect.
+? What does power gating remove that clock gating does not?
++ Leakage (static) power
+- Dynamic power
+- The need for a clock
+= Cutting the supply stops leakage; stopping the clock only stops switching.
+? What is "dark silicon"?
+- Silicon with no transistors
++ Parts of a chip that can't all be powered at full speed at once because of power limits
+- Unused wafers
+= Power budgets mean not everything can be on simultaneously, encouraging accelerators.

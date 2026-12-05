@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer architecture roadmap · NishantVerse</title>
+  <meta name="description" content="Learning roadmap: Computer architecture. From bits and ISAs to pipelines, out-of-order cores, caches, coherence, GPUs and accelerators.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/roadmap-comp-arch.html">
+  <meta property="og:title" content="Computer architecture roadmap · NishantVerse">
+  <meta property="og:description" content="Learning roadmap: Computer architecture. From bits and ISAs to pipelines, out-of-order cores, caches, coherence, GPUs and accelerators.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/roadmap-comp-arch.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <section class="page-hero">
+      <div class="wrap prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="roadmaps.html">Roadmaps</a> / <span>Computer architecture</span></nav>
+        <p class="section-kicker">Roadmap · 35 lessons</p>
+        <h1>Computer architecture</h1>
+        <p class="lede">From bits and ISAs to pipelines, out-of-order cores, caches, coherence, GPUs and accelerators. Follow the steps in order; each link opens a lesson. Lessons you mark complete get a tick.</p>
+        <div class="roadmap"><div class="step"><div class="step-num">1</div><div><h3>Foundations</h3><ul class="roadmap-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html">What is computer architecture?</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-foundations-number-systems.html">Number systems: binary, hex and friends</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-foundations-data-representation.html">Data representation: integers, floats and text</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-foundations-logic-building-blocks.html">Logic building blocks for architects</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-foundations-von-neumann-harvard.html">Von Neumann vs Harvard, and a little history</a> <small class="muted">· Computer Architecture</small></li></ul></div></div><div class="step"><div class="step-num">2</div><div><h3>Instruction sets</h3><ul class="roadmap-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html">What an ISA defines</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-isa-risc-vs-cisc.html">RISC vs CISC</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-isa-risc-v-arm-x86.html">RISC-V, Arm and x86 today</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-isa-assembly-basics.html">Reading assembly: a first RISC-V program</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-isa-calling-conventions.html">Function calls, the stack and calling conventions</a> <small class="muted">· Computer Architecture</small></li></ul></div></div><div class="step"><div class="step-num">3</div><div><h3>Build and pipeline a CPU</h3><ul class="roadmap-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html">A single-cycle CPU</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-pipelining-pipelining-basics.html">Pipelining basics</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-pipelining-pipeline-hazards.html">Hazards, forwarding and stalls</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-pipelining-branch-prediction.html">Branch prediction</a> <small class="muted">· Computer Architecture</small></li><li><a href="vlsi-rtl-verilog-basics.html">Verilog basics with examples</a> <small class="muted">· VLSI &amp; Semiconductors</small></li></ul></div></div><div class="step"><div class="step-num">4</div><div><h3>Out-of-order cores</h3><ul class="roadmap-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html">Instruction-level parallelism and superscalar cores</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-out-of-order-tomasulo.html">Tomasulo's algorithm</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html">Reorder buffer, renaming and speculation</a> <small class="muted">· Computer Architecture</small></li></ul></div></div><div class="step"><div class="step-num">5</div><div><h3>Memory systems</h3><ul class="roadmap-lessons"><li><a href="comp-arch-caches-cache-basics.html">Why caches work</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-caches-cache-mapping.html">Cache organisation: direct-mapped to fully associative</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-caches-multilevel-caches-amat.html">Multilevel caches and AMAT</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-memory-virtual-memory-paging.html">Virtual memory and paging</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-memory-tlb.html">The TLB</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-memory-dram-hbm-organization.html">DRAM organisation, DDR and HBM</a> <small class="muted">· Computer Architecture</small></li></ul></div></div><div class="step"><div class="step-num">6</div><div><h3>Multicore and parallelism</h3><ul class="roadmap-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html">Cache coherence and MESI</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-coherence-memory-consistency.html">Memory consistency models</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-parallelism-flynn-simd-vector.html">Flynn's taxonomy, SIMD and vectors</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-parallelism-multicore-noc.html">Multicore chips and networks-on-chip</a> <small class="muted">· Computer Architecture</small></li></ul></div></div><div class="step"><div class="step-num">7</div><div><h3>Accelerators, performance and power</h3><ul class="roadmap-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html">GPU architecture and SIMT</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-accelerators-tpu-systolic.html">TPUs, NPUs and systolic arrays</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-performance-power-amdahl-roofline.html">Amdahl's law, Gustafson's law and the roofline</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html">Power, DVFS and dark silicon</a> <small class="muted">· Computer Architecture</small></li></ul></div></div><div class="step"><div class="step-num">8</div><div><h3>Real chips and interviews</h3><ul class="roadmap-lessons"><li><a href="comp-arch-security-spectre-meltdown.html">Spectre and Meltdown</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-modern-chips-architecture-trends.html">Trends: chiplets, RISC-V, CXL and near-memory compute</a> <small class="muted">· Computer Architecture</small></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html">Computer architecture interview questions</a> <small class="muted">· Computer Architecture</small></li></ul></div></div></div>
+      </div>
+    </section>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

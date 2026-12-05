@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trends: chiplets, RISC-V, CXL and near-memory compute · NishantVerse</title>
+  <meta name="description" content="Trends: chiplets, RISC-V, CXL and near-memory compute — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-modern-chips-architecture-trends.html">
+  <meta property="og:title" content="Trends: chiplets, RISC-V, CXL and near-memory compute · NishantVerse">
+  <meta property="og:description" content="Trends: chiplets, RISC-V, CXL and near-memory compute — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-modern-chips-architecture-trends.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends" aria-current="page" class="is-current">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/architecture-trends" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 14</span></nav>
+        <p class="section-kicker">Chapter 14: Modern chips, trends and your next steps · Lesson 4</p>
+        <h1>Trends: chiplets, RISC-V, CXL and near-memory compute</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Here are the big directions I&#x27;d watch, with dated, sourced examples. The <a href="news.html">news page</a> tracks new items as they appear.</p>
+<h3 id="1-chiplets-and-open-die-to-die-standards">1. Chiplets and open die-to-die standards</h3>
+<p>Big chips are increasingly built from several dies. To let dies from different companies work together, the industry created <strong>UCIe</strong> (Universal Chiplet Interconnect Express). The <strong>UCIe 3.0</strong> specification, announced 5 August 2025, raised data rates to 48 and 64 GT/s (<a href="https://www.businesswire.com/news/home/20250805909613/en/UCIe-Consortium-Introduces-3.0-Specification-With-64-GTs-Performance-and-Enhanced-Manageability" rel="noopener noreferrer">UCIe Consortium press release</a>). Packaging is covered in the VLSI lesson on <a href="vlsi-packaging-chiplets-2-5d.html">chiplets and 2.5D</a>.</p>
+<h3 id="2-risc-v-moving-up-from-embedded-to-servers">2. RISC-V moving up from embedded to servers</h3>
+<ul><li><strong>RVA23</strong> (ratified October 2024) gives application processors a standard baseline with mandatory Vector and Hypervisor extensions (<a href="https://riscv.org/blog/risc-v-announces-ratification-of-the-rva23-profile-standard/" rel="noopener noreferrer">RISC-V International</a>).</li><li>In October 2026, SpacemiT announced the <strong>V100</strong>, a 46-core RISC-V server CPU that it says fully complies with the RISC-V server specifications, combining six XiangShan Kunminghu cores with 40 of its own X100 cores, with eight DDR5 channels and 52 PCIe 5.0 lanes (<a href="https://www.globenewswire.com/news-release/2026/10/20/3384813/0/en/spacemit-launches-46-core-v100-risc-v-server-cpu.html" rel="noopener noreferrer">press release</a>).</li><li>The open-source <strong>XiangShan</strong> project is a good example of high-performance open hardware you can study.</li></ul>
+<h3 id="3-cxl-and-memory-tiering">3. CXL and memory tiering</h3>
+<p>With <strong>CXL 4.0</strong> released in November 2025 at 128 GT/s (<a href="https://computeexpresslink.org/news/cxl-consortium-releases-the-compute-express-link-4-0-specification-increasing-speed-and-bandwidth/" rel="noopener noreferrer">CXL Consortium</a>), servers can add memory capacity and pool it between hosts. Expect more work on OS memory tiering and on CXL-attached memory for AI inference. See <a href="comp-arch-io-pcie-cxl.html">PCIe and CXL</a>.</p>
+<h3 id="4-memory-bandwidth-for-ai-hbm4-and-beyond">4. Memory bandwidth for AI: HBM4 and beyond</h3>
+<p>AI accelerators are often limited by memory, not compute (remember the <a href="comp-arch-performance-power-amdahl-roofline.html">roofline</a>). HBM4, with a 2,048-bit interface per stack as described in SK hynix&#x27;s September 2025 announcement, is one response. More on the <a href="vlsi-memory-dram-hbm.html">DRAM and HBM</a> page.</p>
+<h3 id="5-near-memory-and-in-memory-computing">5. Near-memory and in-memory computing</h3>
+<p>Since moving data costs more energy than computing on it, researchers and companies are putting simple compute <strong>next to or inside memory</strong>: logic in the base die of memory stacks, processing-in-memory DRAM prototypes, and analog compute-in-memory for AI. The future-tech lesson on <a href="future-new-computing-in-memory-photonic.html">in-memory and photonic computing</a> goes further.</p>
+<h3 id="6-matrix-units-everywhere">6. Matrix units everywhere</h3>
+<p>Matrix engines are spreading into every kind of processor: Arm SME2 in CPUs, Neural Accelerators in Apple&#x27;s M5 GPU cores, tensor cores in GPUs, and systolic arrays in TPUs and NPUs. Number formats keep shrinking (FP8, FP4 and block-scaled formats) to fit more math into the same power.</p>
+<h3 id="7-security-by-design">7. Security by design</h3>
+<p>After Spectre, new predictors and buffers are designed with leakage in mind, and confidential computing features (TDX, SEV-SNP, Arm CCA, GPU confidential computing) are standard in data-centre chips.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>Old chip progress was like getting a free, faster car every two years (Moore&#x27;s law + Dennard scaling). Now the free upgrades are smaller, so engineers build <em>better roads</em> (interconnects, CXL), <em>bigger fuel tanks next to the engine</em> (HBM, stacked caches), <em>specialised vehicles</em> (accelerators), and <em>modular trains</em> (chiplets).</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> &quot;Moore&#x27;s law is dead&quot; is too simple. Transistor density still improves, just more slowly and at higher cost per new node — which is exactly why packaging, specialisation and architecture now matter so much.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Chiplets with open links like UCIe 3.0 let designs mix and match dies.</li><li>RISC-V is reaching servers, helped by the RVA23 profile.</li><li>CXL 4.0 and HBM4 target the memory wall for AI and big-memory servers.</li><li>Matrix units, near-memory compute and security-by-design shape new chips.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What problem does UCIe address?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">A standard die-to-die link so chiplets from different vendors can interoperate</button></li><li><button type="button" class="quiz-opt" data-correct="0">Faster SSDs</button></li><li><button type="button" class="quiz-opt" data-correct="0">Branch prediction accuracy</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A standard die-to-die link so chiplets from different vendors can interoperate. UCIe defines an open interconnect between chiplets in a package.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why is RVA23 important for RISC-V servers?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">It doubles the clock speed</button></li><li><button type="button" class="quiz-opt" data-correct="1">It defines a common baseline (including Vector and Hypervisor) for software to target</button></li><li><button type="button" class="quiz-opt" data-correct="0">It is a new chip</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It defines a common baseline (including Vector and Hypervisor) for software to target. Profiles let operating systems and applications run across many RISC-V chips.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Why does near-memory computing save energy?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">It removes the need for memory</button></li><li><button type="button" class="quiz-opt" data-correct="1">It reduces costly data movement between memory and processors</button></li><li><button type="button" class="quiz-opt" data-correct="0">It uses higher voltages</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It reduces costly data movement between memory and processors. Data movement often costs far more energy than arithmetic.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/architecture-trends">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-modern-chips-arm-servers-grace.html"><small>← Previous</small>Case study: Arm in the data centre and NVIDIA Grace</a><a class="pager-next" href="comp-arch-modern-chips-comp-arch-interview-questions.html"><small>Next →</small>Computer architecture interview questions</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+# Pipelining
+> Overlapping instructions like an assembly line, the hazards that get in the way, forwarding and stalls, and how branch predictors keep the pipeline full.
+
+## lesson: Pipelining basics | pipelining-basics
+Think of a laundry with a washer, a dryer and a folding table. Doing one load fully before starting the next is slow. Instead, as soon as load 1 moves to the dryer, load 2 goes into the washer. Each load still takes the same time, but you finish **one load per stage-time** instead of one per full cycle. That's **pipelining**.
+
+### The classic 5-stage pipeline
+
+We take the five steps from the multi-cycle CPU — IF, ID, EX, MEM, WB — and let a new instruction enter every cycle.
+
+!svg ca-pipeline | Five instructions in a 5-stage pipeline. Once the pipeline is full, one instruction finishes every cycle.
+
+Between stages sit **pipeline registers** (often named IF/ID, ID/EX, EX/MEM, MEM/WB). They hold everything the next stage needs: the instruction's fields, register values, control signals and results.
+
+!img ca-mips-pipeline | A detailed pipelined datapath (classic MIPS style). The tall bars are the pipeline registers between the five stages.
+
+### Latency vs throughput
+
+- **Latency** (time for one instruction) stays about the same, or gets slightly worse because of pipeline register overhead.
+- **Throughput** (instructions finished per second) improves by up to the number of stages.
+
+With 5 balanced stages, the ideal speed-up is 5×. In practice it's less because:
+
+- Stages are never perfectly balanced; the slowest stage sets the clock.
+- Pipeline registers add delay.
+- **Hazards** force the pipeline to stall (next lesson).
+
+### Deeper pipelines
+
+If 5 stages are good, why not 30? Intel's Pentium 4 (2000s) went very deep — around 20 and later 31 stages — to reach high clock frequencies. The lesson learned: deeper pipelines raise clock speed but make each mispredicted branch more expensive and burn more power. Most modern high-performance cores use moderate depths (very roughly 10–20 stages) and get speed from width and out-of-order execution instead.
+
+!video rtAlC5J1U40 | Advanced CPU Designs | CrashCourse
+
+
+### Worked example: how much faster, really?
+
+Run 1,000 instructions. Each stage takes 200 ps; pipeline registers add 20 ps per stage.
+
+| Design | Clock period | Total time |
+|---|---|---|
+| Single-cycle (all 5 stages in one cycle) | 1,000 ps | 1,000 × 1,000 ps = **1,000 ns** |
+| 5-stage pipeline | 200 + 20 = 220 ps | (5 + 999) × 220 ps ≈ **221 ns** |
+
+Why "5 + 999"? The first instruction needs 5 cycles to get through; after that, one finishes every cycle. Speed-up ≈ 1,000 / 221 ≈ **4.5×** — less than the ideal 5× because of the register overhead and the fill time.
+
+### Reading the timing table
+
+In the pipeline diagram above, look at **cycle 5**: instruction 1 is in WB, 2 in MEM, 3 in EX, 4 in ID and 5 in IF. Five instructions are being worked on at once, each in a different stage — like five cars at five stations of a car wash.
+
+!note **Common confusion:** pipelining does *not* make one instruction finish faster. A single instruction still takes about 5 × 220 = 1,100 ps (actually a bit *slower* than 1,000). The win is entirely in throughput.
+
+@takeaways
+- Pipelining overlaps instructions like an assembly line.
+- It improves throughput, not the latency of one instruction.
+- Ideal speed-up equals the number of balanced stages.
+- Very deep pipelines raise frequency but increase branch penalties and power.
+@quiz
+? What does pipelining mainly improve?
+- The latency of a single instruction
++ Throughput: instructions completed per unit time
+- The size of the register file
+= Each instruction still takes about as long, but many are in flight at once.
+? What sets the clock period of a pipeline?
++ The slowest stage plus pipeline register overhead
+- The fastest stage
+- The number of registers
+= All stages advance together, so the slowest one decides the cycle time.
+? Why did very deep pipelines fall out of favour?
+- They were too simple
++ Branch mispredictions and power got too costly
+- They could not run x86 code
+= More stages mean more work thrown away on a misprediction, and more power for latches and clocking.
+
+## lesson: Hazards, forwarding and stalls | pipeline-hazards
+A pipeline only runs at full speed if every instruction can enter on time. A **hazard** is anything that stops this. There are three kinds.
+
+### 1. Structural hazards
+
+Two instructions need the same hardware in the same cycle. Example: if instructions and data share one memory port, an instruction fetch and a load collide. Fix: duplicate the resource — split instruction and data caches, or give the register file enough ports.
+
+### 2. Data hazards
+
+An instruction needs a result that an earlier instruction hasn't written yet. The most common type is **read after write (RAW)**:
+
+```text
+add  x5, x6, x7     # writes x5 in WB (cycle 5)
+sub  x8, x5, x9     # wants x5 in ID (cycle 3)  -> too early!
+```
+
+**Forwarding (bypassing)** solves most of these. The `add` result exists at the end of its EX stage, so we add wires and muxes that send it straight from the EX/MEM pipeline register into the ALU input for `sub`. No waiting.
+
+!svg ca-forwarding | Forwarding: the result leaves the ALU and is fed straight back into the next instruction's ALU input, skipping the register file.
+
+### The load-use hazard
+
+Forwarding can't fix everything. A load's data only arrives at the end of MEM:
+
+```text
+lw   x5, 0(x6)      # data ready after MEM
+add  x8, x5, x9     # needs x5 at the start of EX -> one cycle too early
+```
+
+The pipeline must **stall** for one cycle — insert a **bubble** (a no-op) — and then forward. A **hazard detection unit** in ID spots this pattern and freezes the PC and IF/ID register for a cycle. Compilers help by **scheduling** an independent instruction into that slot.
+
+### 3. Control hazards
+
+After a branch, which instruction should we fetch next? In the classic 5-stage design the branch outcome isn't known until EX, so two following instructions may already be in the pipeline. Options:
+
+- **Stall** until the branch resolves (simple, slow).
+- **Resolve earlier**, e.g. compare in ID to cut the penalty to 1 cycle.
+- **Predict** the outcome and fetch from the predicted path; if wrong, **flush** the wrong instructions. This is what every modern CPU does (next lesson).
+- **Delay slots**: early MIPS always executed the instruction after a branch. It seemed clever but became a burden for later designs, so modern ISAs like RISC-V don't have them.
+
+### Other data dependences
+
+Two more hazard types appear when instructions can run out of order:
+
+| Type | Name | Example |
+|---|---|---|
+| RAW | true dependence | `add x5,...` then `sub ..., x5` |
+| WAR | anti-dependence | read x5, then a later write to x5 |
+| WAW | output dependence | two writes to x5 |
+
+In a simple in-order 5-stage pipeline, WAR and WAW can't cause trouble. They matter for out-of-order cores, where **register renaming** removes them (chapter 5).
+
+
+### Worked example: counting stalls
+
+```text
+lw   x5, 0(x6)
+add  x7, x5, x8     # uses x5 right after the load
+lw   x9, 4(x6)
+sub  x10, x9, x11   # uses x9 right after the load
+```
+
+With forwarding, each load immediately followed by a use costs **1 bubble**. So 4 instructions take 4 + 2 = 6 issue cycles instead of 4.
+
+Now let the compiler reorder (it's allowed — the meaning doesn't change):
+
+```text
+lw   x5, 0(x6)
+lw   x9, 4(x6)      # moved up: independent work fills the gap
+add  x7, x5, x8     # x5 is ready now (forwarded)
+sub  x10, x9, x11   # x9 is ready now
+```
+
+**0 bubbles.** Same work, 33% fewer cycles. This is called **instruction scheduling**.
+
+### Cost of control hazards in CPI
+
+If 20% of instructions are branches and each costs 2 bubbles when we just stall, the CPI becomes 1 + 0.2 × 2 = **1.4** — a 40% slowdown. That number is why branch prediction (next lesson) is so important.
+
+### An everyday analogy
+
+A data hazard is like a relay race where the next runner can't start until they get the baton. Forwarding is the next runner reaching back to grab it a bit earlier instead of waiting for it to be placed on a table (the register file).
+
+!note **Common confusion:** forwarding does not remove the dependence — the `sub` still needs the `add`'s result. It just delivers the result earlier, from a pipeline register instead of the register file.
+
+@takeaways
+- Hazards: structural (resource clash), data (needs an earlier result), control (branches).
+- Forwarding sends ALU results directly to dependent instructions.
+- A load followed by a dependent use still needs a one-cycle stall in the classic pipeline.
+- Control hazards are handled by prediction and flushing.
+@quiz
+? Which hazard does forwarding solve?
++ Most RAW data hazards between ALU instructions
+- Structural hazards on memory
+- All branch hazards
+= Forwarding routes a result directly to the next instruction's ALU input.
+? Why does a load followed immediately by a dependent add still stall?
+- The ALU is busy
++ The loaded data is only ready after MEM, one cycle too late for EX
+- Loads are illegal before adds
+= Even with forwarding, the data arrives a cycle late, so one bubble is needed.
+? What does register renaming remove?
+- RAW (true) dependences
++ WAR and WAW (false) dependences
+- Structural hazards
+= WAR and WAW are only name clashes; renaming gives each write a fresh physical register.
+
+## lesson: Branch prediction | branch-prediction
+Roughly one instruction in five or six in typical integer code is a branch. A modern core may have well over a hundred instructions in flight, so it can't wait for each branch. Instead it **guesses** — and it guesses very well. Good predictors are right well over 90% of the time on most programs.
+
+### What has to be predicted
+
+1. **Is this a branch?** (before decoding)
+2. **Taken or not taken?** (direction)
+3. **Where does it go?** (target address)
+
+The **branch target buffer (BTB)** is a cache indexed by the PC that remembers past branch targets, so the front end can redirect fetch right away. A **return address stack (RAS)** predicts targets of `ret`. **Indirect predictors** handle jumps through registers (virtual function calls, switch statements).
+
+### Direction predictors, simple to smart
+
+- **Static**: e.g. "backward branches are taken (loops), forward branches are not."
+- **1-bit**: remember the last outcome. Bad on loops: it mispredicts twice per loop run (once at the exit, and again at the next entry).
+- **2-bit saturating counter**: four states — strongly/weakly taken/not taken. It takes two wrong guesses in a row to flip, so one odd outcome doesn't change the prediction.
+
+!img ca-branch-2bit | The 2-bit saturating counter: one surprise outcome moves it to a "weak" state; only two in a row flip the prediction.
+
+- **Correlating / global history**: keep a shift register of recent branch outcomes and combine it with the PC (**gshare** XORs them) to index the counter table. This catches patterns like "if the last branch was taken, this one isn't."
+- **Tournament**: two predictors plus a chooser that learns which is better per branch.
+- **TAGE and perceptron predictors**: research designs that use several history lengths, or a simple neural-style weighted sum, to learn long patterns. Ideas from them are widely used in modern high-end cores.
+
+### The cost of being wrong
+
+On a misprediction, every instruction fetched after the branch is **flushed** and fetch restarts at the correct address. In a deep, wide core this wastes many cycles — often in the range of 10 to 20 — plus all the work those instructions did. A small improvement in accuracy can give a noticeable speed-up.
+
+```c
+// Data-dependent branch: hard to predict on random data
+for (int i = 0; i < n; i++)
+    if (a[i] > 128) sum += a[i];
+```
+
+Running this on sorted data is famously much faster than on random data, purely because the branch becomes predictable. Compilers sometimes avoid the branch entirely with a **conditional move** or select instruction.
+
+!note Speculation past branches is also the root of the Spectre security problem, which we cover in the security chapter: [Spectre and Meltdown](@comp-arch/spectre-meltdown).
+
+
+### Worked example: the 2-bit counter on a loop
+
+A loop runs 4 times, then exits; the whole loop is run twice. The branch outcomes are T T T N, T T T N (T = taken, N = not taken). Start the counter in "strongly taken" (ST).
+
+| Outcome | 1-bit predicts | 1-bit right? | 2-bit state before | 2-bit predicts | 2-bit right? |
+|---|---|---|---|---|---|
+| T | T | ✓ | ST | T | ✓ |
+| T | T | ✓ | ST | T | ✓ |
+| T | T | ✓ | ST | T | ✓ |
+| N | T | ✗ | ST | T | ✗ (→ WT) |
+| T | **N** | ✗ | WT | T | ✓ (→ ST) |
+| T | T | ✓ | ST | T | ✓ |
+| T | T | ✓ | ST | T | ✓ |
+| N | T | ✗ | ST | T | ✗ |
+
+1-bit: **3 misses** in 8. 2-bit: **2 misses**. The 1-bit predictor "over-learns" the exit and gets the first iteration of the next run wrong too.
+
+### Worked example: what accuracy is worth
+
+20% of instructions are branches, the misprediction penalty is 15 cycles, and the base CPI is 0.5 (a wide core).
+
+| Accuracy | Extra CPI = 0.2 × miss rate × 15 | Total CPI |
+|---|---|---|
+| 90% | 0.2 × 0.10 × 15 = 0.30 | 0.80 |
+| 95% | 0.2 × 0.05 × 15 = 0.15 | 0.65 |
+| 99% | 0.2 × 0.01 × 15 = 0.03 | 0.53 |
+
+Going from 95% to 99% accurate makes the whole program about **23% faster** (0.65 → 0.53). That's why predictor teams fight for every fraction of a percent.
+
+!note **Common confusion:** the predictor doesn't "know" the future or run the code early. It only looks at past behaviour of branches (and their addresses) and guesses. Wrong guesses are always caught and fixed; they cost time, never correctness.
+
+@takeaways
+- Predictors guess branch direction (counters, history) and target (BTB, RAS).
+- 2-bit counters resist one-off surprises; global history catches correlations.
+- Mispredictions flush the pipeline and can cost 10 to 20 or more cycles.
+- Predictable branches (or branch-free code) can make programs much faster.
+@quiz
+? What does the branch target buffer store?
++ Previously seen branch target addresses, indexed by PC
+- The values of all registers
+- Cache lines from memory
+= The BTB lets the front end redirect fetch before the branch is even decoded.
+? Why is a 2-bit counter better than 1-bit for loops?
+- It uses less hardware
++ A single loop exit doesn't flip its prediction
+- It predicts targets too
+= After one not-taken exit, the 2-bit counter is only weakly taken and still predicts taken next time.
+? Why can sorting an array make the loop above faster?
+- Sorted data uses less memory
++ The if-branch becomes predictable
+- The CPU skips sorted elements
+= On sorted data the branch outcome changes once, so the predictor is almost always right.

@@ -1,86 +1,386 @@
 {
-  "_how_to_edit": "Add one object per news item. Fields: date (YYYY-MM-DD, or YYYY-MM if only the month is known), title, summary (1-3 plain sentences, facts only), topic (one of: Semiconductors, Lithography, Memory & Storage, AI, Quantum, India, Interfaces), sources (list of {name, url}), and optional lesson (a course/lesson-slug id to link a related lesson). Never add an item without a real source link. The page sorts items newest first automatically.",
+  "_how_to_edit": "Add one object per news item. Fields: date (YYYY-MM-DD, or YYYY-MM if only the month is known), title, summary (1-3 plain sentences, facts only), topic (one of: Semiconductors, Lithography, Memory & Storage, AI, Quantum, India, Interfaces, Computer Architecture), sources (list of {name, url}), and optional lesson (a course/lesson-slug id to link a related lesson). Never add an item without a real source link. The page sorts items newest first automatically.",
   "updated": "2026-12-05",
   "items": [
-    {"date": "2025-02-19", "topic": "Quantum", "title": "Microsoft unveils Majorana 1 topological-qubit chip",
-     "summary": "Microsoft announced Majorana 1, a processor based on its topological-qubit approach. It is an early, small proof of concept, and some scientists have questioned how strong the evidence is.",
-     "sources": [{"name": "Microsoft Azure blog", "url": "https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/"}],
-     "lesson": "vlsi/quantum-today"},
-    {"date": "2025-06-11", "topic": "Interfaces", "title": "PCI-SIG releases the PCIe 7.0 specification (128 GT/s)",
-     "summary": "PCI-SIG released PCIe 7.0, doubling the per-lane data rate to 128 GT/s using PAM4 signalling, aimed at AI and data-centre bandwidth needs.",
-     "sources": [{"name": "HPCwire (PCI-SIG release)", "url": "https://www.hpcwire.com/off-the-wire/pci-sig-releases-pcie-7-0-specification-to-support-bandwidth-demands-of-ai-at-128-0-gt-s/"}, {"name": "PCI-SIG newsroom", "url": "https://pcisig.com/newsroom/news-releases"}],
-     "lesson": "ssd/pcie-nvme"},
-    {"date": "2025-07-17", "topic": "Lithography", "title": "ASML confirms first High-NA EUV EXE:5200 shipment",
-     "summary": "ASML confirmed shipping its first EXE:5200B High-NA EUV system, the production-oriented version of its 0.55 NA lithography platform.",
-     "sources": [{"name": "TrendForce", "url": "https://www.trendforce.com/news/2025/07/17/news-asml-confirms-first-high-na-euv-exe5200-shipment-reportedly-prepping-for-intels-14a-in-2027/"}],
-     "lesson": "vlsi/lithography"},
-    {"date": "2025-08-25", "topic": "Memory & Storage", "title": "SK hynix starts mass production of 321-layer QLC NAND",
-     "summary": "SK hynix began mass production of 321-layer QLC NAND flash with a 2-terabit die, planning commercial products in the first half of 2026.",
-     "sources": [{"name": "SK hynix newsroom", "url": "https://news.skhynix.com/en/sk-hynix-begins-mass-production-of-321-layer-qlc-nand-flash/"}],
-     "lesson": "ssd/3d-nand"},
-    {"date": "2025-09-02", "topic": "India", "title": "Vikram 3201 space processor presented at SEMICON India 2025",
-     "summary": "Vikram 3201, a 32-bit processor for space applications developed by ISRO and fabricated at the Semi-Conductor Laboratory (SCL), Mohali, was presented at SEMICON India 2025.",
-     "sources": [{"name": "Business Standard", "url": "https://www.business-standard.com/industry/news/vikram-32-bit-processor-semicon-2025-isro-scl-india-space-chip-125090200458_1.html"}],
-     "lesson": "vlsi/india-semiconductors"},
-    {"date": "2025-09-03", "topic": "Lithography", "title": "SK hynix installs High-NA EUV for mass production",
-     "summary": "SK hynix said it installed the industry's first High-NA EUV system for mass production at its M16 fab in Korea. The system uses 0.55 NA optics for finer patterns.",
-     "sources": [{"name": "SK hynix newsroom", "url": "https://news.skhynix.com/en/sk-hynix-introduces-industrys-first-commercial-high-na-euv/"}],
-     "lesson": "vlsi/lithography"},
-    {"date": "2025-09-12", "topic": "Memory & Storage", "title": "SK hynix completes HBM4 development",
-     "summary": "SK hynix completed HBM4 development and prepared for mass production. It cited 2,048 I/O terminals and data rates above 10 Gbps.",
-     "sources": [{"name": "SK hynix newsroom", "url": "https://news.skhynix.com/en/sk-hynix-completes-worlds-first-hbm4-development-and-readies-mass-production/"}],
-     "lesson": "vlsi/dram-hbm"},
-    {"date": "2025-10-22", "topic": "Quantum", "title": "Google reports verifiable quantum advantage with \"Quantum Echoes\"",
-     "summary": "Google described its Quantum Echoes algorithm on the Willow chip, saying it demonstrates a verifiable quantum advantage, with results published in Nature. Other researchers noted the task is still far from practical applications.",
-     "sources": [{"name": "Google blog", "url": "https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/"}, {"name": "Nature news", "url": "https://www.nature.com/articles/d41586-025-03300-4"}],
-     "lesson": "vlsi/quantum-today"},
-    {"date": "2025-11-12", "topic": "Quantum", "title": "IBM unveils Nighthawk and Loon quantum processors",
-     "summary": "IBM introduced the Nighthawk and Loon processors and said it targets quantum advantage by the end of 2026 and a fault-tolerant quantum computer by 2029.",
-     "sources": [{"name": "IBM newsroom", "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance"}],
-     "lesson": "vlsi/quantum-today"},
-    {"date": "2025-12", "topic": "Semiconductors", "title": "TSMC N2, its first nanosheet (GAA) node, enters volume production",
-     "summary": "TSMC's N2 process, its first technology using gate-all-around nanosheet transistors, entered volume production in the fourth quarter of 2025.",
-     "sources": [{"name": "TSMC N2 technology page", "url": "https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_2nm"}, {"name": "Tom's Hardware", "url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-begins-quietly-volume-production-of-2nm-class-chips-first-gaa-transistor-for-tsmc-claims-up-to-15-percent-improvement-at-iso-power"}],
-     "lesson": "vlsi/finfet-gaa-cfet"},
-    {"date": "2026-01-05", "topic": "Semiconductors", "title": "Intel launches Core Ultra Series 3, the first products on Intel 18A",
-     "summary": "At CES 2026, Intel introduced Core Ultra Series 3 (Panther Lake) processors, the first products built on its 18A process, with systems announced to be available from January 27, 2026.",
-     "sources": [{"name": "Intel press release", "url": "https://www.intc.com/news-events/press-releases/detail/1757/ces-2026-intel-core-ultra-series-3-debuts-as-first-built"}],
-     "lesson": "vlsi/feol-beol"},
-    {"date": "2026-03-16", "topic": "AI", "title": "NVIDIA presents the Vera Rubin platform at GTC 2026",
-     "summary": "NVIDIA presented its Vera Rubin platform for AI data centres at GTC 2026.",
-     "sources": [{"name": "NVIDIA newsroom", "url": "https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform"}],
-     "lesson": "ai-ml/ai-hardware"},
-    {"date": "2026-03-18", "topic": "Lithography", "title": "imec receives ASML's EXE:5200 High-NA EUV system",
-     "summary": "Research centre imec received an ASML EXE:5200 High-NA EUV system for its pilot line, expected to be fully qualified by the fourth quarter of 2026.",
-     "sources": [{"name": "imec via PR Newswire", "url": "https://www.prnewswire.com/news-releases/imec-receives-the-worlds-most-advanced-high-na-euv-system-302717767.html"}],
-     "lesson": "vlsi/lithography"},
-    {"date": "2026-09-01", "topic": "Lithography", "title": "Report: 10 High-NA EUV systems running at four customers",
-     "summary": "TrendForce reported that ASML has 10 High-NA EUV systems running at four customers, and that Intel is using High-NA in high-volume manufacturing for select Panther Lake (18A) layers.",
-     "sources": [{"name": "TrendForce", "url": "https://www.trendforce.com/news/2026/09/01/news-asml-advances-high-na-euv-toward-high-volume-manufacturing-as-10-systems-reportedly-go-live-at-4-customers/"}],
-     "lesson": "vlsi/lithography"},
-    {"date": "2026-11-05", "topic": "AI", "title": "OpenAI introduces GPT-6 Cyber",
-     "summary": "OpenAI introduced GPT-6 Cyber, a model focused on cybersecurity work.",
-     "sources": [{"name": "OpenAI", "url": "https://openai.com/index/introducing-gpt-6-cyber/"}],
-     "lesson": "ai-ml/latest-ai"},
-    {"date": "2026-11-09", "topic": "AI", "title": "Anthropic releases Claude Fable 5.2 and Mythos 5.2",
-     "summary": "Anthropic released two new models, Claude Fable 5.2 and Mythos 5.2.",
-     "sources": [{"name": "Anthropic", "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"}],
-     "lesson": "ai-ml/latest-ai"},
-    {"date": "2026-11-10", "topic": "AI", "title": "Google makes Gemini 4 Carbon available",
-     "summary": "Google announced that its Gemini 4 Carbon model is now available.",
-     "sources": [{"name": "Google blog", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"}],
-     "lesson": "ai-ml/latest-ai"},
-    {"date": "2026-11-17", "topic": "India", "title": "Tata Electronics fab expected to start commercial operations around mid-2028",
-     "summary": "Financial Express reported minister Ashwini Vaishnaw saying commercial operations at Tata Electronics' Dholera fab are expected around mid-2028, with equipment making up about half of the fab's cost.",
-     "sources": [{"name": "Financial Express", "url": "https://www.financialexpress.com/business/industry-equipment-to-make-up-about-half-of-tata-electronics-11-bn-chip-fab-cost-4387298/"}],
-     "lesson": "vlsi/india-semiconductors"},
-    {"date": "2026-11-20", "topic": "Semiconductors", "title": "Intel Foundry signs its first external 18A-P customer",
-     "summary": "Semiconductor Engineering's weekly review reported that Intel Foundry signed its first external customer for the 18A-P process; the customer was not named.",
-     "sources": [{"name": "Semiconductor Engineering", "url": "https://semiengineering.com/chip-industry-week-in-review-165/"}],
-     "lesson": "vlsi/value-chain"},
-    {"date": "2026-11-23", "topic": "India", "title": "Andhra Pradesh's first semiconductor plant planned near Visakhapatnam",
-     "summary": "The Hindu reported that Andhra Pradesh's first semiconductor (OSAT) plant will come up near Visakhapatnam with an investment of ₹2,387 crore.",
-     "sources": [{"name": "The Hindu", "url": "https://www.thehindu.com/news/cities/Visakhapatnam/andhras-first-semiconductor-plant-to-come-up-near-visakhapatnam-with-2387-crore-investment/article71714814.ece"}],
-     "lesson": "vlsi/india-semiconductors"}
+    {
+      "date": "2025-02-19",
+      "topic": "Quantum",
+      "title": "Microsoft unveils Majorana 1 topological-qubit chip",
+      "summary": "Microsoft announced Majorana 1, a processor based on its topological-qubit approach. It is an early, small proof of concept, and some scientists have questioned how strong the evidence is.",
+      "sources": [
+        {
+          "name": "Microsoft Azure blog",
+          "url": "https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/"
+        }
+      ],
+      "lesson": "vlsi/quantum-today"
+    },
+    {
+      "date": "2025-06-11",
+      "topic": "Interfaces",
+      "title": "PCI-SIG releases the PCIe 7.0 specification (128 GT/s)",
+      "summary": "PCI-SIG released PCIe 7.0, doubling the per-lane data rate to 128 GT/s using PAM4 signalling, aimed at AI and data-centre bandwidth needs.",
+      "sources": [
+        {
+          "name": "HPCwire (PCI-SIG release)",
+          "url": "https://www.hpcwire.com/off-the-wire/pci-sig-releases-pcie-7-0-specification-to-support-bandwidth-demands-of-ai-at-128-0-gt-s/"
+        },
+        {
+          "name": "PCI-SIG newsroom",
+          "url": "https://pcisig.com/newsroom/news-releases"
+        }
+      ],
+      "lesson": "ssd/pcie-nvme"
+    },
+    {
+      "date": "2025-07-17",
+      "topic": "Lithography",
+      "title": "ASML confirms first High-NA EUV EXE:5200 shipment",
+      "summary": "ASML confirmed shipping its first EXE:5200B High-NA EUV system, the production-oriented version of its 0.55 NA lithography platform.",
+      "sources": [
+        {
+          "name": "TrendForce",
+          "url": "https://www.trendforce.com/news/2025/07/17/news-asml-confirms-first-high-na-euv-exe5200-shipment-reportedly-prepping-for-intels-14a-in-2027/"
+        }
+      ],
+      "lesson": "vlsi/lithography"
+    },
+    {
+      "date": "2025-08-25",
+      "topic": "Memory & Storage",
+      "title": "SK hynix starts mass production of 321-layer QLC NAND",
+      "summary": "SK hynix began mass production of 321-layer QLC NAND flash with a 2-terabit die, planning commercial products in the first half of 2026.",
+      "sources": [
+        {
+          "name": "SK hynix newsroom",
+          "url": "https://news.skhynix.com/en/sk-hynix-begins-mass-production-of-321-layer-qlc-nand-flash/"
+        }
+      ],
+      "lesson": "ssd/3d-nand"
+    },
+    {
+      "date": "2025-09-02",
+      "topic": "India",
+      "title": "Vikram 3201 space processor presented at SEMICON India 2025",
+      "summary": "Vikram 3201, a 32-bit processor for space applications developed by ISRO and fabricated at the Semi-Conductor Laboratory (SCL), Mohali, was presented at SEMICON India 2025.",
+      "sources": [
+        {
+          "name": "Business Standard",
+          "url": "https://www.business-standard.com/industry/news/vikram-32-bit-processor-semicon-2025-isro-scl-india-space-chip-125090200458_1.html"
+        }
+      ],
+      "lesson": "vlsi/india-semiconductors"
+    },
+    {
+      "date": "2025-09-03",
+      "topic": "Lithography",
+      "title": "SK hynix installs High-NA EUV for mass production",
+      "summary": "SK hynix said it installed the industry's first High-NA EUV system for mass production at its M16 fab in Korea. The system uses 0.55 NA optics for finer patterns.",
+      "sources": [
+        {
+          "name": "SK hynix newsroom",
+          "url": "https://news.skhynix.com/en/sk-hynix-introduces-industrys-first-commercial-high-na-euv/"
+        }
+      ],
+      "lesson": "vlsi/lithography"
+    },
+    {
+      "date": "2025-09-12",
+      "topic": "Memory & Storage",
+      "title": "SK hynix completes HBM4 development",
+      "summary": "SK hynix completed HBM4 development and prepared for mass production. It cited 2,048 I/O terminals and data rates above 10 Gbps.",
+      "sources": [
+        {
+          "name": "SK hynix newsroom",
+          "url": "https://news.skhynix.com/en/sk-hynix-completes-worlds-first-hbm4-development-and-readies-mass-production/"
+        }
+      ],
+      "lesson": "vlsi/dram-hbm"
+    },
+    {
+      "date": "2025-10-22",
+      "topic": "Quantum",
+      "title": "Google reports verifiable quantum advantage with \"Quantum Echoes\"",
+      "summary": "Google described its Quantum Echoes algorithm on the Willow chip, saying it demonstrates a verifiable quantum advantage, with results published in Nature. Other researchers noted the task is still far from practical applications.",
+      "sources": [
+        {
+          "name": "Google blog",
+          "url": "https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/"
+        },
+        {
+          "name": "Nature news",
+          "url": "https://www.nature.com/articles/d41586-025-03300-4"
+        }
+      ],
+      "lesson": "vlsi/quantum-today"
+    },
+    {
+      "date": "2025-11-12",
+      "topic": "Quantum",
+      "title": "IBM unveils Nighthawk and Loon quantum processors",
+      "summary": "IBM introduced the Nighthawk and Loon processors and said it targets quantum advantage by the end of 2026 and a fault-tolerant quantum computer by 2029.",
+      "sources": [
+        {
+          "name": "IBM newsroom",
+          "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance"
+        }
+      ],
+      "lesson": "vlsi/quantum-today"
+    },
+    {
+      "date": "2025-12",
+      "topic": "Semiconductors",
+      "title": "TSMC N2, its first nanosheet (GAA) node, enters volume production",
+      "summary": "TSMC's N2 process, its first technology using gate-all-around nanosheet transistors, entered volume production in the fourth quarter of 2025.",
+      "sources": [
+        {
+          "name": "TSMC N2 technology page",
+          "url": "https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_2nm"
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-begins-quietly-volume-production-of-2nm-class-chips-first-gaa-transistor-for-tsmc-claims-up-to-15-percent-improvement-at-iso-power"
+        }
+      ],
+      "lesson": "vlsi/finfet-gaa-cfet"
+    },
+    {
+      "date": "2026-01-05",
+      "topic": "Semiconductors",
+      "title": "Intel launches Core Ultra Series 3, the first products on Intel 18A",
+      "summary": "At CES 2026, Intel introduced Core Ultra Series 3 (Panther Lake) processors, the first products built on its 18A process, with systems announced to be available from January 27, 2026.",
+      "sources": [
+        {
+          "name": "Intel press release",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1757/ces-2026-intel-core-ultra-series-3-debuts-as-first-built"
+        }
+      ],
+      "lesson": "vlsi/feol-beol"
+    },
+    {
+      "date": "2026-03-16",
+      "topic": "AI",
+      "title": "NVIDIA presents the Vera Rubin platform at GTC 2026",
+      "summary": "NVIDIA presented its Vera Rubin platform for AI data centres at GTC 2026.",
+      "sources": [
+        {
+          "name": "NVIDIA newsroom",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform"
+        }
+      ],
+      "lesson": "ai-ml/ai-hardware"
+    },
+    {
+      "date": "2026-03-18",
+      "topic": "Lithography",
+      "title": "imec receives ASML's EXE:5200 High-NA EUV system",
+      "summary": "Research centre imec received an ASML EXE:5200 High-NA EUV system for its pilot line, expected to be fully qualified by the fourth quarter of 2026.",
+      "sources": [
+        {
+          "name": "imec via PR Newswire",
+          "url": "https://www.prnewswire.com/news-releases/imec-receives-the-worlds-most-advanced-high-na-euv-system-302717767.html"
+        }
+      ],
+      "lesson": "vlsi/lithography"
+    },
+    {
+      "date": "2026-09-01",
+      "topic": "Lithography",
+      "title": "Report: 10 High-NA EUV systems running at four customers",
+      "summary": "TrendForce reported that ASML has 10 High-NA EUV systems running at four customers, and that Intel is using High-NA in high-volume manufacturing for select Panther Lake (18A) layers.",
+      "sources": [
+        {
+          "name": "TrendForce",
+          "url": "https://www.trendforce.com/news/2026/09/01/news-asml-advances-high-na-euv-toward-high-volume-manufacturing-as-10-systems-reportedly-go-live-at-4-customers/"
+        }
+      ],
+      "lesson": "vlsi/lithography"
+    },
+    {
+      "date": "2026-11-05",
+      "topic": "AI",
+      "title": "OpenAI introduces GPT-6 Cyber",
+      "summary": "OpenAI introduced GPT-6 Cyber, a model focused on cybersecurity work.",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-cyber/"
+        }
+      ],
+      "lesson": "ai-ml/latest-ai"
+    },
+    {
+      "date": "2026-11-09",
+      "topic": "AI",
+      "title": "Anthropic releases Claude Fable 5.2 and Mythos 5.2",
+      "summary": "Anthropic released two new models, Claude Fable 5.2 and Mythos 5.2.",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        }
+      ],
+      "lesson": "ai-ml/latest-ai"
+    },
+    {
+      "date": "2026-11-10",
+      "topic": "AI",
+      "title": "Google makes Gemini 4 Carbon available",
+      "summary": "Google announced that its Gemini 4 Carbon model is now available.",
+      "sources": [
+        {
+          "name": "Google blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+        }
+      ],
+      "lesson": "ai-ml/latest-ai"
+    },
+    {
+      "date": "2026-11-17",
+      "topic": "India",
+      "title": "Tata Electronics fab expected to start commercial operations around mid-2028",
+      "summary": "Financial Express reported minister Ashwini Vaishnaw saying commercial operations at Tata Electronics' Dholera fab are expected around mid-2028, with equipment making up about half of the fab's cost.",
+      "sources": [
+        {
+          "name": "Financial Express",
+          "url": "https://www.financialexpress.com/business/industry-equipment-to-make-up-about-half-of-tata-electronics-11-bn-chip-fab-cost-4387298/"
+        }
+      ],
+      "lesson": "vlsi/india-semiconductors"
+    },
+    {
+      "date": "2026-11-20",
+      "topic": "Semiconductors",
+      "title": "Intel Foundry signs its first external 18A-P customer",
+      "summary": "Semiconductor Engineering's weekly review reported that Intel Foundry signed its first external customer for the 18A-P process; the customer was not named.",
+      "sources": [
+        {
+          "name": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/chip-industry-week-in-review-165/"
+        }
+      ],
+      "lesson": "vlsi/value-chain"
+    },
+    {
+      "date": "2026-11-23",
+      "topic": "India",
+      "title": "Andhra Pradesh's first semiconductor plant planned near Visakhapatnam",
+      "summary": "The Hindu reported that Andhra Pradesh's first semiconductor (OSAT) plant will come up near Visakhapatnam with an investment of ₹2,387 crore.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/cities/Visakhapatnam/andhras-first-semiconductor-plant-to-come-up-near-visakhapatnam-with-2387-crore-investment/article71714814.ece"
+        }
+      ],
+      "lesson": "vlsi/india-semiconductors"
+    },
+    {
+      "date": "2025-04-09",
+      "topic": "Computer Architecture",
+      "title": "Google announces Ironwood, its seventh-generation TPU",
+      "summary": "Google introduced Ironwood, a TPU designed for AI inference. Google Cloud's documentation lists 192 GiB of HBM per chip at about 7.4 TB/s and pods that scale to 9,216 chips.",
+      "sources": [
+        {
+          "name": "Google blog",
+          "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/"
+        },
+        {
+          "name": "Google Cloud TPU7x docs",
+          "url": "https://docs.cloud.google.com/tpu/docs/tpu7x"
+        }
+      ],
+      "lesson": "comp-arch/tpu-systolic"
+    },
+    {
+      "date": "2025-08-05",
+      "topic": "Computer Architecture",
+      "title": "UCIe Consortium releases the UCIe 3.0 chiplet specification",
+      "summary": "The UCIe 3.0 specification raises die-to-die data rates to 48 and 64 GT/s and adds manageability features, helping chiplets from different vendors work together.",
+      "sources": [
+        {
+          "name": "UCIe Consortium via Business Wire",
+          "url": "https://www.businesswire.com/news/home/20250805909613/en/UCIe-Consortium-Introduces-3.0-Specification-With-64-GTs-Performance-and-Enhanced-Manageability"
+        }
+      ],
+      "lesson": "comp-arch/architecture-trends"
+    },
+    {
+      "date": "2025-09",
+      "topic": "Computer Architecture",
+      "title": "Arm announces Lumex with C1 CPUs on Armv9.3 and SME2",
+      "summary": "Arm announced its Lumex compute subsystem and C1 CPU cluster, which it describes as the first built on Armv9.3, with SME2 matrix extensions for on-device AI.",
+      "sources": [
+        {
+          "name": "Arm Newsroom",
+          "url": "https://newsroom.arm.com/blog/arm-c1-cpu-cluster-on-device-ai-performance"
+        }
+      ],
+      "lesson": "comp-arch/arm-servers-grace"
+    },
+    {
+      "date": "2025-10-15",
+      "topic": "Computer Architecture",
+      "title": "Apple unveils M5 with a Neural Accelerator in every GPU core",
+      "summary": "Apple announced the M5 chip, which adds a Neural Accelerator to each GPU core and raises unified memory bandwidth to 153 GB/s, according to Apple.",
+      "sources": [
+        {
+          "name": "Apple Newsroom",
+          "url": "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/"
+        }
+      ],
+      "lesson": "comp-arch/apple-m-series"
+    },
+    {
+      "date": "2025-11-18",
+      "topic": "Computer Architecture",
+      "title": "CXL Consortium releases CXL 4.0 at 128 GT/s",
+      "summary": "CXL 4.0 doubles the link speed to 128 GT/s, adds bundled ports and memory reliability features, and stays backward compatible with earlier versions.",
+      "sources": [
+        {
+          "name": "CXL Consortium",
+          "url": "https://computeexpresslink.org/news/cxl-consortium-releases-the-compute-express-link-4-0-specification-increasing-speed-and-bandwidth/"
+        }
+      ],
+      "lesson": "comp-arch/pcie-cxl"
+    },
+    {
+      "date": "2026-05-21",
+      "topic": "Computer Architecture",
+      "title": "AMD ramps EPYC \"Venice\" production on TSMC 2nm",
+      "summary": "AMD said its 6th Gen EPYC processor, codenamed Venice, was ramping production on TSMC's 2nm process, calling it the first HPC product to reach production on that node.",
+      "sources": [
+        {
+          "name": "AMD press release",
+          "url": "https://ir.amd.com/news-events/press-releases/detail/1287/amd-announces-production-ramp-of-next-generation-amd-epyc-processor-venice-on-tsmc-2nm-process-technology"
+        }
+      ],
+      "lesson": "comp-arch/x86-zen-and-intel"
+    },
+    {
+      "date": "2026-07",
+      "topic": "Computer Architecture",
+      "title": "AMD details EPYC 9006 with up to 256 Zen 6 cores",
+      "summary": "An AMD blog describes the EPYC 9006 Series with Zen 6 cores: up to 256 cores and 512 threads per socket, up to 16 DDR5 channels, MRDIMM support and PCIe Gen 6.",
+      "sources": [
+        {
+          "name": "AMD blog",
+          "url": "https://www.amd.com/en/blogs/2026/agentic-ai-amd-epyc-9005-cpus-wins-today-epyc-9006.html"
+        }
+      ],
+      "lesson": "comp-arch/x86-zen-and-intel"
+    },
+    {
+      "date": "2026-10-20",
+      "topic": "Computer Architecture",
+      "title": "SpacemiT launches the 46-core V100 RISC-V server CPU",
+      "summary": "SpacemiT announced the V100, which it says complies with RISC-V server specifications. It combines six XiangShan Kunminghu cores with 40 X100 cores, and has eight DDR5 channels and 52 PCIe 5.0 lanes.",
+      "sources": [
+        {
+          "name": "SpacemiT via GlobeNewswire",
+          "url": "https://www.globenewswire.com/news-release/2026/10/20/3384813/0/en/spacemit-launches-46-core-v100-risc-v-server-cpu.html"
+        }
+      ],
+      "lesson": "comp-arch/architecture-trends"
+    }
   ]
 }

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instruction-level parallelism and superscalar cores · NishantVerse</title>
+  <meta name="description" content="Instruction-level parallelism and superscalar cores — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-out-of-order-superscalar-ilp.html">
+  <meta property="og:title" content="Instruction-level parallelism and superscalar cores · NishantVerse">
+  <meta property="og:description" content="Instruction-level parallelism and superscalar cores — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-out-of-order-superscalar-ilp.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp" aria-current="page" class="is-current">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/superscalar-ilp" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 5</span></nav>
+        <p class="section-kicker">Chapter 5: Superscalar and out-of-order execution · Lesson 1</p>
+        <h1>Instruction-level parallelism and superscalar cores</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>A simple pipeline finishes at most one instruction per cycle (CPI ≥ 1). To go faster we need to start <strong>several instructions in the same cycle</strong>. The parallelism we exploit is called <strong>instruction-level parallelism (ILP)</strong>: independent instructions in a program that could run at the same time.</p>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>add  x5, x6, x7     # these two are independent
+mul  x8, x9, x10    # -&gt; can run together
+sub  x11, x5, x8    # depends on both -&gt; must wait</code></pre>
+<h3 id="superscalar">Superscalar</h3>
+<p>A <strong>superscalar</strong> processor fetches, decodes and executes several instructions per cycle. A &quot;4-wide&quot; core can, in the best case, finish 4 instructions per cycle, so CPI can drop below 1. We often talk about <strong>IPC</strong> (instructions per cycle) instead: IPC = 1 / CPI.</p>
+<figure class="figure figure-light"><img src="assets/img/ca-superscalar.png" width="720" height="421" loading="lazy" decoding="async" alt="A 2-wide superscalar pipeline: two instructions move through each stage together every cycle."><figcaption>A 2-wide superscalar pipeline: two instructions move through each stage together every cycle.<span class="credit">Image: Amit6, original version (File:Superscalarpipeline.png) by User:Poil · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Superscalarpipeline.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<p>What it takes:</p>
+<ul><li>Fetching and decoding several instructions per cycle (hard for variable-length x86, easier for fixed-length RISC).</li><li>Several execution units: integer ALUs, multipliers, load/store units, floating-point and vector units.</li><li>A register file with many read and write ports.</li><li>Logic to check dependences between all instructions issued together — this grows roughly with the square of the width.</li></ul>
+<h3 id="in-order-vs-out-of-order">In-order vs out-of-order</h3>
+<p>An <strong>in-order</strong> superscalar core issues instructions in program order; if the oldest one is waiting (say for a cache miss), everything behind it waits too. Small, power-efficient cores (many microcontrollers and some efficiency cores) work this way.</p>
+<p>An <strong>out-of-order (OoO)</strong> core looks ahead through a window of upcoming instructions and runs any that are ready, while making it <em>look</em> as if they ran in order. This hides latency from cache misses and long operations. Nearly every high-performance CPU today is out-of-order. The next lessons show how.</p>
+<h3 id="the-limits-of-ilp">The limits of ILP</h3>
+<p>Real programs have dependence chains, branches and cache misses. Studies have long shown that the practical ILP in typical integer code is limited, which is why designers eventually turned to <strong>multiple cores</strong> and <strong>SIMD/vector</strong> units (chapter 9) instead of only making cores wider.</p>
+<h3 id="worked-example-issuing-a-group">Worked example: issuing a group</h3>
+<p>A 2-wide core runs this code. The load takes 2 cycles to return its data.</p>
+<pre><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button><code>1: lw   x1, 0(x2)     # slow-ish load
+2: add  x3, x1, x4    # needs the load
+3: sub  x5, x6, x7    # independent
+4: addi x8, x9, 1     # independent</code></pre>
+<p><strong>In-order</strong> (must issue in program order):</p>
+<div class="table-wrap"><table><thead><tr><th>Cycle</th><th>Issued</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>2 can&#x27;t go with it (needs x1), and 3 can&#x27;t jump ahead of 2</td></tr><tr><td>2</td><td>—</td><td>2 still waiting for the load: stall</td></tr><tr><td>3</td><td>2, 3</td><td>load data ready</td></tr><tr><td>4</td><td>4</td><td></td></tr></tbody></table></div>
+<p>4 instructions in 4 cycles → IPC = 1.0.</p>
+<p><strong>Out-of-order</strong> (any ready instruction may go):</p>
+<div class="table-wrap"><table><thead><tr><th>Cycle</th><th>Issued</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td>1, 3</td><td>3 is independent, so it goes early</td></tr><tr><td>2</td><td>4</td><td>also independent</td></tr><tr><td>3</td><td>2</td><td>load data ready</td></tr></tbody></table></div>
+<p>4 instructions in 3 cycles → IPC ≈ 1.33. The OoO core used the waiting time for useful work.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>A superscalar core is a supermarket with several checkout counters. An in-order one makes customers keep their queue order, so one slow customer (a cache miss) blocks the line. An out-of-order one lets ready customers go to any free counter — but the receipts are still filed in arrival order.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> &quot;4-wide&quot; is a peak, not an average. Real programs on a 4-wide core often average well below 4 IPC because of dependences, branches and cache misses.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>ILP is the parallelism between independent instructions.</li><li>Superscalar cores issue several instructions per cycle (IPC above 1).</li><li>Out-of-order cores run ready instructions early but preserve program-order results.</li><li>ILP has limits, which pushed the industry towards multicore and SIMD.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does IPC mean?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Instructions per cycle, the inverse of CPI</button></li><li><button type="button" class="quiz-opt" data-correct="0">Instructions per core</button></li><li><button type="button" class="quiz-opt" data-correct="0">Interrupts per cycle</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Instructions per cycle, the inverse of CPI. IPC = 1 / CPI; a 4-wide core could reach IPC up to 4.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why is out-of-order execution useful?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">It removes the need for caches</button></li><li><button type="button" class="quiz-opt" data-correct="1">It keeps working on independent instructions while others wait</button></li><li><button type="button" class="quiz-opt" data-correct="0">It makes the clock faster</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It keeps working on independent instructions while others wait. OoO hides latency by running ready instructions instead of stalling behind a slow one.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What makes very wide superscalar cores hard to build?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The ISA forbids it</button></li><li><button type="button" class="quiz-opt" data-correct="1">Dependence checking and register ports grow quickly with width</button></li><li><button type="button" class="quiz-opt" data-correct="0">They need fewer execution units</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Dependence checking and register ports grow quickly with width. Comparing every instruction with every other in a wide group grows roughly with width squared.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/superscalar-ilp">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-pipelining-branch-prediction.html"><small>← Previous</small>Branch prediction</a><a class="pager-next" href="comp-arch-out-of-order-tomasulo.html"><small>Next →</small>Tomasulo&#x27;s algorithm</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

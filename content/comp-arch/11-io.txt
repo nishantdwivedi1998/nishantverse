@@ -1,0 +1,180 @@
+# Input/output: interrupts, DMA, PCIe and CXL
+> How the CPU talks to devices: memory-mapped I/O, polling vs interrupts, DMA and the IOMMU, and the PCIe and CXL links that connect GPUs, SSDs and memory expanders.
+
+## lesson: Memory-mapped I/O, interrupts and DMA | interrupts-dma
+A CPU is useless if it can't talk to the outside world: storage, network, keyboard, display, GPUs. Architects have three basic tools.
+
+### Memory-mapped I/O (MMIO)
+
+A device's control **registers** appear at certain physical addresses. The CPU reads and writes them with ordinary loads and stores. Those pages are marked **uncacheable** (or use special memory types) so writes really reach the device and reads really come from it. x86 also has separate I/O port instructions (`in`/`out`) from its history, but MMIO is the main method today.
+
+### Polling vs interrupts
+
+How does the CPU find out a device is ready?
+
+| | Polling | Interrupts |
+|---|---|---|
+| How | CPU repeatedly reads a status register | device signals the CPU when it needs attention |
+| CPU cost when idle | wastes cycles | almost none |
+| Latency | can be very low if polling constantly | some overhead per interrupt |
+| Good for | very fast devices, busy systems | slow or infrequent events |
+
+Real systems mix both. High-speed networking and storage stacks sometimes **poll** under heavy load (for example Linux NAPI for networking, or polling modes in storage drivers) and use **interrupts** when traffic is light.
+
+### What happens on an interrupt
+
+1. The device raises an interrupt (on PCIe, usually as a **message-signalled interrupt**, MSI/MSI-X — just a special memory write).
+2. An **interrupt controller** (x86 APIC, Arm GIC, RISC-V PLIC or AIA) routes it to a core.
+3. The core finishes or flushes in-flight instructions, saves the PC and status, switches to kernel mode and jumps to the **interrupt handler**.
+4. The handler services the device, then returns to the interrupted program.
+
+**Exceptions** (page faults, illegal instructions) and **system calls** use the same trap mechanism, but are caused by the running instruction rather than an outside device.
+
+### Direct memory access (DMA)
+
+Copying a 1 MiB file block word by word through the CPU would be a waste. With **DMA**, the device itself reads or writes main memory:
+
+1. The driver puts a **descriptor** in memory: "write 1 MiB from the disk to this buffer."
+2. It tells the device (via an MMIO "doorbell" write).
+3. The device moves the data on its own over PCIe.
+4. It raises an interrupt when done.
+
+Modern NVMe SSDs and network cards use many **queues** of descriptors in memory, so dozens of cores can submit I/O in parallel. See [PCIe and NVMe](@ssd/pcie-nvme) in the SSD course for the storage side.
+
+### DMA and caches
+
+DMA writes go to memory, but the CPU might have stale copies in its caches. Many systems keep DMA **cache-coherent** in hardware (the I/O traffic snoops the caches); others require the driver to flush or invalidate cache lines. Some server CPUs can even put incoming network data straight into the last-level cache.
+
+### The IOMMU
+
+A device doing DMA could, in principle, write anywhere in memory. An **IOMMU** (Intel VT-d, AMD-Vi, Arm SMMU, RISC-V IOMMU) translates and checks device addresses just like the MMU does for the CPU. This protects the system from buggy or malicious devices and lets virtual machines own a device directly.
+
+
+### Worked example: the cost of polling
+
+A 3 GHz core polls a device status register every 1 µs, and each poll takes about 100 cycles (an uncached MMIO read is slow).
+
+- Cycles per microsecond: 3,000.
+- Spent polling: 100 of every 3,000 → about **3.3%** of the core, forever — even if the device has nothing to say.
+
+For a keyboard that sends a few events a second, that's pure waste — interrupts are better. For a 100 Gb/s network card receiving millions of packets a second, there's almost always work waiting, so polling can actually be cheaper than taking millions of interrupts.
+
+### Worked example: DMA vs CPU copying
+
+Copying 1 MiB with 8-byte loads and stores is 131,072 load–store pairs of CPU work. With DMA, the CPU writes a descriptor and a doorbell (a few instructions), then gets one interrupt at the end. The CPU is free for other work during the transfer.
+
+### An everyday analogy
+
+Polling is checking your letterbox every five minutes. Interrupts are a doorbell. DMA is a courier who has a key, puts the parcel straight into your storeroom, and only then rings the bell.
+
+!note **Common confusion:** an interrupt doesn't stop the CPU mid-instruction. The core reaches a clean point (precise state), saves where it was, runs the handler, and then continues exactly where it left off.
+
+@takeaways
+- Devices are controlled through memory-mapped registers.
+- Polling is simple and low-latency but wastes CPU; interrupts save CPU when idle.
+- DMA lets devices move data to and from memory without the CPU copying it.
+- The IOMMU translates and protects device memory accesses.
+@quiz
+? Why are MMIO pages marked uncacheable?
++ So reads and writes actually reach the device instead of a cached copy
+- To make them faster
+- Because devices have no addresses
+= Caching a device register would return stale values or delay writes.
+? What does DMA free the CPU from doing?
+- Handling page faults
++ Copying bulk data between devices and memory
+- Running the OS
+= The device transfers data itself and signals completion with an interrupt.
+? What does an IOMMU protect against?
+- Branch mispredictions
++ Devices accessing memory they shouldn't
+- Cache conflicts
+= It translates and checks every DMA address, like an MMU for devices.
+
+## lesson: PCIe and CXL | pcie-cxl
+**PCI Express (PCIe)** is the main high-speed link inside computers. GPUs, NVMe SSDs, network cards and accelerators all plug into it. **CXL** (Compute Express Link) reuses PCIe's physical layer to add **cache-coherent** memory and device sharing.
+
+!img ca-pcie-slots | PCIe expansion slots on a desktop motherboard. A long x16 slot is typically used for a graphics card.
+
+### PCIe in a nutshell
+
+- **Point-to-point serial links** made of **lanes**; each lane is a pair of differential signals in each direction. Links come as x1, x4, x8, x16.
+- **Layered protocol**: physical layer, data link layer (retries with sequence numbers and CRC) and transaction layer (memory reads/writes, messages, completions).
+- **Root complex** in the CPU, **switches** to fan out, and **endpoints** (devices).
+
+| Generation | Data rate per lane | x16 bandwidth (one direction, approx.) |
+|---|---|---|
+| PCIe 3.0 | 8 GT/s | ~16 GB/s |
+| PCIe 4.0 | 16 GT/s | ~32 GB/s |
+| PCIe 5.0 | 32 GT/s | ~64 GB/s |
+| PCIe 6.0 | 64 GT/s (PAM4, FLIT mode) | ~128 GB/s |
+| PCIe 7.0 | 128 GT/s (released June 2025) | ~256 GB/s |
+
+Each generation roughly doubles the per-lane rate. PCIe 6.0 moved to **PAM4** signalling (4 voltage levels, 2 bits per symbol) and fixed-size **FLITs** with forward error correction — see [PLLs and SerDes](@vlsi/pll-serdes) for the circuit side.
+
+### Why CXL?
+
+PCIe is great for moving blocks of data, but a device can't simply **cache** host memory coherently, and the CPU can't easily treat device memory as normal memory. AI and big-memory servers want both. CXL, first released in 2019, adds three protocols on top of the PCIe physical layer:
+
+- **CXL.io**: basically PCIe — discovery, configuration, DMA.
+- **CXL.cache**: lets a device coherently cache host memory.
+- **CXL.mem**: lets the host access device-attached memory with ordinary loads and stores.
+
+Device types:
+
+| Type | Protocols | Example |
+|---|---|---|
+| Type 1 | io + cache | SmartNIC that caches host data |
+| Type 2 | io + cache + mem | accelerator with its own memory |
+| Type 3 | io + mem | **memory expander** — add DRAM capacity via a CXL card or module |
+
+### CXL versions
+
+- **CXL 1.x (2019)**: direct attach.
+- **CXL 2.0**: switching and **memory pooling** across hosts.
+- **CXL 3.x**: fabrics, memory sharing and 64 GT/s.
+- **CXL 4.0** (released 18 November 2025): doubles bandwidth to 128 GT/s, adds bundled ports and memory RAS improvements, and stays backward compatible ([CXL Consortium](https://computeexpresslink.org/news/cxl-consortium-releases-the-compute-express-link-4-0-specification-increasing-speed-and-bandwidth/)).
+
+### What architects worry about with CXL
+
+CXL memory has higher latency than local DRAM (it's another hop away, more like a remote NUMA node). Operating systems treat it as a separate **memory tier** and try to keep hot pages in local DRAM and colder pages on CXL. The SSD course covers [form factors and CXL](@ssd/form-factors-cxl) from the storage angle.
+
+
+### Worked example: why fast Gen4 SSDs top out around 7 GB/s
+
+An NVMe SSD on a PCIe 4.0 x4 link:
+
+1. Per lane: 16 GT/s.
+2. PCIe 3.0–5.0 use 128b/130b encoding: 128 data bits for every 130 bits sent → 16 × 128/130 ≈ 15.75 Gb/s of data per lane.
+3. 4 lanes: 15.75 × 4 = 63 Gb/s.
+4. ÷ 8 bits per byte ≈ **7.9 GB/s** per direction, before protocol overhead.
+
+So the fastest PCIe 4.0 x4 drives are limited to roughly 7 GB/s by the link itself. Moving to PCIe 5.0 x4 doubles the ceiling. See also [SSD performance](@ssd/ssd-performance).
+
+### An everyday analogy
+
+PCIe lanes are like lanes on a motorway: x16 is a 16-lane motorway, x1 a single lane. Each new generation raises the speed limit on every lane. CXL adds a rule that lets the trucks (devices) share a common warehouse inventory (coherent memory) instead of just dropping off sealed boxes.
+
+!note **Common confusion:** "GT/s" (giga-transfers per second) is the raw signalling rate per lane, not GB/s of useful data. You must account for lanes, encoding and protocol overhead to get real bandwidth.
+
+@takeaways
+- PCIe is a layered, lane-based serial link; each generation doubles the per-lane rate.
+- PCIe 6.0 uses PAM4 and FLITs; PCIe 7.0 reaches 128 GT/s.
+- CXL adds coherent caching (CXL.cache) and memory access (CXL.mem) on the PCIe PHY.
+- CXL memory expanders add capacity but behave like a slower memory tier.
+@quiz
+? What is the per-lane data rate of PCIe 5.0?
+- 8 GT/s
++ 32 GT/s
+- 128 GT/s
+= PCIe 5.0 runs at 32 GT/s per lane; 6.0 doubles it to 64 GT/s.
+? Which CXL protocol lets the host load and store to device memory?
+- CXL.io
+- CXL.cache
++ CXL.mem
+= CXL.mem exposes device-attached memory to the host's normal memory accesses.
+? A CXL Type 3 device is typically:
++ A memory expander
+- A CPU
+- A network switch
+= Type 3 devices provide memory using CXL.io and CXL.mem.

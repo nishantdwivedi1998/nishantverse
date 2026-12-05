@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spectre and Meltdown · NishantVerse</title>
+  <meta name="description" content="Spectre and Meltdown — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-security-spectre-meltdown.html">
+  <meta property="og:title" content="Spectre and Meltdown · NishantVerse">
+  <meta property="og:description" content="Spectre and Meltdown — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-security-spectre-meltdown.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown" aria-current="page" class="is-current">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/spectre-meltdown" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 13</span></nav>
+        <p class="section-kicker">Chapter 13: Hardware security · Lesson 1</p>
+        <h1>Spectre and Meltdown</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>On 3 January 2018, researchers publicly disclosed two families of vulnerabilities that shocked the industry: <strong>Meltdown</strong> and <strong>Spectre</strong>. They showed that performance features we studied in this course — out-of-order execution, speculation and caches — could leak secret data. Teams from Google Project Zero, several universities and independent researchers found them.</p>
+<figure class="figure figure-light"><img src="assets/img/ca-spectre.png" width="720" height="857" loading="lazy" decoding="async" alt="The Spectre logo. Spectre attacks trick a processor into speculatively executing code that leaves secret-dependent traces in the cache."><figcaption>The Spectre logo. Spectre attacks trick a processor into speculatively executing code that leaves secret-dependent traces in the cache.<span class="credit">Image: Natascha Eibl · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener noreferrer">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Spectre_logo_with_text.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="the-key-insight">The key insight</h3>
+<p>When a CPU speculates down the wrong path, it throws away the <strong>architectural</strong> results (registers, memory). But <strong>microarchitectural</strong> side effects remain — especially which lines are now in the cache. An attacker can measure access times to detect those lines and recover a secret one bit or byte at a time.</p>
+<h3 id="meltdown-2018">Meltdown (2018)</h3>
+<p>On affected processors, a user-mode load of a <strong>kernel address</strong> would fault — but only at commit. In the meantime, the out-of-order core had already used the loaded value to touch a cache line. Then:</p>
+<ol><li>Attacker reads a kernel byte speculatively (it will fault later).</li><li>Uses the byte to index into a probe array: <code>probe[secret × 4096]</code>.</li><li>The fault is handled, but the probe line stays cached.</li><li>Timing each <code>probe[i × 4096]</code> reveals which one is fast → the secret byte.</li></ol>
+<p><strong>Fixes</strong>: operating systems separated kernel and user page tables (<strong>KPTI</strong>, also known as KAISER), and newer CPUs fixed the permission check in hardware.</p>
+<h3 id="spectre-2018-and-beyond">Spectre (2018 and beyond)</h3>
+<p>Spectre is broader: it tricks a program into speculatively running <strong>its own</strong> code in a way that leaks its own secrets.</p>
+<ul><li><strong>Variant 1 — bounds check bypass</strong>: train the branch predictor so <code>if (x &lt; size)</code> is predicted true, then pass an out-of-range <code>x</code>. The code speculatively reads out of bounds and leaks the value through the cache.</li><li><strong>Variant 2 — branch target injection</strong>: poison the indirect branch predictor so a victim speculatively jumps to an attacker-chosen &quot;gadget&quot;.</li></ul>
+<pre><span class="code-lang">c</span><button class="copy-btn" type="button">Copy</button><code>if (x &lt; array1_size)             // predicted taken, even when x is too big
+    y = array2[array1[x] * 4096]; // speculative out-of-bounds read leaks via cache</code></pre>
+<p><strong>Mitigations</strong> include: speculation barriers (like <code>lfence</code>) or masking indices in sensitive code, compiler techniques such as <strong>retpoline</strong> for indirect branches, microcode and hardware controls for branch predictors (IBRS, IBPB, STIBP on x86), and newer hardware designs. Browsers also reduced timer precision and isolated sites into separate processes.</p>
+<h3 id="the-bigger-story">The bigger story</h3>
+<p>Since 2018, many related issues have been found — for example L1TF/Foreshadow, MDS, and others that leaked data from various internal buffers. The lasting lesson for architects: <strong>microarchitectural state is part of the security boundary</strong>. Every new predictor or buffer must be designed with leakage in mind, and this is now an active area of both research and industry practice.</p>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="I5mRwzVvFGE" aria-label="Play video: Spectre &amp; Meltdown"><img src="https://i.ytimg.com/vi/I5mRwzVvFGE/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> Spectre &amp; Meltdown — Computerphile. <a href="https://www.youtube.com/watch?v=I5mRwzVvFGE" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure>
+<h3 id="step-by-step-how-timing-reveals-a-secret">Step by step: how timing reveals a secret</h3>
+<ol><li>The attacker makes sure none of <code>probe[0×4096]</code>, <code>probe[1×4096]</code> ... <code>probe[255×4096]</code> is in the cache (flush them).</li><li>The victim code speculatively reads a secret byte, say <strong>42</strong>, and then touches <code>probe[42 × 4096]</code>. That line is now cached.</li><li>The CPU realises the speculation was wrong and throws away the <em>registers</em> — but the cached line stays.</li><li>The attacker times a read of each <code>probe[i × 4096]</code>. 255 of them are slow (~hundreds of cycles, from memory); <strong>one</strong> is fast (~tens of cycles, from cache): i = 42.</li><li>Secret byte = 42. Repeat for the next byte.</li></ol>
+<p>The ×4096 spacing puts each probe value on a different page and cache line, so the hardware prefetcher doesn&#x27;t confuse the result.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>A librarian refuses to give you a secret file — but before refusing, out of habit, they pull it off the shelf and leave it on the desk. You can&#x27;t read it, but by noticing which shelf now has a gap, you learn which file was touched.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> Spectre doesn&#x27;t let an attacker <em>write</em> memory or take over the CPU directly. It&#x27;s a <strong>read</strong> (leak) attack, and it&#x27;s slow — but leaking passwords or keys is serious enough.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Speculation discards architectural results but leaves microarchitectural traces like cache state.</li><li>Meltdown read kernel memory speculatively; KPTI and hardware fixes address it.</li><li>Spectre tricks predictors so a program leaks its own data.</li><li>Microarchitectural state is now treated as part of the security boundary.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What do Spectre and Meltdown use to extract the secret?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Reading registers directly</button></li><li><button type="button" class="quiz-opt" data-correct="1">Timing differences caused by cache state</button></li><li><button type="button" class="quiz-opt" data-correct="0">Network packets</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Timing differences caused by cache state. The secret selects which cache line is loaded; timing reveals that line.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What did KPTI change?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">It separated kernel and user page tables so kernel memory isn&#x27;t mapped in user mode</button></li><li><button type="button" class="quiz-opt" data-correct="0">It disabled caches</button></li><li><button type="button" class="quiz-opt" data-correct="0">It removed branch prediction</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It separated kernel and user page tables so kernel memory isn&#x27;t mapped in user mode. Without kernel mappings in user page tables, Meltdown has nothing to read.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Spectre variant 1 abuses which feature?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The TLB</button></li><li><button type="button" class="quiz-opt" data-correct="1">The conditional branch predictor</button></li><li><button type="button" class="quiz-opt" data-correct="0">DRAM refresh</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The conditional branch predictor. Mistraining the predictor makes a bounds check speculatively pass.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/spectre-meltdown">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-performance-power-power-dvfs-dark-silicon.html"><small>← Previous</small>Power, DVFS and dark silicon</a><a class="pager-next" href="comp-arch-security-side-channels-tees.html"><small>Next →</small>Side channels, Rowhammer and trusted execution</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

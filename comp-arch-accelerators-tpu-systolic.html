@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TPUs, NPUs and systolic arrays · NishantVerse</title>
+  <meta name="description" content="TPUs, NPUs and systolic arrays — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-accelerators-tpu-systolic.html">
+  <meta property="og:title" content="TPUs, NPUs and systolic arrays · NishantVerse">
+  <meta property="og:description" content="TPUs, NPUs and systolic arrays — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-accelerators-tpu-systolic.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic" aria-current="page" class="is-current">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/tpu-systolic" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 10</span></nav>
+        <p class="section-kicker">Chapter 10: GPUs and AI accelerators · Lesson 2</p>
+        <h1>TPUs, NPUs and systolic arrays</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Neural networks spend most of their time on <strong>matrix multiplication</strong>. If you know the workload is mostly matrix math, you can build hardware that does almost nothing else — and does it with far less energy per operation than a CPU or even a GPU.</p>
+<h3 id="systolic-arrays">Systolic arrays</h3>
+<p>A <strong>systolic array</strong> is a grid of simple <strong>processing elements (PEs)</strong>, each doing a multiply-accumulate (MAC). Data flows through the grid in a rhythmic way, like blood pumped by a heart (that&#x27;s where &quot;systolic&quot; comes from). Each value fetched from memory is reused by many PEs as it passes through, so memory traffic is low.</p>
+<figure class="figure figure-light"><img src="assets/img/ca-systolic.png" width="720" height="436" loading="lazy" decoding="async" alt="A weight-stationary systolic array: weights stay in the processing elements while input values flow across, and partial sums flow down, cycle by cycle."><figcaption>A weight-stationary systolic array: weights stay in the processing elements while input values flow across, and partial sums flow down, cycle by cycle.<span class="credit">Image: EMJzero · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener noreferrer">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Weights_Stationary_Systolic_Array_Example.png" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<p>Common dataflows:</p>
+<ul><li><strong>Weight-stationary</strong>: weights stay in the PEs; inputs stream through.</li><li><strong>Output-stationary</strong>: each PE accumulates one output.</li><li><strong>Row-stationary</strong> and others, explored in research accelerators.</li></ul>
+<h3 id="google-s-tpu">Google&#x27;s TPU</h3>
+<p>Google described its first <strong>Tensor Processing Unit</strong> in a 2017 paper (Jouppi et al., ISCA 2017); it had been deployed in Google&#x27;s data centres since 2015. Its heart was a <strong>256 × 256 systolic array</strong> of 8-bit MAC units — 65,536 MACs — built for inference.</p>
+<p>Later generations added training, BF16 support, HBM and fast chip-to-chip links. The seventh generation, <strong>Ironwood</strong>, was announced in April 2025. Google&#x27;s public documentation lists, per chip: two TensorCores and four SparseCores, 192 GiB of HBM at about 7.4 TB/s, and 4,614 peak FP8 TFLOPS; a pod scales to 9,216 chips (<a href="https://docs.cloud.google.com/tpu/docs/tpu7x" rel="noopener noreferrer">Google Cloud TPU7x docs</a>, <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/" rel="noopener noreferrer">Google blog</a>). These are vendor peak figures.</p>
+<figure class="figure"><img src="assets/img/ca-tpu-v4.jpg" width="720" height="655" loading="lazy" decoding="async" alt="A TPU v4 board with four liquid-cooled TPU chips (image from Jouppi et al.)."><figcaption>A TPU v4 board with four liquid-cooled TPU chips (image from Jouppi et al.).<span class="credit">Image: Norman P. Jouppi, George Kurian, Sheng Li, Peter Ma, Rahul Nagarajan, Lifeng Nai, Nishant  · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:TPU_v4_(cropped).png" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<h3 id="npus-in-your-phone-and-laptop">NPUs in your phone and laptop</h3>
+<p><strong>NPUs</strong> (neural processing units) bring the same idea to small devices: Apple&#x27;s Neural Engine, Qualcomm&#x27;s Hexagon NPU, Intel and AMD NPUs in laptop chips, and many others. They run on-device AI (photo processing, speech, small language models) at very low power. See also <a href="future-intelligent-world-edge-ai.html">edge AI</a>.</p>
+<h3 id="why-they-re-efficient">Why they&#x27;re efficient</h3>
+<ul><li><strong>Reuse</strong>: each operand is used many times inside the array.</li><li><strong>Low precision</strong>: INT8, FP8 and smaller formats need less energy and area per MAC.</li><li><strong>Simple control</strong>: no branch prediction or OoO machinery per MAC.</li><li><strong>Big on-chip buffers and HBM</strong>: keep the array fed.</li></ul>
+<p>The flip side: they&#x27;re only great at what they were designed for. Workloads that don&#x27;t map well to dense matrix math can run poorly.</p>
+<h3 id="worked-example-where-92-tops-came-from">Worked example: where &quot;92 TOPS&quot; came from</h3>
+<p>The first TPU&#x27;s matrix unit: 256 × 256 = <strong>65,536</strong> MACs, at <strong>700 MHz</strong> (from the 2017 paper).</p>
+<ul><li>Each MAC does 2 operations per cycle (one multiply, one add).</li><li>65,536 × 2 × 700,000,000 ≈ <strong>92 × 10¹²</strong> operations per second = 92 TOPS.</li></ul>
+<p>That matches the peak figure in the paper. Real models reach a fraction of peak, depending on how well they keep the array full.</p>
+<h3 id="worked-example-reuse-inside-the-array">Worked example: reuse inside the array</h3>
+<p>Multiply two 256 × 256 matrices. That&#x27;s 256³ ≈ 16.8 million MACs, but only 2 × 256² ≈ 131,000 input values. Each input value is used <strong>256 times</strong>. A systolic array exploits that: every value is read from memory once and then passed from PE to PE instead of being re-fetched.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<p>A systolic array is a bucket brigade: instead of every person running to the well (memory), buckets are passed hand to hand, and each person does a small job as the bucket goes by.</p>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> &quot;TOPS&quot; numbers from different chips aren&#x27;t comparable unless the number format matches (INT8 vs FP8 vs FP16), and they&#x27;re peak, not achieved, performance.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>AI is dominated by matrix multiplication, which systolic arrays do efficiently.</li><li>Data reuse inside the array cuts memory traffic and energy.</li><li>Google&#x27;s first TPU used a 256 × 256 8-bit systolic array; Ironwood is the 7th generation.</li><li>NPUs bring similar ideas to phones and laptops.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does each processing element in a systolic array typically do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">A multiply-accumulate (MAC)</button></li><li><button type="button" class="quiz-opt" data-correct="0">Branch prediction</button></li><li><button type="button" class="quiz-opt" data-correct="0">Instruction decoding</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A multiply-accumulate (MAC). PEs multiply incoming values and add to a running sum.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why do systolic arrays need less memory bandwidth?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">They don&#x27;t use data</button></li><li><button type="button" class="quiz-opt" data-correct="1">Each fetched value is reused by many PEs as it flows through</button></li><li><button type="button" class="quiz-opt" data-correct="0">They use only SRAM</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Each fetched value is reused by many PEs as it flows through. Operand reuse is the key to their energy efficiency.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> How many MAC units did the first TPU&#x27;s matrix unit have?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">4,096</button></li><li><button type="button" class="quiz-opt" data-correct="1">65,536</button></li><li><button type="button" class="quiz-opt" data-correct="0">1 million</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 65,536. 256 × 256 = 65,536 8-bit MACs.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/tpu-systolic">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-accelerators-gpu-simt.html"><small>← Previous</small>GPU architecture and SIMT</a><a class="pager-next" href="comp-arch-accelerators-domain-specific-architecture.html"><small>Next →</small>Domain-specific architecture</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

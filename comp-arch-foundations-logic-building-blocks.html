@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logic building blocks for architects · NishantVerse</title>
+  <meta name="description" content="Logic building blocks for architects — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-foundations-logic-building-blocks.html">
+  <meta property="og:title" content="Logic building blocks for architects · NishantVerse">
+  <meta property="og:description" content="Logic building blocks for architects — a lesson in the Computer Architecture course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/comp-arch-foundations-logic-building-blocks.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Computer Architecture</span><span class="toc-progress" data-course-progress="comp-arch"></span></summary>
+          <a class="toc-overview" href="comp-arch.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Foundations: bits, logic and the stored-program computer</span><ol class="toc-lessons"><li><a href="comp-arch-foundations-what-is-computer-architecture.html" data-lesson="comp-arch/what-is-computer-architecture">What is computer architecture?</a></li><li><a href="comp-arch-foundations-number-systems.html" data-lesson="comp-arch/number-systems">Number systems: binary, hex and friends</a></li><li><a href="comp-arch-foundations-data-representation.html" data-lesson="comp-arch/data-representation">Data representation: integers, floats and text</a></li><li><a href="comp-arch-foundations-logic-building-blocks.html" data-lesson="comp-arch/logic-building-blocks" aria-current="page" class="is-current">Logic building blocks for architects</a></li><li><a href="comp-arch-foundations-von-neumann-harvard.html" data-lesson="comp-arch/von-neumann-harvard">Von Neumann vs Harvard, and a little history</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Instruction sets and assembly</span><ol class="toc-lessons"><li><a href="comp-arch-isa-what-is-an-isa.html" data-lesson="comp-arch/what-is-an-isa">What an ISA defines</a></li><li><a href="comp-arch-isa-risc-vs-cisc.html" data-lesson="comp-arch/risc-vs-cisc">RISC vs CISC</a></li><li><a href="comp-arch-isa-risc-v-arm-x86.html" data-lesson="comp-arch/risc-v-arm-x86">RISC-V, Arm and x86 today</a></li><li><a href="comp-arch-isa-addressing-modes.html" data-lesson="comp-arch/addressing-modes">Addressing modes</a></li><li><a href="comp-arch-isa-assembly-basics.html" data-lesson="comp-arch/assembly-basics">Reading assembly: a first RISC-V program</a></li><li><a href="comp-arch-isa-calling-conventions.html" data-lesson="comp-arch/calling-conventions">Function calls, the stack and calling conventions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Building a CPU: datapath and control</span><ol class="toc-lessons"><li><a href="comp-arch-datapath-single-cycle-cpu.html" data-lesson="comp-arch/single-cycle-cpu">A single-cycle CPU</a></li><li><a href="comp-arch-datapath-multi-cycle-cpu.html" data-lesson="comp-arch/multi-cycle-cpu">Multi-cycle CPUs</a></li><li><a href="comp-arch-datapath-microprogramming.html" data-lesson="comp-arch/microprogramming">Microprogramming and microcode</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Pipelining</span><ol class="toc-lessons"><li><a href="comp-arch-pipelining-pipelining-basics.html" data-lesson="comp-arch/pipelining-basics">Pipelining basics</a></li><li><a href="comp-arch-pipelining-pipeline-hazards.html" data-lesson="comp-arch/pipeline-hazards">Hazards, forwarding and stalls</a></li><li><a href="comp-arch-pipelining-branch-prediction.html" data-lesson="comp-arch/branch-prediction">Branch prediction</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Superscalar and out-of-order execution</span><ol class="toc-lessons"><li><a href="comp-arch-out-of-order-superscalar-ilp.html" data-lesson="comp-arch/superscalar-ilp">Instruction-level parallelism and superscalar cores</a></li><li><a href="comp-arch-out-of-order-tomasulo.html" data-lesson="comp-arch/tomasulo">Tomasulo&#x27;s algorithm</a></li><li><a href="comp-arch-out-of-order-rob-renaming-speculation.html" data-lesson="comp-arch/rob-renaming-speculation">Reorder buffer, renaming and speculation</a></li><li><a href="comp-arch-out-of-order-vliw.html" data-lesson="comp-arch/vliw">VLIW and the compiler&#x27;s role</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Caches</span><ol class="toc-lessons"><li><a href="comp-arch-caches-cache-basics.html" data-lesson="comp-arch/cache-basics">Why caches work</a></li><li><a href="comp-arch-caches-cache-mapping.html" data-lesson="comp-arch/cache-mapping">Cache organisation: direct-mapped to fully associative</a></li><li><a href="comp-arch-caches-replacement-write-policies.html" data-lesson="comp-arch/replacement-write-policies">Replacement and write policies</a></li><li><a href="comp-arch-caches-multilevel-caches-amat.html" data-lesson="comp-arch/multilevel-caches-amat">Multilevel caches and AMAT</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Virtual memory and main memory</span><ol class="toc-lessons"><li><a href="comp-arch-memory-virtual-memory-paging.html" data-lesson="comp-arch/virtual-memory-paging">Virtual memory and paging</a></li><li><a href="comp-arch-memory-tlb.html" data-lesson="comp-arch/tlb">The TLB</a></li><li><a href="comp-arch-memory-dram-hbm-organization.html" data-lesson="comp-arch/dram-hbm-organization">DRAM organisation, DDR and HBM</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Cache coherence and memory consistency</span><ol class="toc-lessons"><li><a href="comp-arch-coherence-cache-coherence-mesi.html" data-lesson="comp-arch/cache-coherence-mesi">Cache coherence and MESI</a></li><li><a href="comp-arch-coherence-directory-protocols.html" data-lesson="comp-arch/directory-protocols">Directory-based coherence</a></li><li><a href="comp-arch-coherence-memory-consistency.html" data-lesson="comp-arch/memory-consistency">Memory consistency models</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>Parallelism: SIMD, threads and multicore</span><ol class="toc-lessons"><li><a href="comp-arch-parallelism-flynn-simd-vector.html" data-lesson="comp-arch/flynn-simd-vector">Flynn&#x27;s taxonomy, SIMD and vectors</a></li><li><a href="comp-arch-parallelism-multithreading-smt.html" data-lesson="comp-arch/multithreading-smt">Multithreading and SMT</a></li><li><a href="comp-arch-parallelism-multicore-noc.html" data-lesson="comp-arch/multicore-noc">Multicore chips and networks-on-chip</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">10</span>GPUs and AI accelerators</span><ol class="toc-lessons"><li><a href="comp-arch-accelerators-gpu-simt.html" data-lesson="comp-arch/gpu-simt">GPU architecture and SIMT</a></li><li><a href="comp-arch-accelerators-tpu-systolic.html" data-lesson="comp-arch/tpu-systolic">TPUs, NPUs and systolic arrays</a></li><li><a href="comp-arch-accelerators-domain-specific-architecture.html" data-lesson="comp-arch/domain-specific-architecture">Domain-specific architecture</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">11</span>Input/output: interrupts, DMA, PCIe and CXL</span><ol class="toc-lessons"><li><a href="comp-arch-io-interrupts-dma.html" data-lesson="comp-arch/interrupts-dma">Memory-mapped I/O, interrupts and DMA</a></li><li><a href="comp-arch-io-pcie-cxl.html" data-lesson="comp-arch/pcie-cxl">PCIe and CXL</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">12</span>Performance and power</span><ol class="toc-lessons"><li><a href="comp-arch-performance-power-performance-cpi.html" data-lesson="comp-arch/performance-cpi">Measuring performance</a></li><li><a href="comp-arch-performance-power-amdahl-roofline.html" data-lesson="comp-arch/amdahl-roofline">Amdahl&#x27;s law, Gustafson&#x27;s law and the roofline</a></li><li><a href="comp-arch-performance-power-power-dvfs-dark-silicon.html" data-lesson="comp-arch/power-dvfs-dark-silicon">Power, DVFS and dark silicon</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">13</span>Hardware security</span><ol class="toc-lessons"><li><a href="comp-arch-security-spectre-meltdown.html" data-lesson="comp-arch/spectre-meltdown">Spectre and Meltdown</a></li><li><a href="comp-arch-security-side-channels-tees.html" data-lesson="comp-arch/side-channels-tees">Side channels, Rowhammer and trusted execution</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">14</span>Modern chips, trends and your next steps</span><ol class="toc-lessons"><li><a href="comp-arch-modern-chips-apple-m-series.html" data-lesson="comp-arch/apple-m-series">Case study: Apple M-series</a></li><li><a href="comp-arch-modern-chips-x86-zen-and-intel.html" data-lesson="comp-arch/x86-zen-and-intel">Case study: AMD EPYC chiplets and Intel&#x27;s hybrid cores</a></li><li><a href="comp-arch-modern-chips-arm-servers-grace.html" data-lesson="comp-arch/arm-servers-grace">Case study: Arm in the data centre and NVIDIA Grace</a></li><li><a href="comp-arch-modern-chips-architecture-trends.html" data-lesson="comp-arch/architecture-trends">Trends: chiplets, RISC-V, CXL and near-memory compute</a></li><li><a href="comp-arch-modern-chips-comp-arch-interview-questions.html" data-lesson="comp-arch/comp-arch-interview-questions">Computer architecture interview questions</a></li><li><a href="comp-arch-modern-chips-comp-arch-learning-path.html" data-lesson="comp-arch/comp-arch-learning-path">How to keep learning computer architecture</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="comp-arch/logic-building-blocks" data-course="comp-arch">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="comp-arch.html">Computer Architecture</a> / <span>Chapter 1</span></nav>
+        <p class="section-kicker">Chapter 1: Foundations: bits, logic and the stored-program computer · Lesson 4</p>
+        <h1>Logic building blocks for architects</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>You don&#x27;t need to design transistors to study architecture, but you do need a small toolbox of logic blocks. Every CPU is built from these pieces. If you want the circuit-level view, see <a href="vlsi-digital-boolean-logic.html">Boolean logic</a> and <a href="vlsi-digital-cmos-gates.html">CMOS gates</a> in the VLSI course.</p>
+<h3 id="combinational-blocks-no-memory">Combinational blocks (no memory)</h3>
+<p>The output depends only on the current inputs.</p>
+<ul><li><strong>Gates</strong>: AND, OR, NOT, XOR, NAND, NOR.</li><li><strong>Multiplexer (mux)</strong>: picks one of several inputs using select bits. CPUs are full of muxes: &quot;use the register value or the forwarded value?&quot;</li><li><strong>Decoder</strong>: turns an n-bit code into one of 2ⁿ outputs. Used to decode instructions and select memory rows.</li><li><strong>Adder</strong>: a full adder adds 3 bits (a, b, carry-in). Chain them to add wider numbers.</li><li><strong>Comparator</strong> and <strong>shifter</strong>: compare values; shift bits left or right.</li></ul>
+<figure class="figure figure-light"><img src="assets/img/ca-ripple-adder.png" width="720" height="288" loading="lazy" decoding="async" alt="A 4-bit ripple-carry adder: four 1-bit full adders chained by their carry signals."><figcaption>A 4-bit ripple-carry adder: four 1-bit full adders chained by their carry signals.<span class="credit">Image: Cburnett · <a href="http://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:4-bit_ripple_carry_adder.svg" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>
+<p>A ripple-carry adder is simple but slow, because the carry has to ripple through every bit. Real CPUs use faster designs such as <strong>carry-lookahead</strong> or <strong>prefix adders</strong> (Kogge-Stone and others) that compute carries in parallel. This is a nice early example of trading area for speed.</p>
+<h3 id="the-alu">The ALU</h3>
+<p>The <strong>arithmetic logic unit</strong> combines an adder, logic gates, a shifter and a mux. A few control bits choose the operation: add, subtract, AND, OR, shift, compare. Subtraction is just addition with the second input inverted and carry-in set to 1 — thanks, two&#x27;s complement!</p>
+<h3 id="sequential-blocks-with-memory">Sequential blocks (with memory)</h3>
+<p>The output depends on inputs <em>and</em> stored state. These need a <strong>clock</strong>.</p>
+<ul><li><strong>Flip-flop</strong>: stores 1 bit and updates on a clock edge.</li><li><strong>Register</strong>: a group of flip-flops, for example 64 of them for a 64-bit value.</li><li><strong>Register file</strong>: a small, fast array of registers with read and write ports. A RISC-V core has 32 integer registers.</li><li><strong>Finite state machine (FSM)</strong>: state register plus logic that decides the next state. Control units are often FSMs.</li></ul>
+<p>Timing matters too: a flip-flop needs its input stable for a <strong>setup time</strong> before the clock edge and a <strong>hold time</strong> after it. The slowest path of logic between two registers sets the maximum clock frequency. The VLSI lessons on <a href="vlsi-digital-sequential-logic.html">sequential logic</a> and <a href="vlsi-digital-power-and-timing.html">timing</a> go deeper.</p>
+<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="1I5ZMmrOfnA" aria-label="Play video: How Computers Calculate - the ALU"><img src="https://i.ytimg.com/vi/1I5ZMmrOfnA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div><figcaption><strong>Video:</strong> How Computers Calculate - the ALU — CrashCourse. <a href="https://www.youtube.com/watch?v=1I5ZMmrOfnA" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure>
+<h3 id="worked-example-a-4-bit-addition-bit-by-bit">Worked example: a 4-bit addition, bit by bit</h3>
+<p>Add 0110 (6) and 0111 (7) with a ripple-carry adder, starting from the right (bit 0):</p>
+<div class="table-wrap"><table><thead><tr><th>Bit</th><th>a</th><th>b</th><th>carry in</th><th>sum</th><th>carry out</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>3</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p>Result read from bit 3 down: <strong>1101</strong> = 13 ✓. Notice bit 2 couldn&#x27;t finish until bit 1 produced its carry — that waiting chain is exactly why ripple adders are slow for 64 bits.</p>
+<h3 id="an-everyday-analogy">An everyday analogy</h3>
+<ul><li>A <strong>mux</strong> is a railway switch: several tracks come in, one goes out, and a lever (select bits) decides which.</li><li>A <strong>register</strong> is a notepad you&#x27;re only allowed to rewrite when a bell rings (the clock edge).</li><li>A <strong>register file</strong> is a small cabinet of labelled notepads with two reading windows and one writing window.</li></ul>
+<p class="callout callout-note"><strong>Note:</strong> <strong>Common confusion:</strong> combinational logic has no memory at all — if the inputs change, the outputs change (after a small delay). Anything that must <em>remember</em> a value between cycles needs flip-flops.</p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Muxes, decoders, adders and shifters are the combinational toolbox.</li><li>The ALU is a few blocks plus a mux that picks the operation.</li><li>Registers and register files store state between clock edges.</li><li>The slowest logic path between registers limits clock speed.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What does a multiplexer do?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Selects one of several inputs based on control bits</button></li><li><button type="button" class="quiz-opt" data-correct="0">Stores one bit of data</button></li><li><button type="button" class="quiz-opt" data-correct="0">Adds two numbers</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Selects one of several inputs based on control bits. A mux is a selector; CPUs use them everywhere to choose data sources.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Why is a ripple-carry adder slow for 64 bits?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">It uses too much memory</button></li><li><button type="button" class="quiz-opt" data-correct="1">Each carry must wait for the carry from the previous bit</button></li><li><button type="button" class="quiz-opt" data-correct="0">It can only add positive numbers</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Each carry must wait for the carry from the previous bit. The carry chain is the critical path. Lookahead and prefix adders compute carries in parallel.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What mainly limits the maximum clock frequency?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The number of registers</button></li><li><button type="button" class="quiz-opt" data-correct="1">The slowest combinational path between two flip-flops</button></li><li><button type="button" class="quiz-opt" data-correct="0">The size of the hard disk</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The slowest combinational path between two flip-flops. The clock period must be longer than the longest register-to-register delay (plus setup time).</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="comp-arch/logic-building-blocks">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="comp-arch-foundations-data-representation.html"><small>← Previous</small>Data representation: integers, floats and text</a><a class="pager-next" href="comp-arch-foundations-von-neumann-harvard.html"><small>Next →</small>Von Neumann vs Harvard, and a little history</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>
