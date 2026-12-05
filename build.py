@@ -156,7 +156,7 @@ def page(filename, title, active, body, description, extra_head=""):
   <meta name="description" content="{esc(description)}">
   <meta name="theme-color" content="#101827">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="{url}">
   <meta property="og:title" content="{esc(full_title)}">
   <meta property="og:description" content="{esc(description)}">
@@ -232,6 +232,7 @@ def page(filename, title, active, body, description, extra_head=""):
     </footer>
   </div>
   <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
 </body>
 </html>
 """

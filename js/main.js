@@ -1,3 +1,10 @@
+// Pageviews go to GoatCounter only from the GitHub Pages host so the
+// deed.page copy does not double-count. count.js is loaded after this file.
+window.goatcounter = window.goatcounter || {};
+if (location.hostname !== "nishantdwivedi1998.github.io") {
+  window.goatcounter.no_onload = true;
+}
+
 (function () {
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".menu-toggle");
