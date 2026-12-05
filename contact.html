@@ -6,6 +6,8 @@
   <title>Contact · NishantVerse</title>
   <meta name="description" content="Contact Nishant Dwivedi via LinkedIn, or check back later for a public email and GitHub profile.">
   <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/contact.html">
   <meta property="og:title" content="Contact · NishantVerse">
   <meta property="og:description" content="Contact Nishant Dwivedi via LinkedIn, or check back later for a public email and GitHub profile.">
@@ -73,9 +75,9 @@
         <div>
           <h2>Ask a question</h2>
           <p class="muted">Visitors will be able to send a technical question for a future article once a public contact method is connected. The form is visible, but it does not send anything yet.</p>
-          <form class="form" data-ask-form>
-            <label>Your name<input type="text" name="name" autocomplete="name" disabled></label>
-            <label>Your email<input type="email" name="email" autocomplete="email" disabled></label>
+          <form class="form" data-ask-form action="#" method="post" autocomplete="off" novalidate>
+            <label>Your name<input type="text" name="name" autocomplete="off" disabled></label>
+            <label>Your email<input type="email" name="email" autocomplete="off" disabled></label>
             <label>Question<textarea name="question" disabled placeholder="A technical question you would like explained in a future note."></textarea></label>
             <button class="btn btn-primary" type="submit" disabled>Sending is not enabled yet</button>
           </form>

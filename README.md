@@ -70,3 +70,7 @@ Portrait: the source image is `source-images/nishant-illustrated.png`; run `pyth
 `publish.py` is an optional helper that mirrors the built site to a second host. It reads its credentials from outside the repository and never stores them here.
 
 Do not commit `__pycache__/` or `deployment-public.json`.
+
+## Security
+
+Anyone with the link can open and read the site. There is no login, and the contact form does not send data anywhere. Progress is stored only in the visitor's browser. Visitors cannot change the site: only the GitHub account that owns this repository can push updates to `main`. The `main` branch is protected against force-pushes and deletion. Pages are served over HTTPS, and every page includes a Content-Security-Policy and a strict-origin-when-cross-origin referrer policy.

@@ -6,6 +6,8 @@
   <title>Search · NishantVerse</title>
   <meta name="description" content="Search all NishantVerse lessons, glossary terms, news and roadmaps.">
   <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/search.html">
   <meta property="og:title" content="Search · NishantVerse">
   <meta property="og:description" content="Search all NishantVerse lessons, glossary terms, news and roadmaps.">
@@ -60,7 +62,7 @@
         <p class="section-kicker">Search</p>
         <h1>Search NishantVerse</h1>
         <p class="lede">Search every lesson, glossary term, news item and roadmap.</p>
-        <form class="search-form" role="search" data-site-search-form>
+        <form class="search-form" role="search" data-site-search-form action="search.html" method="get">
           <label class="visually-hidden" for="site-search">Search the site</label>
           <input class="search" id="site-search" type="search" name="q" placeholder="Try: FinFET, UVM, HBM, attention, garbage collection" autocomplete="off" data-site-search>
         </form>

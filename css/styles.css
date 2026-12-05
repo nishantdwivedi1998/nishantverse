@@ -721,3 +721,15 @@ a.is-done::after, .lesson-list a.is-done span::after { content: " ✓"; color: v
   body { background: #fff; color: #000; }
 }
 .section-head .btn { white-space: nowrap; }
+
+.placeholder-follow { margin-top: 1rem; }
+.section-head-spaced { margin-top: 2rem; }
+
+/* Diagram styles live here so pages do not need inline <style> tags. */
+svg.diagram .b { fill: #151d2e; stroke: #6ea8ff; stroke-width: 1.5; }
+svg.diagram .a { fill: #13283f; stroke: #8ef0b3; stroke-width: 1.5; }
+svg.diagram .w { fill: #2b2414; stroke: #f0d48e; stroke-width: 1.5; }
+svg.diagram .t { fill: #dce7f5; font: 13px "IBM Plex Sans", sans-serif; }
+svg.diagram .s { fill: #8b9bb0; font: 11px "IBM Plex Sans", sans-serif; }
+svg.diagram .h { fill: #9dc5ff; font: 600 13px "IBM Plex Sans", sans-serif; }
+svg.diagram .l { stroke: #9dc5ff; stroke-width: 1.5; fill: none; }

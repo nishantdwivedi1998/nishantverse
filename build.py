@@ -155,6 +155,8 @@ def page(filename, title, active, body, description, extra_head=""):
   <title>{esc(full_title)}</title>
   <meta name="description" content="{esc(description)}">
   <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="{url}">
   <meta property="og:title" content="{esc(full_title)}">
   <meta property="og:description" content="{esc(description)}">
@@ -534,7 +536,7 @@ def build_projects():
     <section class="section">
       <div class="wrap">
         <div class="grid grid-2">{public_cards}{cards}</div>
-        <div class="placeholder" style="margin-top:1rem">
+        <div class="placeholder placeholder-follow">
           <span class="badge badge-soon">Planned</span>
           <h3>AI learning assistant for this site</h3>
           <p>A later project can add a chatbot that answers questions using only published public articles, notes and tutorials from NishantVerse, built as a RAG application with an LLM and a vector database.</p>
@@ -566,9 +568,9 @@ def build_contact():
         <div>
           <h2>Ask a question</h2>
           <p class="muted">Visitors will be able to send a technical question for a future article once a public contact method is connected. The form is visible, but it does not send anything yet.</p>
-          <form class="form" data-ask-form>
-            <label>Your name<input type="text" name="name" autocomplete="name" disabled></label>
-            <label>Your email<input type="email" name="email" autocomplete="email" disabled></label>
+          <form class="form" data-ask-form action="#" method="post" autocomplete="off" novalidate>
+            <label>Your name<input type="text" name="name" autocomplete="off" disabled></label>
+            <label>Your email<input type="email" name="email" autocomplete="off" disabled></label>
             <label>Question<textarea name="question" disabled placeholder="A technical question you would like explained in a future note."></textarea></label>
             <button class="btn btn-primary" type="submit" disabled>Sending is not enabled yet</button>
           </form>
@@ -615,7 +617,7 @@ def related_articles(slugs):
         f'<a class="card article-card" href="{h}"><div class="meta"><span class="badge badge-sample">Sample overview</span></div><h3>{t}</h3><p>{d}</p></a>'
         for t, h, c, d in wanted
     )
-    return f'<div class="section-head" style="margin-top:2rem"><div><h2>Sample overviews</h2></div></div><div class="grid grid-2">{cards}</div>'
+    return f'<div class="section-head section-head-spaced"><div><h2>Sample overviews</h2></div></div><div class="grid grid-2">{cards}</div>'
 
 
 ROADMAPS = [
@@ -1196,7 +1198,7 @@ def build_search():
         <p class="section-kicker">Search</p>
         <h1>Search NishantVerse</h1>
         <p class="lede">Search every lesson, glossary term, news item and roadmap.</p>
-        <form class="search-form" role="search" data-site-search-form>
+        <form class="search-form" role="search" data-site-search-form action="search.html" method="get">
           <label class="visually-hidden" for="site-search">Search the site</label>
           <input class="search" id="site-search" type="search" name="q" placeholder="Try: FinFET, UVM, HBM, attention, garbage collection" autocomplete="off" data-site-search>
         </form>

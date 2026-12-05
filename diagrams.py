@@ -2,10 +2,7 @@
 
 def _svg(label, w, h, inner):
     return (f'<svg class="diagram" viewBox="0 0 {w} {h}" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">'
-            f'<title>{label}</title><style>.b{{fill:#151d2e;stroke:#6ea8ff;stroke-width:1.5}}.a{{fill:#13283f;stroke:#8ef0b3;stroke-width:1.5}}'
-            f'.w{{fill:#2b2414;stroke:#f0d48e;stroke-width:1.5}}.t{{fill:#dce7f5;font:13px "IBM Plex Sans",sans-serif}}'
-            f'.s{{fill:#8b9bb0;font:11px "IBM Plex Sans",sans-serif}}.h{{fill:#9dc5ff;font:600 13px "IBM Plex Sans",sans-serif}}'
-            f'.l{{stroke:#9dc5ff;stroke-width:1.5;fill:none}}</style>'
+            f'<title>{label}</title>'
             f'<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs>'
             f'{inner}</svg>')
 
