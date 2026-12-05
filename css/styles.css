@@ -646,17 +646,9 @@ a.is-done::after, .lesson-list a.is-done span::after { content: " ✓"; color: v
 .figure img { width: 100%; height: auto; max-height: 34rem; object-fit: contain; background: #0b1220; }
 .figure-light img { background: #fff; padding: 0.8rem; }
 .figure-svg svg { width: 100%; height: auto; padding: 1rem; }
-.figure figcaption, .video figcaption { padding: 0.7rem 1rem 0.85rem; font-size: 0.88rem; color: var(--text); border-top: 1px solid var(--line-soft); }
+.figure figcaption { padding: 0.7rem 1rem 0.85rem; font-size: 0.88rem; color: var(--text); border-top: 1px solid var(--line-soft); }
 .credit { display: block; margin-top: 0.3rem; font-size: 0.75rem; color: var(--text-soft); }
 .credit a { color: var(--text-soft); }
-.video { margin: 1.6rem 0; background: var(--bg-elev); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
-.video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
-.video-frame iframe, .video-facade { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video-facade { padding: 0; cursor: pointer; background: #000; }
-.video-facade img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity .2s; }
-.video-facade:hover img { opacity: 1; }
-.video-facade .play { position: absolute; left: 50%; top: 50%; width: 72px; height: 50px; transform: translate(-50%, -50%); background: rgba(220, 30, 30, 0.92); border-radius: 14px; }
-.video-facade .play::after { content: ""; position: absolute; left: 29px; top: 15px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
 
 .callout { border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin: 1.3rem 0; font-size: 0.95rem; }
 .callout ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }

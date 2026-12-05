@@ -34,8 +34,6 @@ People often say "a quantum computer tries all answers at once". That is mislead
 
 Quantum computers won't replace your laptop. They are specialized accelerators for specific problems.
 
-!video g_IaVepNDT4 | How Does a Quantum Computer Work? | Veritasium
-
 @takeaways
 - A qubit can be in a superposition of 0 and 1; measurement gives one result.
 - Superposition, entanglement and interference are the key ideas.
@@ -102,8 +100,6 @@ Qiskit's API changes between versions, so check the current docs if something er
 - **Grover's search:** finds an item in an unsorted list in about √N steps instead of N.
 - **Shor's algorithm:** factors large numbers efficiently on a fault-tolerant machine.
 - **VQE and QAOA:** hybrid quantum-classical algorithms for chemistry and optimization on today's noisy hardware.
-
-!video F_Riqjdh2oM | Quantum Computing for Computer Scientists | Microsoft Research
 
 @takeaways
 - Quantum circuits apply gates (rotations) to qubits and measure at the end.
@@ -203,8 +199,6 @@ In late 2024 Google reported "below threshold" error correction on its Willow ch
 ### My honest take
 
 Quantum computing is real science with real progress, but timelines in press releases are goals, not guarantees. If you want to enter the field from VLSI, good entry points are cryo-electronics, microwave/RF design, control systems, fabrication of superconducting devices, and quantum software.
-
-!video -UlxHPIEVqA | The Map of Quantum Computing | Domain of Science
 
 @takeaways
 - Today's quantum computers are noisy (NISQ); error correction is the path to useful machines.

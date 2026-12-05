@@ -85,8 +85,6 @@ A dust particle can be thousands of times bigger than a transistor. One particle
 - The cycle time from bare wafer to finished wafer is often **two to four months** at advanced nodes.
 - A leading-edge fab costs **tens of billions of dollars**.
 
-!video dX9CGRZwD-w | How are Microchips Made? | Branch Education
-
 ### Front-end vs back-end of line
 
 - **FEOL (front-end-of-line):** building the transistors in the silicon.
@@ -159,8 +157,6 @@ Before EUV, fabs used **multi-patterning** — splitting one dense layer into tw
 EUV light is absorbed by almost everything, even air, so the whole system is in vacuum and uses **mirrors** instead of lenses. The light is made by hitting tiny droplets of molten tin with a powerful laser, tens of thousands of times per second, creating a plasma that emits 13.5 nm light. ASML in the Netherlands is the only company that makes EUV scanners.
 
 !img euv-tool | An early extreme ultraviolet (EUV) lithography tool at a US national laboratory.
-
-!video MiUHjLxm3V0 | The Closest Thing We Have to Alien Technology (EUV lithography) | Veritasium
 
 ### High-NA EUV: the latest step
 

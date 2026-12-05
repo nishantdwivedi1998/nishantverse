@@ -294,7 +294,7 @@ def build_home():
           <div>
             <p class="section-kicker">Courses</p>
             <h2>Learn step by step</h2>
-            <p class="muted">Seven free courses, each split into chapters and short lessons with diagrams, videos, key takeaways and a quick quiz. Your progress is saved in your own browser.</p>
+            <p class="muted">Seven free courses, each split into chapters and short lessons with diagrams, key takeaways and a quick quiz. Your progress is saved in your own browser.</p>
           </div>
           <a class="btn btn-ghost" href="explore.html">All courses</a>
         </div>
@@ -1249,7 +1249,7 @@ def main():
     html_files = sorted(ROOT.glob("*.html"))
     lessons = sum(len(c["lessons"]) for c in COURSES)
     print(f"Wrote {len(html_files)} HTML pages in {ROOT}")
-    print(f"Courses: {len(COURSES)}, lessons: {lessons}, images used: {len(STATS['images'])}, videos used: {len(STATS['videos'])}, glossary terms: {len(GLOSSARY_ALL)}, news items: {len(NEWS['items'])}")
+    print(f"Courses: {len(COURSES)}, lessons: {lessons}, images used: {len(STATS['images'])}, glossary terms: {len(GLOSSARY_ALL)}, news items: {len(NEWS['items'])}")
 
 
 if __name__ == "__main__":

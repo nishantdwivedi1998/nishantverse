@@ -45,7 +45,8 @@ build/
 - `git revert <commit>` — create a new commit that undoes an old one (safe for shared history).
 - Be careful with `git reset --hard` and force pushes — they can throw away work.
 
-!video RGOj5yH7evk | Git and GitHub for Beginners – Crash Course | freeCodeCamp.org
+
+Think of Git as save points in a game. Each commit is a snapshot you can return to. Branches are alternate playthroughs that you can later merge. The commands above are the ones I actually use day to day — you don't need the rest of Git to be useful with it.
 
 @takeaways
 - Git saves snapshots (commits) so you can go back and see changes.

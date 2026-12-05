@@ -134,8 +134,6 @@ Simple shrinking became very hard around the 2010s. Wires got slow, leakage grew
 
 People now talk about "More Moore" (keep shrinking) and "More than Moore" (add new features through packaging, sensors, RF, power chips).
 
-!video OwS9aTE2Go4 | Transistors – The Invention That Changed The World | Real Engineering
-
 @takeaways
 - Moore's law is an industry trend: transistor counts doubled about every two years for decades.
 - Smaller transistors improve power, performance and area (PPA) and lower cost per transistor.

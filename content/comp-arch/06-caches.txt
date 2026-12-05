@@ -50,9 +50,6 @@ for (j = 0; j < N; j++)
 
 Both loops do the same arithmetic, but for large N the second can be many times slower. Understanding caches is one of the most practical skills in this whole course.
 
-!video b7y3rN-NX5E | Cache Design and Management (ETH Zürich DDCA, Lecture 23) | Onur Mutlu Lectures
-
-
 ### Worked example: hits and misses in an array loop
 
 We sum 16 four-byte integers stored from address 0. Lines are 64 bytes, so all 16 integers (16 × 4 = 64 bytes) fit in **one** line. The cache starts empty.
@@ -139,7 +136,6 @@ Try changing one thing at a time: doubling associativity to 8-way halves the set
 
 L1 caches on today's CPUs are commonly 8- to 12-way; last-level caches often 16-way or more.
 
-
 ### Worked example: direct-mapped vs 2-way, access by access
 
 A tiny cache with **4 lines of 16 bytes**. Block number = address ÷ 16.
@@ -219,7 +215,6 @@ Write-through caches usually have a **write buffer**, so the CPU doesn't wait fo
 - **No-write-allocate**: write directly to the next level, don't bring the line in. Usually paired with write-through.
 
 Streaming code that writes huge buffers it won't read again can use **non-temporal (streaming) stores** to avoid polluting the cache.
-
 
 ### Worked example: LRU vs FIFO in one 2-way set
 
@@ -313,7 +308,6 @@ Without the L2: 4 + 0.05 × 300 = **19 cycles**. The L2 cuts average access time
 - **Big L3s via 3D stacking**: AMD's 3D V-Cache stacks extra SRAM on top of the compute die to multiply L3 capacity — a nice link to [3D stacking and hybrid bonding](@vlsi/3d-hybrid-bonding).
 
 !tip To see your own machine's caches on Linux, run `lscpu` or look in `/sys/devices/system/cpu/cpu0/cache/`. Tools like `perf stat -e cache-misses` show how often your program misses.
-
 
 ### Step by step: why the L2 formula nests
 

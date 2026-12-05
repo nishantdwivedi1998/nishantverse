@@ -15,7 +15,6 @@ Chapter file format:
     = explanation
 Directives inside a lesson body:
     !img key | caption      (key from content_images.json)
-    !video ID | title | channel
     !svg name | caption     (name from diagrams.py)
     !note text   /   !tip text
 Links: [text](@course/lesson-slug) points to another lesson; normal URLs work too.
@@ -118,7 +117,6 @@ class Ctx:
         self.resolver = resolver
         self.diagrams = diagrams
         self.images = []
-        self.videos = []
         self.headings = []
 
 
@@ -156,14 +154,6 @@ def figure_img(key, caption, ctx):
             f'<a href="{esc(im["page"])}" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>')
 
 
-def figure_video(vid, title, channel, ctx):
-    ctx.videos.append(vid)
-    return (f'<figure class="video"><div class="video-frame"><button class="video-facade" type="button" data-yt="{esc(vid)}" aria-label="Play video: {esc(title)}">'
-            f'<img src="https://i.ytimg.com/vi/{esc(vid)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">'
-            f'<span class="play" aria-hidden="true"></span></button></div>'
-            f'<figcaption><strong>Video:</strong> {esc(title)} — {esc(channel)}. '
-            f'<a href="https://www.youtube.com/watch?v={esc(vid)}" rel="noopener noreferrer">Watch on YouTube</a></figcaption></figure>')
-
 
 def md(text, ctx):
     lines = text.split("\n")
@@ -192,8 +182,7 @@ def md(text, ctx):
             flush(); key, _, cap = st[5:].partition("|")
             out.append(figure_img(key.strip(), cap.strip(), ctx)); i += 1; continue
         if st.startswith("!video "):
-            flush(); bits = [b.strip() for b in st[7:].split("|")]
-            out.append(figure_video(bits[0], bits[1], bits[2], ctx)); i += 1; continue
+            raise SystemExit(f"Video embeds have been removed; leftover directive: {st}")
         if st.startswith("!svg "):
             flush(); name, _, cap = st[5:].partition("|")
             svg = ctx.diagrams[name.strip()]
@@ -236,7 +225,7 @@ def md(text, ctx):
 
 def plain(text):
     t = re.sub(r"```.*?```", " ", text, flags=re.S)
-    t = re.sub(r"^!(img|video|svg|note|tip)\s+", "", t, flags=re.M)
+    t = re.sub(r"^!(img|svg|note|tip)\s+", "", t, flags=re.M)
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
     t = re.sub(r"[#*`|>]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
@@ -280,7 +269,7 @@ def quiz_html(le):
 def lesson_page(site, course, le, prev, nxt, diagrams, resolver, stats):
     ctx = Ctx(resolver, diagrams)
     body_html = md(le["body"], ctx)
-    stats["images"].update(ctx.images); stats["videos"].update(ctx.videos)
+    stats["images"].update(ctx.images)
     take = "".join(f"<li>{inline(t, ctx)}</li>" for t in le["takeaways"])
     ch = le["chapter"]
     def navlink(x, label, cls):
@@ -361,7 +350,7 @@ def build_courses(site, diagrams):
         if key not in index:
             raise KeyError(f"Broken internal lesson link: @{key}")
         return index[key]["file"]
-    stats = {"images": set(), "videos": set()}
+    stats = {"images": set()}
     search = []
     for c in courses:
         search.append(overview_page(site, c, diagrams, resolver))

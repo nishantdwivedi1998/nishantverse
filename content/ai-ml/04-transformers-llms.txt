@@ -38,8 +38,6 @@ Each block has: multi-head attention → a feed-forward network (MLP) → with r
 
 Attention is parallel, so transformers use GPUs efficiently. And researchers found **scaling laws**: performance improves predictably with more parameters, more data and more compute. The cost: attention compares every token with every other, so cost grows with the square of the context length. Lots of research (FlashAttention, sparse attention, state-space models) tries to make long context cheaper.
 
-!video wjZofJX0v4M | Transformers, the tech behind LLMs | 3Blue1Brown
-
 @takeaways
 - Text becomes tokens, and tokens become embedding vectors.
 - Self-attention lets each token weigh every other token using queries, keys and values.
@@ -97,8 +95,6 @@ Models are tested on benchmarks (math, coding, knowledge, reasoning), red-teamed
 | LoRA | a cheap way to fine-tune by training small add-on matrices |
 | Quantization | storing weights in fewer bits (e.g., 8 or 4) to run faster and cheaper |
 | Mixture of experts (MoE) | only part of the network runs per token, saving compute |
-
-!video zjkBMFhNj_g | Intro to Large Language Models | Andrej Karpathy
 
 @takeaways
 - Pre-training teaches next-token prediction on trillions of tokens, producing a base model.
@@ -164,8 +160,6 @@ Only when prompting and RAG aren't enough — for example, to teach a specific s
 - Always verify important facts. LLMs can sound confident and be wrong.
 - Don't paste confidential or personal data into public tools.
 - Evaluate with a test set of real questions, not just a few demos.
-
-!video kCc8FmEb1nY | Let's build GPT: from scratch, in code, spelled out | Andrej Karpathy
 
 @takeaways
 - Clear, specific prompts with examples improve results a lot.

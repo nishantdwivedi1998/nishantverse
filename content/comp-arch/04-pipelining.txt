@@ -29,9 +29,6 @@ With 5 balanced stages, the ideal speed-up is 5×. In practice it's less because
 
 If 5 stages are good, why not 30? Intel's Pentium 4 (2000s) went very deep — around 20 and later 31 stages — to reach high clock frequencies. The lesson learned: deeper pipelines raise clock speed but make each mispredicted branch more expensive and burn more power. Most modern high-performance cores use moderate depths (very roughly 10–20 stages) and get speed from width and out-of-order execution instead.
 
-!video rtAlC5J1U40 | Advanced CPU Designs | CrashCourse
-
-
 ### Worked example: how much faster, really?
 
 Run 1,000 instructions. Each stage takes 200 ps; pipeline registers add 20 ps per stage.
@@ -123,7 +120,6 @@ Two more hazard types appear when instructions can run out of order:
 
 In a simple in-order 5-stage pipeline, WAR and WAW can't cause trouble. They matter for out-of-order cores, where **register renaming** removes them (chapter 5).
 
-
 ### Worked example: counting stalls
 
 ```text
@@ -214,7 +210,6 @@ for (int i = 0; i < n; i++)
 Running this on sorted data is famously much faster than on random data, purely because the branch becomes predictable. Compilers sometimes avoid the branch entirely with a **conditional move** or select instruction.
 
 !note Speculation past branches is also the root of the Spectre security problem, which we cover in the security chapter: [Spectre and Meltdown](@comp-arch/spectre-meltdown).
-
 
 ### Worked example: the 2-bit counter on a loop
 

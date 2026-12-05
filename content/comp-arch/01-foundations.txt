@@ -40,7 +40,6 @@ These goals fight each other. A bigger cache is faster but costs area and power.
 
 !tip A great habit: whenever you meet a new idea in this course, ask "which goal does this help, and what does it cost?" That one question explains most design decisions.
 
-
 ### An everyday analogy
 
 Think of a car. The **ISA** is like the driver's controls: steering wheel, pedals, gear stick. Every driver knows them, and they stay the same across models. The **microarchitecture** is the engine under the bonnet: petrol, diesel, hybrid or electric. Very different inside, but you drive them all the same way. The **system architecture** is the road network, fuel stations and parking: how the car connects to everything else.
@@ -126,9 +125,6 @@ print(int("ca", 16))       # 202
 ### Units that confuse everyone
 
 Memory sizes use powers of 2: 1 KiB = 1024 bytes, 1 MiB = 1024 KiB, 1 GiB = 1024 MiB. Storage makers and network speeds usually use powers of 10: 1 KB = 1000 bytes, 1 GB = 10⁹ bytes. This is why a "1 TB" drive shows up as about 931 GiB in your operating system.
-
-!video 1GSjbWt0c9M | Representing Numbers and Letters with Binary | CrashCourse
-
 
 ### Worked example: converting 202 to binary, step by step
 
@@ -225,7 +221,6 @@ Characters are stored as numbers too. **ASCII** uses 7 bits for English letters,
 
 A 32-bit value takes 4 bytes in memory. **Little-endian** machines store the least significant byte first; **big-endian** store the most significant byte first. x86, and Arm and RISC-V as normally used, are little-endian. Network protocols traditionally use big-endian ("network byte order").
 
-
 ### Worked example: decoding a float by hand
 
 The bit pattern in the IEEE 754 picture above is `0 01111100 01000000000000000000000`.
@@ -302,9 +297,6 @@ The output depends on inputs *and* stored state. These need a **clock**.
 - **Finite state machine (FSM)**: state register plus logic that decides the next state. Control units are often FSMs.
 
 Timing matters too: a flip-flop needs its input stable for a **setup time** before the clock edge and a **hold time** after it. The slowest path of logic between two registers sets the maximum clock frequency. The VLSI lessons on [sequential logic](@vlsi/sequential-logic) and [timing](@vlsi/power-and-timing) go deeper.
-
-!video 1I5ZMmrOfnA | How Computers Calculate - the ALU | CrashCourse
-
 
 ### Worked example: a 4-bit addition, bit by bit
 
@@ -397,9 +389,6 @@ Modern CPUs are a **modified Harvard** design: main memory is shared (von Neuman
 - **2010s–2020s**: RISC-V, Arm in laptops and servers, GPUs and AI accelerators, chiplets.
 
 !img ca-intel-4004 | An opened Intel 4004 package, a 4-bit processor from 1971.
-
-!video FZGugFqdr60 | The Central Processing Unit (CPU) | CrashCourse
-
 
 ### Worked example: running three instructions by hand
 

@@ -38,9 +38,6 @@ Five bits per register field gives 2⁵ = 32 registers. Notice the register fiel
 
 Software is expensive to rewrite, so ISAs are designed to live for decades. x86 traces back to 1978, and programs from long ago can still run on new x86 chips. New features are added as **extensions** (vector, crypto, AI matrix instructions) instead of breaking old code.
 
-!video zltgXvg6r3k | Instructions & Programs | CrashCourse
-
-
 ### Worked example: encoding `add x5, x6, x7`
 
 From the RISC-V spec, `add` uses opcode 0110011, funct3 000 and funct7 0000000.
@@ -115,7 +112,6 @@ Modern x86 chips decode complex instructions into simple internal **micro-operat
 So the honest modern view is: the ISA still matters for decoder complexity, code density, power and the software ecosystem, but the microarchitecture behind it matters even more for raw performance.
 
 !note Arm's name originally stood for Acorn RISC Machine (later Advanced RISC Machines). RISC-V is literally the fifth RISC ISA from Berkeley.
-
 
 ### Worked example: the iron law with real-looking numbers
 
@@ -206,7 +202,6 @@ x86-64:  mov  rax, rsi
 
 x86's two-operand form (destination is also a source) is one of the small things that makes it feel different.
 
-
 ### An everyday analogy
 
 Think of the three ISAs as three ways of publishing a language:
@@ -290,7 +285,6 @@ Branches and many data references use offsets from the program counter. This mak
 ### Immediates have limits
 
 A 32-bit instruction can't hold a full 32-bit constant plus an opcode. RISC-V uses `lui` (load upper immediate) to set the top 20 bits and `addi` for the lower 12 bits. Assemblers hide this behind the pseudo-instruction `li`.
-
 
 ### Worked example: computing addresses
 
@@ -390,7 +384,6 @@ Each loop iteration is 5 instructions: one load, three ALU operations and one br
 - **RARS** and **Venus** are free RISC-V simulators where you can step through instructions and watch registers change.
 - On Linux, `gcc -O2 -S file.c` writes the assembly to `file.s`, and `objdump -d` disassembles a compiled program.
 
-
 ### Worked example: trace the loop with real numbers
 
 Array = [5, 7, 9] at address 0x2000, so a0 = 0x2000 and a1 = 3 on entry.
@@ -473,7 +466,6 @@ A stack frame typically holds the saved return address, saved registers, local v
 - **Calls and returns are very common**, so CPUs have a **return address stack** predictor that guesses where `ret` goes.
 - **Register count matters**: more argument registers means fewer slow stack accesses.
 - **Security**: many attacks overwrite the saved return address on the stack. Hardware defences like Arm's pointer authentication, Intel CET shadow stacks and RISC-V's control-flow integrity extensions protect it. We'll come back to this in the security chapter.
-
 
 ### Worked example: who saves what?
 

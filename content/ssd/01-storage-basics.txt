@@ -41,8 +41,6 @@ An SSD stores data in **NAND flash** chips. No moving parts.
 
 Flash is not perfect. It wears out after a limited number of writes, it can't overwrite data in place, and stored charge slowly leaks. The whole job of an SSD controller is to hide these weaknesses. We'll see how in the next chapters.
 
-!video 5Mh3o886qpg | How do SSDs Work? | Branch Education
-
 @takeaways
 - HDDs use spinning magnetic platters; SSDs use NAND flash with no moving parts.
 - SSDs have far lower latency and higher parallelism than HDDs.

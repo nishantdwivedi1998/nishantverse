@@ -6,7 +6,7 @@ Personal learning website of [Nishant Dwivedi](https://www.linkedin.com/in/nisha
 
 ## What's inside
 
-- **7 courses → chapters → lessons.** Every lesson has a reading time, diagrams/images/videos, key takeaways, a 3-question self-check quiz, previous/next navigation and a sidebar table of contents.
+- **7 courses → chapters → lessons.** Every lesson has a reading time, diagrams and images, key takeaways, a 3-question self-check quiz, previous/next navigation and a sidebar table of contents.
 - **Progress tracking** in the visitor's own browser (`localStorage`, key `nv-progress`). Nothing is sent to a server.
 - **Site-wide search** (`search.html` + generated `search-index.json`), a large **glossary**, **learning roadmaps** and a dated, sourced **news** page.
 
@@ -35,7 +35,6 @@ Lesson text in simple markdown: ### headings, - lists, 1. lists, | tables |, ```
 
 !img key | caption          (key from content_images.json, files in assets/img/)
 !svg name | caption         (diagram from diagrams.py)
-!video YOUTUBE_ID | title | channel
 !note text      !tip text
 
 @takeaways
@@ -49,11 +48,10 @@ Lesson text in simple markdown: ### headings, - lists, 1. lists, | tables |, ```
 
 A broken `@course/slug` lesson link stops the build, so internal links can't silently break.
 
-### Images and videos
+### Images and diagrams
 
 - Images come from Wikimedia Commons (public domain or Creative Commons). Their file, size, licence, author and source page are listed in `content_images.json`, and every figure shows its credit.
 - Diagrams in `diagrams.py` are drawn for this site as inline SVG.
-- Videos are from well-known educational channels and load only when clicked (privacy-friendly `youtube-nocookie.com`).
 
 ### News
 

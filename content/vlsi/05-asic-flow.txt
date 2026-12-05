@@ -37,8 +37,6 @@ When someone says "chip design", they usually mean a long chain of steps, each d
 
 At advanced nodes, one mask set alone can cost millions of dollars, and a full design project much more. A bug that escapes to silicon can cost months. That is why so much effort goes into verification before tapeout.
 
-!video dX9CGRZwD-w | How are Microchips Made? | Branch Education
-
 @takeaways
 - Front-end: spec, architecture, RTL and verification.
 - Middle: synthesis, DFT and static timing analysis.

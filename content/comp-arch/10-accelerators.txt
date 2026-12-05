@@ -37,9 +37,6 @@ When a warp waits for memory, the scheduler simply issues from another ready war
 
 Since NVIDIA's Volta generation (2017), GPUs include **tensor cores**: units that do small matrix multiply-accumulate operations in one go, in formats like FP16, BF16, FP8 and lower. Most AI throughput today comes from these units, not the regular lanes. Apple's M5 (October 2025) similarly added a "Neural Accelerator" inside each GPU core ([Apple Newsroom](https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/)).
 
-!video h9Z4oGN89MU | How do Graphics Cards Work? Exploring GPU Architecture | Branch Education
-
-
 ### Worked example: how many warps hide the latency?
 
 Each warp does **4 cycles** of maths, then issues a memory load that takes **400 cycles** to return.
@@ -121,7 +118,6 @@ Later generations added training, BF16 support, HBM and fast chip-to-chip links.
 
 The flip side: they're only great at what they were designed for. Workloads that don't map well to dense matrix math can run poorly.
 
-
 ### Worked example: where "92 TOPS" came from
 
 The first TPU's matrix unit: 256 × 256 = **65,536** MACs, at **700 MHz** (from the 2017 paper).
@@ -200,7 +196,6 @@ A DSA only wins if the software stack can use it. Compilers like XLA and MLIR, k
 ### The cost side
 
 A new chip costs a lot to design and verify, and a DSA serves a narrower market. Chiplets help by letting companies reuse standard dies (I/O, memory interfaces) and add one custom accelerator die.
-
 
 ### Worked example: why data movement dominates
 

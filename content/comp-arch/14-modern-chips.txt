@@ -347,10 +347,9 @@ Computer architecture is deep, and the best way to learn it is to **read, build 
 - **"Digital Design and Computer Architecture"** by Harris and Harris (RISC-V edition available) — great for the hardware side with HDL.
 - **"A Primer on Memory Consistency and Cache Coherence"** (Nagarajan, Sorin, Hill, Wood) — for coherence and consistency in depth.
 
-### Free lectures
+### Lectures and courses
 
-- **Onur Mutlu's lectures** (ETH Zürich and Carnegie Mellon) on YouTube — full courses from digital design to advanced memory systems.
-- **MIT OpenCourseWare** and many university courses publish slides and labs.
+Many universities publish slides, labs and recorded lectures as open courseware (for example MIT OpenCourseWare). Use them as a second pass after you have tried the ideas in this course yourself.
 
 ### Build things
 

@@ -143,19 +143,6 @@
     });
   });
 
-  /* ---------- click-to-load YouTube (no cookies until played) ---------- */
-  document.querySelectorAll(".video-facade[data-yt]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-yt");
-      const f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
-      f.title = btn.getAttribute("aria-label") || "YouTube video";
-      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      f.allowFullscreen = true;
-      f.loading = "lazy";
-      btn.replaceWith(f);
-    });
-  });
 
   /* ---------- news filter ---------- */
   const filters = Array.from(document.querySelectorAll("[data-news-filter]"));

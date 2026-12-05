@@ -39,9 +39,6 @@ if (x < array1_size)             // predicted taken, even when x is too big
 
 Since 2018, many related issues have been found — for example L1TF/Foreshadow, MDS, and others that leaked data from various internal buffers. The lasting lesson for architects: **microarchitectural state is part of the security boundary**. Every new predictor or buffer must be designed with leakage in mind, and this is now an active area of both research and industry practice.
 
-!video I5mRwzVvFGE | Spectre & Meltdown | Computerphile
-
-
 ### Step by step: how timing reveals a secret
 
 1. The attacker makes sure none of `probe[0×4096]`, `probe[1×4096]` ... `probe[255×4096]` is in the cache (flush them).
@@ -119,7 +116,6 @@ Common building blocks: **memory encryption** engines in the memory controller, 
 - **Pointer authentication** (Arm) and **shadow stacks** (Intel CET, also in other ISAs) protect return addresses (remember the [calling conventions](@comp-arch/calling-conventions) lesson).
 - **Memory tagging** (Arm MTE) catches many use-after-free and buffer overflow bugs.
 - **CHERI** capabilities, from Cambridge research, add bounds and permissions to every pointer; Arm built an experimental prototype board called Morello.
-
 
 ### Step by step: Prime+Probe on one cache set
 

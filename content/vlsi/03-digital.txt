@@ -42,7 +42,16 @@ NAND and NOR are called **universal gates**: you can build any other logic using
 
 From gates we build bigger blocks: **multiplexers** (pick one of many inputs), **decoders**, **adders** (a full adder adds 3 bits), **comparators** and **ALUs**. A 32-bit adder is "just" 32 full adders, plus clever tricks (like carry-lookahead) to make it fast.
 
-!video sTu3LwpF6XI | Making logic gates from transistors | Ben Eater
+
+### From transistors to a gate
+
+A MOSFET is just a voltage-controlled switch, so we can build these gates in silicon. The simplest useful example is a **CMOS inverter** (a NOT gate):
+
+- An **nMOS** sits between the output and ground. When the input is 1, it turns on and pulls the output to 0.
+- A **pMOS** sits between the output and the supply. When the input is 0, it turns on and pulls the output to 1.
+- They are never both strongly on at the same time, which is why CMOS logic uses so little power when it isn't switching.
+
+AND, OR and XOR are just clever arrangements of the same idea — usually built from NAND or NOR, the natural, cheap gates in CMOS. We build these properly in [CMOS logic gates](@vlsi/cmos-gates).
 
 @takeaways
 - Digital chips work with bits; hex is a compact way to write binary.
@@ -151,7 +160,6 @@ A **finite state machine (FSM)** is a design pattern for control logic. It has a
 ### Synchronous design
 
 Almost all chips use **synchronous design**: everything is clocked by a common clock (or a few clocks), and combinational logic sits between flip-flops. The longest path between two flip-flops sets the maximum clock frequency. That idea leads straight into timing analysis, which we will meet in the ASIC flow chapter.
-
 
 !tip Flip-flops and registers are the building blocks of CPU pipelines. See [pipelining basics](@comp-arch/pipelining-basics) in the Computer Architecture course.
 

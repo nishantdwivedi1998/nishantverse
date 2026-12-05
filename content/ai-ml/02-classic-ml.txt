@@ -50,8 +50,6 @@ print(round(w, 2), round(b, 2))      # close to 2.0 and 1.0
 
 For yes/no questions (spam or not), we pass the linear output through a **sigmoid** function that squeezes it between 0 and 1, so it can be read as a probability. Despite its name, logistic regression is a **classification** model.
 
-!video IHZwWFHWa-w | Gradient descent, how neural networks learn | 3Blue1Brown
-
 @takeaways
 - Linear regression fits y = w·x + b by minimizing mean squared error.
 - Gradient descent repeatedly steps weights against the gradient of the loss.

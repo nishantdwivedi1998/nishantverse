@@ -100,7 +100,7 @@ Training = finding the weights that make the loss as small as possible. Most met
 
 ### How much math do you need?
 
-To *use* ML tools well: the intuition above is enough. To *research* new methods: go deeper into linear algebra, calculus, probability and optimization. Great free resource: 3Blue1Brown's "Essence of linear algebra" and "Essence of calculus" series.
+To *use* ML tools well: the intuition above is enough. To *research* new methods: go deeper into linear algebra, calculus, probability and optimization, and practise by working tiny examples by hand until the pictures feel natural.
 
 @takeaways
 - Vectors and matrices hold data and weights; deep learning is mostly matrix multiplication.

@@ -9,7 +9,7 @@ I've arranged this course as one long climb. We start with number systems, logic
 
 !svg ca-cpu-core | A modern CPU core in one picture: a front end that fetches and predicts, an out-of-order engine that runs instructions in parallel, and a memory system of caches that keeps it fed.
 
-!video 16zrEPOsIcI | How do CPUs Work? | Branch Education
+Look at the diagram for a moment — it is the map for the whole course. On the left, a **branch predictor** and **fetch** block pull in the next instructions. In the middle, an **out-of-order engine** (reservation stations, ALUs, a reorder buffer) runs ready work as soon as it can, then commits results in program order. Underneath, **L1 / L2 caches** and the path to DRAM keep the core fed. Every later chapter zooms in on one of those blocks.
 
 !tip This course pairs well with the VLSI course. Computer architecture decides *what* the chip should do; VLSI is *how* it is built in silicon. Good places to cross over are [CMOS gates](@vlsi/cmos-gates), [sequential logic](@vlsi/sequential-logic), [SRAM](@vlsi/sram) and [DRAM and HBM](@vlsi/dram-hbm).
 

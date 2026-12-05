@@ -15,4 +15,5 @@ We start with Python (the most useful language for engineers today), then data t
 - Use a free online notebook (Google Colab, Kaggle) or install Python locally.
 - Build tiny tools for your own life: rename files, plot data, parse a log.
 
-!video rfscVS0vtbw | Learn Python – Full Course for Beginners | freeCodeCamp.org
+If you are completely new to Python, start with the first lesson and type every example. A short, regular habit — even twenty minutes — beats binge-reading a long tutorial and then forgetting it.
+

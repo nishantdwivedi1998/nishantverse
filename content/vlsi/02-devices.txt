@@ -86,8 +86,6 @@ Even when "off", a tiny current still leaks. As transistors shrank, the gate str
 
 !img mosfet-ic | Cross-section of a MOSFET inside a real integrated circuit, with contacts and metal layers above it.
 
-!video IcrBqCFLHIY | How Does a Transistor Work? | Veritasium
-
 @takeaways
 - A MOSFET has a source, drain, gate and body. The gate is insulated from the channel.
 - In an nMOS, a gate voltage above the threshold voltage forms an electron channel and turns it on.

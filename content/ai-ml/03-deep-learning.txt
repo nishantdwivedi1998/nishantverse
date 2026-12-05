@@ -33,7 +33,15 @@ In image recognition, early layers learn edges, middle layers learn shapes, and 
 
 The **universal approximation theorem** says a network with enough neurons can approximate almost any function. In practice, depth plus lots of data plus lots of compute (GPUs) made them beat older methods on images, speech and language.
 
-!video aircAruvnKk | But what is a neural network? | 3Blue1Brown
+
+### A tiny example, with numbers
+
+Suppose a neuron has two inputs, weights 0.5 and −0.2, a bias of 0.1, and a ReLU activation.
+
+- Inputs 2 and 4: 0.5×2 + (−0.2)×4 + 0.1 = 0.3, then ReLU(0.3) = **0.3**.
+- Inputs 0 and 4: 0.5×0 + (−0.2)×4 + 0.1 = −0.7, then ReLU(−0.7) = **0**.
+
+That's all a single neuron does. A whole network is just many of these stacked together: the outputs of one layer become the inputs of the next. The next lesson is how those weights get chosen.
 
 @takeaways
 - A neuron computes a weighted sum plus bias, then applies an activation function.
@@ -102,7 +110,12 @@ for xb, yb in train_loader:          # batches of inputs and labels
     opt.step()                       # update weights
 ```
 
-!video Ilg3gGewQ5U | Backpropagation, intuitively | 3Blue1Brown
+
+### A tiny number crunch
+
+Imagine one weight w = 2, and the network computes y = w × x with x = 3, so y = 6. The correct answer is 5, and the loss is (y − 5)² = 1.
+
+How should w change? The chain rule says d(loss)/dw = d(loss)/dy × dy/dw = 2 × (6 − 5) × 3 = **6**. We nudge w *down* a little, because we want to reduce the loss. After one step with learning rate 0.01, w becomes 2 − 0.01×6 = **1.94**. The new prediction is 5.82 — already closer. Backpropagation is this idea, applied to every weight in a deep stack of layers.
 
 @takeaways
 - Training repeats: forward pass, loss, backward pass, weight update.
