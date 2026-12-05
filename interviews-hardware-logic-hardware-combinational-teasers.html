@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gates, adders, parity and Gray code · NishantVerse</title>
+  <meta name="description" content="Gates, adders, parity and Gray code — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/interviews-hardware-logic-hardware-combinational-teasers.html">
+  <meta property="og:title" content="Gates, adders, parity and Gray code · NishantVerse">
+  <meta property="og:description" content="Gates, adders, parity and Gray code — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/interviews-hardware-logic-hardware-combinational-teasers.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Interview Preparation</span><span class="toc-progress" data-course-progress="interviews"></span></summary>
+          <a class="toc-overview" href="interviews.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Getting ready</span><ol class="toc-lessons"><li><a href="interviews-preparation-prep-plan.html" data-lesson="interviews/prep-plan">A preparation plan that works</a></li><li><a href="interviews-preparation-resume.html" data-lesson="interviews/resume">Writing a resume that gets shortlisted</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Technical questions with answers</span><ol class="toc-lessons"><li><a href="interviews-technical-vlsi-questions.html" data-lesson="interviews/vlsi-questions">VLSI design interview questions</a></li><li><a href="interviews-technical-dv-validation-questions.html" data-lesson="interviews/dv-validation-questions">Verification and validation questions</a></li><li><a href="interviews-technical-ai-ml-questions.html" data-lesson="interviews/ai-ml-questions">AI/ML interview questions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Coding and design rounds</span><ol class="toc-lessons"><li><a href="interviews-coding-design-coding-rounds.html" data-lesson="interviews/coding-rounds">Cracking coding rounds</a></li><li><a href="interviews-coding-design-system-design.html" data-lesson="interviews/system-design">System design basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Quantitative aptitude</span><ol class="toc-lessons"><li><a href="interviews-aptitude-aptitude-percent-profit.html" data-lesson="interviews/aptitude-percent-profit">Percentages, profit and loss, interest</a></li><li><a href="interviews-aptitude-aptitude-time-speed-work.html" data-lesson="interviews/aptitude-time-speed-work">Time, speed, distance and work</a></li><li><a href="interviews-aptitude-aptitude-probability-pnc.html" data-lesson="interviews/aptitude-probability-pnc">Probability, permutations and combinations</a></li><li><a href="interviews-aptitude-aptitude-ages-ratios.html" data-lesson="interviews/aptitude-ages-ratios">Ages, ratios, averages and mixtures</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Logical reasoning</span><ol class="toc-lessons"><li><a href="interviews-reasoning-reasoning-series-coding.html" data-lesson="interviews/reasoning-series-coding">Number and letter series, coding</a></li><li><a href="interviews-reasoning-reasoning-seating-relations.html" data-lesson="interviews/reasoning-seating-relations">Seating arrangements and blood relations</a></li><li><a href="interviews-reasoning-reasoning-logic-direction.html" data-lesson="interviews/reasoning-logic-direction">Syllogisms, data sufficiency, directions, clocks</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Classic interview puzzles</span><ol class="toc-lessons"><li><a href="interviews-puzzles-puzzles-weighing-measuring.html" data-lesson="interviews/puzzles-weighing-measuring">Weighing, measuring and labels</a></li><li><a href="interviews-puzzles-puzzles-timing-search.html" data-lesson="interviews/puzzles-timing-search">Timing, crossing and searching</a></li><li><a href="interviews-puzzles-puzzles-strategy-logic.html" data-lesson="interviews/puzzles-strategy-logic">Strategy, hats and logic puzzles</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Digital logic brain teasers</span><ol class="toc-lessons"><li><a href="interviews-hardware-logic-hardware-combinational-teasers.html" data-lesson="interviews/hardware-combinational-teasers" aria-current="page" class="is-current">Gates, adders, parity and Gray code</a></li><li><a href="interviews-hardware-logic-hardware-sequential-teasers.html" data-lesson="interviews/hardware-sequential-teasers">Counters, sequence detectors, timing and metastability</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Coding logic and bit tricks</span><ol class="toc-lessons"><li><a href="interviews-coding-logic-coding-bit-tricks.html" data-lesson="interviews/coding-bit-tricks">Bit manipulation puzzles</a></li><li><a href="interviews-coding-logic-coding-xor-arrays.html" data-lesson="interviews/coding-xor-arrays">XOR tricks with arrays: missing, duplicate, single</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>HR and behavioural rounds</span><ol class="toc-lessons"><li><a href="interviews-hr-hr-star.html" data-lesson="interviews/hr-star">HR questions and the STAR method</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="interviews/hardware-combinational-teasers" data-course="interviews">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="interviews.html">Interview Preparation</a> / <span>Chapter 7</span></nav>
+        <p class="section-kicker">Chapter 7: Digital logic brain teasers · Lesson 1</p>
+        <h1>Gates, adders, parity and Gray code</h1>
+        <p class="lesson-meta"><span>About 9 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>These questions are commonly asked in semiconductor company interviews, for both fresher and experienced roles. They are short, but they reward people who really understand how logic is built. If you want the background first, read <a href="vlsi-digital-boolean-logic.html">Boolean logic</a>, <a href="vlsi-digital-cmos-gates.html">CMOS gates</a> and <a href="vlsi-digital-sequential-logic.html">Flip-flops</a>.</p>
+<p>The questions here ask me to build something from a restricted set of parts. &quot;Build X using only Y&quot; is the most common form. My approach is always to write the truth table, pick the input that should act as the select or control, and then check all four input combinations.</p>
+<section class="qcard" id="q1"><header class="qhead"><h3><span class="qnum">Q1</span> Any gate from a 2:1 MUX</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>A 2:1 multiplexer has output Y = S&#x27;·I0 + S·I1. Show that I can build NOT, AND, OR and XOR gates using only 2:1 MUXes (and the constants 0 and 1).</p>
+</div><details class="qhint"><summary>Hint</summary><p>Use one input signal as the select line. Feed constants or the other input to I0 and I1.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li><strong>NOT A:</strong> S = A, I0 = 1, I1 = 0. When A = 0 the output is 1, and when A = 1 the output is 0.</li><li><strong>A AND B:</strong> S = A, I0 = 0, I1 = B. If A = 0 the output is 0. If A = 1 the output is B.</li><li><strong>A OR B:</strong> S = A, I0 = B, I1 = 1. If A = 0 the output is B. If A = 1 the output is 1.</li><li><strong>A XOR B:</strong> S = A, I0 = B, I1 = NOT B. If A = 0 the output is B, and if A = 1 the output is the opposite of B. The NOT B comes from one more MUX (step 1).</li><li>Since NAND is AND followed by NOT, and NAND alone is universal, a MUX with constants can build any logic function.</li><li>I checked all four input combinations of each gate, and all match the truth tables.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> A MUX is a &quot;universal&quot; element: its select line chooses between two functions of the other inputs. This is the idea behind Shannon expansion and FPGA look-up tables.</p></div></details>
+</section>
+<section class="qcard" id="q2"><header class="qhead"><h3><span class="qnum">Q2</span> XOR using only NAND gates</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>Build a 2-input XOR gate using only 2-input NAND gates. What is the smallest number of gates?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Start with N1 = NAND(A, B), and then reuse N1 in two more gates.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>N1 = NAND(A, B).</li><li>N2 = NAND(A, N1).</li><li>N3 = NAND(B, N1).</li><li>Output = NAND(N2, N3).</li><li>Check: A = 0, B = 0: N1 = 1, N2 = 1, N3 = 1, output = 0. ✓</li><li>A = 0, B = 1: N1 = 1, N2 = 1, N3 = 0, output = 1. ✓</li><li>A = 1, B = 0: N1 = 1, N2 = 0, N3 = 1, output = 1. ✓</li><li>A = 1, B = 1: N1 = 0, N2 = 1, N3 = 1, output = 0. ✓</li><li>This uses <strong>4 NAND gates</strong>, which is the known minimum for a 2-input XOR.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Reusing the first NAND&#x27;s output in two places is the trick. A smaller circuit comes from sharing a gate.</p></div></details>
+</section>
+<section class="qcard" id="q3"><header class="qhead"><h3><span class="qnum">Q3</span> Full adder from two half adders</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>How do I build a full adder (inputs A, B, Cin; outputs Sum, Cout) from two half adders and one OR gate?</p>
+</div><details class="qhint"><summary>Hint</summary><p>A half adder gives Sum = A XOR B and Carry = A AND B.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>The first half adder adds A and B. It gives S1 = A XOR B and C1 = A AND B.</li><li>The second half adder adds S1 and Cin. It gives Sum = S1 XOR Cin and C2 = S1 AND Cin.</li><li>The final carry is Cout = C1 OR C2.</li><li>Check A = 1, B = 1, Cin = 1: S1 = 0, C1 = 1. Sum = 0 XOR 1 = 1. C2 = 0 AND 1 = 0. Cout = 1 OR 0 = 1. So 1 + 1 + 1 = binary 11. ✓</li><li>In equations: Sum = A ⊕ B ⊕ Cin, and Cout = AB + Cin(A ⊕ B).</li></ol>
+<p class="qkey"><strong>Key idea:</strong> A carry can come from two places: from adding A and B, or from adding the partial sum and Cin. They can never both happen at the same time, so an OR is enough.</p></div></details>
+</section>
+<section class="qcard" id="q4"><header class="qhead"><h3><span class="qnum">Q4</span> A parity generator and checker</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>I want to send 4 data bits with an even parity bit. How do I generate the parity bit, and how does the receiver detect errors? What kinds of errors will it miss?</p>
+</div><details class="qhint"><summary>Hint</summary><p>XOR of bits is 1 when the number of 1s is odd.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>The parity bit P = D0 ⊕ D1 ⊕ D2 ⊕ D3. This makes the total number of 1s (data plus parity) even. That needs 3 XOR gates in a tree (two in the first level, one in the second).</li><li>The receiver XORs all 5 bits (4 data and P). If the result is 0, the parity looks fine. If it is 1, an odd number of bits was flipped.</li><li>Example: data 1011 has three 1s, so P = 1, and the sent word is 10111 (four 1s, even). If one bit flips to 10101, the number of 1s is three (odd), and the receiver flags an error.</li><li>A parity bit detects any <strong>odd</strong> number of flipped bits (1, 3, 5, …). It <strong>misses an even number of flips</strong> such as two flipped bits, and it cannot tell which bit was wrong.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Parity is the cheapest error check. It catches single-bit errors but cannot correct them. For correction, use Hamming codes or ECC.</p></div></details>
+</section>
+<section class="qcard" id="q5"><header class="qhead"><h3><span class="qnum">Q5</span> Binary to Gray code</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>Write the 3-bit Gray code sequence. How do I convert a binary number to Gray code and back with simple gates? What is the Gray code for binary 1011?</p>
+</div><details class="qhint"><summary>Hint</summary><p>The most significant bit stays the same. Each lower Gray bit is the XOR of two neighbouring binary bits.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>The rule: G(n−1) = B(n−1), and G(i) = B(i) XOR B(i+1) for the other bits. In short, G = B XOR (B shifted right by 1).</li><li>The 3-bit sequence from 0 to 7 is: 000, 001, 011, 010, 110, 111, 101, 100. Only one bit changes between neighbours (including from 100 back to 000).</li><li>For binary 1011: shifted right gives 0101. XOR: 1011 ⊕ 0101 = <strong>1110</strong>.</li><li>Gray to binary: B(n−1) = G(n−1), and B(i) = B(i+1) XOR G(i). For 1110: B3 = 1, B2 = 1 XOR 1 = 0, B1 = 0 XOR 1 = 1, B0 = 1 XOR 0 = 1. Binary = 1011. ✓</li><li>Why it matters: in an asynchronous FIFO, the write pointer crosses into another clock domain. With binary, several bits can change at once, and the other side may sample a value that is completely wrong. With Gray code, only one bit changes, so the sampled value is either the old or the new pointer, never garbage.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Gray code changes one bit at a time. That is why it is used for pointers that cross clock domains, and in rotary encoders.</p></div></details>
+</section>
+<section class="qcard" id="q6"><header class="qhead"><h3><span class="qnum">Q6</span> A glitch in AND-OR logic</h3><span class="level level-hard">Hard</span></header><div class="qproblem">
+<p>The function is F = A·B + A&#x27;·C. When B = 1 and C = 1, the output should stay at 1 whatever A does. In a real circuit, can F glitch? How can I fix it?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Think about A switching from 1 to 0 and the delay in the inverter that makes A&#x27;.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>With B = 1 and C = 1, F = A + A&#x27; = 1 logically.</li><li>In hardware, A&#x27; is made by an inverter, which has a delay. When A falls from 1 to 0, the term A·B turns off immediately, but A&#x27;·C turns on only after the inverter delay.</li><li>For a short time, both terms are 0, so F briefly drops to 0 and then returns to 1. This is a <strong>static-1 hazard</strong> (a glitch).</li><li><strong>Fix:</strong> add the redundant term B·C (the consensus term): F = A·B + A&#x27;·C + B·C.</li><li>Now, when B = C = 1, the term B·C holds F at 1 no matter what A does. The function is logically the same, but the hazard is gone.</li><li>In synchronous design the glitch is harmless if it settles before the clock edge, but it can be dangerous on clocks, resets, and asynchronous inputs.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> A hazard is a timing problem, not a logic problem. Adding a redundant (consensus) term covers the gap between two terms.</p></div></details>
+</section>
+<section class="qcard" id="q7"><header class="qhead"><h3><span class="qnum">Q7</span> MUX trees and transistor counts</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>How many 2:1 MUXes do I need to build an 8:1 MUX? And how many transistors are in a standard CMOS 3-input NAND gate?</p>
+</div><details class="qhint"><summary>Hint</summary><p>For the MUX, build it as a tree: the first level reduces 8 inputs to 4.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>8 inputs need 4 MUXes in the first level (8 → 4), then 2 in the next level (4 → 2), and 1 in the last (2 → 1). Total = 4 + 2 + 1 = <strong>7 MUXes</strong>. In general, an N:1 MUX needs N − 1 two-to-one MUXes.</li><li>A CMOS NAND gate uses one nMOS and one pMOS for each input. For 3 inputs that is 3 + 3 = <strong>6 transistors</strong>. (The 3 nMOS are in series, and the 3 pMOS are in parallel.)</li></ol>
+<p class="qkey"><strong>Key idea:</strong> For N inputs, a tree of 2:1 MUXes needs N − 1 of them. A static CMOS gate with k inputs uses 2k transistors.</p></div></details>
+</section></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>A 2:1 MUX with constants can build NOT, AND, OR and XOR. So it is a universal block.</li><li>XOR needs 4 NAND gates. The trick is to reuse the first NAND output.</li><li>A full adder is two half adders and an OR gate.</li><li>Gray code changes one bit at a time, which makes it safe for pointers that cross clock domains.</li><li>A glitch (hazard) is fixed by adding a redundant consensus term.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> How many 2-input NAND gates make a NOT gate?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">1</button></li><li><button type="button" class="quiz-opt" data-correct="0">2</button></li><li><button type="button" class="quiz-opt" data-correct="0">3</button></li><li><button type="button" class="quiz-opt" data-correct="0">4</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 1. Connect both inputs of a NAND together. NAND(A, A) = NOT A.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What is the 4-bit Gray code of binary 0110?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">0110</button></li><li><button type="button" class="quiz-opt" data-correct="0">0011</button></li><li><button type="button" class="quiz-opt" data-correct="1">0101</button></li><li><button type="button" class="quiz-opt" data-correct="0">1010</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 0101. Shift right: 0011. XOR with 0110 gives 0101.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> How many 2-input XOR gates does an 8-bit parity generator need?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">3</button></li><li><button type="button" class="quiz-opt" data-correct="0">4</button></li><li><button type="button" class="quiz-opt" data-correct="1">7</button></li><li><button type="button" class="quiz-opt" data-correct="0">8</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 7. Combining 8 bits into 1 with 2-input gates always takes 7 gates (4 + 2 + 1 in a tree).</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="interviews/hardware-combinational-teasers">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="interviews-puzzles-puzzles-strategy-logic.html"><small>← Previous</small>Strategy, hats and logic puzzles</a><a class="pager-next" href="interviews-hardware-logic-hardware-sequential-teasers.html"><small>Next →</small>Counters, sequence detectors, timing and metastability</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

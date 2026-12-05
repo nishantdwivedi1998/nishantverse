@@ -2,9 +2,11 @@ title: Interview Preparation
 icon: interview
 kicker: Course · Career
 level: For students and early-career engineers
-blurb: A practical plan, resume tips, real technical questions with answers for VLSI, validation and AI/ML, coding rounds, and HR answers using STAR.
+blurb: A practical plan, resume tips, technical questions for VLSI, validation and AI/ML, coding rounds, 100+ logical, aptitude and puzzle questions with step-by-step solutions, and HR answers using STAR.
 Interviews can feel scarier than exams. Exams test what you know; interviews also test how you think and explain. The good news: interview preparation is a skill, and like any skill, it improves with a plan and practice.
 
-This course gives you that plan. It starts with how to prepare and how to write a resume that gets shortlisted, then covers technical questions (with short answers) for VLSI design, verification and validation, and AI/ML, then coding rounds, a bit of system design, and finally HR and behavioural questions.
+This course gives you that plan. It starts with how to prepare and how to write a resume that gets shortlisted, then covers technical questions (with short answers) for VLSI design, verification and validation, and AI/ML, then coding rounds, a bit of system design, a large practice set of logical questions, and finally HR and behavioural questions.
+
+The practice set has five parts: quantitative aptitude, logical reasoning, classic puzzles, digital logic brain teasers for chip roles, and coding-logic questions with bit tricks. Each question has a hint, a step-by-step solution, a key idea, and a difficulty tag (Easy, Medium or Hard). Try the question first, open the hint only if you are stuck, and read the solution after you have given it a real try.
 
 !tip Don't memorize answers word for word. Understand them well enough to explain in your own words, with an example from your own projects.

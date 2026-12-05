@@ -188,6 +188,29 @@ def md(text, ctx):
             svg = ctx.diagrams[name.strip()]
             out.append(f'<figure class="figure figure-svg">{svg}<figcaption>{inline(cap.strip(), ctx)}<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>')
             i += 1; continue
+        if st.startswith("!q "):
+            flush(); level, _, qtitle = st[3:].partition("|")
+            level = level.strip(); qtitle = qtitle.strip()
+            assert level in ("Easy", "Medium", "Hard"), f"bad difficulty: {st}"
+            ctx.qcount = getattr(ctx, "qcount", 0) + 1
+            ctx.headings.append(qtitle)
+            out.append(f'<section class="qcard" id="q{ctx.qcount}"><header class="qhead"><h3><span class="qnum">Q{ctx.qcount}</span> {inline(qtitle, ctx)}</h3>'
+                       f'<span class="level level-{level.lower()}">{level}</span></header><div class="qproblem">')
+            i += 1; continue
+        if st.startswith("!hint "):
+            flush()
+            out.append(f'</div><details class="qhint"><summary>Hint</summary><p>{inline(st[6:], ctx)}</p></details>')
+            i += 1; continue
+        if st == "!solution":
+            flush()
+            out.append('<details class="qsol"><summary>Show solution</summary><div class="qsol-body">')
+            i += 1; continue
+        if st.startswith("!key "):
+            flush()
+            out.append(f'<p class="qkey"><strong>Key idea:</strong> {inline(st[5:], ctx)}</p></div></details>')
+            i += 1; continue
+        if st == "!endq":
+            flush(); out.append("</section>"); i += 1; continue
         if st.startswith("!note ") or st.startswith("!tip "):
             flush(); kind = "note" if st.startswith("!note") else "tip"
             label = "Note" if kind == "note" else "Tip"
@@ -214,7 +237,9 @@ def md(text, ctx):
             while i < len(lines) and re.match(r"^(- |\d+\. )", lines[i].strip()):
                 items.append(re.sub(r"^(- |\d+\. )", "", lines[i].strip())); i += 1
             tag = "ol" if ordered else "ul"
-            out.append(f"<{tag}>" + "".join(f"<li>{inline(x, ctx)}</li>" for x in items) + f"</{tag}>")
+            first_no = int(re.match(r"^(\d+)\. ", st).group(1)) if ordered else 1
+            tag_open = f'<ol start="{first_no}">' if ordered and first_no != 1 else f"<{tag}>"
+            out.append(tag_open + "".join(f"<li>{inline(x, ctx)}</li>" for x in items) + f"</{tag}>")
             continue
         if st.startswith("<"):
             flush(); out.append(st); i += 1; continue
@@ -225,8 +250,9 @@ def md(text, ctx):
 
 def plain(text):
     t = re.sub(r"```.*?```", " ", text, flags=re.S)
-    t = re.sub(r"^!(img|svg|note|tip)\s+", "", t, flags=re.M)
+    t = re.sub(r"^!(img|svg|note|tip|q|hint|key)\s+", "", t, flags=re.M)
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+    t = re.sub(r"^!(solution|endq)\s*$", " ", t, flags=re.M)
     t = re.sub(r"[#*`|>]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 

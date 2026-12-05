@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XOR tricks with arrays: missing, duplicate, single · NishantVerse</title>
+  <meta name="description" content="XOR tricks with arrays: missing, duplicate, single — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/interviews-coding-logic-coding-xor-arrays.html">
+  <meta property="og:title" content="XOR tricks with arrays: missing, duplicate, single · NishantVerse">
+  <meta property="og:description" content="XOR tricks with arrays: missing, duplicate, single — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/interviews-coding-logic-coding-xor-arrays.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Interview Preparation</span><span class="toc-progress" data-course-progress="interviews"></span></summary>
+          <a class="toc-overview" href="interviews.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Getting ready</span><ol class="toc-lessons"><li><a href="interviews-preparation-prep-plan.html" data-lesson="interviews/prep-plan">A preparation plan that works</a></li><li><a href="interviews-preparation-resume.html" data-lesson="interviews/resume">Writing a resume that gets shortlisted</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Technical questions with answers</span><ol class="toc-lessons"><li><a href="interviews-technical-vlsi-questions.html" data-lesson="interviews/vlsi-questions">VLSI design interview questions</a></li><li><a href="interviews-technical-dv-validation-questions.html" data-lesson="interviews/dv-validation-questions">Verification and validation questions</a></li><li><a href="interviews-technical-ai-ml-questions.html" data-lesson="interviews/ai-ml-questions">AI/ML interview questions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Coding and design rounds</span><ol class="toc-lessons"><li><a href="interviews-coding-design-coding-rounds.html" data-lesson="interviews/coding-rounds">Cracking coding rounds</a></li><li><a href="interviews-coding-design-system-design.html" data-lesson="interviews/system-design">System design basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Quantitative aptitude</span><ol class="toc-lessons"><li><a href="interviews-aptitude-aptitude-percent-profit.html" data-lesson="interviews/aptitude-percent-profit">Percentages, profit and loss, interest</a></li><li><a href="interviews-aptitude-aptitude-time-speed-work.html" data-lesson="interviews/aptitude-time-speed-work">Time, speed, distance and work</a></li><li><a href="interviews-aptitude-aptitude-probability-pnc.html" data-lesson="interviews/aptitude-probability-pnc">Probability, permutations and combinations</a></li><li><a href="interviews-aptitude-aptitude-ages-ratios.html" data-lesson="interviews/aptitude-ages-ratios">Ages, ratios, averages and mixtures</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Logical reasoning</span><ol class="toc-lessons"><li><a href="interviews-reasoning-reasoning-series-coding.html" data-lesson="interviews/reasoning-series-coding">Number and letter series, coding</a></li><li><a href="interviews-reasoning-reasoning-seating-relations.html" data-lesson="interviews/reasoning-seating-relations">Seating arrangements and blood relations</a></li><li><a href="interviews-reasoning-reasoning-logic-direction.html" data-lesson="interviews/reasoning-logic-direction">Syllogisms, data sufficiency, directions, clocks</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Classic interview puzzles</span><ol class="toc-lessons"><li><a href="interviews-puzzles-puzzles-weighing-measuring.html" data-lesson="interviews/puzzles-weighing-measuring">Weighing, measuring and labels</a></li><li><a href="interviews-puzzles-puzzles-timing-search.html" data-lesson="interviews/puzzles-timing-search">Timing, crossing and searching</a></li><li><a href="interviews-puzzles-puzzles-strategy-logic.html" data-lesson="interviews/puzzles-strategy-logic">Strategy, hats and logic puzzles</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Digital logic brain teasers</span><ol class="toc-lessons"><li><a href="interviews-hardware-logic-hardware-combinational-teasers.html" data-lesson="interviews/hardware-combinational-teasers">Gates, adders, parity and Gray code</a></li><li><a href="interviews-hardware-logic-hardware-sequential-teasers.html" data-lesson="interviews/hardware-sequential-teasers">Counters, sequence detectors, timing and metastability</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Coding logic and bit tricks</span><ol class="toc-lessons"><li><a href="interviews-coding-logic-coding-bit-tricks.html" data-lesson="interviews/coding-bit-tricks">Bit manipulation puzzles</a></li><li><a href="interviews-coding-logic-coding-xor-arrays.html" data-lesson="interviews/coding-xor-arrays" aria-current="page" class="is-current">XOR tricks with arrays: missing, duplicate, single</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>HR and behavioural rounds</span><ol class="toc-lessons"><li><a href="interviews-hr-hr-star.html" data-lesson="interviews/hr-star">HR questions and the STAR method</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="interviews/coding-xor-arrays" data-course="interviews">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="interviews.html">Interview Preparation</a> / <span>Chapter 8</span></nav>
+        <p class="section-kicker">Chapter 8: Coding logic and bit tricks · Lesson 2</p>
+        <h1>XOR tricks with arrays: missing, duplicate, single</h1>
+        <p class="lesson-meta"><span>About 7 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>These array puzzles are famous because a simple trick turns an O(n) memory solution into one with O(1) memory. The most important property to remember: <strong>XOR is commutative and associative, x ^ x = 0, and x ^ 0 = x.</strong> So when I XOR a list of numbers, anything that appears twice disappears, in whatever order.</p>
+<section class="qcard" id="q1"><header class="qhead"><h3><span class="qnum">Q1</span> The single number</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>Every number in an array appears exactly twice, except one number that appears once. Find it in O(n) time and O(1) space. Example: [4, 1, 2, 1, 2].</p>
+</div><details class="qhint"><summary>Hint</summary><p>XOR all the numbers together.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Start with result = 0.</li><li>XOR every number into the result. Pairs cancel out, because x ^ x = 0.</li><li>For [4, 1, 2, 1, 2]: 4 ^ 1 ^ 2 ^ 1 ^ 2 = 4 ^ (1 ^ 1) ^ (2 ^ 2) = 4 ^ 0 ^ 0 = <strong>4</strong>.</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def single_number(nums):
+    result = 0
+    for x in nums:
+        result ^= x
+    return result</code></pre>
+<ol start="4"><li>The time is O(n) and the extra memory is O(1). A hash map would work too, but it uses O(n) memory.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> The order does not matter for XOR. All the pairs cancel and only the loner remains.</p></div></details>
+</section>
+<section class="qcard" id="q2"><header class="qhead"><h3><span class="qnum">Q2</span> The missing number</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>An array holds n − 1 distinct numbers from 1 to n. One number is missing. Find it. Example: [1, 2, 4, 5, 6] with n = 6.</p>
+</div><details class="qhint"><summary>Hint</summary><p>Two ways: the sum formula, or XOR of all indices and all values.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li><strong>Sum method:</strong> the sum of 1 to n is n(n + 1) ÷ 2. For n = 6 it is 21.</li><li>The array sum is 1 + 2 + 4 + 5 + 6 = 18.</li><li>The missing number = 21 − 18 = <strong>3</strong>.</li><li><strong>XOR method:</strong> XOR all numbers from 1 to n, then XOR all array values. Every number that is present appears twice and cancels, and the missing one is left: the result is 3.</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def missing_number(nums, n):
+    result = 0
+    for i in range(1, n + 1):
+        result ^= i
+    for x in nums:
+        result ^= x
+    return result</code></pre>
+<ol start="5"><li>The sum method can overflow in fixed-size integers when n is huge. The XOR method never overflows.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Compare what should be there with what is there. The difference is the answer.</p></div></details>
+</section>
+<section class="qcard" id="q3"><header class="qhead"><h3><span class="qnum">Q3</span> The duplicate number (no changes to the array)</h3><span class="level level-hard">Hard</span></header><div class="qproblem">
+<p>An array has n + 1 numbers, each between 1 and n. At least one number repeats (and it may repeat many times). Find a repeated number without modifying the array and using O(1) extra space. Example: [3, 1, 3, 4, 2].</p>
+</div><details class="qhint"><summary>Hint</summary><p>Treat the array as a linked list: index i points to nums[i]. A repeated value means two indices point to the same place, so there is a cycle.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Because values lie between 1 and n and there are n + 1 positions, index 0 is never pointed to. Starting from index 0 and following &quot;go to nums[current]&quot;, I must eventually enter a cycle. The start of the cycle is the duplicate (two different positions point to it).</li><li><strong>Phase 1:</strong> start both pointers at index 0. Move the slow pointer by one step and the fast pointer by two steps, until they meet.</li><li><strong>Phase 2:</strong> put one pointer back at the start. Move both by one step. They meet at the entry of the cycle, and this is the duplicate.</li><li>For [3, 1, 3, 4, 2]: following from 0 goes 0 → 3 → 4 → 2 → 3 → 4 → 2 ... The cycle enters at 3, so the answer is <strong>3</strong>.</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def find_duplicate(nums):
+    slow = fast = 0
+    while True:
+        slow = nums[slow]
+        fast = nums[nums[fast]]
+        if slow == fast:
+            break
+    slow = 0
+    while slow != fast:
+        slow = nums[slow]
+        fast = nums[fast]
+    return slow</code></pre>
+<ol start="5"><li>The time is O(n) and the memory is O(1). If the duplicate appears exactly once extra, the sum method (array sum minus n(n + 1) ÷ 2) is simpler, but it does not work if a number is repeated many times.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> This is Floyd&#x27;s cycle detection on a hidden linked list. The pigeonhole principle (n + 1 items, n values) guarantees that a duplicate exists.</p></div></details>
+</section>
+<section class="qcard" id="q4"><header class="qhead"><h3><span class="qnum">Q4</span> Two numbers appear once</h3><span class="level level-hard">Hard</span></header><div class="qproblem">
+<p>Every number appears twice, except two numbers that appear once. Find both in O(n) time and O(1) space. Example: [1, 2, 1, 3, 2, 5].</p>
+</div><details class="qhint"><summary>Hint</summary><p>XOR of everything gives x ^ y, where x and y are the two loners. How can a single set bit of x ^ y split the numbers into two groups?</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>XOR all numbers. The pairs cancel, and the result is x ^ y. For the example: 3 ^ 5 = 6 = 110.</li><li>x and y are different, so x ^ y has at least one set bit. Pick the lowest set bit: 6 &amp; −6 = 2 (binary 010).</li><li>At that bit, x and y differ. So one of them has 1 there and the other has 0.</li><li>Split all the numbers into two groups: those with this bit set, and those without. Each pair of equal numbers falls entirely into one group. And x and y go in different groups.</li><li>XOR each group separately. In the example: with bit 1 set: 2, 3, 2 gives 3. Without it: 1, 1, 5 gives 5.</li><li>The answer is <strong>3 and 5</strong>.</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def two_singles(nums):
+    xy = 0
+    for v in nums:
+        xy ^= v
+    low = xy &amp; -xy
+    a = b = 0
+    for v in nums:
+        if v &amp; low:
+            a ^= v
+        else:
+            b ^= v
+    return a, b</code></pre>
+<p class="qkey"><strong>Key idea:</strong> If I cannot solve for two unknowns directly, I find a bit that separates them. Then it becomes two copies of the single-number problem.</p></div></details>
+</section>
+<section class="qcard" id="q5"><header class="qhead"><h3><span class="qnum">Q5</span> One number missing and one repeated</h3><span class="level level-hard">Hard</span></header><div class="qproblem">
+<p>An array holds n numbers from 1 to n, but one number appears twice and another number is missing. Find both. Example: [1, 2, 2, 4], so n = 4.</p>
+</div><details class="qhint"><summary>Hint</summary><p>Use two equations: the sum, and the sum of squares. Compare them with what the correct array would give.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Let d be the duplicate and m the missing number.</li><li>The expected sum is n(n + 1) ÷ 2 = 10 for n = 4. The actual sum is 9. So actual − expected = d − m = <strong>−1</strong>.</li><li>The expected sum of squares is n(n + 1)(2n + 1) ÷ 6 = 30. The actual sum is 1 + 4 + 4 + 16 = 25. So the difference is d² − m² = −5.</li><li>Divide: d² − m² = (d − m)(d + m), so d + m = −5 ÷ −1 = 5.</li><li>Now d − m = −1 and d + m = 5. Adding gives 2d = 4, so d = <strong>2</strong>, and m = 5 − 2 = <strong>3</strong>.</li><li>Check: the array should be [1, 2, 3, 4]. We have an extra 2 and no 3. ✓</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Two unknowns need two equations. Sum and sum of squares are an easy pair to compute in one pass. (If the difference is 0, there is no problem.)</p></div></details>
+</section>
+<section class="qcard" id="q6"><header class="qhead"><h3><span class="qnum">Q6</span> The majority element</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>An array has a majority element that appears more than n ÷ 2 times. Find it in O(n) time and O(1) space. Example: [2, 2, 1, 1, 1, 2, 2].</p>
+</div><details class="qhint"><summary>Hint</summary><p>Imagine pairing off different numbers and cancelling them in a battle. The majority has more soldiers than all the others together.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Keep a candidate and a counter. Start with counter = 0.</li><li>For each number: if the counter is 0, make this number the candidate and set the counter to 1. Else if the number equals the candidate, add 1. Otherwise subtract 1.</li><li>A different number cancels one vote of the candidate. Since the majority appears more than half the time, it cannot be completely cancelled.</li><li>Trace for [2, 2, 1, 1, 1, 2, 2]: candidate 2 with count 1; next 2 makes count 2; then 1 makes count 1; the next 1 makes count 0; the next 1 makes 1 the candidate with count 1; then 2 cancels it to count 0; the last 2 makes 2 the candidate with count 1. The final candidate is <strong>2</strong>.</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def majority(nums):
+    candidate, count = None, 0
+    for x in nums:
+        if count == 0:
+            candidate, count = x, 1
+        elif x == candidate:
+            count += 1
+        else:
+            count -= 1
+    return candidate</code></pre>
+<ol start="5"><li>This is the Boyer–Moore voting algorithm. If a majority is not guaranteed, I do a second pass to confirm the count of the candidate.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Cancel pairs of different numbers. If a majority exists, it is the one that survives.</p></div></details>
+</section></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>XOR cancels equal pairs, so &quot;everything appears twice except one&quot; is a one-line XOR loop.</li><li>Missing number: compare the expected total (sum or XOR) with the actual one.</li><li>Two unknowns need two equations, or one bit that separates them into two groups.</li><li>Floyd&#x27;s cycle detection finds a duplicate without extra memory or changes to the array.</li><li>Boyer–Moore voting finds a majority in a single pass.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is the result of `3 ^ 5 ^ 3`?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">0</button></li><li><button type="button" class="quiz-opt" data-correct="0">3</button></li><li><button type="button" class="quiz-opt" data-correct="1">5</button></li><li><button type="button" class="quiz-opt" data-correct="0">6</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 5. The two 3s cancel, so only 5 is left.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> An array of 1 to 10 has one number missing. The sum of the array is 50. Which number is missing?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">4</button></li><li><button type="button" class="quiz-opt" data-correct="1">5</button></li><li><button type="button" class="quiz-opt" data-correct="0">6</button></li><li><button type="button" class="quiz-opt" data-correct="0">10</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 5. The expected sum is 10 × 11 ÷ 2 = 55. The missing number is 55 − 50 = 5.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> In the two-singles problem, what does x ^ y tell us?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The sum of x and y</button></li><li><button type="button" class="quiz-opt" data-correct="1">The bit positions where x and y differ</button></li><li><button type="button" class="quiz-opt" data-correct="0">Which one is bigger</button></li><li><button type="button" class="quiz-opt" data-correct="0">Nothing useful</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The bit positions where x and y differ. A set bit in x ^ y means that x and y have different values in that position. This bit is used to split the numbers into two groups.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="interviews/coding-xor-arrays">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="interviews-coding-logic-coding-bit-tricks.html"><small>← Previous</small>Bit manipulation puzzles</a><a class="pager-next" href="interviews-hr-hr-star.html"><small>Next →</small>HR questions and the STAR method</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

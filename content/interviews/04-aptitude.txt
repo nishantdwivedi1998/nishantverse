@@ -1,0 +1,546 @@
+# Quantitative aptitude
+> Percentages, profit and loss, time-speed-work, probability, permutations and combinations, ages and averages.
+
+## lesson: Percentages, profit and loss, interest | aptitude-percent-profit
+Almost every written test and first screening round has a section on numbers. These questions are commonly asked in product and semiconductor company interviews because they check two things: can you stay calm with numbers, and can you find a shortcut instead of brute force.
+
+The one trick that solves most percentage problems: **turn a percentage into a multiplier**. A 20% rise means × 1.2. A 20% fall means × 0.8. A profit of 25% means selling price = 1.25 × cost price. After that, it is just multiplication.
+
+!tip Pick an easy base value like 100 or 1000 when the question gives only percentages. The answer does not depend on the base, and the arithmetic gets much easier.
+
+!q Easy | A price goes up 20% and then comes down 20%
+A shop raises the price of a phone cover by 20%. A week later, it reduces the new price by 20%. What is the net change from the original price?
+!hint Do not subtract 20 from 20. Convert both changes to multipliers and multiply them.
+!solution
+1. I take the original price as ₹100.
+2. After a 20% rise: 100 × 1.2 = ₹120.
+3. After a 20% fall on ₹120: 120 × 0.8 = ₹96.
+4. Final ₹96 against original ₹100, so the net change is a **4% decrease**.
+
+Using multipliers directly: 1.2 × 0.8 = 0.96, which is 4% less than 1.
+!key A percentage fall is applied on the new price, not the old one, so equal rise and fall never cancel out.
+!endq
+
+!q Easy | Two discounts one after another
+A bag has a marked price of ₹800. The shop gives a 15% discount, and then a further 10% off on the reduced price. What do I pay, and what is the single equal discount?
+!hint Multiply the multipliers: 0.85 and 0.90.
+!solution
+1. After the first discount: 800 × 0.85 = ₹680.
+2. After the second discount: 680 × 0.90 = ₹612.
+3. Total discount in rupees: 800 − 612 = ₹188.
+4. As a percentage of the marked price: 188 ÷ 800 = 23.5%.
+
+So I pay **₹612**, and the single equal discount is **23.5%**, not 25%.
+!key Successive discounts of a% and b% are never equal to (a + b)%. The combined multiplier is (1 − a)(1 − b).
+!endq
+
+!q Easy | Getting back to the old salary
+A person's salary is cut by 25%. By what percentage must the reduced salary be raised to get back to the original?
+!hint Let the original salary be 100. Find the reduced value, then ask how much it needs to grow.
+!solution
+1. Original salary = 100. After a 25% cut it is 75.
+2. I need to go from 75 back to 100, so the rise is 25.
+3. Percentage rise = 25 ÷ 75 × 100 = **33.33%**.
+!key The base changes. A fall of 25% needs a rise of 33.33% to recover, because the rise is measured on the smaller number.
+!endq
+
+!q Medium | Cost of 10 articles equals selling price of 8
+The cost price of 10 articles is equal to the selling price of 8 articles. What is the profit percentage?
+!hint Assume each article costs ₹1. What is the selling price of one article?
+!solution
+1. Cost of 1 article = ₹1, so the cost of 10 articles = ₹10.
+2. The selling price of 8 articles is also ₹10.
+3. Selling price of 1 article = 10 ÷ 8 = ₹1.25.
+4. Profit on one article = 1.25 − 1 = ₹0.25, which is 25% of the cost.
+
+Profit = **25%**.
+!key When quantities are swapped like this, find the price of one unit first. Do not guess from the numbers 10 and 8; check with the price of one unit.
+!endq
+
+!q Medium | Mark up 40%, then discount to earn 12%
+A trader marks up his goods 40% above the cost price. He then allows a discount so that he still earns a 12% profit. What is the discount percentage?
+!hint Take cost price as 100. Find the marked price and the selling price, then compare them.
+!solution
+1. Cost price = ₹100.
+2. Marked price = 140.
+3. Selling price for a 12% profit = 112.
+4. Discount = 140 − 112 = ₹28, and it is given on the marked price.
+5. Discount % = 28 ÷ 140 × 100 = **20%**.
+!key Profit is always on the cost price. Discount is always on the marked price. Mixing these bases is the most common mistake.
+!endq
+
+!q Medium | Two items sold at the same price, one gain and one loss
+A shopkeeper sells two items for ₹1,200 each. On one he gains 20%, on the other he loses 20%. What is his overall result?
+!hint Find the cost price of each item separately. They are not the same.
+!solution
+1. For the item sold at a 20% gain: cost = 1200 ÷ 1.2 = ₹1,000.
+2. For the item sold at a 20% loss: cost = 1200 ÷ 0.8 = ₹1,500.
+3. Total cost = 1000 + 1500 = ₹2,500. Total selling price = 2 × 1200 = ₹2,400.
+4. Loss = 2500 − 2400 = ₹100.
+5. Loss % = 100 ÷ 2500 × 100 = **4% loss**.
+!key When the selling prices are equal and the percentages are equal, there is always a loss of (x² ÷ 100)%. Here x = 20, so 400 ÷ 100 = 4%.
+!endq
+
+!q Medium | A shopkeeper who cheats on weight
+A shopkeeper says he sells at cost price, but he uses a weight of 900 g instead of 1 kg. What is his profit percentage?
+!hint Think about what he actually gives and what he actually charges for.
+!solution
+1. He charges the price of 1000 g but hands over only 900 g.
+2. So for 900 g worth of goods (his real cost), he collects the price of 1000 g.
+3. Profit = 1000 − 900 = 100 g worth.
+4. Profit % = 100 ÷ 900 × 100 = **11.11%**, not 10%.
+!key The profit percentage is always measured on what he actually spent, here the 900 g.
+!endq
+
+!q Medium | Compound interest: doubling and then 8 times
+At a certain compound interest rate, a sum becomes double in 4 years. In how many years will it become 8 times?
+!hint 8 is 2 × 2 × 2.
+!solution
+1. In 4 years the sum becomes 2 times.
+2. In the next 4 years, the new amount again doubles, so it becomes 4 times the original.
+3. In another 4 years it becomes 8 times.
+4. Total time = 4 + 4 + 4 = **12 years**.
+!key Compound growth repeats in the same pattern. If it doubles in T years, it becomes 2ⁿ times in n × T years.
+!endq
+
+!q Medium | Passed in two subjects
+In an exam, 70% of students passed in Maths and 80% passed in English. 10% failed in both subjects. What percentage passed in both?
+!hint First find who passed at least one subject.
+!solution
+1. 10% failed both, so 100 − 10 = 90% passed at least one subject.
+2. Use: (passed Maths) + (passed English) − (passed both) = (passed at least one).
+3. 70 + 80 − both = 90, so both = 150 − 90 = **60%**.
+!key This is the two-set formula: A + B − (A and B) = (A or B). It is the same idea as inclusion–exclusion.
+!endq
+
+!q Hard | Profit on the remaining goods
+A trader sells two-thirds of his goods at a 6% profit. At what profit percentage must he sell the rest so that his overall profit is 10%?
+!hint Let the total cost be ₹300 and split it into ₹200 and ₹100.
+!solution
+1. Total cost = ₹300. Two-thirds = ₹200 cost, one-third = ₹100 cost.
+2. Selling price of the first part = 200 × 1.06 = ₹212.
+3. For a total profit of 10%, the total selling price must be 300 × 1.10 = ₹330.
+4. Selling price needed for the remaining part = 330 − 212 = ₹118.
+5. The cost of that part is ₹100, so profit = **18%**.
+!key Work with the total selling price you need, then subtract what you already have. Do not average 6% and some other number.
+!endq
+
+@takeaways
+- Convert percentages to multipliers: a 20% rise is × 1.2, a 20% fall is × 0.8.
+- Profit is on cost price. Discount is on marked price. Never mix the bases.
+- A rise and an equal fall in percentage always leaves a net loss.
+- When stuck, assume 100 or 1000 as the starting value.
+@quiz
+? A price rises by 50% and then falls by 50%. What is the net change?
+- No change
+- 25% increase
++ 25% decrease
+- 50% decrease
+= 1.5 × 0.5 = 0.75, so the final price is 25% lower than the start.
+? A sum of ₹10,000 earns compound interest at 10% per year for 2 years. What is the amount?
+- ₹12,000
++ ₹12,100
+- ₹11,000
+- ₹12,200
+= 10,000 × 1.1 × 1.1 = 12,100. Simple interest would have given only 12,000.
+? Cost price ₹500, and the item is sold at a 20% profit. What is the selling price?
+- ₹520
+- ₹580
++ ₹600
+- ₹620
+= 500 × 1.2 = 600.
+
+## lesson: Time, speed, distance and work | aptitude-time-speed-work
+These are the most repeated question types in aptitude rounds. They all use one idea written in different clothes: **rate × time = amount**. Speed × time = distance. Work per day × days = work done. Pipe rate × hours = tank filled.
+
+For work problems, I always think "what fraction does this person finish in one day?" If A finishes in 12 days, his one-day work is 1/12. Add the fractions when people work together, and subtract when something works against them, like a leaking pipe.
+
+!tip To convert km/h to m/s, multiply by 5/18. To convert m/s to km/h, multiply by 18/5.
+
+!q Easy | Average speed for a round trip
+I drive from home to office at 40 km/h and return by the same route at 60 km/h. What is my average speed for the whole trip?
+!hint Average speed is total distance divided by total time. It is not (40 + 60) ÷ 2.
+!solution
+1. Take the one-way distance as 120 km (any common multiple of 40 and 60 works).
+2. Time going = 120 ÷ 40 = 3 hours. Time returning = 120 ÷ 60 = 2 hours.
+3. Total distance = 240 km. Total time = 5 hours.
+4. Average speed = 240 ÷ 5 = **48 km/h**.
+!key For equal distances at speeds a and b, the average speed is the harmonic mean: 2ab ÷ (a + b) = 2 × 40 × 60 ÷ 100 = 48.
+!endq
+
+!q Easy | A train crossing a platform
+A train 240 m long crosses a platform 360 m long in 30 seconds. What is its speed in km/h?
+!hint To cross a platform, the train must cover its own length plus the platform length.
+!solution
+1. Distance covered = 240 + 360 = 600 m.
+2. Speed = 600 ÷ 30 = 20 m/s.
+3. In km/h: 20 × 18 ÷ 5 = **72 km/h**.
+!key The train's own length is added whenever it crosses something that has length (platform, bridge, another train).
+!endq
+
+!q Easy | Two trains meet on a track
+Two stations are 300 km apart. One train leaves station A at 60 km/h and another leaves station B at 40 km/h at the same time, towards each other. When do they meet, and how far from A?
+!hint Add the speeds when objects move towards each other.
+!solution
+1. Relative speed = 60 + 40 = 100 km/h.
+2. Time to meet = 300 ÷ 100 = **3 hours**.
+3. Distance from A = 60 × 3 = **180 km**.
+!key Moving towards each other: add speeds. Moving in the same direction: subtract speeds.
+!endq
+
+!q Medium | Trains crossing each other
+Two trains, 150 m and 100 m long, run on parallel tracks in opposite directions at 60 km/h and 40 km/h. How long do they take to cross each other completely?
+!hint Use relative speed, and convert it to m/s. The distance to cover is the sum of both lengths.
+!solution
+1. Relative speed = 60 + 40 = 100 km/h = 100 × 5 ÷ 18 = 250 ÷ 9 m/s.
+2. Total distance = 150 + 100 = 250 m.
+3. Time = 250 ÷ (250 ÷ 9) = **9 seconds**.
+!key For crossing problems, use: time = (sum of lengths) ÷ (relative speed).
+!endq
+
+!q Medium | Boat in a river
+A boat goes 12 km/h in still water. The river flows at 3 km/h. How long does it take to go 18 km downstream and come back to the starting point?
+!hint Downstream speed = boat + stream. Upstream speed = boat − stream.
+!solution
+1. Downstream speed = 12 + 3 = 15 km/h. Time = 18 ÷ 15 = 1.2 hours.
+2. Upstream speed = 12 − 3 = 9 km/h. Time = 18 ÷ 9 = 2 hours.
+3. Total = 1.2 + 2 = 3.2 hours = **3 hours 12 minutes**.
+!key The stream helps on the way down and hurts on the way up, but it does not cancel out. The round trip is always slower than in still water.
+!endq
+
+!q Medium | The police chase
+A thief is spotted running at 40 km/h. The police start chasing after 30 minutes at 50 km/h. How long after the chase starts do they catch him, and how far do they travel?
+!hint Find the head start first, then the speed with which the gap closes.
+!solution
+1. Head start of the thief = 40 × 0.5 = 20 km.
+2. The gap closes at 50 − 40 = 10 km/h.
+3. Time to catch = 20 ÷ 10 = **2 hours**.
+4. Police distance = 50 × 2 = **100 km**.
+!key For a chase: time = head start ÷ (difference in speeds).
+!endq
+
+!q Easy | Two people working together
+A can finish a job in 12 days and B can finish it in 18 days. How many days will they take together?
+!hint Add their one-day work.
+!solution
+1. A's one-day work = 1/12. B's one-day work = 1/18.
+2. Together = 1/12 + 1/18 = 3/36 + 2/36 = 5/36 per day.
+3. Days = 36 ÷ 5 = **7.2 days**.
+!key For two workers, the time together is (a × b) ÷ (a + b) = 12 × 18 ÷ 30 = 7.2.
+!endq
+
+!q Medium | One person leaves midway
+A can do a job in 10 days and B in 15 days. They start together, but A leaves after 4 days. How many more days does B need to finish the job?
+!hint Find how much work is done in the first 4 days.
+!solution
+1. Together, per day: 1/10 + 1/15 = 3/30 + 2/30 = 1/6.
+2. Work done in 4 days = 4 × 1/6 = 2/3.
+3. Remaining work = 1 − 2/3 = 1/3.
+4. B's rate = 1/15 per day, so B needs (1/3) ÷ (1/15) = **5 more days**.
+!key Track the fraction of work finished, not the number of days. The rest follows.
+!endq
+
+!q Medium | A tank with a leak
+An inlet pipe fills a tank in 6 hours. A leak at the bottom empties the full tank in 8 hours. If both work together, how long does it take to fill the empty tank?
+!hint The leak works against the pipe, so subtract its rate.
+!solution
+1. Inlet rate = 1/6 tank per hour. Leak rate = 1/8 tank per hour (negative).
+2. Net rate = 1/6 − 1/8 = 4/24 − 3/24 = 1/24 per hour.
+3. Time to fill = **24 hours**.
+!key Rates add and subtract. The same trick works for pipes, workers and even currents.
+!endq
+
+!q Medium | Man-hours
+12 men working 8 hours a day can build a wall in 15 days. How many days will 18 men working 10 hours a day need?
+!hint Total work is a fixed number of man-hours.
+!solution
+1. Total work = 12 × 8 × 15 = 1,440 man-hours.
+2. New team's daily output = 18 × 10 = 180 man-hours per day.
+3. Days = 1440 ÷ 180 = **8 days**.
+!key Convert the whole job into one number (man-hours). Then any team size and any working hours is simple division.
+!endq
+
+!q Hard | A leaves five days before the end
+A can finish a job alone in 20 days and B alone in 30 days. They start working together, but A leaves 5 days before the work is finished. How many days does the whole work take?
+!hint Let the total time be T days. B works all T days; A works T − 5 days.
+!solution
+1. B works for T days, so B does T/30 of the work.
+2. A works for (T − 5) days, so A does (T − 5)/20 of the work.
+3. Together they complete the job: (T − 5)/20 + T/30 = 1.
+4. Multiply both sides by 60: 3(T − 5) + 2T = 60, so 5T = 75 and **T = 15 days**.
+5. Check: A works 10 days, 10/20 = 1/2. B works 15 days, 15/30 = 1/2. Total = 1. ✓
+!key Write one equation for the whole job. Do not try to simulate day by day.
+!endq
+
+@takeaways
+- Everything is rate × time = amount. Find the rate first.
+- Same direction: subtract speeds. Opposite direction: add speeds.
+- For work problems, write each person's one-day fraction and add them.
+- Convert the whole job to man-hours when the team size or working hours change.
+@quiz
+? A car goes 60 km in 1 hour and then 40 km in the next hour. What is its average speed?
+- 40 km/h
+- 45 km/h
++ 50 km/h
+- 60 km/h
+= Total distance 100 km in 2 hours is 50 km/h.
+? A can do a job in 6 days and B can do it in 3 days. How many days will they take together?
+- 1 day
++ 2 days
+- 4.5 days
+- 9 days
+= 1/6 + 1/3 = 1/2 per day, so 2 days.
+? Convert 36 km/h to m/s.
+- 5 m/s
++ 10 m/s
+- 18 m/s
+- 36 m/s
+= 36 × 5 ÷ 18 = 10 m/s.
+
+## lesson: Probability, permutations and combinations | aptitude-probability-pnc
+Probability questions are asked a lot because they test clear thinking more than formulas. The core idea is small: **probability = favourable outcomes ÷ total outcomes**, when all outcomes are equally likely.
+
+For counting, I only need to remember two ideas. Use a **permutation** when order matters (arranging people in a line). Use a **combination** when order does not matter (choosing a team). The number of ways to choose r things from n is C(n, r) = n! ÷ (r! × (n − r)!).
+
+!note A very handy shortcut for "at least one" questions: find the probability of the opposite (none) and subtract it from 1.
+
+!q Easy | Two dice add up to 7
+I throw two fair dice. What is the probability that the sum is 7?
+!hint List the pairs that give 7. The total number of outcomes is 36.
+!solution
+1. Total outcomes = 6 × 6 = 36.
+2. Pairs with sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). That is 6 pairs.
+3. Probability = 6 ÷ 36 = **1/6**.
+!key Seven is the most likely sum with two dice because it has the most ways (6) of happening.
+!endq
+
+!q Easy | At least one head
+A fair coin is tossed 3 times. What is the probability of getting at least one head?
+!hint Find the probability of getting no head at all.
+!solution
+1. Total outcomes = 2 × 2 × 2 = 8.
+2. "No head" means all three are tails, which is just 1 outcome (TTT). Probability = 1/8.
+3. At least one head = 1 − 1/8 = **7/8**.
+!key For "at least one", use 1 − P(none). It is almost always faster.
+!endq
+
+!q Medium | Two aces from a deck
+Two cards are drawn one after another, without replacement, from a standard 52-card deck. What is the probability that both are aces?
+!hint After the first ace is drawn, how many aces and how many cards are left?
+!solution
+1. P(first card is an ace) = 4/52.
+2. Given that, P(second card is an ace) = 3/51.
+3. Multiply: (4 × 3) ÷ (52 × 51) = 12 ÷ 2652 = **1/221**.
+!key Without replacement, the second draw changes because the pool shrinks. Multiply the conditional probabilities.
+!endq
+
+!q Medium | Two balls of the same colour
+A bag has 5 red balls and 3 blue balls. I pick 2 balls at random without replacement. What is the probability that both have the same colour?
+!hint Count the ways to pick two reds and the ways to pick two blues using combinations.
+!solution
+1. Total ways to pick 2 from 8 = C(8, 2) = 28.
+2. Two reds: C(5, 2) = 10 ways. Two blues: C(3, 2) = 3 ways.
+3. Favourable = 10 + 3 = 13.
+4. Probability = **13/28**.
+!key Counting with combinations is cleaner than multiplying fractions when the case splits into groups.
+!endq
+
+!q Hard | The birthday problem
+In a group of how many people is it more likely than not (more than 50%) that at least two share a birthday? Ignore leap years.
+!hint Find the probability that all birthdays are different, then subtract it from 1.
+!solution
+1. For n people, P(all different) = (365/365) × (364/365) × (363/365) × … × ((365 − n + 1)/365).
+2. For n = 22, this works out to about 0.524, so P(shared) is about 47.6%.
+3. For n = 23, P(all different) is about 0.4927, so P(shared) is about **50.7%**.
+4. So the answer is **23 people**.
+!key Pairs grow much faster than people. 23 people give 253 pairs, and each pair has a chance to match. That is why the answer feels surprisingly small.
+!endq
+
+!q Easy | Arranging the letters of a word
+How many different arrangements are there of the letters in the word LEVEL?
+!hint Some letters repeat. Divide by the factorial of each repeat count.
+!solution
+1. LEVEL has 5 letters. L appears 2 times and E appears 2 times, and V appears once.
+2. Total arrangements = 5! ÷ (2! × 2!) = 120 ÷ 4 = **30**.
+!key With repeated letters, divide the full factorial by the factorial of each repeat count.
+!endq
+
+!q Medium | Arranging MISSISSIPPI
+How many different arrangements are there of the letters of MISSISSIPPI?
+!hint There are 11 letters: M once, I four times, S four times, P twice.
+!solution
+1. Total letters = 11, so 11! = 39,916,800.
+2. Divide by 4! for the I's, 4! for the S's and 2! for the P's: 24 × 24 × 2 = 1,152.
+3. 39,916,800 ÷ 1,152 = **34,650**.
+!key The formula n! ÷ (a! × b! × c! …) counts distinct arrangements of a multiset.
+!endq
+
+!q Medium | A committee with at least one woman
+A committee of 3 must be chosen from 5 men and 4 women. How many committees have at least one woman?
+!hint Count all committees and remove those with only men.
+!solution
+1. Total committees from 9 people = C(9, 3) = 84.
+2. Committees with only men = C(5, 3) = 10.
+3. At least one woman = 84 − 10 = **74**.
+!key The "total minus none" idea works for counting too, not just probability.
+!endq
+
+!q Medium | Round table
+In how many ways can 5 people sit around a round table? How many of those have two particular people sitting together?
+!hint Around a circle, fix one person's seat to remove rotations.
+!solution
+1. For a circle, the number of arrangements is (n − 1)!. For 5 people: 4! = **24**.
+2. For two particular people together, treat them as one block. Now there are 4 items in the circle: (4 − 1)! = 6 arrangements.
+3. The two people can swap places inside the block in 2 ways.
+4. Total = 6 × 2 = **12**.
+!key Circular arrangements are (n − 1)!, because rotating everyone by one seat gives the same arrangement.
+!endq
+
+!q Medium | The fair price of a die game
+I roll a fair die once and win ₹ equal to the number that shows. What is the fair price to pay for playing this game, and how many rolls do I expect before I see a 6?
+!hint Expected value = sum of (value × probability).
+!solution
+1. Expected win = (1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 21 ÷ 6 = **₹3.5**. A fair price is ₹3.5.
+2. For the number of rolls until the first 6, let E be the expected number. With probability 1/6 I finish in 1 roll. Otherwise I have used one roll and I am back at the start.
+3. E = 1 + (5/6) × E, so E ÷ 6 = 1 and **E = 6 rolls**.
+!key Expected value is the long-run average. Writing E in terms of itself is a powerful trick for repeat-until-success problems.
+!endq
+
+!q Medium | The Monty Hall door
+There are 3 doors. Behind one is a car, behind the other two are goats. I pick door 1. The host, who knows where the car is, opens another door that has a goat. Should I switch to the remaining door?
+!hint At the start, what is the chance that the car is behind my first pick?
+!solution
+1. My first pick has a 1/3 chance of the car. The other two doors together have a 2/3 chance.
+2. The host always opens a goat door from those two. That does not change the 2/3 total; it now sits on the one remaining door.
+3. So switching wins with probability **2/3**, and staying wins with 1/3.
+4. Check by listing: car behind 1 (stay wins), car behind 2 (switch wins), car behind 3 (switch wins). Switching wins in 2 out of 3 cases.
+!key The host's action gives new information because he cannot open the car door. Do not treat it as a fresh 50-50 choice.
+!endq
+
+!q Hard | Two children, at least one is a boy
+A family has two children. I am told that at least one of them is a boy. What is the probability that both are boys?
+!hint Write down all equally likely combinations of two children, and cross out the ones that are not allowed.
+!solution
+1. Equally likely cases in order of birth: BB, BG, GB, GG.
+2. "At least one boy" removes GG. Three cases remain: BB, BG, GB.
+3. Only BB is both boys. Probability = **1/3**, not 1/2.
+!key The wording matters. "The elder child is a boy" would give 1/2, but "at least one is a boy" gives 1/3. Always list the sample space.
+!endq
+
+@takeaways
+- Probability is favourable ÷ total, only when outcomes are equally likely.
+- Use "1 minus none" for "at least one" questions, both in probability and in counting.
+- Order matters for permutations, not for combinations.
+- When draws are without replacement, the second probability changes.
+@quiz
+? How many ways are there to choose 2 students from a group of 6?
+- 12
++ 15
+- 30
+- 36
+= C(6, 2) = 6 × 5 ÷ 2 = 15.
+? A single die is rolled. What is the probability of getting a prime number?
+- 1/6
+- 1/3
++ 1/2
+- 2/3
+= The primes are 2, 3 and 5, so 3 out of 6 outcomes, which is 1/2.
+? How many ways can 4 different books be arranged on a shelf?
+- 16
+- 12
++ 24
+- 64
+= 4! = 4 × 3 × 2 × 1 = 24.
+
+## lesson: Ages, ratios, averages and mixtures | aptitude-ages-ratios
+These are the "easy marks" questions. Each one becomes a small equation. The skill is in turning the sentence into algebra. For age problems, I write each person's age now, then add or subtract the years that pass.
+
+!q Medium | Father and son
+A father is 4 times as old as his son. After 5 years, he will be 3 times as old as his son. What are their ages now?
+!hint Let the son's age be x. The father is 4x. Add 5 to both.
+!solution
+1. Son = x, father = 4x.
+2. After 5 years: father = 4x + 5, son = x + 5.
+3. Father is 3 times the son: 4x + 5 = 3(x + 5) = 3x + 15.
+4. x = 10. So the son is **10** and the father is **40**.
+5. Check: after 5 years they are 45 and 15, and 45 = 3 × 15. ✓
+!key Add the same number of years to everyone. The gap between ages never changes.
+!endq
+
+!q Medium | The ages are in a ratio
+The ages of A and B are in the ratio 4 : 5. After 6 years, the ratio becomes 5 : 6. What are their present ages?
+!hint Write the present ages as 4x and 5x.
+!solution
+1. Present ages: 4x and 5x. After 6 years: 4x + 6 and 5x + 6.
+2. (4x + 6) ÷ (5x + 6) = 5 ÷ 6.
+3. Cross multiply: 6(4x + 6) = 5(5x + 6), so 24x + 36 = 25x + 30, and x = 6.
+4. A = 24 and B = 30.
+5. Check: after 6 years, 30 and 36, and 30 ÷ 36 = 5 ÷ 6. ✓
+!key Use the ratio as 4x and 5x. The unknown x is a scale factor.
+!endq
+
+!q Easy | Average with a new number
+The average of 5 numbers is 20. When a sixth number is added, the average becomes 22. What is the sixth number?
+!hint Work with totals, not averages.
+!solution
+1. Total of the first 5 numbers = 5 × 20 = 100.
+2. Total of all 6 numbers = 6 × 22 = 132.
+3. Sixth number = 132 − 100 = **32**.
+!key Average × count = total. Always convert to totals first.
+!endq
+
+!q Easy | The teacher raises the average
+The average age of 30 students in a class is 15 years. When the teacher's age is included, the average rises to 16. How old is the teacher?
+!hint Same idea: compare totals before and after.
+!solution
+1. Total age of students = 30 × 15 = 450.
+2. Total age with the teacher (31 people) = 31 × 16 = 496.
+3. Teacher's age = 496 − 450 = **46 years**.
+!key Each person is counted once. With 31 people the count changes, which is the step people forget.
+!endq
+
+!q Medium | Mixing two prices
+Milk costing ₹40 per litre is mixed with milk costing ₹60 per litre to make a mixture worth ₹52 per litre. In what ratio should they be mixed?
+!hint Use alligation: distance of the mean price from each of the two prices.
+!solution
+1. Cheaper = 40, dearer = 60, mean = 52.
+2. Dearer − mean = 60 − 52 = 8. Mean − cheaper = 52 − 40 = 12.
+3. Ratio of cheaper : dearer = 8 : 12 = **2 : 3**.
+4. Check with 2 L and 3 L: cost = 80 + 180 = 260, volume = 5 L, price = 52. ✓
+!key The ratio of quantities is the opposite of the distances from the mean. The quantity closer to the mean gets more.
+!endq
+
+!q Medium | Sharing money with conditions
+A sum of ₹1,800 is shared among A, B and C. A gets one-third of what B and C get together. B gets 2/7 of what A and C get together. How much does each get?
+!hint If A gets one-third of the others, then A is one-fourth of the total.
+!solution
+1. A = (1/3) × (B + C), which means A : (B + C) = 1 : 3. So A is 1/4 of the total = 1800 ÷ 4 = **₹450**.
+2. B = (2/7) × (A + C), which means B : (A + C) = 2 : 7. So B is 2/9 of the total = 1800 × 2 ÷ 9 = **₹400**.
+3. C = 1800 − 450 − 400 = **₹950**.
+!key "Part is a fraction of the rest" can be changed into "part is a fraction of the total". If x is a/b of the rest, it is a/(a + b) of the whole.
+!endq
+
+@takeaways
+- Age gaps never change over the years; only the totals do.
+- Use 4x and 5x for ratio problems.
+- Average × count = total. Work with totals.
+- Alligation gives the mixing ratio in one line.
+@quiz
+? A is 5 years older than B. In 10 years the sum of their ages will be 45. What is B's present age?
++ 10
+- 15
+- 20
+- 25
+= B = x, A = x + 5. In 10 years: (x + 10) + (x + 15) = 45, so 2x = 20 and x = 10. A is 15 now, and 25 + 20 = 45. ✓
+? The average of 4 numbers is 15. Three of them are 10, 12 and 18. What is the fourth?
+- 15
+- 18
++ 20
+- 25
+= Total = 4 × 15 = 60. Known three add to 40, so the fourth is 20.
+? Divide ₹900 in the ratio 2 : 3 : 4. What is the largest share?
+- ₹300
+- ₹360
++ ₹400
+- ₹450
+= Total parts = 9, so one part = 100. The largest share is 4 × 100 = 400.

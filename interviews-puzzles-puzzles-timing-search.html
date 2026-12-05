@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timing, crossing and searching · NishantVerse</title>
+  <meta name="description" content="Timing, crossing and searching — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/interviews-puzzles-puzzles-timing-search.html">
+  <meta property="og:title" content="Timing, crossing and searching · NishantVerse">
+  <meta property="og:description" content="Timing, crossing and searching — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/interviews-puzzles-puzzles-timing-search.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Interview Preparation</span><span class="toc-progress" data-course-progress="interviews"></span></summary>
+          <a class="toc-overview" href="interviews.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Getting ready</span><ol class="toc-lessons"><li><a href="interviews-preparation-prep-plan.html" data-lesson="interviews/prep-plan">A preparation plan that works</a></li><li><a href="interviews-preparation-resume.html" data-lesson="interviews/resume">Writing a resume that gets shortlisted</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Technical questions with answers</span><ol class="toc-lessons"><li><a href="interviews-technical-vlsi-questions.html" data-lesson="interviews/vlsi-questions">VLSI design interview questions</a></li><li><a href="interviews-technical-dv-validation-questions.html" data-lesson="interviews/dv-validation-questions">Verification and validation questions</a></li><li><a href="interviews-technical-ai-ml-questions.html" data-lesson="interviews/ai-ml-questions">AI/ML interview questions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Coding and design rounds</span><ol class="toc-lessons"><li><a href="interviews-coding-design-coding-rounds.html" data-lesson="interviews/coding-rounds">Cracking coding rounds</a></li><li><a href="interviews-coding-design-system-design.html" data-lesson="interviews/system-design">System design basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Quantitative aptitude</span><ol class="toc-lessons"><li><a href="interviews-aptitude-aptitude-percent-profit.html" data-lesson="interviews/aptitude-percent-profit">Percentages, profit and loss, interest</a></li><li><a href="interviews-aptitude-aptitude-time-speed-work.html" data-lesson="interviews/aptitude-time-speed-work">Time, speed, distance and work</a></li><li><a href="interviews-aptitude-aptitude-probability-pnc.html" data-lesson="interviews/aptitude-probability-pnc">Probability, permutations and combinations</a></li><li><a href="interviews-aptitude-aptitude-ages-ratios.html" data-lesson="interviews/aptitude-ages-ratios">Ages, ratios, averages and mixtures</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Logical reasoning</span><ol class="toc-lessons"><li><a href="interviews-reasoning-reasoning-series-coding.html" data-lesson="interviews/reasoning-series-coding">Number and letter series, coding</a></li><li><a href="interviews-reasoning-reasoning-seating-relations.html" data-lesson="interviews/reasoning-seating-relations">Seating arrangements and blood relations</a></li><li><a href="interviews-reasoning-reasoning-logic-direction.html" data-lesson="interviews/reasoning-logic-direction">Syllogisms, data sufficiency, directions, clocks</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Classic interview puzzles</span><ol class="toc-lessons"><li><a href="interviews-puzzles-puzzles-weighing-measuring.html" data-lesson="interviews/puzzles-weighing-measuring">Weighing, measuring and labels</a></li><li><a href="interviews-puzzles-puzzles-timing-search.html" data-lesson="interviews/puzzles-timing-search" aria-current="page" class="is-current">Timing, crossing and searching</a></li><li><a href="interviews-puzzles-puzzles-strategy-logic.html" data-lesson="interviews/puzzles-strategy-logic">Strategy, hats and logic puzzles</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Digital logic brain teasers</span><ol class="toc-lessons"><li><a href="interviews-hardware-logic-hardware-combinational-teasers.html" data-lesson="interviews/hardware-combinational-teasers">Gates, adders, parity and Gray code</a></li><li><a href="interviews-hardware-logic-hardware-sequential-teasers.html" data-lesson="interviews/hardware-sequential-teasers">Counters, sequence detectors, timing and metastability</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Coding logic and bit tricks</span><ol class="toc-lessons"><li><a href="interviews-coding-logic-coding-bit-tricks.html" data-lesson="interviews/coding-bit-tricks">Bit manipulation puzzles</a></li><li><a href="interviews-coding-logic-coding-xor-arrays.html" data-lesson="interviews/coding-xor-arrays">XOR tricks with arrays: missing, duplicate, single</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>HR and behavioural rounds</span><ol class="toc-lessons"><li><a href="interviews-hr-hr-star.html" data-lesson="interviews/hr-star">HR questions and the STAR method</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="interviews/puzzles-timing-search" data-course="interviews">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="interviews.html">Interview Preparation</a> / <span>Chapter 6</span></nav>
+        <p class="section-kicker">Chapter 6: Classic interview puzzles · Lesson 2</p>
+        <h1>Timing, crossing and searching</h1>
+        <p class="lesson-meta"><span>About 8 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>This group contains the puzzles with a best-case answer: the fastest crossing, the fewest races, the fewest drops. I never rely on luck for them. I write the cases down, find a lower bound, and then show that my plan matches it.</p>
+<section class="qcard" id="q1"><header class="qhead"><h3><span class="qnum">Q1</span> Burning ropes: measure 45 minutes</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>I have two ropes. Each takes exactly 60 minutes to burn completely, but they do not burn at a steady speed (some parts burn quicker than others). I have a lighter. How do I measure exactly 45 minutes?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Lighting a rope from both ends makes it burn in half the time, no matter how unevenly it burns.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>At time 0, light <strong>rope A at both ends</strong>, and light <strong>rope B at one end</strong>.</li><li>Rope A burns from two ends, so it finishes in exactly 30 minutes (two flames always meet at the 30-minute mark, even if the rope is uneven).</li><li>At that moment, rope B has exactly 30 minutes of burn left. Light the <strong>other end</strong> of rope B now.</li><li>Rope B now burns from both ends, so the remaining part finishes in 15 minutes.</li><li>Total time = 30 + 15 = <strong>45 minutes</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Burning from both ends halves the time. This lets me measure half-times without knowing the speed of burning.</p></div></details>
+</section>
+<section class="qcard" id="q2"><header class="qhead"><h3><span class="qnum">Q2</span> Four people, one torch, one bridge</h3><span class="level level-hard">Hard</span></header><div class="qproblem">
+<p>Four people need to cross a bridge at night. The bridge holds only two people at a time, and they need a torch to cross. There is only one torch. They take 1, 2, 5 and 10 minutes to cross. When two cross together, they move at the slower person&#x27;s speed. What is the minimum time for all of them to cross?</p>
+</div><details class="qhint"><summary>Hint</summary><p>The two slowest people should cross together, so that their time is paid only once.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>The 1-minute and 2-minute persons cross together. Time: 2. (Total 2)</li><li>The 1-minute person returns with the torch. Time: 1. (Total 3)</li><li>The 5-minute and 10-minute persons cross together. Time: 10. (Total 13)</li><li>The 2-minute person (who is already on the far side) returns with the torch. Time: 2. (Total 15)</li><li>The 1-minute and 2-minute persons cross together again. Time: 2. (Total 17)</li><li>The minimum time is <strong>17 minutes</strong>, not 19 (which is what happens if the fastest person escorts everyone).</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Pair the two slowest people so that their cost overlaps. A fast person should be used as the &quot;torch runner&quot; for the return trips.</p></div></details>
+</section>
+<section class="qcard" id="q3"><header class="qhead"><h3><span class="qnum">Q3</span> 25 horses, 5 tracks, find the top 3</h3><span class="level level-hard">Hard</span></header><div class="qproblem">
+<p>There are 25 horses and a track on which only 5 horses can race at a time. I have no stopwatch, so I can only see the order of finish in each race. What is the minimum number of races needed to find the 3 fastest horses?</p>
+</div><details class="qhint"><summary>Hint</summary><p>First split the horses into 5 groups of 5 and race each group. Then race the five winners.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li><strong>Races 1 to 5:</strong> divide the horses into 5 groups A to E and race each group. In every group, I note the order: A1 &gt; A2 &gt; A3 &gt; A4 &gt; A5, and so on.</li><li><strong>Race 6:</strong> race the five group winners A1, B1, C1, D1, E1. Rename the groups so that A1 &gt; B1 &gt; C1 &gt; D1 &gt; E1. Now A1 is the fastest horse overall.</li><li>Which horses can still be in the top 3? Only A2, A3, B1, B2 and C1. Everyone else already has at least 3 horses faster than them. (For example, D1 has A1, B1, C1 faster.)</li><li><strong>Race 7:</strong> race A2, A3, B1, B2 and C1. The first two finishers are the 2nd and 3rd fastest overall.</li><li>Total: 5 + 1 + 1 = <strong>7 races</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Eliminate any horse that already has three faster horses above it. Only 5 candidates remain after the winners&#x27; race.</p></div></details>
+</section>
+<section class="qcard" id="q4"><header class="qhead"><h3><span class="qnum">Q4</span> Two eggs and a 100-floor building</h3><span class="level level-hard">Hard</span></header><div class="qproblem">
+<p>I have 2 identical eggs and a 100-floor building. Any egg dropped from the critical floor or above breaks, and below it does not. An egg that does not break can be used again. What is the minimum number of drops needed, in the worst case, to find the critical floor?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Use the first egg to jump in steps that get smaller each time, so that the worst case stays the same.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>If the first egg is dropped every 10 floors, the worst case is 10 + 9 = 19 drops. I can do better.</li><li>Let the first drop be from floor n. If it breaks, I have to test floors 1 to n − 1 one by one with the second egg: worst case n drops in total.</li><li>If it does not break, I want the same worst-case count, so I go up by only n − 1 floors next. Then n − 2, and so on.</li><li>I need n + (n − 1) + (n − 2) + … + 1 ≥ 100, which means n(n + 1) ÷ 2 ≥ 100.</li><li>For n = 13, the sum is 91 (too small). For n = 14, the sum is 105 (enough). So <strong>n = 14</strong>.</li><li>Drop floors: 14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100. At most <strong>14 drops</strong> are needed in the worst case.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Make every path the same length. Each time the egg survives, I reduce the next step by 1, so the total worst-case stays constant.</p></div></details>
+</section>
+<section class="qcard" id="q5"><header class="qhead"><h3><span class="qnum">Q5</span> 100 doors</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>There are 100 closed doors in a row. In round 1, I toggle (open or close) every door. In round 2, I toggle every 2nd door. In round 3, every 3rd door, and so on up to round 100. Which doors are open at the end?</p>
+</div><details class="qhint"><summary>Hint</summary><p>A door gets toggled once for each of its divisors. When is the number of divisors odd?</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Door number k is toggled once for every divisor of k. For example, door 12 is toggled in rounds 1, 2, 3, 4, 6 and 12.</li><li>A door ends up open if it is toggled an odd number of times, so I need numbers with an odd number of divisors.</li><li>Divisors usually come in pairs (d and k ÷ d). The only time a pair is a single number is when k = d × d, a perfect square.</li><li>So only perfect squares have an odd count of divisors.</li><li>The open doors are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100. That is <strong>10 doors</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Pair up divisors. A number with an odd count of divisors has a divisor that pairs with itself, so it must be a perfect square.</p></div></details>
+</section>
+<section class="qcard" id="q6"><header class="qhead"><h3><span class="qnum">Q6</span> The wolf, the goat and the cabbage</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>A farmer has a wolf, a goat and a cabbage. His boat carries himself and only one item at a time. The wolf must not be left alone with the goat, and the goat must not be left alone with the cabbage. How does he get everything across the river?</p>
+</div><details class="qhint"><summary>Hint</summary><p>The goat is the problem. It must always be with the farmer, or with nothing dangerous.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Take the goat across. (The wolf and cabbage are safe together.)</li><li>Return alone.</li><li>Take the wolf across.</li><li>Bring the goat back with him.</li><li>Take the cabbage across. (Now the wolf and cabbage are together on the far side, and that is safe.)</li><li>Return alone.</li><li>Take the goat across again.</li><li>That is <strong>7 crossings</strong> in total, and nothing gets eaten.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Sometimes I have to carry something backwards. Moving the goat back is the idea that unlocks the puzzle.</p></div></details>
+</section>
+<section class="qcard" id="q7"><header class="qhead"><h3><span class="qnum">Q7</span> The bee and the two trains</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>Two trains are 100 km apart on the same track and head towards each other, each at 50 km/h. A bee starts at one train and flies at 75 km/h to the other train, then turns back, and keeps going back and forth until the trains meet. How far does the bee fly in total?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Don&#x27;t add up the zig-zag trips. Ask how long the bee flies.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>The trains approach each other at 50 + 50 = 100 km/h.</li><li>The gap is 100 km, so they meet after 100 ÷ 100 = 1 hour.</li><li>The bee flies for exactly that 1 hour at 75 km/h.</li><li>Distance = 75 × 1 = <strong>75 km</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> When a problem looks like an endless series, ask whether a simple quantity (here, time) gives the answer directly.</p></div></details>
+</section></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Light a rope from both ends to halve the time. This works even when the burn is uneven.</li><li>In crossing puzzles, send the two slowest together.</li><li>Eliminate horses that already have three faster ones to cut down the races to 7.</li><li>In the egg puzzle, reduce the step by 1 each time so that the worst case stays constant.</li><li>A number has an odd count of divisors only if it is a perfect square.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Four people take 1, 2, 5 and 10 minutes to cross a bridge two at a time with one torch. What is the minimum total time?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">19 minutes</button></li><li><button type="button" class="quiz-opt" data-correct="0">18 minutes</button></li><li><button type="button" class="quiz-opt" data-correct="1">17 minutes</button></li><li><button type="button" class="quiz-opt" data-correct="0">16 minutes</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 17 minutes. Send (1,2), return 1, send (5,10), return 2, send (1,2): 2 + 1 + 10 + 2 + 2 = 17.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which doors remain open in the 100 doors puzzle?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Even numbered doors</button></li><li><button type="button" class="quiz-opt" data-correct="0">Prime numbered doors</button></li><li><button type="button" class="quiz-opt" data-correct="1">Perfect square numbered doors</button></li><li><button type="button" class="quiz-opt" data-correct="0">Odd numbered doors</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Perfect square numbered doors. Only perfect squares have an odd number of divisors.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> In the 25 horses puzzle, how many races are needed at minimum?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">5</button></li><li><button type="button" class="quiz-opt" data-correct="0">6</button></li><li><button type="button" class="quiz-opt" data-correct="1">7</button></li><li><button type="button" class="quiz-opt" data-correct="0">8</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 7. Five heats, one race of winners, and one final race among the five remaining candidates.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="interviews/puzzles-timing-search">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="interviews-puzzles-puzzles-weighing-measuring.html"><small>← Previous</small>Weighing, measuring and labels</a><a class="pager-next" href="interviews-puzzles-puzzles-strategy-logic.html"><small>Next →</small>Strategy, hats and logic puzzles</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

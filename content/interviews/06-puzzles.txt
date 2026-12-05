@@ -1,0 +1,328 @@
+# Classic interview puzzles
+> The famous brain teasers that interviewers use to see how you think: weighing, measuring, timing, crossing, strategy and logic.
+
+## lesson: Weighing, measuring and labels | puzzles-weighing-measuring
+These puzzles are commonly asked in product and semiconductor company interviews. They are rarely about the answer alone. The interviewer wants to hear how I break a problem down, so I keep talking while I think.
+
+Weighing puzzles are really about **information**. Every weighing gives a limited number of outcomes (left heavy, right heavy, balanced), so with k weighings I can tell apart at most 3ᵏ cases. This tells me early if a puzzle is possible, before I even start.
+
+!tip When I get stuck in a puzzle, I try a smaller version first (3 coins, 2 jugs, 2 switches) and look for the pattern.
+
+!q Hard | 12 coins and a balance scale
+There are 12 coins that look identical. 11 are genuine and weigh the same. One is fake, and it is either heavier or lighter, and I do not know which. Using a balance scale only 3 times, how do I find the fake coin and tell whether it is heavy or light?
+!hint Count the cases: 12 coins × 2 possibilities (heavy or light) = 24. Three weighings give at most 27 outcomes. Start by weighing 4 coins against 4 coins.
+!solution
+1. **Weighing 1:** coins 1–4 against coins 5–8.
+
+**If they balance:** the fake is among coins 9–12, and coins 1–8 are all genuine.
+1. Weigh 9, 10, 11 against 1, 2, 3 (known genuine).
+2. If balanced, the fake is coin 12. Weigh 12 against a genuine coin to see if it is heavy or light.
+3. If 9–11 is heavier, the fake is heavy and is one of 9, 10, 11. Weigh 9 against 10: the heavier one is fake; if they balance, it is 11. (If 9–11 is lighter, do the same and find the lighter one.)
+
+**If they do not balance:** say coins 1–4 are heavier. So either one of 1–4 is heavy, or one of 5–8 is light. Coins 9–12 are genuine.
+1. **Weighing 2:** 1, 2, 5 against 3, 6, 9.
+2. If the left side is heavier: coin 1 or 2 is heavy, or coin 6 is light. Weigh 1 against 2. The heavier one is fake. If they balance, coin 6 is a light fake.
+3. If balanced: coin 4 is heavy, or coin 7 or 8 is light. Weigh 7 against 8. The lighter one is fake. If they balance, coin 4 is a heavy fake.
+4. If the right side is heavier: coin 3 is heavy, or coin 5 is light. Weigh coin 3 against a genuine coin. If 3 is heavier, it is the fake. Otherwise coin 5 is light.
+5. If coins 5–8 were heavier in the first weighing, I do the same steps with heavy and light swapped.
+!key Plan weighings so that every outcome splits the possibilities as evenly as possible, and use coins already proven genuine as reference weights.
+!endq
+
+!q Medium | 8 balls, one is heavier
+There are 8 balls that look the same. One is heavier than the others. With a balance scale, what is the minimum number of weighings to find it?
+!hint Don't divide into 4 and 4. Divide into three groups, because the scale has three outcomes.
+!solution
+1. Split into groups of 3, 3 and 2.
+2. **Weighing 1:** weigh the first group of 3 against the second group of 3.
+3. If one side is heavier, the heavy ball is in that group of 3. If they balance, it is in the group of 2.
+4. **Weighing 2:** if I have 3 balls, weigh any two. The heavier one is the answer. If they balance, the third one is the answer. If I have 2 balls, weigh them against each other.
+5. So the minimum is **2 weighings**.
+!key Three outcomes per weighing means I should split into three groups, not two. With 2 weighings I can handle up to 9 balls.
+!endq
+
+!q Medium | Measure 4 litres with a 5 L jug and a 3 L jug
+I have an unlimited water supply, a 5-litre jug and a 3-litre jug. Neither has markings. How can I measure exactly 4 litres?
+!hint Track the water in each jug as a pair (5-litre jug, 3-litre jug), and think about pouring until the target jug is full.
+!solution
+1. Fill the 5 L jug: (5, 0).
+2. Pour from the 5 L into the 3 L until the 3 L is full: (2, 3).
+3. Empty the 3 L jug: (2, 0).
+4. Pour the 2 L from the 5 L jug into the 3 L jug: (0, 2).
+5. Fill the 5 L jug again: (5, 2).
+6. Pour from the 5 L jug into the 3 L jug until it is full. The 3 L jug needs only 1 more litre: (4, 3).
+7. The 5 L jug now has exactly **4 litres**.
+!key Think of each state as a pair of numbers. The moves are fill, empty, and pour until full or until empty. A small search will always find the answer.
+!endq
+
+!q Medium | Measure 9 minutes with two hourglasses
+I have a 4-minute hourglass and a 7-minute hourglass. How can I measure exactly 9 minutes?
+!hint Start both together. Think about what is left in the 7-minute glass when the 4-minute one runs out.
+!solution
+1. At time 0, start both hourglasses.
+2. At 4 minutes, the 4-minute glass is empty. Flip it immediately. The 7-minute glass has 3 minutes left.
+3. At 7 minutes, the 7-minute glass is empty. Flip it immediately. By now the 4-minute glass has been running for 3 minutes since its flip, so it has 1 minute left.
+4. At 8 minutes, the 4-minute glass is empty. The 7-minute glass has been running for exactly 1 minute since I flipped it at minute 7, so 1 minute of sand is in its lower half.
+5. Flip the 7-minute glass again now. That 1 minute of sand runs back, and it finishes at **9 minutes**.
+!key Use a moment when one glass ends to read the "leftover" time in the other. A leftover of 1 minute is created by 4 + 4 − 7 = 1.
+!endq
+
+!q Medium | Three switches and one bulb
+There are three switches outside a closed room, and one bulb inside. I can enter the room only once. How do I find which switch controls the bulb?
+!hint A bulb gives two pieces of information: on/off, and hot/cold.
+!solution
+1. Turn on switch 1 and leave it on for several minutes.
+2. Turn off switch 1 and turn on switch 2. Then enter the room immediately.
+3. If the bulb is **on**, switch 2 controls it.
+4. If the bulb is **off but warm**, switch 1 controls it (it was on long enough to heat up).
+5. If the bulb is **off and cold**, switch 3 controls it.
+!key Look for a second signal you can use. Here it is heat. Many puzzles are solved by finding an extra property that carries information.
+!endq
+
+!q Easy | Mislabelled boxes
+There are three boxes: one has only apples, one has only oranges, and one has a mix. All three labels (APPLES, ORANGES, MIXED) are wrong. I can pick one fruit from one box, without looking inside. Which box should I pick from, so that I can fix all labels?
+!hint Every label is wrong. The box labelled MIXED cannot be mixed.
+!solution
+1. Pick one fruit from the box labelled **MIXED**.
+2. Since that label is wrong, the box has only one kind of fruit. Suppose I pull out an apple. Then this box is the APPLES box.
+3. Now the box labelled ORANGES cannot be oranges (the label is wrong), and it cannot be apples (we just found the apples box). So it is MIXED.
+4. The remaining box, labelled APPLES, must be ORANGES.
+5. All three labels are now fixed with just one fruit.
+!key Use the fact that all labels are wrong. Pick the box where a wrong label gives you the most information.
+!endq
+
+@takeaways
+- With k weighings on a balance, I can separate 3ᵏ outcomes. Use this to check what is possible.
+- Split into three groups, not two, when the scale has three results.
+- State-pair thinking solves jug problems: (litres in jug 1, litres in jug 2).
+- Look for hidden information, such as heat in the switch puzzle.
+@quiz
+? What is the minimum number of weighings needed to find the one heavier ball out of 9 identical balls?
+- 1
++ 2
+- 3
+- 4
+= Split into 3 groups of 3. The first weighing finds the group. The second weighing finds the ball. So 2 weighings.
+? I have a 7 L jug and a 4 L jug. Which amount can I NOT measure exactly?
+- 3 L
+- 1 L
+- 5 L
++ I can measure all of them
+= Since 7 and 4 are co-prime, I can measure any whole number of litres up to 7.
+? In the mislabelled boxes puzzle, why do we pick from the box labelled MIXED?
+- It has the most fruit
++ Its label is wrong, so it holds one kind of fruit only
+- It is always the heaviest
+- It is the nearest box
+= Because every label is wrong, the box marked MIXED must hold only apples or only oranges.
+
+## lesson: Timing, crossing and searching | puzzles-timing-search
+This group contains the puzzles with a best-case answer: the fastest crossing, the fewest races, the fewest drops. I never rely on luck for them. I write the cases down, find a lower bound, and then show that my plan matches it.
+
+!q Medium | Burning ropes: measure 45 minutes
+I have two ropes. Each takes exactly 60 minutes to burn completely, but they do not burn at a steady speed (some parts burn quicker than others). I have a lighter. How do I measure exactly 45 minutes?
+!hint Lighting a rope from both ends makes it burn in half the time, no matter how unevenly it burns.
+!solution
+1. At time 0, light **rope A at both ends**, and light **rope B at one end**.
+2. Rope A burns from two ends, so it finishes in exactly 30 minutes (two flames always meet at the 30-minute mark, even if the rope is uneven).
+3. At that moment, rope B has exactly 30 minutes of burn left. Light the **other end** of rope B now.
+4. Rope B now burns from both ends, so the remaining part finishes in 15 minutes.
+5. Total time = 30 + 15 = **45 minutes**.
+!key Burning from both ends halves the time. This lets me measure half-times without knowing the speed of burning.
+!endq
+
+!q Hard | Four people, one torch, one bridge
+Four people need to cross a bridge at night. The bridge holds only two people at a time, and they need a torch to cross. There is only one torch. They take 1, 2, 5 and 10 minutes to cross. When two cross together, they move at the slower person's speed. What is the minimum time for all of them to cross?
+!hint The two slowest people should cross together, so that their time is paid only once.
+!solution
+1. The 1-minute and 2-minute persons cross together. Time: 2. (Total 2)
+2. The 1-minute person returns with the torch. Time: 1. (Total 3)
+3. The 5-minute and 10-minute persons cross together. Time: 10. (Total 13)
+4. The 2-minute person (who is already on the far side) returns with the torch. Time: 2. (Total 15)
+5. The 1-minute and 2-minute persons cross together again. Time: 2. (Total 17)
+6. The minimum time is **17 minutes**, not 19 (which is what happens if the fastest person escorts everyone).
+!key Pair the two slowest people so that their cost overlaps. A fast person should be used as the "torch runner" for the return trips.
+!endq
+
+!q Hard | 25 horses, 5 tracks, find the top 3
+There are 25 horses and a track on which only 5 horses can race at a time. I have no stopwatch, so I can only see the order of finish in each race. What is the minimum number of races needed to find the 3 fastest horses?
+!hint First split the horses into 5 groups of 5 and race each group. Then race the five winners.
+!solution
+1. **Races 1 to 5:** divide the horses into 5 groups A to E and race each group. In every group, I note the order: A1 > A2 > A3 > A4 > A5, and so on.
+2. **Race 6:** race the five group winners A1, B1, C1, D1, E1. Rename the groups so that A1 > B1 > C1 > D1 > E1. Now A1 is the fastest horse overall.
+3. Which horses can still be in the top 3? Only A2, A3, B1, B2 and C1. Everyone else already has at least 3 horses faster than them. (For example, D1 has A1, B1, C1 faster.)
+4. **Race 7:** race A2, A3, B1, B2 and C1. The first two finishers are the 2nd and 3rd fastest overall.
+5. Total: 5 + 1 + 1 = **7 races**.
+!key Eliminate any horse that already has three faster horses above it. Only 5 candidates remain after the winners' race.
+!endq
+
+!q Hard | Two eggs and a 100-floor building
+I have 2 identical eggs and a 100-floor building. Any egg dropped from the critical floor or above breaks, and below it does not. An egg that does not break can be used again. What is the minimum number of drops needed, in the worst case, to find the critical floor?
+!hint Use the first egg to jump in steps that get smaller each time, so that the worst case stays the same.
+!solution
+1. If the first egg is dropped every 10 floors, the worst case is 10 + 9 = 19 drops. I can do better.
+2. Let the first drop be from floor n. If it breaks, I have to test floors 1 to n − 1 one by one with the second egg: worst case n drops in total.
+3. If it does not break, I want the same worst-case count, so I go up by only n − 1 floors next. Then n − 2, and so on.
+4. I need n + (n − 1) + (n − 2) + … + 1 ≥ 100, which means n(n + 1) ÷ 2 ≥ 100.
+5. For n = 13, the sum is 91 (too small). For n = 14, the sum is 105 (enough). So **n = 14**.
+6. Drop floors: 14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100. At most **14 drops** are needed in the worst case.
+!key Make every path the same length. Each time the egg survives, I reduce the next step by 1, so the total worst-case stays constant.
+!endq
+
+!q Medium | 100 doors
+There are 100 closed doors in a row. In round 1, I toggle (open or close) every door. In round 2, I toggle every 2nd door. In round 3, every 3rd door, and so on up to round 100. Which doors are open at the end?
+!hint A door gets toggled once for each of its divisors. When is the number of divisors odd?
+!solution
+1. Door number k is toggled once for every divisor of k. For example, door 12 is toggled in rounds 1, 2, 3, 4, 6 and 12.
+2. A door ends up open if it is toggled an odd number of times, so I need numbers with an odd number of divisors.
+3. Divisors usually come in pairs (d and k ÷ d). The only time a pair is a single number is when k = d × d, a perfect square.
+4. So only perfect squares have an odd count of divisors.
+5. The open doors are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100. That is **10 doors**.
+!key Pair up divisors. A number with an odd count of divisors has a divisor that pairs with itself, so it must be a perfect square.
+!endq
+
+!q Medium | The wolf, the goat and the cabbage
+A farmer has a wolf, a goat and a cabbage. His boat carries himself and only one item at a time. The wolf must not be left alone with the goat, and the goat must not be left alone with the cabbage. How does he get everything across the river?
+!hint The goat is the problem. It must always be with the farmer, or with nothing dangerous.
+!solution
+1. Take the goat across. (The wolf and cabbage are safe together.)
+2. Return alone.
+3. Take the wolf across.
+4. Bring the goat back with him.
+5. Take the cabbage across. (Now the wolf and cabbage are together on the far side, and that is safe.)
+6. Return alone.
+7. Take the goat across again.
+8. That is **7 crossings** in total, and nothing gets eaten.
+!key Sometimes I have to carry something backwards. Moving the goat back is the idea that unlocks the puzzle.
+!endq
+
+!q Easy | The bee and the two trains
+Two trains are 100 km apart on the same track and head towards each other, each at 50 km/h. A bee starts at one train and flies at 75 km/h to the other train, then turns back, and keeps going back and forth until the trains meet. How far does the bee fly in total?
+!hint Don't add up the zig-zag trips. Ask how long the bee flies.
+!solution
+1. The trains approach each other at 50 + 50 = 100 km/h.
+2. The gap is 100 km, so they meet after 100 ÷ 100 = 1 hour.
+3. The bee flies for exactly that 1 hour at 75 km/h.
+4. Distance = 75 × 1 = **75 km**.
+!key When a problem looks like an endless series, ask whether a simple quantity (here, time) gives the answer directly.
+!endq
+
+@takeaways
+- Light a rope from both ends to halve the time. This works even when the burn is uneven.
+- In crossing puzzles, send the two slowest together.
+- Eliminate horses that already have three faster ones to cut down the races to 7.
+- In the egg puzzle, reduce the step by 1 each time so that the worst case stays constant.
+- A number has an odd count of divisors only if it is a perfect square.
+@quiz
+? Four people take 1, 2, 5 and 10 minutes to cross a bridge two at a time with one torch. What is the minimum total time?
+- 19 minutes
+- 18 minutes
++ 17 minutes
+- 16 minutes
+= Send (1,2), return 1, send (5,10), return 2, send (1,2): 2 + 1 + 10 + 2 + 2 = 17.
+? Which doors remain open in the 100 doors puzzle?
+- Even numbered doors
+- Prime numbered doors
++ Perfect square numbered doors
+- Odd numbered doors
+= Only perfect squares have an odd number of divisors.
+? In the 25 horses puzzle, how many races are needed at minimum?
+- 5
+- 6
++ 7
+- 8
+= Five heats, one race of winners, and one final race among the five remaining candidates.
+
+## lesson: Strategy, hats and logic puzzles | puzzles-strategy-logic
+This last group of puzzles has no calculation. They test whether I can plan a strategy together with other people, or reason about what others know. The useful questions are: *what does each person see?*, and *what can others conclude from what I say or do not say?*
+
+!q Hard | 100 prisoners and a light bulb
+100 prisoners are held in separate cells. Every day the warden picks one prisoner at random (possibly the same one many times) and takes him to a room with a light bulb and a switch. The prisoner can switch the bulb on or off or leave it. At any time, a prisoner can say "all 100 of us have been in the room". If he is right, all are freed. If wrong, all are executed. They can plan before starting. The bulb is off at the start. What is the plan?
+!hint Choose one prisoner to be the counter. Everyone else needs a rule about when they may turn the bulb on, and they may do it only once.
+!solution
+1. The prisoners choose one **counter**.
+2. Every other prisoner follows this rule: "The first time I enter the room and find the bulb **off**, I turn it **on**. After that, I never touch the bulb again."
+3. The counter follows this rule: "Each time I enter and find the bulb **on**, I turn it **off** and add 1 to my count. If the bulb is off, I do nothing."
+4. Each of the 99 other prisoners turns the bulb on exactly once, so each one adds exactly 1 to the counter's count.
+5. When the counter's count reaches **99**, he knows that all others have visited, and he announces it.
+6. This plan needs the bulb to be off at the start. If the starting state were unknown, a longer plan is needed, where every other prisoner switches the bulb on twice.
+!key Give one person the job of remembering. All the others pass one bit of information, once. The bulb is a one-bit channel.
+!endq
+
+!q Hard | 1000 bottles, one poisoned
+There are 1000 bottles of wine, and exactly one is poisoned. The poison kills a taster within 24 hours, but I have only 24 hours before the guests arrive. What is the minimum number of tasters needed, and how do I find the poisoned bottle?
+!hint Think of the bottle numbers in binary. Each taster represents one bit.
+!solution
+1. Number the bottles from 0 to 999 and write each number in binary. Since 2¹⁰ = 1024 ≥ 1000, I need 10 bits, so **10 tasters** are enough.
+2. Taster i (from 1 to 10) drinks from every bottle that has a 1 in bit i of its binary number.
+3. After 24 hours, look at who died. If taster i died, write 1 in bit i. If he survived, write 0.
+4. The resulting 10-bit number is the number of the poisoned bottle.
+5. Example: bottle 37 is 0000100101 in binary. Tasters 1, 3 and 6 (counting from the right) drink from it. If exactly those three die, the poisoned bottle is 37.
+6. Nine tasters cannot do it, since 2⁹ = 512 < 1000 different outcomes.
+!key n yes/no tests can separate 2ⁿ possibilities. Binary encoding is the cleanest way to design those tests.
+!endq
+
+!q Medium | Three prisoners and five hats
+Three prisoners A, B and C stand in a line, all facing the same way. C can see A and B. B can see only A. A sees nobody. They know that a box held 3 white hats and 2 black hats; three hats were taken out and placed on their heads, and the rest were hidden. The prisoners are asked in turn, starting with C: "Do you know your hat colour?" C says "No". Then B says "No". Then A says "Yes, I know." What colour is A's hat, and how does he know?
+!hint Think about what C would have said if A and B both had black hats.
+!solution
+1. There are only 2 black hats. If A and B both wore black hats, C would see two black hats and know that his own must be white.
+2. C said "No". So A and B are not both black.
+3. Now B thinks: "If A had a black hat, then since A and B are not both black, mine must be white, and I would know." But B said "No".
+4. So A cannot be black. A's hat is **white**.
+5. A knows this by reasoning about the two "No" answers, even though he sees nobody.
+!key Silence is information too. Each "I don't know" removes some possibilities for everyone else.
+!endq
+
+!q Hard | 100 prisoners in a line with black and white hats
+100 prisoners stand in a line, all facing forward. Each wears a black or white hat, chosen randomly. Each prisoner can see all the hats in front of him, but not his own or those behind him. Starting from the back of the line, each prisoner shouts one word, "black" or "white", which is his guess for his own hat. They can plan beforehand. How many can they guarantee to save?
+!hint The person at the back sees all 99 hats ahead of him. What could he say to give the others as much information as possible?
+!solution
+1. Agree on a plan: the last prisoner counts the black hats he sees. If the number is **even**, he says "black". If it is **odd**, he says "white". This is a parity signal, and his own life is a 50-50 guess.
+2. The 99th prisoner hears that parity, counts the black hats in front of him, and compares. If the parity he sees matches the signal, his own hat is white; if not, it is black. He says his colour, and he is correct.
+3. Every next prisoner remembers the parity signal. He counts the black hats in front of him, adds the black hats that prisoners behind him have already announced (those answers are correct), and compares this total with the signal. In this way he works out his own hat.
+4. All prisoners from number 99 down to number 1 are saved with certainty. The last one is saved with probability 1/2.
+5. So they can guarantee **99 out of 100**.
+!key One shared parity bit is enough to tell everyone their own hat. This is the same idea as a parity bit in computer memory.
+!endq
+
+!q Medium | Two doors and two guards
+A prisoner faces two doors, one leads to freedom and the other to death. Each door has a guard. One guard always tells the truth and the other always lies. I do not know which is which. I can ask only one question to one guard. What do I ask?
+!hint Make the question about what the other guard would say. Then the lie and the truth combine.
+!solution
+1. I ask either guard: **"If I asked the other guard which door leads to freedom, which door would he point to?"**
+2. If I ask the truth-teller, he truthfully tells me what the liar would say. The liar would point to the wrong door. So I hear the wrong door.
+3. If I ask the liar, he lies about what the truth-teller would say. The truth-teller would point to the right door, and the liar lies, so he points to the wrong door.
+4. In both cases, I hear the **wrong** door. So I take the other door.
+!key A lie about a lie gives the truth. Two layers of lying and truth always end up pointing at the wrong door, so I simply invert the answer.
+!endq
+
+!q Medium | Knight or knave?
+On an island, knights always tell the truth and knaves always lie. I meet two people, A and B. A says: "We are both knaves." What are A and B?
+!hint Assume A is a knight and check if the statement can be true.
+!solution
+1. Suppose A is a knight. Then his statement is true, so both are knaves. But a knight cannot be a knave. This is a contradiction.
+2. So A is a knave.
+3. A's statement is a lie, so "we are both knaves" is false. That means that at least one of them is a knight.
+4. A is a knave, so B must be the knight.
+5. Answer: **A is a knave and B is a knight**.
+!key Try one assumption, follow it to the end, and look for a contradiction. If one case fails, the other must be true.
+!endq
+
+@takeaways
+- Choose one person as the "counter" in group-strategy puzzles. Everyone else sends one signal.
+- n yes/no tests separate 2ⁿ cases. Use binary numbering when many options must be separated by few tests.
+- One parity signal can save 99 out of 100 prisoners.
+- "I don't know" is also information. Use what other people did not say.
+@quiz
+? How many yes/no tests are needed at minimum to find one special item out of 1000 items?
+- 8
+- 9
++ 10
+- 100
+= 2⁹ = 512 is too small, while 2¹⁰ = 1024 is enough.
+? A knight always tells the truth, a knave always lies. A says "I am a knave." Is this possible?
+- Yes, A is a knight
+- Yes, A is a knave
++ No, nobody can say this
+- Only on some islands
+= A knight cannot say it (it would be false). A knave cannot say it (it would then be true). So no one can make that statement.

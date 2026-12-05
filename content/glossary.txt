@@ -293,3 +293,24 @@ Side-channel attack | Leak through indirect effects | Learning secrets from timi
 Rowhammer | DRAM disturbance error | Repeatedly activating a DRAM row to flip bits in neighbouring rows. | comp-arch/side-channels-tees
 TEE | Trusted execution environment | Hardware-protected area (enclave or confidential VM) that guards code and data even from the OS. | comp-arch/side-channels-tees
 Unified memory | Shared CPU–GPU memory | One physical memory pool used by CPU, GPU and accelerators, avoiding copies between them. | comp-arch/apple-m-series
+Syllogism | Logical deduction | A reasoning question where a conclusion is drawn from two statements, such as "All A are B, and all B are C". | interviews/reasoning-logic-direction
+Data sufficiency | Is the information enough? | A question type where you decide whether the given statements are enough to answer, without fully solving it. | interviews/reasoning-logic-direction
+Permutation | Ordered arrangement | A way of arranging items where the order matters, like seating people in a line. | interviews/aptitude-probability-pnc
+Combination | Unordered selection | A way of choosing items where the order does not matter, like picking a team. | interviews/aptitude-probability-pnc
+Expected value | Long-run average | The average result of a random event over many repeats, found by adding value times probability. | interviews/aptitude-probability-pnc
+Pigeonhole principle | More items than boxes | If you put more items than boxes, at least one box must hold two items. It guarantees that a duplicate exists. | interviews/coding-xor-arrays
+Alligation | Mixing ratio method | A quick way to find the ratio in which two things of different prices are mixed to get a target price. | interviews/aptitude-ages-ratios
+Gray code | One-bit-change code | A number code where neighbouring values differ in exactly one bit. Used for pointers that cross clock domains. | interviews/hardware-combinational-teasers
+Parity bit | Error-check bit | An extra bit added so the number of 1s is even (or odd). It detects any single-bit error but cannot fix it. | interviews/hardware-combinational-teasers
+Static hazard | Output glitch | A short unwanted pulse at a logic output when an input changes, caused by unequal gate delays. | interviews/hardware-combinational-teasers
+Consensus term | Redundant hazard cover | An extra product term added to a logic function to remove a glitch without changing the function. | interviews/hardware-combinational-teasers
+Sequence detector | Pattern-finding FSM | A finite state machine that watches a serial bit stream and raises its output when a chosen bit pattern appears. | interviews/hardware-sequential-teasers
+Mealy machine | Output depends on input | A state machine whose output depends on both the current state and the current input. | interviews/hardware-sequential-teasers
+Moore machine | Output depends on state | A state machine whose output depends only on the current state. | interviews/hardware-sequential-teasers
+Two-flop synchronizer | Metastability guard | Two flip-flops in series that give a signal a full clock period to settle when it enters a new clock domain. | interviews/hardware-sequential-teasers
+Ring oscillator | Odd inverter loop | An odd number of inverters connected in a loop, which keeps flipping and is used to measure transistor speed. | interviews/hardware-sequential-teasers
+Bit mask | Selects chosen bits | A number used with AND, OR or XOR to read, set or clear specific bits of another number. | interviews/coding-bit-tricks
+Popcount | Count of 1 bits | The number of bits set to 1 in a binary number. | interviews/coding-bit-tricks
+XOR | Exclusive OR | A bit operation that gives 1 when the two bits differ. A number XOR itself is 0, which is the base of many tricks. | interviews/coding-xor-arrays
+Floyd cycle detection | Tortoise and hare | A method with a slow and a fast pointer that finds a loop, and also finds a duplicate in an array without extra memory. | interviews/coding-xor-arrays
+Boyer-Moore voting | Majority finder | A one-pass method that finds an element appearing more than half the time by cancelling pairs of different values. | interviews/coding-xor-arrays

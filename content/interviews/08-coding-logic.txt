@@ -1,0 +1,317 @@
+# Coding logic and bit tricks
+> Short bit-manipulation and array puzzles that software and AI/ML interviews love: power of two, set bits, XOR tricks, missing and duplicate numbers.
+
+## lesson: Bit manipulation puzzles | coding-bit-tricks
+These problems are commonly asked in product company and semiconductor company coding rounds. The code is short; the idea behind it is what the interviewer wants to hear. I write the Python version here, and the same logic works in C or C++ with the same operators. For general coding-round tips, see [Coding rounds](@interviews/coding-rounds).
+
+Bit tricks are useful in embedded code, drivers, hardware verification, and in any place where memory or speed matters. Before the puzzles, here are the five basic operations I keep in my head, where `n` is an integer and `i` is a bit position counted from 0:
+
+| Task | Expression |
+| --- | --- |
+| Check bit i | `(n >> i) & 1` |
+| Set bit i | `n \| (1 << i)` |
+| Clear bit i | `n & ~(1 << i)` |
+| Toggle bit i | `n ^ (1 << i)` |
+| Clear the lowest set bit | `n & (n - 1)` |
+
+!q Easy | Is a number a power of two?
+Write a check that tells whether a positive integer is a power of two, without using loops or logarithms.
+!hint Powers of two have exactly one bit set. What does n − 1 look like next to n?
+!solution
+1. A power of two has a single 1 bit, for example 8 = 1000.
+2. Subtracting 1 flips that bit to 0 and turns all the lower bits into 1s: 8 − 1 = 0111.
+3. So n AND (n − 1) = 1000 AND 0111 = 0000, which is zero.
+4. For a number that is not a power of two, like 12 = 1100, n − 1 = 1011 and n AND (n − 1) = 1000, which is not zero.
+5. Do not forget n = 0: it is not a power of two, but 0 AND (−1) is also 0. So I add the condition n > 0.
+
+```python
+def is_power_of_two(n):
+    return n > 0 and (n & (n - 1)) == 0
+```
+!key `n & (n - 1)` removes the lowest set bit. If nothing remains, there was only one bit.
+!endq
+
+!q Easy | Count the set bits
+Write a function that counts how many bits are 1 in an integer. Can I do it in a number of steps equal to the number of 1 bits, not the number of bits in the word?
+!hint Use the trick from the last question: n & (n − 1) removes one set bit each time.
+!solution
+1. Start with count = 0.
+2. While n is not zero, do n = n & (n − 1) and count = count + 1. Each loop removes exactly one 1 bit.
+3. Example: n = 29 = 11101. The steps are 11101 → 11100 → 11000 → 10000 → 00000. That is 4 steps, so the answer is **4**.
+
+```python
+def count_set_bits(n):
+    count = 0
+    while n:
+        n &= n - 1
+        count += 1
+    return count
+```
+4. This is called Brian Kernighan's method. The time is O(number of 1 bits). In C++, compilers also give a built-in popcount, and many CPUs have a single instruction for it.
+!key The loop runs once per 1 bit. A sparse number takes very few steps.
+!endq
+
+!q Easy | Swap two numbers without a temporary variable
+Swap two integers a and b without using a third variable.
+!hint XOR is its own inverse: x ^ y ^ y = x.
+!solution
+1. Take a = 5 (0101) and b = 9 (1001).
+2. `a ^= b` gives a = 1100 (12).
+3. `b ^= a` gives b = 1001 XOR 1100 = 0101 (5). Now b holds the old a.
+4. `a ^= b` gives a = 1100 XOR 0101 = 1001 (9). Now a holds the old b.
+5. Result: a = 9, b = 5. ✓
+
+```python
+a ^= b
+b ^= a
+a ^= b
+```
+6. A warning: if a and b are the same memory location (for example, swapping an array element with itself), this sets the value to 0. Another way, a = a + b; b = a − b; a = a − b, can overflow in fixed-size integers.
+!key XOR twice with the same value gives back the original. In real code, a temporary variable is usually clearer, and the compiler does the same thing anyway.
+!endq
+
+!q Medium | Is a number a power of four?
+Check whether a positive integer is a power of four (1, 4, 16, 64, ...) using bit operations.
+!hint A power of four is a power of two, but its single set bit is at an even position (0, 2, 4, ...).
+!solution
+1. First check that n is a power of two: n > 0 and n & (n − 1) == 0.
+2. The 1 bit of 4ᵏ is at position 2k, which is an even position (bit 0, 2, 4, 6, ...).
+3. Make a mask with 1s at all even positions: 0x55555555 in binary is 0101 0101 0101 ... (for a 32-bit number).
+4. If n AND mask is not zero, the single bit is at an even position.
+5. Check: 16 = 10000 (bit 4, even), so it passes. 8 = 1000 (bit 3, odd), so it fails. 2 = 10 (bit 1, odd), so it fails.
+
+```python
+def is_power_of_four(n):
+    return n > 0 and (n & (n - 1)) == 0 and (n & 0x55555555) != 0
+```
+6. For n between 1 and 300, this gives 1, 4, 16, 64, 256, which is correct.
+!key To test the position of a single bit, use a mask. The mask 0x55555555 selects even positions, and 0xAAAAAAAA selects odd positions.
+!endq
+
+!q Easy | Lowest set bit and bits to flip
+Two small questions. (a) How do I isolate the lowest set bit of n? (b) How many bits must I flip to turn the number 10 into the number 7?
+!hint For (a), in two's complement, −n is ~n + 1. For (b), the XOR of two numbers has 1s exactly where they differ.
+!solution
+1. (a) Use `n & -n`. In two's complement, −n flips all bits and adds 1. All the bits above the lowest set bit are flipped, the lowest set bit stays, and the lower zeros stay zero. So AND keeps only the lowest set bit.
+2. Example: n = 44 = 101100. −n has the same lowest set bit, and `n & -n` = 000100 = 4.
+3. (b) 10 = 1010 and 7 = 0111. XOR = 1101. The number of 1s in it is **3**, so I have to flip 3 bits.
+4. In code: `count_set_bits(10 ^ 7)`, using the function from the previous question.
+!key XOR shows the differences, and popcount counts them. This is also how Hamming distance is computed.
+!endq
+
+!q Easy | Do two numbers have opposite signs?
+Check whether two integers have opposite signs without using comparisons on each number separately.
+!hint Think about the sign bit, the top bit, of each number.
+!solution
+1. In two's complement, the top bit is 1 for negative numbers and 0 for non-negative numbers.
+2. XOR of two numbers has a top bit of 1 only if their top bits are different.
+3. A number with the top bit set is negative. So (a XOR b) < 0 means opposite signs.
+4. Check: 7 ^ −3 is negative, so opposite signs. 7 ^ 3 is positive, so the same sign.
+
+```python
+def opposite_signs(a, b):
+    return (a ^ b) < 0
+```
+!key The sign of a XOR result tells whether two signs differ. XOR works like a "difference detector".
+!endq
+
+!q Easy | Multiply and divide with shifts
+How do I multiply a number by 8 and by 7 using only shifts and subtraction? What does n >> 2 do for positive n?
+!hint A left shift by k multiplies by 2ᵏ.
+!solution
+1. Multiply by 8: `n << 3`, because 2³ = 8.
+2. Multiply by 7: 7 = 8 − 1, so `(n << 3) - n`.
+3. `n >> 2` divides by 4 and drops the fraction, for positive n. For example, 19 >> 2 = 4.
+4. Check: 5 × 7 = (5 << 3) − 5 = 40 − 5 = 35. ✓
+5. A caution for negative numbers: a right shift of a signed value rounds towards negative infinity in many languages, so −7 >> 1 = −4 (not −3).
+!key A shift is a cheap multiply or divide by a power of two. Break other constants into sums or differences of powers of two.
+!endq
+
+@takeaways
+- `n & (n - 1)` removes the lowest set bit. It is the root of many tricks.
+- `n & -n` isolates the lowest set bit.
+- XOR gives differences. XOR twice with the same value restores the original.
+- Use masks like 0x55555555 to test bit positions.
+- Always handle n = 0 and negative numbers.
+@quiz
+? What is the value of `12 & 11`?
+- 0
+- 4
++ 8
+- 12
+= 12 is 1100 and 11 is 1011. AND = 1000 = 8.
+? How many set bits does the number 255 have?
+- 7
++ 8
+- 9
+- 255
+= 255 is 11111111 in binary, which has eight 1s.
+? What is `5 ^ 5`?
++ 0
+- 5
+- 10
+- 1
+= A number XOR itself is always 0.
+
+## lesson: XOR tricks with arrays: missing, duplicate, single | coding-xor-arrays
+These array puzzles are famous because a simple trick turns an O(n) memory solution into one with O(1) memory. The most important property to remember: **XOR is commutative and associative, x ^ x = 0, and x ^ 0 = x.** So when I XOR a list of numbers, anything that appears twice disappears, in whatever order.
+
+!q Easy | The single number
+Every number in an array appears exactly twice, except one number that appears once. Find it in O(n) time and O(1) space. Example: [4, 1, 2, 1, 2].
+!hint XOR all the numbers together.
+!solution
+1. Start with result = 0.
+2. XOR every number into the result. Pairs cancel out, because x ^ x = 0.
+3. For [4, 1, 2, 1, 2]: 4 ^ 1 ^ 2 ^ 1 ^ 2 = 4 ^ (1 ^ 1) ^ (2 ^ 2) = 4 ^ 0 ^ 0 = **4**.
+
+```python
+def single_number(nums):
+    result = 0
+    for x in nums:
+        result ^= x
+    return result
+```
+4. The time is O(n) and the extra memory is O(1). A hash map would work too, but it uses O(n) memory.
+!key The order does not matter for XOR. All the pairs cancel and only the loner remains.
+!endq
+
+!q Easy | The missing number
+An array holds n − 1 distinct numbers from 1 to n. One number is missing. Find it. Example: [1, 2, 4, 5, 6] with n = 6.
+!hint Two ways: the sum formula, or XOR of all indices and all values.
+!solution
+1. **Sum method:** the sum of 1 to n is n(n + 1) ÷ 2. For n = 6 it is 21.
+2. The array sum is 1 + 2 + 4 + 5 + 6 = 18.
+3. The missing number = 21 − 18 = **3**.
+4. **XOR method:** XOR all numbers from 1 to n, then XOR all array values. Every number that is present appears twice and cancels, and the missing one is left: the result is 3.
+
+```python
+def missing_number(nums, n):
+    result = 0
+    for i in range(1, n + 1):
+        result ^= i
+    for x in nums:
+        result ^= x
+    return result
+```
+5. The sum method can overflow in fixed-size integers when n is huge. The XOR method never overflows.
+!key Compare what should be there with what is there. The difference is the answer.
+!endq
+
+!q Hard | The duplicate number (no changes to the array)
+An array has n + 1 numbers, each between 1 and n. At least one number repeats (and it may repeat many times). Find a repeated number without modifying the array and using O(1) extra space. Example: [3, 1, 3, 4, 2].
+!hint Treat the array as a linked list: index i points to nums[i]. A repeated value means two indices point to the same place, so there is a cycle.
+!solution
+1. Because values lie between 1 and n and there are n + 1 positions, index 0 is never pointed to. Starting from index 0 and following "go to nums[current]", I must eventually enter a cycle. The start of the cycle is the duplicate (two different positions point to it).
+2. **Phase 1:** start both pointers at index 0. Move the slow pointer by one step and the fast pointer by two steps, until they meet.
+3. **Phase 2:** put one pointer back at the start. Move both by one step. They meet at the entry of the cycle, and this is the duplicate.
+4. For [3, 1, 3, 4, 2]: following from 0 goes 0 → 3 → 4 → 2 → 3 → 4 → 2 ... The cycle enters at 3, so the answer is **3**.
+
+```python
+def find_duplicate(nums):
+    slow = fast = 0
+    while True:
+        slow = nums[slow]
+        fast = nums[nums[fast]]
+        if slow == fast:
+            break
+    slow = 0
+    while slow != fast:
+        slow = nums[slow]
+        fast = nums[fast]
+    return slow
+```
+5. The time is O(n) and the memory is O(1). If the duplicate appears exactly once extra, the sum method (array sum minus n(n + 1) ÷ 2) is simpler, but it does not work if a number is repeated many times.
+!key This is Floyd's cycle detection on a hidden linked list. The pigeonhole principle (n + 1 items, n values) guarantees that a duplicate exists.
+!endq
+
+!q Hard | Two numbers appear once
+Every number appears twice, except two numbers that appear once. Find both in O(n) time and O(1) space. Example: [1, 2, 1, 3, 2, 5].
+!hint XOR of everything gives x ^ y, where x and y are the two loners. How can a single set bit of x ^ y split the numbers into two groups?
+!solution
+1. XOR all numbers. The pairs cancel, and the result is x ^ y. For the example: 3 ^ 5 = 6 = 110.
+2. x and y are different, so x ^ y has at least one set bit. Pick the lowest set bit: 6 & −6 = 2 (binary 010).
+3. At that bit, x and y differ. So one of them has 1 there and the other has 0.
+4. Split all the numbers into two groups: those with this bit set, and those without. Each pair of equal numbers falls entirely into one group. And x and y go in different groups.
+5. XOR each group separately. In the example: with bit 1 set: 2, 3, 2 gives 3. Without it: 1, 1, 5 gives 5.
+6. The answer is **3 and 5**.
+
+```python
+def two_singles(nums):
+    xy = 0
+    for v in nums:
+        xy ^= v
+    low = xy & -xy
+    a = b = 0
+    for v in nums:
+        if v & low:
+            a ^= v
+        else:
+            b ^= v
+    return a, b
+```
+!key If I cannot solve for two unknowns directly, I find a bit that separates them. Then it becomes two copies of the single-number problem.
+!endq
+
+!q Hard | One number missing and one repeated
+An array holds n numbers from 1 to n, but one number appears twice and another number is missing. Find both. Example: [1, 2, 2, 4], so n = 4.
+!hint Use two equations: the sum, and the sum of squares. Compare them with what the correct array would give.
+!solution
+1. Let d be the duplicate and m the missing number.
+2. The expected sum is n(n + 1) ÷ 2 = 10 for n = 4. The actual sum is 9. So actual − expected = d − m = **−1**.
+3. The expected sum of squares is n(n + 1)(2n + 1) ÷ 6 = 30. The actual sum is 1 + 4 + 4 + 16 = 25. So the difference is d² − m² = −5.
+4. Divide: d² − m² = (d − m)(d + m), so d + m = −5 ÷ −1 = 5.
+5. Now d − m = −1 and d + m = 5. Adding gives 2d = 4, so d = **2**, and m = 5 − 2 = **3**.
+6. Check: the array should be [1, 2, 3, 4]. We have an extra 2 and no 3. ✓
+!key Two unknowns need two equations. Sum and sum of squares are an easy pair to compute in one pass. (If the difference is 0, there is no problem.)
+!endq
+
+!q Medium | The majority element
+An array has a majority element that appears more than n ÷ 2 times. Find it in O(n) time and O(1) space. Example: [2, 2, 1, 1, 1, 2, 2].
+!hint Imagine pairing off different numbers and cancelling them in a battle. The majority has more soldiers than all the others together.
+!solution
+1. Keep a candidate and a counter. Start with counter = 0.
+2. For each number: if the counter is 0, make this number the candidate and set the counter to 1. Else if the number equals the candidate, add 1. Otherwise subtract 1.
+3. A different number cancels one vote of the candidate. Since the majority appears more than half the time, it cannot be completely cancelled.
+4. Trace for [2, 2, 1, 1, 1, 2, 2]: candidate 2 with count 1; next 2 makes count 2; then 1 makes count 1; the next 1 makes count 0; the next 1 makes 1 the candidate with count 1; then 2 cancels it to count 0; the last 2 makes 2 the candidate with count 1. The final candidate is **2**.
+
+```python
+def majority(nums):
+    candidate, count = None, 0
+    for x in nums:
+        if count == 0:
+            candidate, count = x, 1
+        elif x == candidate:
+            count += 1
+        else:
+            count -= 1
+    return candidate
+```
+5. This is the Boyer–Moore voting algorithm. If a majority is not guaranteed, I do a second pass to confirm the count of the candidate.
+!key Cancel pairs of different numbers. If a majority exists, it is the one that survives.
+!endq
+
+@takeaways
+- XOR cancels equal pairs, so "everything appears twice except one" is a one-line XOR loop.
+- Missing number: compare the expected total (sum or XOR) with the actual one.
+- Two unknowns need two equations, or one bit that separates them into two groups.
+- Floyd's cycle detection finds a duplicate without extra memory or changes to the array.
+- Boyer–Moore voting finds a majority in a single pass.
+@quiz
+? What is the result of `3 ^ 5 ^ 3`?
+- 0
+- 3
++ 5
+- 6
+= The two 3s cancel, so only 5 is left.
+? An array of 1 to 10 has one number missing. The sum of the array is 50. Which number is missing?
+- 4
++ 5
+- 6
+- 10
+= The expected sum is 10 × 11 ÷ 2 = 55. The missing number is 55 − 50 = 5.
+? In the two-singles problem, what does x ^ y tell us?
+- The sum of x and y
++ The bit positions where x and y differ
+- Which one is bigger
+- Nothing useful
+= A set bit in x ^ y means that x and y have different values in that position. This bit is used to split the numbers into two groups.

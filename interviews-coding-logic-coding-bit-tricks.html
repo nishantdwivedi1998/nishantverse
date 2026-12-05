@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bit manipulation puzzles · NishantVerse</title>
+  <meta name="description" content="Bit manipulation puzzles — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/interviews-coding-logic-coding-bit-tricks.html">
+  <meta property="og:title" content="Bit manipulation puzzles · NishantVerse">
+  <meta property="og:description" content="Bit manipulation puzzles — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/interviews-coding-logic-coding-bit-tricks.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Interview Preparation</span><span class="toc-progress" data-course-progress="interviews"></span></summary>
+          <a class="toc-overview" href="interviews.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Getting ready</span><ol class="toc-lessons"><li><a href="interviews-preparation-prep-plan.html" data-lesson="interviews/prep-plan">A preparation plan that works</a></li><li><a href="interviews-preparation-resume.html" data-lesson="interviews/resume">Writing a resume that gets shortlisted</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Technical questions with answers</span><ol class="toc-lessons"><li><a href="interviews-technical-vlsi-questions.html" data-lesson="interviews/vlsi-questions">VLSI design interview questions</a></li><li><a href="interviews-technical-dv-validation-questions.html" data-lesson="interviews/dv-validation-questions">Verification and validation questions</a></li><li><a href="interviews-technical-ai-ml-questions.html" data-lesson="interviews/ai-ml-questions">AI/ML interview questions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Coding and design rounds</span><ol class="toc-lessons"><li><a href="interviews-coding-design-coding-rounds.html" data-lesson="interviews/coding-rounds">Cracking coding rounds</a></li><li><a href="interviews-coding-design-system-design.html" data-lesson="interviews/system-design">System design basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Quantitative aptitude</span><ol class="toc-lessons"><li><a href="interviews-aptitude-aptitude-percent-profit.html" data-lesson="interviews/aptitude-percent-profit">Percentages, profit and loss, interest</a></li><li><a href="interviews-aptitude-aptitude-time-speed-work.html" data-lesson="interviews/aptitude-time-speed-work">Time, speed, distance and work</a></li><li><a href="interviews-aptitude-aptitude-probability-pnc.html" data-lesson="interviews/aptitude-probability-pnc">Probability, permutations and combinations</a></li><li><a href="interviews-aptitude-aptitude-ages-ratios.html" data-lesson="interviews/aptitude-ages-ratios">Ages, ratios, averages and mixtures</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Logical reasoning</span><ol class="toc-lessons"><li><a href="interviews-reasoning-reasoning-series-coding.html" data-lesson="interviews/reasoning-series-coding">Number and letter series, coding</a></li><li><a href="interviews-reasoning-reasoning-seating-relations.html" data-lesson="interviews/reasoning-seating-relations">Seating arrangements and blood relations</a></li><li><a href="interviews-reasoning-reasoning-logic-direction.html" data-lesson="interviews/reasoning-logic-direction">Syllogisms, data sufficiency, directions, clocks</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Classic interview puzzles</span><ol class="toc-lessons"><li><a href="interviews-puzzles-puzzles-weighing-measuring.html" data-lesson="interviews/puzzles-weighing-measuring">Weighing, measuring and labels</a></li><li><a href="interviews-puzzles-puzzles-timing-search.html" data-lesson="interviews/puzzles-timing-search">Timing, crossing and searching</a></li><li><a href="interviews-puzzles-puzzles-strategy-logic.html" data-lesson="interviews/puzzles-strategy-logic">Strategy, hats and logic puzzles</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Digital logic brain teasers</span><ol class="toc-lessons"><li><a href="interviews-hardware-logic-hardware-combinational-teasers.html" data-lesson="interviews/hardware-combinational-teasers">Gates, adders, parity and Gray code</a></li><li><a href="interviews-hardware-logic-hardware-sequential-teasers.html" data-lesson="interviews/hardware-sequential-teasers">Counters, sequence detectors, timing and metastability</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Coding logic and bit tricks</span><ol class="toc-lessons"><li><a href="interviews-coding-logic-coding-bit-tricks.html" data-lesson="interviews/coding-bit-tricks" aria-current="page" class="is-current">Bit manipulation puzzles</a></li><li><a href="interviews-coding-logic-coding-xor-arrays.html" data-lesson="interviews/coding-xor-arrays">XOR tricks with arrays: missing, duplicate, single</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>HR and behavioural rounds</span><ol class="toc-lessons"><li><a href="interviews-hr-hr-star.html" data-lesson="interviews/hr-star">HR questions and the STAR method</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="interviews/coding-bit-tricks" data-course="interviews">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="interviews.html">Interview Preparation</a> / <span>Chapter 8</span></nav>
+        <p class="section-kicker">Chapter 8: Coding logic and bit tricks · Lesson 1</p>
+        <h1>Bit manipulation puzzles</h1>
+        <p class="lesson-meta"><span>About 7 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>These problems are commonly asked in product company and semiconductor company coding rounds. The code is short; the idea behind it is what the interviewer wants to hear. I write the Python version here, and the same logic works in C or C++ with the same operators. For general coding-round tips, see <a href="interviews-coding-design-coding-rounds.html">Coding rounds</a>.</p>
+<p>Bit tricks are useful in embedded code, drivers, hardware verification, and in any place where memory or speed matters. Before the puzzles, here are the five basic operations I keep in my head, where <code>n</code> is an integer and <code>i</code> is a bit position counted from 0:</p>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Expression</th></tr></thead><tbody><tr><td>Check bit i</td><td><code>(n &gt;&gt; i) &amp; 1</code></td></tr><tr><td>Set bit i</td><td><code>n | (1 &lt;&lt; i)</code></td></tr><tr><td>Clear bit i</td><td><code>n &amp; ~(1 &lt;&lt; i)</code></td></tr><tr><td>Toggle bit i</td><td><code>n ^ (1 &lt;&lt; i)</code></td></tr><tr><td>Clear the lowest set bit</td><td><code>n &amp; (n - 1)</code></td></tr></tbody></table></div>
+<section class="qcard" id="q1"><header class="qhead"><h3><span class="qnum">Q1</span> Is a number a power of two?</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>Write a check that tells whether a positive integer is a power of two, without using loops or logarithms.</p>
+</div><details class="qhint"><summary>Hint</summary><p>Powers of two have exactly one bit set. What does n − 1 look like next to n?</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>A power of two has a single 1 bit, for example 8 = 1000.</li><li>Subtracting 1 flips that bit to 0 and turns all the lower bits into 1s: 8 − 1 = 0111.</li><li>So n AND (n − 1) = 1000 AND 0111 = 0000, which is zero.</li><li>For a number that is not a power of two, like 12 = 1100, n − 1 = 1011 and n AND (n − 1) = 1000, which is not zero.</li><li>Do not forget n = 0: it is not a power of two, but 0 AND (−1) is also 0. So I add the condition n &gt; 0.</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def is_power_of_two(n):
+    return n &gt; 0 and (n &amp; (n - 1)) == 0</code></pre>
+<p class="qkey"><strong>Key idea:</strong> <code>n &amp; (n - 1)</code> removes the lowest set bit. If nothing remains, there was only one bit.</p></div></details>
+</section>
+<section class="qcard" id="q2"><header class="qhead"><h3><span class="qnum">Q2</span> Count the set bits</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>Write a function that counts how many bits are 1 in an integer. Can I do it in a number of steps equal to the number of 1 bits, not the number of bits in the word?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Use the trick from the last question: n &amp; (n − 1) removes one set bit each time.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Start with count = 0.</li><li>While n is not zero, do n = n &amp; (n − 1) and count = count + 1. Each loop removes exactly one 1 bit.</li><li>Example: n = 29 = 11101. The steps are 11101 → 11100 → 11000 → 10000 → 00000. That is 4 steps, so the answer is <strong>4</strong>.</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def count_set_bits(n):
+    count = 0
+    while n:
+        n &amp;= n - 1
+        count += 1
+    return count</code></pre>
+<ol start="4"><li>This is called Brian Kernighan&#x27;s method. The time is O(number of 1 bits). In C++, compilers also give a built-in popcount, and many CPUs have a single instruction for it.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> The loop runs once per 1 bit. A sparse number takes very few steps.</p></div></details>
+</section>
+<section class="qcard" id="q3"><header class="qhead"><h3><span class="qnum">Q3</span> Swap two numbers without a temporary variable</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>Swap two integers a and b without using a third variable.</p>
+</div><details class="qhint"><summary>Hint</summary><p>XOR is its own inverse: x ^ y ^ y = x.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Take a = 5 (0101) and b = 9 (1001).</li><li><code>a ^= b</code> gives a = 1100 (12).</li><li><code>b ^= a</code> gives b = 1001 XOR 1100 = 0101 (5). Now b holds the old a.</li><li><code>a ^= b</code> gives a = 1100 XOR 0101 = 1001 (9). Now a holds the old b.</li><li>Result: a = 9, b = 5. ✓</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>a ^= b
+b ^= a
+a ^= b</code></pre>
+<ol start="6"><li>A warning: if a and b are the same memory location (for example, swapping an array element with itself), this sets the value to 0. Another way, a = a + b; b = a − b; a = a − b, can overflow in fixed-size integers.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> XOR twice with the same value gives back the original. In real code, a temporary variable is usually clearer, and the compiler does the same thing anyway.</p></div></details>
+</section>
+<section class="qcard" id="q4"><header class="qhead"><h3><span class="qnum">Q4</span> Is a number a power of four?</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>Check whether a positive integer is a power of four (1, 4, 16, 64, ...) using bit operations.</p>
+</div><details class="qhint"><summary>Hint</summary><p>A power of four is a power of two, but its single set bit is at an even position (0, 2, 4, ...).</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>First check that n is a power of two: n &gt; 0 and n &amp; (n − 1) == 0.</li><li>The 1 bit of 4ᵏ is at position 2k, which is an even position (bit 0, 2, 4, 6, ...).</li><li>Make a mask with 1s at all even positions: 0x55555555 in binary is 0101 0101 0101 ... (for a 32-bit number).</li><li>If n AND mask is not zero, the single bit is at an even position.</li><li>Check: 16 = 10000 (bit 4, even), so it passes. 8 = 1000 (bit 3, odd), so it fails. 2 = 10 (bit 1, odd), so it fails.</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def is_power_of_four(n):
+    return n &gt; 0 and (n &amp; (n - 1)) == 0 and (n &amp; 0x55555555) != 0</code></pre>
+<ol start="6"><li>For n between 1 and 300, this gives 1, 4, 16, 64, 256, which is correct.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> To test the position of a single bit, use a mask. The mask 0x55555555 selects even positions, and 0xAAAAAAAA selects odd positions.</p></div></details>
+</section>
+<section class="qcard" id="q5"><header class="qhead"><h3><span class="qnum">Q5</span> Lowest set bit and bits to flip</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>Two small questions. (a) How do I isolate the lowest set bit of n? (b) How many bits must I flip to turn the number 10 into the number 7?</p>
+</div><details class="qhint"><summary>Hint</summary><p>For (a), in two&#x27;s complement, −n is ~n + 1. For (b), the XOR of two numbers has 1s exactly where they differ.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>(a) Use <code>n &amp; -n</code>. In two&#x27;s complement, −n flips all bits and adds 1. All the bits above the lowest set bit are flipped, the lowest set bit stays, and the lower zeros stay zero. So AND keeps only the lowest set bit.</li><li>Example: n = 44 = 101100. −n has the same lowest set bit, and <code>n &amp; -n</code> = 000100 = 4.</li><li>(b) 10 = 1010 and 7 = 0111. XOR = 1101. The number of 1s in it is <strong>3</strong>, so I have to flip 3 bits.</li><li>In code: <code>count_set_bits(10 ^ 7)</code>, using the function from the previous question.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> XOR shows the differences, and popcount counts them. This is also how Hamming distance is computed.</p></div></details>
+</section>
+<section class="qcard" id="q6"><header class="qhead"><h3><span class="qnum">Q6</span> Do two numbers have opposite signs?</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>Check whether two integers have opposite signs without using comparisons on each number separately.</p>
+</div><details class="qhint"><summary>Hint</summary><p>Think about the sign bit, the top bit, of each number.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>In two&#x27;s complement, the top bit is 1 for negative numbers and 0 for non-negative numbers.</li><li>XOR of two numbers has a top bit of 1 only if their top bits are different.</li><li>A number with the top bit set is negative. So (a XOR b) &lt; 0 means opposite signs.</li><li>Check: 7 ^ −3 is negative, so opposite signs. 7 ^ 3 is positive, so the same sign.</li></ol>
+<pre><span class="code-lang">python</span><button class="copy-btn" type="button">Copy</button><code>def opposite_signs(a, b):
+    return (a ^ b) &lt; 0</code></pre>
+<p class="qkey"><strong>Key idea:</strong> The sign of a XOR result tells whether two signs differ. XOR works like a &quot;difference detector&quot;.</p></div></details>
+</section>
+<section class="qcard" id="q7"><header class="qhead"><h3><span class="qnum">Q7</span> Multiply and divide with shifts</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>How do I multiply a number by 8 and by 7 using only shifts and subtraction? What does n &gt;&gt; 2 do for positive n?</p>
+</div><details class="qhint"><summary>Hint</summary><p>A left shift by k multiplies by 2ᵏ.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Multiply by 8: <code>n &lt;&lt; 3</code>, because 2³ = 8.</li><li>Multiply by 7: 7 = 8 − 1, so <code>(n &lt;&lt; 3) - n</code>.</li><li><code>n &gt;&gt; 2</code> divides by 4 and drops the fraction, for positive n. For example, 19 &gt;&gt; 2 = 4.</li><li>Check: 5 × 7 = (5 &lt;&lt; 3) − 5 = 40 − 5 = 35. ✓</li><li>A caution for negative numbers: a right shift of a signed value rounds towards negative infinity in many languages, so −7 &gt;&gt; 1 = −4 (not −3).</li></ol>
+<p class="qkey"><strong>Key idea:</strong> A shift is a cheap multiply or divide by a power of two. Break other constants into sums or differences of powers of two.</p></div></details>
+</section></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li><code>n &amp; (n - 1)</code> removes the lowest set bit. It is the root of many tricks.</li><li><code>n &amp; -n</code> isolates the lowest set bit.</li><li>XOR gives differences. XOR twice with the same value restores the original.</li><li>Use masks like 0x55555555 to test bit positions.</li><li>Always handle n = 0 and negative numbers.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is the value of `12 &amp; 11`?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">0</button></li><li><button type="button" class="quiz-opt" data-correct="0">4</button></li><li><button type="button" class="quiz-opt" data-correct="1">8</button></li><li><button type="button" class="quiz-opt" data-correct="0">12</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 8. 12 is 1100 and 11 is 1011. AND = 1000 = 8.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> How many set bits does the number 255 have?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">7</button></li><li><button type="button" class="quiz-opt" data-correct="1">8</button></li><li><button type="button" class="quiz-opt" data-correct="0">9</button></li><li><button type="button" class="quiz-opt" data-correct="0">255</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 8. 255 is 11111111 in binary, which has eight 1s.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What is `5 ^ 5`?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">0</button></li><li><button type="button" class="quiz-opt" data-correct="0">5</button></li><li><button type="button" class="quiz-opt" data-correct="0">10</button></li><li><button type="button" class="quiz-opt" data-correct="0">1</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 0. A number XOR itself is always 0.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="interviews/coding-bit-tricks">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="interviews-hardware-logic-hardware-sequential-teasers.html"><small>← Previous</small>Counters, sequence detectors, timing and metastability</a><a class="pager-next" href="interviews-coding-logic-coding-xor-arrays.html"><small>Next →</small>XOR tricks with arrays: missing, duplicate, single</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

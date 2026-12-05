@@ -1,0 +1,434 @@
+# Logical reasoning
+> Number and letter series, seating arrangements, blood relations, syllogisms, data sufficiency, direction sense, clocks and calendars.
+
+## lesson: Number and letter series, coding | reasoning-series-coding
+Series questions look like magic until I learn to ask the same three questions every time. First, **what is the difference** between neighbouring terms? Second, **what is the ratio**? Third, is it a known pattern, such as squares, cubes, primes or Fibonacci? If none of these works, I look at two interleaved series, where the odd positions follow one rule and the even positions follow another.
+
+These questions are commonly asked in written screening rounds at product and semiconductor companies.
+
+!tip Write the first differences below the series. If the differences themselves are not constant, write the second differences. If those are constant, the series is a quadratic pattern.
+
+!q Easy | Differences that grow by two
+Find the next number: 2, 6, 12, 20, 30, ?
+!hint Write the gaps between neighbouring numbers.
+!solution
+1. The gaps are 4, 6, 8, 10. They increase by 2 each time.
+2. The next gap is 12, so the next term is 30 + 12 = **42**.
+3. Another view: the terms are 1×2, 2×3, 3×4, 4×5, 5×6, so the next is 6×7 = 42. ✓
+!key If the gaps increase steadily, the series is built from n × (n + 1) or n² plus something.
+!endq
+
+!q Easy | Squares plus two
+Find the next number: 3, 6, 11, 18, 27, ?
+!hint The gaps are odd numbers.
+!solution
+1. The gaps are 3, 5, 7, 9, so the next gap is 11.
+2. Next term = 27 + 11 = **38**.
+3. Pattern check: 1² + 2 = 3, 2² + 2 = 6, 3² + 2 = 11, 4² + 2 = 18, 5² + 2 = 27, 6² + 2 = 38. ✓
+!key Gaps of consecutive odd numbers point to perfect squares.
+!endq
+
+!q Easy | Doubling gaps
+Find the next number: 2, 3, 5, 9, 17, ?
+!hint Look at the gaps again.
+!solution
+1. The gaps are 1, 2, 4, 8, which double each time.
+2. The next gap is 16, so the next term is 17 + 16 = **33**.
+3. Another view: each term is a power of 2 plus 1: 2⁰ + 1 = 2, 2¹ + 1 = 3, 2² + 1 = 5, 2³ + 1 = 9, 2⁴ + 1 = 17. The next is 2⁵ + 1 = 33. ✓
+!key Gaps that double mean powers of two are hiding in the series.
+!endq
+
+!q Medium | Each number raised to its own position
+Find the next number: 1, 4, 27, 256, ?
+!hint Look at 4, 27 and 256 as powers.
+!solution
+1. 1 = 1¹, 4 = 2², 27 = 3³, 256 = 4⁴.
+2. The next term is 5⁵ = 5 × 5 × 5 × 5 × 5 = **3125**.
+!key When numbers grow very fast, try powers of the position number, n to the power n or n to the power 2 or 3.
+!endq
+
+!q Medium | Squares of primes
+Find the next number: 4, 9, 25, 49, 121, ?
+!hint Take the square root of each term.
+!solution
+1. The square roots are 2, 3, 5, 7, 11. These are prime numbers.
+2. The next prime after 11 is 13.
+3. 13² = **169**.
+!key Always try square roots and cube roots. Known sequences hide in disguise (primes, Fibonacci, factorials).
+!endq
+
+!q Hard | Cubes minus one
+Find the next number: 0, 7, 26, 63, 124, ?
+!hint The numbers look close to cubes: 1, 8, 27, 64, 125.
+!solution
+1. The cubes are 1, 8, 27, 64, 125. Each term is one less than a cube: 0, 7, 26, 63, 124.
+2. So the terms are 1³ − 1, 2³ − 1, 3³ − 1, 4³ − 1, 5³ − 1.
+3. The next term is 6³ − 1 = 216 − 1 = **215**.
+!key If the terms are one off from a well-known list (squares, cubes, powers of 2), the rule is that list plus or minus a constant.
+!endq
+
+!q Medium | Two series woven together
+Find the next number: 2, 5, 3, 10, 4, 15, 5, ?
+!hint Split the series into odd positions and even positions.
+!solution
+1. Odd positions (1st, 3rd, 5th, 7th): 2, 3, 4, 5. That goes up by 1.
+2. Even positions (2nd, 4th, 6th): 5, 10, 15. That goes up by 5.
+3. The 8th term is the next even-position term: 15 + 5 = **20**.
+!key If the gaps look random, split the series into odd and even positions.
+!endq
+
+!q Medium | Letter series with growing jumps
+Find the next letter: A, C, F, J, O, ?
+!hint Convert letters to their positions: A = 1, B = 2, and so on.
+!solution
+1. Positions: A = 1, C = 3, F = 6, J = 10, O = 15.
+2. The gaps are 2, 3, 4, 5. The next gap is 6.
+3. 15 + 6 = 21, and the 21st letter is **U**.
+!key Turn letters into numbers. Then it is just a number series.
+!endq
+
+!q Easy | Paired letters moving in opposite directions
+Find the next pair: AZ, BY, CX, DW, ?
+!hint The first letters go forward, the second letters go backwards.
+!solution
+1. First letters: A, B, C, D, so the next is E.
+2. Second letters: Z, Y, X, W, so the next is V.
+3. The next pair is **EV**.
+!key Letter pairs are usually two series running together, one forward and one backward.
+!endq
+
+!q Easy | Simple letter-shift code
+In a code language, TABLE is written as UBCMF. How is CHAIR written in the same code?
+!hint Compare the letters one by one: T to U, A to B, and so on.
+!solution
+1. T → U, A → B, B → C, L → M, E → F. Each letter moves one step forward.
+2. Apply the same to CHAIR: C → D, H → I, A → B, I → J, R → S.
+3. The code is **DIBJS**.
+!key Test the rule on every letter of the given example before using it on the new word.
+!endq
+
+@takeaways
+- Check differences, ratios, squares, cubes, primes and Fibonacci in that order.
+- If the pattern is unclear, split the series into odd and even positions.
+- Convert letters to numbers (A = 1, ..., Z = 26) and treat letter series as number series.
+- A code rule must work for every letter of the example, not just the first one.
+@quiz
+? What comes next: 1, 4, 9, 16, 25, ?
+- 30
+- 34
++ 36
+- 49
+= These are perfect squares: 1², 2², 3², 4², 5². Next is 6² = 36.
+? What comes next: 3, 6, 12, 24, ?
+- 30
++ 48
+- 36
+- 60
+= Each term doubles the previous one. 24 × 2 = 48.
+? What comes next: 1, 1, 2, 3, 5, 8, ?
+- 11
++ 13
+- 14
+- 16
+= Fibonacci: each term is the sum of the two before it. 5 + 8 = 13.
+
+## lesson: Seating arrangements and blood relations | reasoning-seating-relations
+In these puzzles I am never expected to guess. Each clue removes some possibilities. My method is simple: **draw the layout first**, place the sure things (ends, opposites, fixed positions), and then place the rest by elimination. For blood relations, I draw a small family tree and go step by step from the person who is named last.
+
+!tip In circular arrangements, avoid "left" and "right" unless the question says which way people face. Use "next to", "opposite" and "between" first. Those do not change when you look at the table from the other side.
+
+!q Easy | Five friends in a row
+Five friends A, B, C, D and E sit in a row facing north. E sits at the extreme right end. D sits second from the left end. A sits immediately to the right of D. C does not sit at either end. Who sits at the extreme left, and who sits in the middle?
+!hint Draw five boxes and fill in the fixed positions first.
+!solution
+1. Draw five seats, numbered 1 to 5 from left to right.
+2. E is at the extreme right, so seat 5 = E. D is second from the left, so seat 2 = D.
+3. A sits immediately to the right of D, so seat 3 = A.
+4. The remaining seats are 1 and 4, for B and C. C is not at an end, and seat 1 is an end, so C = seat 4 and B = seat 1.
+5. The final order is **B, D, A, C, E**.
+
+Extreme left is **B**. The middle seat (seat 3) is **A**.
+!key Place the absolute clues first (ends, fixed positions). Use the negative clue ("not at either end") only at the end to split the last two.
+!endq
+
+!q Medium | Six persons around a circular table
+Six persons A, B, C, D, E and F sit around a circular table facing the centre. A sits opposite D. B sits next to A. C sits next to B but not next to A. E sits next to D. Who sits opposite C, and who sits between A and E?
+!hint Fix A at the top, put D at the bottom, then put B beside A.
+!solution
+1. Number the seats 1 to 6 going around. Put A in seat 1. Then D, opposite A, is in seat 4.
+2. B is next to A, so B is in seat 2 (the other choice, seat 6, gives the mirror image of the table and the same answers).
+3. C is next to B but not next to A, so C is in seat 3.
+4. E is next to D. Seat 3 is taken by C, so E is in seat 5.
+5. F gets the last seat, seat 6.
+6. Opposite pairs are seats 1–4 (A, D), 2–5 (B, E) and 3–6 (C, F). So **F sits opposite C**.
+7. Seat 6 (F) is between seat 5 (E) and seat 1 (A). So **F sits between A and E**.
+!key Fix one person's seat. In a circle, every seat is equal, so this costs nothing and removes the rotation problem.
+!endq
+
+!q Easy | Ordering by height
+A is taller than B. C is shorter than B. D is taller than A. E is shorter than C. Who is the tallest and who is the shortest?
+!hint Chain the clues into one line using ">" signs.
+!solution
+1. A > B, so A is taller than B.
+2. B > C.
+3. D > A.
+4. C > E.
+5. Joining them: D > A > B > C > E.
+6. The tallest is **D** and the shortest is **E**.
+!key Chain the clues into a single line. Each clue is a link; you just need to connect the links.
+!endq
+
+!q Easy | The mother of the man
+Pointing to a man, a woman says: "His mother is the only daughter of my mother." How is the woman related to the man?
+!hint Who is "the only daughter of my mother"?
+!solution
+1. The woman's mother has only one daughter, and the woman is a daughter of her own mother. So the only daughter is the woman herself.
+2. That means the man's mother is the woman.
+3. The woman is the man's **mother**.
+!key "The only daughter of my mother" always means "myself" (if I am a woman). Substituting it removes the maze.
+!endq
+
+!q Easy | Following the family chain
+A is B's sister. C is B's mother. D is C's father. E is D's mother. How is A related to D, and how is A related to E?
+!hint Draw the generations: E, then D, then C, then A and B.
+!solution
+1. E is D's mother, so E is one generation above D.
+2. D is C's father. C is B's mother, and A is B's sister, so A is also C's child.
+3. So the order from the top is: E → D → C → A, B.
+4. A is D's **granddaughter** (child of D's child C).
+5. A is E's **great-granddaughter**.
+!key Count generations up and down the tree. One step is a child or parent, two steps is a grandchild, and three steps is a great-grandchild.
+!endq
+
+!q Medium | The photograph puzzle
+Pointing to a photograph, Ravi says: "I have no brother or sister, but that man's father is my father's son." Whose photograph is it?
+!hint "My father's son" - if Ravi has no brothers, who is that?
+!solution
+1. Ravi's father's son is either Ravi or Ravi's brother. Ravi has no brother, so it is Ravi himself.
+2. So the man's father is Ravi.
+3. The photograph is of Ravi's **son**.
+!key "My father's son" with no brother means "me". The same trick works for "my mother's daughter" with no sister.
+!endq
+
+!q Medium | Uncle or father?
+P is the brother of Q. Q is the sister of R. R is the father of S. How is P related to S?
+!hint P and Q and R are all siblings. R is S's father, so what is P to S?
+!solution
+1. P is Q's brother, and Q is R's sister, so P, Q and R are siblings.
+2. R is the father of S, so R's brother P is S's father's brother.
+3. P is S's **uncle** (specifically, the paternal uncle).
+!key Parent's brother is an uncle, and parent's sister is an aunt. Mother's side or father's side depends on which parent they are linked to.
+!endq
+
+@takeaways
+- Draw the table or row before reading all the clues.
+- Place fixed clues first, negative clues last.
+- In a circle, fix one person to remove the rotation.
+- For relations, replace phrases like "my father's son" with the real person.
+@quiz
+? A is the brother of B. B is the sister of C. C is the father of D. How is A related to D?
+- Father
+- Grandfather
++ Uncle
+- Cousin
+= A, B, and C are siblings. C is D's father, so A is D's father's brother, which is an uncle.
+? Five people stand in a queue. P is ahead of Q, R is behind Q, S is ahead of P, and T is behind R. Who is at the front?
+- P
+- Q
++ S
+- T
+= The order is S, P, Q, R, T from front to back. S is first.
+? Pointing to a girl, Neha says: "She is the daughter of my mother's only son." How is the girl related to Neha?
+- Sister
++ Niece
+- Cousin
+- Aunt
+= My mother's only son is Neha's brother. His daughter is Neha's niece.
+
+## lesson: Syllogisms, data sufficiency, directions, clocks | reasoning-logic-direction
+This lesson covers the question types where a single wrong assumption gives a wrong answer. In each of them, I use only what the question says and nothing else.
+
+**Syllogisms:** draw circles. "All A are B" is a small circle inside a big one. "Some A are B" is two overlapping circles. "No A is B" is two separate circles. A conclusion follows only if it is true in every possible drawing.
+
+**Data sufficiency:** I do not solve the problem; I only decide whether the information is enough. The usual answer choices are: (A) statement 1 alone is enough, (B) statement 2 alone is enough, (C) both together are needed, (D) each statement alone is enough, (E) even both together are not enough.
+
+!q Easy | A chain of "All" statements
+Statements: All cats are dogs. All dogs are birds.
+
+Conclusions: I. All cats are birds. II. Some birds are cats.
+
+Which conclusion(s) follow?
+!hint Draw circles: cats inside dogs, dogs inside birds.
+!solution
+1. The cats circle is inside the dogs circle, which is inside the birds circle.
+2. So every cat is a bird. Conclusion I follows.
+3. If every cat is a bird and cats exist, then some birds are cats. Conclusion II follows.
+4. Answer: **both I and II follow**.
+!key "All A are B" followed by "All B are C" always gives "All A are C", and its reverse "Some C are A".
+!endq
+
+!q Medium | Some and All
+Statements: Some doctors are teachers. All teachers are singers.
+
+Conclusions: I. Some doctors are singers. II. All doctors are singers.
+
+Which conclusion(s) follow?
+!hint The doctors who are teachers are inside the singers circle. What about the other doctors?
+!solution
+1. The doctors who are teachers are also singers, because all teachers are singers. So some doctors are singers. Conclusion I follows.
+2. Nothing is said about doctors who are not teachers. They may or may not be singers. So "all doctors are singers" is not certain. Conclusion II does not follow.
+3. Answer: **only I follows**.
+!key A conclusion follows only if it is true in every possible diagram, not in one lucky diagram.
+!endq
+
+!q Medium | A "No" statement
+Statements: No pen is a book. Some books are pencils.
+
+Conclusions: I. Some pencils are not pens. II. No pencil is a pen.
+
+Which conclusion(s) follow?
+!hint Take the pencils that are also books. Can they be pens?
+!solution
+1. Some books are pencils. Those pencils are books, and no book is a pen. So those pencils are not pens. Conclusion I follows.
+2. Other pencils may exist that are not books. They could be pens. So "no pencil is a pen" is not certain. Conclusion II does not follow.
+3. Answer: **only I follows**.
+!key "Some X are Y" and "No Y is Z" together give "Some X are not Z", but not "No X is Z".
+!endq
+
+!q Hard | All, then Some
+Statements: All apples are fruits. Some fruits are sweet.
+
+Conclusions: I. Some apples are sweet. II. Some sweet things are fruits.
+
+Which conclusion(s) follow?
+!hint Can you draw a picture where the sweet fruits are all outside the apples?
+!solution
+1. The sweet fruits could be, for instance, only mangoes. That drawing satisfies both statements, and no apple is sweet there. So conclusion I does not follow.
+2. "Some fruits are sweet" can be read backwards: some sweet things are fruits. Conclusion II follows.
+3. Answer: **only II follows**.
+!key "Some" statements can always be reversed. But two "some" links or an "all" followed by a "some" do not join up.
+!endq
+
+!q Medium | Data sufficiency: how old is Riya?
+Question: What is Riya's age?
+
+Statement 1: Riya is twice as old as her brother.
+
+Statement 2: The sum of the ages of Riya and her brother is 18.
+!hint Count the unknowns and the equations.
+!solution
+1. Statement 1 alone: R = 2B. There are many answers (R = 4, B = 2 or R = 10, B = 5). Not enough.
+2. Statement 2 alone: R + B = 18. Many answers again. Not enough.
+3. Together: R = 2B and R + B = 18, so 3B = 18, B = 6 and R = 12. Enough.
+4. Answer: **(C) both together are needed**.
+!key Two unknowns need two independent equations. One statement alone gives only one.
+!endq
+
+!q Medium | Data sufficiency: is n even?
+Question: Is the integer n even?
+
+Statement 1: n² is even.
+
+Statement 2: n + 3 is odd.
+!hint Check each statement separately and test with small numbers.
+!solution
+1. Statement 1: if n were odd, then n² would be odd. Since n² is even, n must be even. This alone answers the question.
+2. Statement 2: n + 3 is odd. Subtracting 3 (an odd number) changes odd to even. So n is even. This alone also answers the question.
+3. Answer: **(D) each statement alone is enough**.
+!key Sufficient means it gives one definite answer, yes or no. Here both statements give "yes".
+!endq
+
+!q Hard | Data sufficiency: is x greater than y?
+Question: Is x greater than y?
+
+Statement 1: x² > y².
+
+Statement 2: x > 0 and y > 0.
+!hint Try a negative value for x in statement 1.
+!solution
+1. Statement 1 alone: take x = −3 and y = 2. Then x² = 9 > 4 = y², but x < y. Take x = 3 and y = 2. Then x² > y² and x > y. The answers differ, so it is not enough.
+2. Statement 2 alone: x = 1, y = 2 gives "no"; x = 2, y = 1 gives "yes". Not enough.
+3. Together: both are positive, and x² > y² means x > y. Enough.
+4. Answer: **(C) both together are needed**.
+!key Squaring hides the sign. Whenever a statement has a square, test a negative value.
+!endq
+
+!q Easy | Walking in a loop
+I walk 5 km north, turn right and walk 3 km, then turn right again and walk 5 km. How far am I from the starting point and in which direction?
+!hint Draw it on paper with north at the top.
+!solution
+1. Start at (0, 0). Walk 5 km north to (0, 5).
+2. Turn right (east) and walk 3 km to (3, 5).
+3. Turn right again (south) and walk 5 km to (3, 0).
+4. I am now 3 km from the start, directly to the **east**.
+!key After the same distance north and south, only the sideways walk remains.
+!endq
+
+!q Medium | Turning left and right
+I face south and walk 10 m. I turn left and walk 15 m, turn left again and walk 10 m, then turn right and walk 5 m. How far am I from the start, and in which direction?
+!hint When I face south, my left hand points east.
+!solution
+1. Start at (0, 0), facing south. Walk 10 m: (0, −10).
+2. Facing south, the left is east. Walk 15 m east: (15, −10).
+3. Facing east, the left is north. Walk 10 m north: (15, 0).
+4. Facing north, the right is east. Walk 5 m east: (20, 0).
+5. I am **20 m east** of the start, on the same line.
+!key Left and right depend on which way I am facing. Update the facing direction after every turn.
+!endq
+
+!q Medium | Shadow direction
+One morning, just after sunrise, Rohan stands facing a pole. The shadow of the pole falls to his right. Which direction is he facing?
+!hint In the morning the sun is in the east. Where does a shadow fall?
+!solution
+1. The sun rises in the east, so in the morning shadows fall towards the west.
+2. The shadow falls on Rohan's right, so his right is west.
+3. If his right is west, he is facing **south**. (Face south, then the right hand points west.)
+!key Morning shadow points west, evening shadow points east. Use that to find the other directions.
+!endq
+
+!q Medium | Angle between the clock hands
+What is the angle between the hour hand and the minute hand at 3:40?
+!hint The minute hand moves 6° per minute. The hour hand moves 0.5° per minute.
+!solution
+1. Minute hand at 40 minutes: 40 × 6 = 240°.
+2. Hour hand at 3:40: 3 × 30 + 40 × 0.5 = 90 + 20 = 110°.
+3. Difference = 240 − 110 = **130°**.
+!key Hour hand: 30° per hour, plus 0.5° per minute. Minute hand: 6° per minute. Take the difference (and subtract from 360 if it is over 180).
+!endq
+
+!q Medium | Finding the weekday
+Today, 5 December 2026, is a Saturday. What day of the week will 5 December 2027 be, and what day will 1 January 2027 be?
+!hint A normal year has 365 days. 365 ÷ 7 leaves a remainder of 1.
+!solution
+1. From 5 Dec 2026 to 5 Dec 2027 is 365 days (2027 is not a leap year). 365 = 52 × 7 + 1.
+2. So the weekday moves forward by 1 day: Saturday → **Sunday**.
+3. From 5 Dec to 1 Jan is 27 days (26 days to reach 31 Dec, plus 1). 27 = 3 × 7 + 6, so the weekday moves forward by 6 days.
+4. Saturday + 6 days = **Friday**.
+!key Only the remainder after dividing by 7 matters. A normal year shifts the weekday by 1, and a leap year by 2.
+!endq
+
+@takeaways
+- For syllogisms, draw circles. A conclusion must hold in every possible drawing.
+- "Some" statements can be reversed, but two "some" links never join.
+- For data sufficiency, decide whether it is enough. Do not solve it fully.
+- For direction questions, update the facing direction after every turn.
+- Weekdays move forward by the remainder after dividing by 7.
+@quiz
+? Statements: All pens are pencils. Some pencils are erasers. Conclusion: Some pens are erasers. Does it follow?
+- Yes, always
++ No, it does not follow
+- Only if all pencils are erasers
+- Cannot say anything about pens
+= The erasers that are pencils may not be pens. So we cannot be sure that some pens are erasers.
+? I face east and turn right. Which way am I facing now?
+- North
++ South
+- East
+- West
+= Facing east, my right-hand side is south.
+? The angle between the hour and minute hands at 6:00 is
+- 90°
++ 180°
+- 120°
+- 360°
+= At 6:00 the minute hand points at 12 and the hour hand points at 6, which is half a circle, 180°.

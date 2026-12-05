@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probability, permutations and combinations · NishantVerse</title>
+  <meta name="description" content="Probability, permutations and combinations — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/interviews-aptitude-aptitude-probability-pnc.html">
+  <meta property="og:title" content="Probability, permutations and combinations · NishantVerse">
+  <meta property="og:description" content="Probability, permutations and combinations — a lesson in the Interview Preparation course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/interviews-aptitude-aptitude-probability-pnc.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Courses</a>
+        <a href="news.html">News</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="search.html">Search</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Interview Preparation</span><span class="toc-progress" data-course-progress="interviews"></span></summary>
+          <a class="toc-overview" href="interviews.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Getting ready</span><ol class="toc-lessons"><li><a href="interviews-preparation-prep-plan.html" data-lesson="interviews/prep-plan">A preparation plan that works</a></li><li><a href="interviews-preparation-resume.html" data-lesson="interviews/resume">Writing a resume that gets shortlisted</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Technical questions with answers</span><ol class="toc-lessons"><li><a href="interviews-technical-vlsi-questions.html" data-lesson="interviews/vlsi-questions">VLSI design interview questions</a></li><li><a href="interviews-technical-dv-validation-questions.html" data-lesson="interviews/dv-validation-questions">Verification and validation questions</a></li><li><a href="interviews-technical-ai-ml-questions.html" data-lesson="interviews/ai-ml-questions">AI/ML interview questions</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Coding and design rounds</span><ol class="toc-lessons"><li><a href="interviews-coding-design-coding-rounds.html" data-lesson="interviews/coding-rounds">Cracking coding rounds</a></li><li><a href="interviews-coding-design-system-design.html" data-lesson="interviews/system-design">System design basics</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>Quantitative aptitude</span><ol class="toc-lessons"><li><a href="interviews-aptitude-aptitude-percent-profit.html" data-lesson="interviews/aptitude-percent-profit">Percentages, profit and loss, interest</a></li><li><a href="interviews-aptitude-aptitude-time-speed-work.html" data-lesson="interviews/aptitude-time-speed-work">Time, speed, distance and work</a></li><li><a href="interviews-aptitude-aptitude-probability-pnc.html" data-lesson="interviews/aptitude-probability-pnc" aria-current="page" class="is-current">Probability, permutations and combinations</a></li><li><a href="interviews-aptitude-aptitude-ages-ratios.html" data-lesson="interviews/aptitude-ages-ratios">Ages, ratios, averages and mixtures</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Logical reasoning</span><ol class="toc-lessons"><li><a href="interviews-reasoning-reasoning-series-coding.html" data-lesson="interviews/reasoning-series-coding">Number and letter series, coding</a></li><li><a href="interviews-reasoning-reasoning-seating-relations.html" data-lesson="interviews/reasoning-seating-relations">Seating arrangements and blood relations</a></li><li><a href="interviews-reasoning-reasoning-logic-direction.html" data-lesson="interviews/reasoning-logic-direction">Syllogisms, data sufficiency, directions, clocks</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">6</span>Classic interview puzzles</span><ol class="toc-lessons"><li><a href="interviews-puzzles-puzzles-weighing-measuring.html" data-lesson="interviews/puzzles-weighing-measuring">Weighing, measuring and labels</a></li><li><a href="interviews-puzzles-puzzles-timing-search.html" data-lesson="interviews/puzzles-timing-search">Timing, crossing and searching</a></li><li><a href="interviews-puzzles-puzzles-strategy-logic.html" data-lesson="interviews/puzzles-strategy-logic">Strategy, hats and logic puzzles</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">7</span>Digital logic brain teasers</span><ol class="toc-lessons"><li><a href="interviews-hardware-logic-hardware-combinational-teasers.html" data-lesson="interviews/hardware-combinational-teasers">Gates, adders, parity and Gray code</a></li><li><a href="interviews-hardware-logic-hardware-sequential-teasers.html" data-lesson="interviews/hardware-sequential-teasers">Counters, sequence detectors, timing and metastability</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">8</span>Coding logic and bit tricks</span><ol class="toc-lessons"><li><a href="interviews-coding-logic-coding-bit-tricks.html" data-lesson="interviews/coding-bit-tricks">Bit manipulation puzzles</a></li><li><a href="interviews-coding-logic-coding-xor-arrays.html" data-lesson="interviews/coding-xor-arrays">XOR tricks with arrays: missing, duplicate, single</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">9</span>HR and behavioural rounds</span><ol class="toc-lessons"><li><a href="interviews-hr-hr-star.html" data-lesson="interviews/hr-star">HR questions and the STAR method</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="interviews/aptitude-probability-pnc" data-course="interviews">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="interviews.html">Interview Preparation</a> / <span>Chapter 4</span></nav>
+        <p class="section-kicker">Chapter 4: Quantitative aptitude · Lesson 3</p>
+        <h1>Probability, permutations and combinations</h1>
+        <p class="lesson-meta"><span>About 8 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p>Probability questions are asked a lot because they test clear thinking more than formulas. The core idea is small: <strong>probability = favourable outcomes ÷ total outcomes</strong>, when all outcomes are equally likely.</p>
+<p>For counting, I only need to remember two ideas. Use a <strong>permutation</strong> when order matters (arranging people in a line). Use a <strong>combination</strong> when order does not matter (choosing a team). The number of ways to choose r things from n is C(n, r) = n! ÷ (r! × (n − r)!).</p>
+<p class="callout callout-note"><strong>Note:</strong> A very handy shortcut for &quot;at least one&quot; questions: find the probability of the opposite (none) and subtract it from 1.</p>
+<section class="qcard" id="q1"><header class="qhead"><h3><span class="qnum">Q1</span> Two dice add up to 7</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>I throw two fair dice. What is the probability that the sum is 7?</p>
+</div><details class="qhint"><summary>Hint</summary><p>List the pairs that give 7. The total number of outcomes is 36.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Total outcomes = 6 × 6 = 36.</li><li>Pairs with sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). That is 6 pairs.</li><li>Probability = 6 ÷ 36 = <strong>1/6</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Seven is the most likely sum with two dice because it has the most ways (6) of happening.</p></div></details>
+</section>
+<section class="qcard" id="q2"><header class="qhead"><h3><span class="qnum">Q2</span> At least one head</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>A fair coin is tossed 3 times. What is the probability of getting at least one head?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Find the probability of getting no head at all.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Total outcomes = 2 × 2 × 2 = 8.</li><li>&quot;No head&quot; means all three are tails, which is just 1 outcome (TTT). Probability = 1/8.</li><li>At least one head = 1 − 1/8 = <strong>7/8</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> For &quot;at least one&quot;, use 1 − P(none). It is almost always faster.</p></div></details>
+</section>
+<section class="qcard" id="q3"><header class="qhead"><h3><span class="qnum">Q3</span> Two aces from a deck</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>Two cards are drawn one after another, without replacement, from a standard 52-card deck. What is the probability that both are aces?</p>
+</div><details class="qhint"><summary>Hint</summary><p>After the first ace is drawn, how many aces and how many cards are left?</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>P(first card is an ace) = 4/52.</li><li>Given that, P(second card is an ace) = 3/51.</li><li>Multiply: (4 × 3) ÷ (52 × 51) = 12 ÷ 2652 = <strong>1/221</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Without replacement, the second draw changes because the pool shrinks. Multiply the conditional probabilities.</p></div></details>
+</section>
+<section class="qcard" id="q4"><header class="qhead"><h3><span class="qnum">Q4</span> Two balls of the same colour</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>A bag has 5 red balls and 3 blue balls. I pick 2 balls at random without replacement. What is the probability that both have the same colour?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Count the ways to pick two reds and the ways to pick two blues using combinations.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Total ways to pick 2 from 8 = C(8, 2) = 28.</li><li>Two reds: C(5, 2) = 10 ways. Two blues: C(3, 2) = 3 ways.</li><li>Favourable = 10 + 3 = 13.</li><li>Probability = <strong>13/28</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Counting with combinations is cleaner than multiplying fractions when the case splits into groups.</p></div></details>
+</section>
+<section class="qcard" id="q5"><header class="qhead"><h3><span class="qnum">Q5</span> The birthday problem</h3><span class="level level-hard">Hard</span></header><div class="qproblem">
+<p>In a group of how many people is it more likely than not (more than 50%) that at least two share a birthday? Ignore leap years.</p>
+</div><details class="qhint"><summary>Hint</summary><p>Find the probability that all birthdays are different, then subtract it from 1.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>For n people, P(all different) = (365/365) × (364/365) × (363/365) × … × ((365 − n + 1)/365).</li><li>For n = 22, this works out to about 0.524, so P(shared) is about 47.6%.</li><li>For n = 23, P(all different) is about 0.4927, so P(shared) is about <strong>50.7%</strong>.</li><li>So the answer is <strong>23 people</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Pairs grow much faster than people. 23 people give 253 pairs, and each pair has a chance to match. That is why the answer feels surprisingly small.</p></div></details>
+</section>
+<section class="qcard" id="q6"><header class="qhead"><h3><span class="qnum">Q6</span> Arranging the letters of a word</h3><span class="level level-easy">Easy</span></header><div class="qproblem">
+<p>How many different arrangements are there of the letters in the word LEVEL?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Some letters repeat. Divide by the factorial of each repeat count.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>LEVEL has 5 letters. L appears 2 times and E appears 2 times, and V appears once.</li><li>Total arrangements = 5! ÷ (2! × 2!) = 120 ÷ 4 = <strong>30</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> With repeated letters, divide the full factorial by the factorial of each repeat count.</p></div></details>
+</section>
+<section class="qcard" id="q7"><header class="qhead"><h3><span class="qnum">Q7</span> Arranging MISSISSIPPI</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>How many different arrangements are there of the letters of MISSISSIPPI?</p>
+</div><details class="qhint"><summary>Hint</summary><p>There are 11 letters: M once, I four times, S four times, P twice.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Total letters = 11, so 11! = 39,916,800.</li><li>Divide by 4! for the I&#x27;s, 4! for the S&#x27;s and 2! for the P&#x27;s: 24 × 24 × 2 = 1,152.</li><li>39,916,800 ÷ 1,152 = <strong>34,650</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> The formula n! ÷ (a! × b! × c! …) counts distinct arrangements of a multiset.</p></div></details>
+</section>
+<section class="qcard" id="q8"><header class="qhead"><h3><span class="qnum">Q8</span> A committee with at least one woman</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>A committee of 3 must be chosen from 5 men and 4 women. How many committees have at least one woman?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Count all committees and remove those with only men.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Total committees from 9 people = C(9, 3) = 84.</li><li>Committees with only men = C(5, 3) = 10.</li><li>At least one woman = 84 − 10 = <strong>74</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> The &quot;total minus none&quot; idea works for counting too, not just probability.</p></div></details>
+</section>
+<section class="qcard" id="q9"><header class="qhead"><h3><span class="qnum">Q9</span> Round table</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>In how many ways can 5 people sit around a round table? How many of those have two particular people sitting together?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Around a circle, fix one person&#x27;s seat to remove rotations.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>For a circle, the number of arrangements is (n − 1)!. For 5 people: 4! = <strong>24</strong>.</li><li>For two particular people together, treat them as one block. Now there are 4 items in the circle: (4 − 1)! = 6 arrangements.</li><li>The two people can swap places inside the block in 2 ways.</li><li>Total = 6 × 2 = <strong>12</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Circular arrangements are (n − 1)!, because rotating everyone by one seat gives the same arrangement.</p></div></details>
+</section>
+<section class="qcard" id="q10"><header class="qhead"><h3><span class="qnum">Q10</span> The fair price of a die game</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>I roll a fair die once and win ₹ equal to the number that shows. What is the fair price to pay for playing this game, and how many rolls do I expect before I see a 6?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Expected value = sum of (value × probability).</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Expected win = (1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 21 ÷ 6 = <strong>₹3.5</strong>. A fair price is ₹3.5.</li><li>For the number of rolls until the first 6, let E be the expected number. With probability 1/6 I finish in 1 roll. Otherwise I have used one roll and I am back at the start.</li><li>E = 1 + (5/6) × E, so E ÷ 6 = 1 and <strong>E = 6 rolls</strong>.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> Expected value is the long-run average. Writing E in terms of itself is a powerful trick for repeat-until-success problems.</p></div></details>
+</section>
+<section class="qcard" id="q11"><header class="qhead"><h3><span class="qnum">Q11</span> The Monty Hall door</h3><span class="level level-medium">Medium</span></header><div class="qproblem">
+<p>There are 3 doors. Behind one is a car, behind the other two are goats. I pick door 1. The host, who knows where the car is, opens another door that has a goat. Should I switch to the remaining door?</p>
+</div><details class="qhint"><summary>Hint</summary><p>At the start, what is the chance that the car is behind my first pick?</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>My first pick has a 1/3 chance of the car. The other two doors together have a 2/3 chance.</li><li>The host always opens a goat door from those two. That does not change the 2/3 total; it now sits on the one remaining door.</li><li>So switching wins with probability <strong>2/3</strong>, and staying wins with 1/3.</li><li>Check by listing: car behind 1 (stay wins), car behind 2 (switch wins), car behind 3 (switch wins). Switching wins in 2 out of 3 cases.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> The host&#x27;s action gives new information because he cannot open the car door. Do not treat it as a fresh 50-50 choice.</p></div></details>
+</section>
+<section class="qcard" id="q12"><header class="qhead"><h3><span class="qnum">Q12</span> Two children, at least one is a boy</h3><span class="level level-hard">Hard</span></header><div class="qproblem">
+<p>A family has two children. I am told that at least one of them is a boy. What is the probability that both are boys?</p>
+</div><details class="qhint"><summary>Hint</summary><p>Write down all equally likely combinations of two children, and cross out the ones that are not allowed.</p></details>
+<details class="qsol"><summary>Show solution</summary><div class="qsol-body">
+<ol><li>Equally likely cases in order of birth: BB, BG, GB, GG.</li><li>&quot;At least one boy&quot; removes GG. Three cases remain: BB, BG, GB.</li><li>Only BB is both boys. Probability = <strong>1/3</strong>, not 1/2.</li></ol>
+<p class="qkey"><strong>Key idea:</strong> The wording matters. &quot;The elder child is a boy&quot; would give 1/2, but &quot;at least one is a boy&quot; gives 1/3. Always list the sample space.</p></div></details>
+</section></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Probability is favourable ÷ total, only when outcomes are equally likely.</li><li>Use &quot;1 minus none&quot; for &quot;at least one&quot; questions, both in probability and in counting.</li><li>Order matters for permutations, not for combinations.</li><li>When draws are without replacement, the second probability changes.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> How many ways are there to choose 2 students from a group of 6?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">12</button></li><li><button type="button" class="quiz-opt" data-correct="1">15</button></li><li><button type="button" class="quiz-opt" data-correct="0">30</button></li><li><button type="button" class="quiz-opt" data-correct="0">36</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 15. C(6, 2) = 6 × 5 ÷ 2 = 15.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> A single die is rolled. What is the probability of getting a prime number?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">1/6</button></li><li><button type="button" class="quiz-opt" data-correct="0">1/3</button></li><li><button type="button" class="quiz-opt" data-correct="1">1/2</button></li><li><button type="button" class="quiz-opt" data-correct="0">2/3</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 1/2. The primes are 2, 3 and 5, so 3 out of 6 outcomes, which is 1/2.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> How many ways can 4 different books be arranged on a shelf?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">16</button></li><li><button type="button" class="quiz-opt" data-correct="0">12</button></li><li><button type="button" class="quiz-opt" data-correct="1">24</button></li><li><button type="button" class="quiz-opt" data-correct="0">64</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 24. 4! = 4 × 3 × 2 × 1 = 24.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="interviews/aptitude-probability-pnc">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="interviews-aptitude-aptitude-time-speed-work.html"><small>← Previous</small>Time, speed, distance and work</a><a class="pager-next" href="interviews-aptitude-aptitude-ages-ratios.html"><small>Next →</small>Ages, ratios, averages and mixtures</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Explore. Learn. Build. Share.</p>
+            <p>Making complex technology simple for everyone.</p>
+          </div>
+          <div class="footer-links">
+            <a href="explore.html">All courses</a>
+            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
+            <a href="comp-arch.html">Computer Architecture</a>
+            <a href="ai-ml.html">AI &amp; ML</a>
+            <a href="ssd.html">SSD &amp; Storage</a>
+            <a href="roadmaps.html">Learning roadmaps</a>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="news.html">Tech news</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="search.html">Search</a>
+            <a href="articles.html">Short articles</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

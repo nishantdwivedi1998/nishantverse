@@ -1,0 +1,230 @@
+# Digital logic brain teasers
+> Gate-level puzzles and timing reasoning that interviewers use for VLSI, design verification and validation roles.
+
+## lesson: Gates, adders, parity and Gray code | hardware-combinational-teasers
+These questions are commonly asked in semiconductor company interviews, for both fresher and experienced roles. They are short, but they reward people who really understand how logic is built. If you want the background first, read [Boolean logic](@vlsi/boolean-logic), [CMOS gates](@vlsi/cmos-gates) and [Flip-flops](@vlsi/sequential-logic).
+
+The questions here ask me to build something from a restricted set of parts. "Build X using only Y" is the most common form. My approach is always to write the truth table, pick the input that should act as the select or control, and then check all four input combinations.
+
+!q Medium | Any gate from a 2:1 MUX
+A 2:1 multiplexer has output Y = S'·I0 + S·I1. Show that I can build NOT, AND, OR and XOR gates using only 2:1 MUXes (and the constants 0 and 1).
+!hint Use one input signal as the select line. Feed constants or the other input to I0 and I1.
+!solution
+1. **NOT A:** S = A, I0 = 1, I1 = 0. When A = 0 the output is 1, and when A = 1 the output is 0.
+2. **A AND B:** S = A, I0 = 0, I1 = B. If A = 0 the output is 0. If A = 1 the output is B.
+3. **A OR B:** S = A, I0 = B, I1 = 1. If A = 0 the output is B. If A = 1 the output is 1.
+4. **A XOR B:** S = A, I0 = B, I1 = NOT B. If A = 0 the output is B, and if A = 1 the output is the opposite of B. The NOT B comes from one more MUX (step 1).
+5. Since NAND is AND followed by NOT, and NAND alone is universal, a MUX with constants can build any logic function.
+6. I checked all four input combinations of each gate, and all match the truth tables.
+!key A MUX is a "universal" element: its select line chooses between two functions of the other inputs. This is the idea behind Shannon expansion and FPGA look-up tables.
+!endq
+
+!q Medium | XOR using only NAND gates
+Build a 2-input XOR gate using only 2-input NAND gates. What is the smallest number of gates?
+!hint Start with N1 = NAND(A, B), and then reuse N1 in two more gates.
+!solution
+1. N1 = NAND(A, B).
+2. N2 = NAND(A, N1).
+3. N3 = NAND(B, N1).
+4. Output = NAND(N2, N3).
+5. Check: A = 0, B = 0: N1 = 1, N2 = 1, N3 = 1, output = 0. ✓
+6. A = 0, B = 1: N1 = 1, N2 = 1, N3 = 0, output = 1. ✓
+7. A = 1, B = 0: N1 = 1, N2 = 0, N3 = 1, output = 1. ✓
+8. A = 1, B = 1: N1 = 0, N2 = 1, N3 = 1, output = 0. ✓
+9. This uses **4 NAND gates**, which is the known minimum for a 2-input XOR.
+!key Reusing the first NAND's output in two places is the trick. A smaller circuit comes from sharing a gate.
+!endq
+
+!q Easy | Full adder from two half adders
+How do I build a full adder (inputs A, B, Cin; outputs Sum, Cout) from two half adders and one OR gate?
+!hint A half adder gives Sum = A XOR B and Carry = A AND B.
+!solution
+1. The first half adder adds A and B. It gives S1 = A XOR B and C1 = A AND B.
+2. The second half adder adds S1 and Cin. It gives Sum = S1 XOR Cin and C2 = S1 AND Cin.
+3. The final carry is Cout = C1 OR C2.
+4. Check A = 1, B = 1, Cin = 1: S1 = 0, C1 = 1. Sum = 0 XOR 1 = 1. C2 = 0 AND 1 = 0. Cout = 1 OR 0 = 1. So 1 + 1 + 1 = binary 11. ✓
+5. In equations: Sum = A ⊕ B ⊕ Cin, and Cout = AB + Cin(A ⊕ B).
+!key A carry can come from two places: from adding A and B, or from adding the partial sum and Cin. They can never both happen at the same time, so an OR is enough.
+!endq
+
+!q Easy | A parity generator and checker
+I want to send 4 data bits with an even parity bit. How do I generate the parity bit, and how does the receiver detect errors? What kinds of errors will it miss?
+!hint XOR of bits is 1 when the number of 1s is odd.
+!solution
+1. The parity bit P = D0 ⊕ D1 ⊕ D2 ⊕ D3. This makes the total number of 1s (data plus parity) even. That needs 3 XOR gates in a tree (two in the first level, one in the second).
+2. The receiver XORs all 5 bits (4 data and P). If the result is 0, the parity looks fine. If it is 1, an odd number of bits was flipped.
+3. Example: data 1011 has three 1s, so P = 1, and the sent word is 10111 (four 1s, even). If one bit flips to 10101, the number of 1s is three (odd), and the receiver flags an error.
+4. A parity bit detects any **odd** number of flipped bits (1, 3, 5, …). It **misses an even number of flips** such as two flipped bits, and it cannot tell which bit was wrong.
+!key Parity is the cheapest error check. It catches single-bit errors but cannot correct them. For correction, use Hamming codes or ECC.
+!endq
+
+!q Medium | Binary to Gray code
+Write the 3-bit Gray code sequence. How do I convert a binary number to Gray code and back with simple gates? What is the Gray code for binary 1011?
+!hint The most significant bit stays the same. Each lower Gray bit is the XOR of two neighbouring binary bits.
+!solution
+1. The rule: G(n−1) = B(n−1), and G(i) = B(i) XOR B(i+1) for the other bits. In short, G = B XOR (B shifted right by 1).
+2. The 3-bit sequence from 0 to 7 is: 000, 001, 011, 010, 110, 111, 101, 100. Only one bit changes between neighbours (including from 100 back to 000).
+3. For binary 1011: shifted right gives 0101. XOR: 1011 ⊕ 0101 = **1110**.
+4. Gray to binary: B(n−1) = G(n−1), and B(i) = B(i+1) XOR G(i). For 1110: B3 = 1, B2 = 1 XOR 1 = 0, B1 = 0 XOR 1 = 1, B0 = 1 XOR 0 = 1. Binary = 1011. ✓
+5. Why it matters: in an asynchronous FIFO, the write pointer crosses into another clock domain. With binary, several bits can change at once, and the other side may sample a value that is completely wrong. With Gray code, only one bit changes, so the sampled value is either the old or the new pointer, never garbage.
+!key Gray code changes one bit at a time. That is why it is used for pointers that cross clock domains, and in rotary encoders.
+!endq
+
+!q Hard | A glitch in AND-OR logic
+The function is F = A·B + A'·C. When B = 1 and C = 1, the output should stay at 1 whatever A does. In a real circuit, can F glitch? How can I fix it?
+!hint Think about A switching from 1 to 0 and the delay in the inverter that makes A'.
+!solution
+1. With B = 1 and C = 1, F = A + A' = 1 logically.
+2. In hardware, A' is made by an inverter, which has a delay. When A falls from 1 to 0, the term A·B turns off immediately, but A'·C turns on only after the inverter delay.
+3. For a short time, both terms are 0, so F briefly drops to 0 and then returns to 1. This is a **static-1 hazard** (a glitch).
+4. **Fix:** add the redundant term B·C (the consensus term): F = A·B + A'·C + B·C.
+5. Now, when B = C = 1, the term B·C holds F at 1 no matter what A does. The function is logically the same, but the hazard is gone.
+6. In synchronous design the glitch is harmless if it settles before the clock edge, but it can be dangerous on clocks, resets, and asynchronous inputs.
+!key A hazard is a timing problem, not a logic problem. Adding a redundant (consensus) term covers the gap between two terms.
+!endq
+
+!q Easy | MUX trees and transistor counts
+How many 2:1 MUXes do I need to build an 8:1 MUX? And how many transistors are in a standard CMOS 3-input NAND gate?
+!hint For the MUX, build it as a tree: the first level reduces 8 inputs to 4.
+!solution
+1. 8 inputs need 4 MUXes in the first level (8 → 4), then 2 in the next level (4 → 2), and 1 in the last (2 → 1). Total = 4 + 2 + 1 = **7 MUXes**. In general, an N:1 MUX needs N − 1 two-to-one MUXes.
+2. A CMOS NAND gate uses one nMOS and one pMOS for each input. For 3 inputs that is 3 + 3 = **6 transistors**. (The 3 nMOS are in series, and the 3 pMOS are in parallel.)
+!key For N inputs, a tree of 2:1 MUXes needs N − 1 of them. A static CMOS gate with k inputs uses 2k transistors.
+!endq
+
+@takeaways
+- A 2:1 MUX with constants can build NOT, AND, OR and XOR. So it is a universal block.
+- XOR needs 4 NAND gates. The trick is to reuse the first NAND output.
+- A full adder is two half adders and an OR gate.
+- Gray code changes one bit at a time, which makes it safe for pointers that cross clock domains.
+- A glitch (hazard) is fixed by adding a redundant consensus term.
+@quiz
+? How many 2-input NAND gates make a NOT gate?
++ 1
+- 2
+- 3
+- 4
+= Connect both inputs of a NAND together. NAND(A, A) = NOT A.
+? What is the 4-bit Gray code of binary 0110?
+- 0110
+- 0011
++ 0101
+- 1010
+= Shift right: 0011. XOR with 0110 gives 0101.
+? How many 2-input XOR gates does an 8-bit parity generator need?
+- 3
+- 4
++ 7
+- 8
+= Combining 8 bits into 1 with 2-input gates always takes 7 gates (4 + 2 + 1 in a tree).
+
+## lesson: Counters, sequence detectors, timing and metastability | hardware-sequential-teasers
+These are the sequential-logic and timing questions. For each of them, I first draw the state diagram or the timing line, and only then think about gates. Interviewers like it when I say what the clock is doing at every step.
+
+!q Hard | A divide-by-3 clock with 50% duty cycle
+Design a circuit that divides a clock by 3 and gives an output with a 50% duty cycle.
+!hint A normal mod-3 counter gives high for only 1 out of 3 cycles. Use the falling edge to make a copy that is delayed by half a cycle.
+!solution
+1. Build a **mod-3 counter** with two flip-flops (Q1, Q0) on the rising edge. The states are 00 → 01 → 10 → 00. The next-state logic: Q1 next = Q0, and Q0 next = NOT(Q1 OR Q0). If the circuit ever powers up in state 11, it moves to 10 and then to 00, so it recovers by itself.
+2. Take X = Q1. It is high for exactly 1 clock period out of every 3, so the duty cycle is 33%.
+3. Add a flip-flop triggered on the **falling edge** that samples X. Call its output Y. Y is the same as X, but delayed by half a clock period.
+4. The output is **OUT = X OR Y**. X goes high on a rising edge and stays high for 1 period. Y goes high half a period later and stays high 1 period after that. So OUT is high for 1.5 periods and low for 1.5 periods.
+5. The total period is 3 input cycles, and the duty cycle is 1.5 ÷ 3 = **50%**.
+6. I checked this with a half-cycle simulation: the output was high for 3 half-cycles and low for 3 half-cycles, repeating.
+!key An odd divider cannot get a 50% duty cycle from the rising edge alone. Use both edges: one copy on the rising edge, one on the falling edge, and combine them with OR.
+!endq
+
+!q Medium | Detect the sequence 101 (overlapping)
+Design a finite state machine (Mealy type) that outputs 1 when it sees the bit sequence 101 on a serial input. Overlapping is allowed, so 10101 contains two matches.
+!hint Name the states by what you have seen so far: nothing useful, a '1', or '10'.
+!solution
+1. Define the states: **S0** (nothing useful yet), **S1** (last bit was a 1), **S2** (last two bits were 10).
+2. From S0: input 0 stays in S0, input 1 moves to S1.
+3. From S1: input 1 stays in S1 (the latest 1 can start a new match), input 0 moves to S2.
+4. From S2: input 0 goes back to S0. Input 1 completes 101, so the output is 1, and the next state is **S1** (not S0). The last 1 can be the start of the next 101. This is how overlap is handled.
+5. Three states need 2 flip-flops.
+6. Test: input 1 1 0 1 0 1 1 0 1 gives output 0 0 0 1 0 1 0 0 1. The matches end at the 4th, 6th and 9th bits. ✓
+7. In a Moore machine, the output would depend only on the state, so I would need one more state (S3, 'saw 101'), and the output would come one clock later.
+!key Name each state by the useful progress made so far. For overlapping patterns, the final transition goes back to the state that remembers the longest useful suffix.
+!endq
+
+!q Medium | Why two flip-flops in a synchronizer?
+A single-bit signal comes from a 100 MHz clock domain into a 150 MHz domain. Why do I use two flip-flops in series? Why would it be wrong to pass a 4-bit counter through four such synchronizers?
+!hint First: what happens if the data changes right at the clock edge of the receiving domain? Second: do four bits settle at the same moment?
+!solution
+1. If the input changes too close to the receiving clock edge, the first flip-flop violates setup or hold time. Its output can hover between 0 and 1 for a while. This is **metastability**.
+2. The flip-flop does leave this state eventually, and the chance that it is still undecided falls off exponentially with time. The MTBF (mean time between failures) is roughly e^(t ÷ τ) divided by (T0 × f_clock × f_data), where t is the time available to settle.
+3. A second flip-flop gives the first one a full extra clock period to settle. That raises the MTBF enormously, because time sits in the exponent. By the time the second flip-flop samples, the value is almost always clean.
+4. For a 4-bit counter, each bit may settle in a different cycle. When the counter goes from 0111 to 1000, the receiver can sample something like 1111 or 0000 or 1010 for one cycle. That is a completely wrong value.
+5. Solutions: send the counter in **Gray code** (only one bit changes), or use a handshake, or an asynchronous FIFO.
+!key Synchronizers fix a single bit. Multi-bit values need Gray code, a handshake, or an async FIFO so that the receiver never sees a mix of old and new bits.
+!endq
+
+!q Medium | Maximum clock frequency
+Flip-flop clock-to-Q delay is 0.3 ns and setup time is 0.1 ns. The longest logic path between two flip-flops takes 1.2 ns. Ignore skew. What is the maximum clock frequency? What does the hold condition look like?
+!hint The clock period must cover clock-to-Q, the logic delay, and setup time.
+!solution
+1. For setup: T ≥ Tcq + Tlogic(max) + Tsetup = 0.3 + 1.2 + 0.1 = 1.6 ns.
+2. Maximum frequency = 1 ÷ 1.6 ns = **625 MHz**.
+3. For hold: the new data must not reach the capturing flip-flop before the hold time ends. The condition is Tcq + Tlogic(min) ≥ Thold (plus skew).
+4. Setup depends on the clock period, so I can fix a setup violation by slowing down the clock. Hold does not depend on the clock period, so slowing the clock does not fix it. A hold violation is fixed by adding delay to the data path.
+!key Setup is a "slow path" problem, and hold is a "fast path" problem. Only setup depends on the clock frequency.
+!endq
+
+!q Hard | How deep should the FIFO be?
+A writer produces a burst of 160 words, one per clock cycle, at 100 MHz. The reader takes one word per clock cycle at 80 MHz, and reads continuously from the start of the burst. What is the minimum FIFO depth so that no data is lost?
+!hint How long does the burst take, and how many words does the reader take in that time?
+!solution
+1. The burst takes 160 ÷ 100 MHz = 1.6 µs.
+2. In 1.6 µs, the reader at 80 MHz reads 80 MHz × 1.6 µs = 128 words.
+3. The words that are not yet read at the end of the burst = 160 − 128 = **32**. So the minimum depth is 32 words.
+4. In a real design, I would add a margin for the pointer synchronization delay (usually a few cycles of latency), so I would choose 40 or 64 (a power of two is convenient for Gray-coded pointers).
+!key FIFO depth = burst length × (1 − read rate ÷ write rate), with continuous reads. Real designs add margin for synchronizer delay.
+!endq
+
+!q Medium | Ring oscillator
+A ring oscillator is made from 5 inverters in a loop, and each inverter has a delay of 20 ps. What is its frequency? Why must the number of inverters be odd?
+!hint One full period needs the signal to travel around the ring twice.
+!solution
+1. A signal changes at one point, goes through all 5 inverters (5 × 20 ps = 100 ps) and comes back inverted. That is a half-period.
+2. The full period is 2 × 100 ps = 200 ps.
+3. Frequency = 1 ÷ 200 ps = **5 GHz**. In general, f = 1 ÷ (2 × N × td).
+4. With an odd number of inverters, the signal returns inverted, so the loop keeps flipping. With an even number, the signal returns as the same value, and the loop just sits at a stable 0 or 1 and does not oscillate.
+!key A ring oscillator needs an odd number of inversions. Chip makers use it to measure transistor speed on silicon.
+!endq
+
+!q Easy | How many flip-flops do I need?
+How many flip-flops are needed for a counter that counts from 0 to 59 (for example, minutes on a clock)? And for 0 to 999?
+!hint n flip-flops can represent 2ⁿ different states.
+!solution
+1. For 0 to 59 there are 60 states. 2⁵ = 32 is too small, 2⁶ = 64 is enough. So **6 flip-flops**.
+2. For 0 to 999 there are 1000 states. 2⁹ = 512 is too small, 2¹⁰ = 1024 is enough. So **10 flip-flops**.
+3. The counter needs extra logic to go back to 0 after the last count, but the number of flip-flops is decided by the number of states.
+!key The minimum number of flip-flops is the ceiling of log₂ of the number of states.
+!endq
+
+@takeaways
+- Draw the state diagram first. Name each state by what has been seen so far.
+- For an odd divider with 50% duty cycle, combine a rising-edge copy and a falling-edge copy with OR.
+- Two flip-flops reduce metastability for one bit. Multi-bit data needs Gray code, a handshake or an async FIFO.
+- Setup depends on the clock period. Hold does not.
+- Ring oscillator frequency is 1 ÷ (2 × N × delay) and N must be odd.
+@quiz
+? What is the maximum clock frequency if Tcq + Tlogic + Tsetup = 2 ns?
+- 200 MHz
++ 500 MHz
+- 1 GHz
+- 2 GHz
+= f = 1 ÷ 2 ns = 500 MHz.
+? Which violation can NOT be fixed by lowering the clock frequency?
+- Setup violation
++ Hold violation
+- Both
+- Neither
+= The hold check compares the data arrival with the same clock edge, so the period does not matter. Fix it by adding delay.
+? An overlapping 101 detector sees 1 0 1 0 1. How many times does it output 1?
+- 1
++ 2
+- 3
+- 0
+= One match ends at the 3rd bit and another at the 5th bit, sharing the middle 1.
