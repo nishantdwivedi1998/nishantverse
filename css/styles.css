@@ -581,6 +581,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 @media (min-width: 861px) and (max-width: 1060px) {
   nav.primary a { padding: 0.4rem 0.5rem; font-size: 0.85rem; }
 }
+@media (min-width: 861px) and (max-width: 980px) {
+  nav.primary { gap: 0; }
+  nav.primary a { padding: 0.4rem 0.36rem; font-size: 0.82rem; }
+}
 .badge-live { background: var(--success-bg); color: var(--success); }
 .crumbs { font-size: 0.86rem; color: var(--text-soft); margin-bottom: 0.9rem; }
 .crumbs a { color: var(--accent); text-decoration: none; }
@@ -864,3 +868,30 @@ svg.diagram .l { stroke: #9dc5ff; stroke-width: 1.5; fill: none; }
   .lab-box { padding: 0.8rem; }
   .lab-form label { flex-basis: 100%; }
 }
+
+/* ---------- Research Explained ---------- */
+.rx-layout { padding-top: 2.2rem; padding-bottom: 3rem; }
+.rx-article { max-width: 50rem; margin: 0 auto; }
+.rx-article h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.rx-cite { background: var(--bg-elev); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.rx-cite p { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.rx-cite-label { color: var(--text-soft); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.rx-cite-title { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+.rx-tldr { background: var(--success-bg); border: 1px solid var(--line-soft); border-left: 3px solid var(--success); border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin: 1.2rem 0; }
+.rx-tldr h2 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+.rx-tldr ol { margin: 0; padding-left: 1.2rem; }
+.rx-tldr li { margin: 0.35rem 0; }
+.rx-toc { margin: 1.2rem 0 0.5rem; }
+.rx-toc ol { margin: 0.6rem 0 0; padding-left: 1.3rem; }
+.rx-toc li { margin: 0.25rem 0; }
+.rx-sec { scroll-margin-top: 6rem; }
+.rx-article .prose { max-width: none; }
+.rx-glossary { background: var(--bg-elev); border: 1px solid var(--line-soft); border-left: 3px solid var(--warn); border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin: 2.2rem 0 1.6rem; scroll-margin-top: 6rem; }
+.rx-glossary h2 { font-size: 1.2rem; margin-top: 0; }
+.rx-glossary dl { margin: 0; display: grid; gap: 0.6rem; }
+.rx-glossary dt { color: var(--white); font-weight: 600; }
+.rx-glossary dd { margin: 0; }
+.rx-glossary a { color: var(--accent); }
+.rx-note { margin-top: 1.6rem; }
+.rx-card .rx-paper { margin-top: 0.6rem; font-style: italic; }
+.section-tight { margin-top: 2.4rem; }

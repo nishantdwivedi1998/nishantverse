@@ -41,6 +41,7 @@ def portrait_html(eager=True):
 NAV = [
     ("Home", "index.html"),
     ("Courses", "explore.html"),
+    ("Research", "research.html"),
     ("News", "news.html"),
     ("Glossary", "glossary.html"),
     ("Labs", "labs.html"),
@@ -56,6 +57,7 @@ COURSES = []
 RESOLVE = None
 SEARCH = []
 STATS = {}
+RESEARCH_SEARCH = []
 
 
 def lesson_link(lesson_id, label=None):
@@ -305,6 +307,19 @@ def build_home():
           <a class="btn btn-ghost" href="explore.html">All courses</a>
         </div>
         <div class="grid grid-6">{''.join(topics)}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">For industry</p>
+            <h2>Research Explained</h2>
+            <p class="muted">The industry-level part of the site: recent research papers on device reliability, quality and yield, explained in simple words with the paper's own numbers.</p>
+          </div>
+          <a class="btn btn-ghost" href="research.html">All papers</a>
+        </div>
+        <div class="grid grid-2">{"".join(research_card(r) for r in RESEARCH)}</div>
       </div>
     </section>
     <section class="section">
@@ -853,7 +868,7 @@ def build_glossary():
         if first not in letters:
             letters.append(first)
             anchor = f' id="letter-{first}"'
-        more = f' <span class="gl-link">→ {lesson_link(lid, "Lesson: " + LESSON_TITLES[lid])}</span>' if lid else ""
+        more = f' <span class="gl-link">→ {glossary_target(lid)}</span>' if lid else ""
         items.append(
             f'<div class="glossary-item"{anchor} data-glossary-item data-terms="{esc(terms)}"><dt>{esc(term)}</dt><dd><em>{esc(expand)}.</em> {esc(meaning)}{more}</dd></div>'
         )
@@ -1398,8 +1413,171 @@ def build_mock_tests():
     page("mock-tests.html", "Mock Tests", "Mock Tests", body, "Timed mock tests for aptitude, logical reasoning, digital logic and VLSI, computer architecture and AI/ML, with answers and explanations.", scripts=("mock-bank.js", "mock-tests.js"))
 
 
+# ---------------------------------------------------------------- Research Explained
+RESEARCH = []
+RESEARCH_SECTIONS = ["why", "background", "problem", "method", "results", "take", "next", "engineer"]
+
+
+def load_research():
+    """Parse content/research/*.txt into explainer dicts (see the format in the files)."""
+    items = []
+    for path in sorted((ROOT / "content" / "research").glob("*.txt")):
+        head, _, rest = path.read_text(encoding="utf-8").partition("\n---\n")
+        meta = {}
+        for line in head.splitlines():
+            if line.strip():
+                k, _, v = line.partition(":")
+                meta[k.strip()] = v.strip()
+        for key in ("title", "slug", "area", "paper", "authors", "venue", "year", "link", "access", "summary"):
+            assert meta.get(key), f"{path.name}: missing {key}"
+        r = dict(meta, file=f"research-{meta['slug']}.html", tldr=[], sections=[], glossary=[], quiz=[])
+        mode, cur = None, None
+        for line in rest.splitlines():
+            st = line.strip()
+            if st == "@tldr":
+                mode = "tldr"; continue
+            if st == "@glossary":
+                mode = "glossary"; continue
+            if st == "@quiz":
+                mode = "quiz"; continue
+            if line.startswith("## "):
+                title, _, sid = line[3:].partition(" | ")
+                cur = {"title": title.strip(), "id": sid.strip(), "body": []}
+                r["sections"].append(cur); mode = "body"; continue
+            if mode == "tldr" and st.startswith("- "):
+                r["tldr"].append(st[2:])
+            elif mode == "body":
+                cur["body"].append(line)
+            elif mode == "glossary" and st.startswith("- "):
+                term, _, meaning = st[2:].partition(" | ")
+                r["glossary"].append((term.strip(), meaning.strip()))
+            elif mode == "quiz":
+                if st.startswith("? "):
+                    r["quiz"].append({"q": st[2:], "opts": [], "exp": ""})
+                elif st.startswith(("- ", "+ ")) and r["quiz"]:
+                    r["quiz"][-1]["opts"].append((st[2:], st[0] == "+"))
+                elif st.startswith("= ") and r["quiz"]:
+                    r["quiz"][-1]["exp"] = st[2:]
+        assert len(r["tldr"]) == 3, f"{path.name}: TL;DR needs exactly 3 lines"
+        assert [s["id"] for s in r["sections"]] == RESEARCH_SECTIONS, f"{path.name}: sections must be {RESEARCH_SECTIONS}"
+        assert 4 <= len(r["quiz"]) <= 5, f"{path.name}: needs 4-5 quiz questions"
+        for q in r["quiz"]:
+            assert sum(ok for _, ok in q["opts"]) == 1, f"{path.name}: one right answer: {q['q']}"
+        assert r["glossary"], f"{path.name}: glossary box is empty"
+        for s in r["sections"]:
+            s["body"] = "\n".join(s["body"]).strip()
+        items.append(r)
+    return items
+
+
+def glossary_target(lid):
+    """Glossary entries can point to a lesson id or to a research page (file.html#anchor)."""
+    if ".html" in lid:
+        fname = lid.split("#")[0]
+        r = next((x for x in RESEARCH if x["file"] == fname), None)
+        assert r, f"Glossary link to unknown research page: {lid}"
+        return f'<a href="{esc(lid)}">Research: {esc(r["title"])}</a>'
+    return lesson_link(lid, "Lesson: " + LESSON_TITLES[lid])
+
+
+def research_card(r):
+    return (f'<a class="card rx-card" href="{r["file"]}"><div class="meta"><span class="badge">{esc(r["area"])}</span> {esc(r["venue"].split(",")[0])} · {esc(r["year"])}</div>'
+            f'<h3>{esc(r["title"])}</h3><p>{esc(r["summary"])}</p><p class="rx-paper small muted">Paper: {esc(r["paper"])}</p></a>')
+
+
+def research_citation(r):
+    access = course_engine.inline(r["access"], course_engine.Ctx(RESOLVE, DIAGRAMS))
+    return (f'<div class="rx-cite"><p class="rx-cite-label">The paper</p><p class="rx-cite-title"><a href="{esc(r["link"])}" rel="noopener noreferrer">{esc(r["paper"])}</a></p>'
+            f'<p>{esc(r["authors"])}</p><p><em>{esc(r["venue"])}</em>, {esc(r["year"])} · <a href="{esc(r["link"])}" rel="noopener noreferrer">{esc(r["link"].replace("https://", ""))}</a></p>'
+            f'<p class="small muted">{access}</p></div>')
+
+
+def build_research_pages():
+    entries = []
+    for idx, r in enumerate(RESEARCH):
+        ctx = course_engine.Ctx(RESOLVE, DIAGRAMS)
+        secs, toc, words = [], [], 0
+        for s in r["sections"]:
+            body = course_engine.md(s["body"], ctx)
+            words += len(course_engine.plain(s["body"]).split())
+            secs.append(f'<section class="rx-sec" id="{s["id"]}" aria-labelledby="{s["id"]}-h"><h2 id="{s["id"]}-h">{esc(s["title"])}</h2>{body}</section>')
+            toc.append(f'<li><a href="#{s["id"]}">{esc(s["title"])}</a></li>')
+        toc.append('<li><a href="#glossary-box">Glossary</a></li><li><a href="#quiz-h">Quiz</a></li>')
+        tldr = "".join(f"<li>{course_engine.inline(x, ctx)}</li>" for x in r["tldr"])
+        gl = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in r["glossary"])
+        others = [x for x in RESEARCH if x is not r]
+        more = "".join(research_card(x) for x in others)
+        mins = max(5, round((words + 15 * len(r["quiz"])) / 190))
+        body = f"""
+    <div class="wrap rx-layout">
+      <article class="rx-article">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="research.html">Research Explained</a> / <span>{esc(r['area'])}</span></nav>
+        <p class="section-kicker">Research Explained · {esc(r['area'])}</p>
+        <h1>{esc(r['title'])}</h1>
+        <p class="lesson-meta"><span>About {mins} min read</span><span>Paper from {esc(r['year'])}</span><span>Written {course_engine.UPDATED}</span></p>
+        {research_citation(r)}
+        <section class="rx-tldr" aria-labelledby="tldr-h"><h2 id="tldr-h">TL;DR in 3 lines</h2><ol>{tldr}</ol></section>
+        <details class="toc-box rx-toc"><summary><span>On this page</span></summary><ol>{''.join(toc)}</ol></details>
+        <div class="prose lesson-body">{''.join(secs)}</div>
+        <aside class="rx-glossary" id="glossary-box" aria-labelledby="glossary-box-h"><h2 id="glossary-box-h">Glossary box</h2><dl>{gl}</dl>
+          <p class="small muted">More terms in the <a href="glossary.html">site glossary</a>.</p></aside>
+        {course_engine.quiz_html(r)}
+        <p class="small muted rx-note">This is my own plain-language explanation of the paper. All numbers come from the paper; the diagrams are my own simple sketches, not the paper's figures. For the full details, read the original paper linked above.</p>
+        <section class="section-tight"><h2>More research explained</h2><div class="grid grid-2">{more}</div>
+          <p><a class="btn btn-ghost" href="research.html">All papers</a></p></section>
+      </article>
+    </div>"""
+        page(r["file"], r["title"], "Research", body, f"{r['summary'][:150]}")
+        entries.append({"t": r["title"], "u": r["file"], "c": "Research Explained", "h": [s["title"] for s in r["sections"]] + ctx.headings + [r["paper"]],
+                        "x": " ".join(r["tldr"]) + " " + " ".join(course_engine.plain(s["body"]) for s in r["sections"])[:2400] + " " + r.get("tags", "")})
+    cards = "".join(research_card(r) for r in RESEARCH)
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">Research Explained · for industry</p>
+        <h1>Research papers, explained simply</h1>
+        <p class="lede">The courses on this site are for students and engineers who are preparing and learning. This section is the industry-level part: I pick real, recent research papers on problems the semiconductor industry is still working on, starting with my own areas, VLSI and quality and reliability, and explain them in plain words.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="grid grid-2">{cards}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap grid grid-2">
+        <div class="prose">
+          <h2>How every explainer is built</h2>
+          <ol>
+            <li>The full citation and a link to the original paper</li>
+            <li>A 3-line TL;DR</li>
+            <li>The background terms, explained simply</li>
+            <li>The problem, and why it matters in industry</li>
+            <li>What the authors did, step by step</li>
+            <li>Key results, using the paper's own numbers</li>
+            <li>My take: strengths and limitations</li>
+            <li>What's next</li>
+            <li>What it means for a quality or reliability engineer</li>
+            <li>A glossary box and a short quiz</li>
+          </ol>
+        </div>
+        <div class="placeholder">
+          <span class="badge badge-live">My rules</span>
+          <h3>How I choose and explain papers</h3>
+          <p>I pick peer-reviewed papers from the last few years, preferably open access so you can read the original too. I read each paper fully before writing. Numbers come from the paper. Where I give my own opinion or industry context, I say so. Diagrams are my own simple sketches.</p>
+          <p>New to the basics? Start with the <a href="vlsi.html">VLSI &amp; Semiconductors</a> and <a href="ai-ml.html">AI &amp; ML</a> courses, then come back here.</p>
+        </div>
+      </div>
+    </section>"""
+    page("research.html", "Research Explained", "Research", body,
+         "Industry-level explainers of recent semiconductor research papers on device reliability, quality and yield, written in simple words.")
+    entries.append({"t": "Research Explained", "u": "research.html", "c": "Research Explained", "h": [r["title"] for r in RESEARCH],
+                    "x": "Industry-level explainers of recent research papers on VLSI, reliability, quality and yield."})
+    return entries
+
+
 def build_search():
-    entries = list(SEARCH)
+    entries = list(SEARCH) + RESEARCH_SEARCH
     for t, e, m, lid in GLOSSARY_ALL:
         entries.append({"t": f"{t} — {e}", "u": "glossary.html", "c": "Glossary", "h": [], "x": m})
     for n in NEWS["items"]:
@@ -1457,6 +1635,7 @@ def main():
         for le in c["lessons"]:
             LESSON_COURSE[le["id"]] = c["title"]
     COURSES, index, RESOLVE, SEARCH, STATS = course_engine.build_courses(sys.modules[__name__], DIAGRAMS)
+    RESEARCH.extend(load_research())
     build_home()
     build_explore()
     build_about()
@@ -1465,6 +1644,7 @@ def main():
     build_roadmaps()
     build_news()
     build_articles_index()
+    RESEARCH_SEARCH.extend(build_research_pages())
     build_glossary()
     build_article_pages()
     build_labs()

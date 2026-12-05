@@ -408,3 +408,66 @@ for _r in range(4):
 _noc.append('<path d="M146 64 H575 V196" stroke="#8ef0b3" stroke-width="3" fill="none" stroke-dasharray="6 4"/>')
 _noc.append('<text class="s" x="40" y="292">Each tile has a router (dot) linked to its neighbours. Green path: X-then-Y routing, 3 hops across then 2 down.</text>')
 DIAGRAMS["ca-noc"] = _svg("A 4 by 4 mesh network-on-chip", 640, 300, "".join(_noc))
+
+
+# ---------------------------------------------------------------- Research Explained
+DIAGRAMS["rx-tddb-flow"] = boxes_flow("How the TDDB simulation flow works, from calibration to lifetime", [
+    ("Calibrate", "match measured SiO2 / HfO2"), ("TCAD device", "field + temperature map"),
+    ("Trap chance", "per small cell, Poisson"), ("kMC time steps", "traps appear randomly"),
+    ("Percolation check", "is there a path?"), ("Weibull fit", "t63% and slope β")], cols=3)
+
+
+def _sheet(x, y, r, label):
+    return (f'<rect x="{x-8}" y="{y-8}" width="156" height="56" rx="{r+8}" fill="#2b2414" stroke="#f0d48e" stroke-width="1.5"/>'
+            f'<rect x="{x}" y="{y}" width="140" height="40" rx="{r}" fill="#13283f" stroke="#8ef0b3" stroke-width="1.5"/>'
+            f'<text class="t" x="{x+70}" y="{y+25}" text-anchor="middle">{label}</text>')
+
+
+DIAGRAMS["rx-corner"] = _svg("Nanosheet channel cross-sections with no, medium and full corner rounding", 640, 230, "".join([
+    _sheet(40, 40, 0, "0% (rectangle)"), _sheet(250, 40, 10, "50%"), _sheet(460, 40, 20, "100%"),
+    '<circle cx="32" cy="32" r="5" fill="#ff8a8a"/><circle cx="188" cy="32" r="5" fill="#ff8a8a"/>',
+    '<circle cx="246" cy="36" r="7" fill="#ff8a8a"/><circle cx="394" cy="36" r="7" fill="#ff8a8a"/>',
+    '<circle cx="462" cy="42" r="5" fill="#ff8a8a"/><circle cx="598" cy="42" r="5" fill="#ff8a8a"/>',
+    '<text class="s" x="320" y="128" text-anchor="middle">green = silicon channel · yellow = gate insulator (SiO2 interfacial layer + HfO2) · red = corner field crowding</text>',
+    '<text class="h" x="320" y="162" text-anchor="middle">Rounder corners: less total width, but a wider curved edge region</text>',
+    '<text class="s" x="320" y="186" text-anchor="middle">Peak field in the paper: 0.76 (0%), 3.37 (50%), 5.86 (75%) and 3.51 MV/cm (100%)</text>',
+    '<text class="s" x="320" y="210" text-anchor="middle">Lifetime is best at 0%, worst near 75%, and recovers a little at 100%</text>']))
+
+DIAGRAMS["rx-dc-vs-circuit"] = _svg("Temperature rise from self-heating: DC stress on one transistor versus real logic switching", 640, 190, "".join([
+    '<text class="t" x="20" y="48">Single device, DC 0.7 V</text>',
+    '<rect class="w" x="200" y="30" width="403" height="26" rx="4"/><text class="h" x="590" y="48" text-anchor="end">+89.6 K hot spot</text>',
+    '<text class="t" x="20" y="108">Logic circuit switching</text>',
+    '<rect class="a" x="200" y="90" width="22" height="26" rx="4"/><text class="h" x="232" y="108">within +5 K</text>',
+    '<path class="l" d="M200 130 H610"/>',
+    '<text class="s" x="20" y="160">Using the DC number for a whole chip gives a very pessimistic TDDB lifetime.</text>',
+    '<text class="s" x="20" y="178">Lifetime loss: more than 90% with DC self-heating, 42.7% to 51.4% in circuits.</text>']))
+
+DIAGRAMS["rx-wdm-pipeline"] = boxes_flow("Wafer defect map monitoring pipeline from defect coordinates to a known class or Novel", [
+    ("Wafer Defect Map", "list of (x, y) defects"), ("Augment", "250 versions per map"),
+    ("SSCN", "13 sparse conv blocks"), ("Latent vector", "128 numbers per map"),
+    ("GMM score", "far from all classes?"), ("Decision", "known class or Novel")], cols=3)
+
+_dots = [(52, 60), (61, 64), (70, 69), (79, 75), (88, 82), (97, 90), (106, 99), (113, 109), (120, 120), (40, 140), (150, 52), (160, 150), (66, 160), (130, 70)]
+DIAGRAMS["rx-binning"] = _svg("Full-resolution defect coordinates versus a coarse binned image", 640, 250, "".join([
+    '<circle cx="110" cy="110" r="90" fill="#1d2a40" stroke="#6ea8ff"/>',
+    "".join(f'<circle cx="{x}" cy="{y}" r="2.4" fill="#ff8a8a"/>' for x, y in _dots),
+    '<text class="h" x="110" y="222" text-anchor="middle">Raw WDM: exact (x, y) points</text>',
+    '<text class="s" x="110" y="240" text-anchor="middle">20,000 × 20,000 grid, 10 µm steps</text>',
+    '<path class="l" d="M230 110 H300" marker-end="url(#ar)"/><text class="s" x="265" y="98" text-anchor="middle">binning</text>',
+    '<circle cx="420" cy="110" r="90" fill="#1d2a40" stroke="#6ea8ff"/>',
+    '<clipPath id="binclip"><circle cx="420" cy="110" r="89"/></clipPath><g clip-path="url(#binclip)">',
+    "".join(f'<rect x="{x+310}" y="{y}" width="30" height="30" fill="#5a2a30" stroke="#344155"/>'
+            for x, y in sorted({(20 + ((x - 20) // 30) * 30, 20 + ((y - 20) // 30) * 30) for x, y in _dots})),
+    '</g>',
+    '<text class="h" x="420" y="222" text-anchor="middle">Bin map: small image</text>',
+    '<text class="s" x="420" y="240" text-anchor="middle">thin scratch becomes a few blocks</text>',
+    '<text class="s" x="600" y="100" text-anchor="end">SSCN skips</text><text class="s" x="600" y="116" text-anchor="end">this step</text>']))
+
+DIAGRAMS["rx-latent"] = _svg("Known classes form clusters in the latent space; a novel map lands far from all of them", 640, 250, "".join([
+    '<rect x="10" y="10" width="620" height="230" rx="12" fill="#101827" stroke="#344155"/>',
+    "".join(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="#6ea8ff" stroke-width="1.2" opacity="{op}"/>'
+            for cx, cy, rx0, ry0, name in [(130, 80, 60, 32, ""), (300, 160, 70, 36, ""), (470, 75, 55, 30, "")]
+            for rx, ry, op in [(rx0, ry0, 0.5), (rx0 * 0.6, ry0 * 0.6, 0.8), (rx0 * 0.25, ry0 * 0.25, 1)]),
+    '<text class="t" x="130" y="128" text-anchor="middle">Ring</text><text class="t" x="300" y="214" text-anchor="middle">Normal</text><text class="t" x="470" y="120" text-anchor="middle">GeoScratch</text>',
+    '<circle cx="545" cy="190" r="7" fill="#ff8a8a"/><text class="h" x="532" y="194" text-anchor="end">new pattern → Novel</text>',
+    '<text class="s" x="24" y="30">level curves of the GMM fitted on 128-number latent vectors (drawn in 2D)</text>']))

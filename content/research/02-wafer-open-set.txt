@@ -1,0 +1,179 @@
+title: Catching new defect patterns on wafer maps with deep open-set recognition
+slug: wafer-map-open-set
+area: ML for quality and yield
+tags: wafer defect map, open-set recognition, novelty detection, sparse CNN, GMM, data augmentation, AUC
+paper: Deep Open-Set Recognition for Silicon Wafer Production Monitoring
+authors: Luca Frittoli, Diego Carrera, Beatrice Rossi, Pasqualina Fragneto, Giacomo Boracchi (Politecnico di Milano and STMicroelectronics)
+venue: Pattern Recognition, vol. 124, article 108488
+year: 2022
+link: https://doi.org/10.1016/j.patcog.2021.108488
+access: Free preprint on [arXiv](https://arxiv.org/abs/2208.14071)
+summary: A real fab problem: sort wafer defect maps into known failure patterns and also flag patterns nobody has seen before. The authors use a sparse CNN on full-resolution defect coordinates and a Gaussian mixture model on its features, tested on 31,893 maps from an STMicroelectronics plant.
+---
+@tldr
+- Wafer inspection gives a Wafer Defect Map: a list of defect coordinates. Patterns in it point to known process problems, but new, never-seen patterns also appear, and a normal classifier can only pick from the classes it was trained on.
+- The authors process the full-resolution map directly with a Submanifold Sparse CNN (no binning), and flag a map as Novel when its 128-number feature vector is unlikely under a Gaussian Mixture Model fitted on the known classes.
+- On 31,893 real maps from STMicroelectronics, the sparse network beat fine-tuned VGG16 and ResNet50 on 1vs1-AUC (0.9893), and the GMM detector had the best average rank (1.9167) among seven novelty detectors.
+
+## Why I picked this paper | why
+This is quality engineering with real fab data. The dataset comes from the STMicroelectronics plant in Agrate Brianza, Italy, and three of the five authors work at STMicroelectronics. It tackles a question every yield and quality team faces: **"Is this wafer showing a problem we already know, or something new?"** Most wafer map papers only do the first part. This one does both, and it explains its choices clearly. A free copy is on arXiv.
+
+## Background: the terms you need | background
+- **Wafer Defect Map (WDM).** An inspection tool scans a wafer and returns the coordinates of every defect it finds. In this paper the coordinates lie on a 20,000 × 20,000 grid, which means 10 µm precision. You can think of it as a huge black image with a few white dots.
+- **Wafer Bin Map.** The usual shortcut: cut the wafer into a coarse grid (for example 200 × 200) and mark which squares have defects. Small enough for a normal CNN, but detail is lost.
+- **Defect pattern classes.** Normal wafers have a few random defects. Clustered shapes like rings, scratches, half-moons or grids point to specific process problems. This dataset has the Normal class plus 12 defect classes named by STMicroelectronics engineers.
+- **Closed-set versus open-set recognition.** A closed-set classifier must always pick one of the classes it knows. An open-set classifier can also say **"none of these: Novel"**.
+- **CNN and sparse convolution.** A CNN slides small filters over an image ([CNNs and RNNs](@ai-ml/cnn-rnn)). A **Submanifold Sparse Convolution (SSC)** computes outputs only at the non-zero points and keeps the image sparse, so it can handle a huge image that is almost all zeros.
+- **Latent representation.** The vector the network produces just before the final classification layer. Here it has 128 numbers. Maps from the same class end up close together in this space.
+- **Gaussian Mixture Model (GMM).** A density model made of several bell curves (Gaussians). Fit one per known class and you can ask, for any new point, "how likely is this?" Low likelihood means "this does not look like anything I know".
+- **Data augmentation.** Making extra training examples by changing existing ones in ways that do not change the label, such as rotating or flipping a wafer map.
+- **AUC.** The area under the ROC curve. 1.0 is perfect, 0.5 is a coin flip. It does not depend on where you put the decision threshold. See [Evaluating models](@ai-ml/model-evaluation).
+
+## The problem and why industry cares | problem
+In normal production, defects on a wafer are few and random. When a tool or step goes wrong, defects form patterns, and each pattern is linked to a specific manufacturing problem. Engineers want two things, fast:
+
+1. **Classify known patterns** so the right team can fix the right step.
+2. **Detect novel patterns** that have never been seen, because they may be a brand-new failure. The authors call this perhaps more challenging, and of paramount importance for semiconductor companies.
+
+Two technical problems make this hard:
+
+!svg rx-binning | My sketch of why binning loses detail; the full-resolution numbers are from the paper
+
+- **Size.** A full-resolution WDM as a grey-scale image would need almost **3 GB** of memory in single precision. A normal CNN cannot take that, so earlier work bins maps into small images and loses information.
+- **Class imbalance.** Most maps are Normal. In this dataset there are 20,309 Normal maps but only 74 BasketBall and 71 Slice maps.
+
+| Class | Maps | Class | Maps |
+| --- | --- | --- | --- |
+| Normal | 20,309 | Ring | 798 |
+| ClusterSmall | 4,393 | GeoScratch | 642 |
+| Incomplete | 2,946 | HalfMoon | 568 |
+| ClusterBig | 537 | ZigZag | 483 |
+| Donut | 418 | Fingerprints | 371 |
+| Grid | 283 | BasketBall | 74 |
+| Slice | 71 | **Total** | **31,893** |
+
+Why this matters in industry (my explanation, not the paper's numbers): every hour a process excursion goes unnoticed, more wafers go through the bad step. A classifier that confidently puts a new failure into an old class can send engineers to the wrong tool. Catching new patterns early protects yield, cuts scrap, and lowers the chance that marginal dies slip through and turn into field returns or DPPM. The paper's own words: patterns must be classified promptly, "preventing the waste of time and resources".
+
+## What they did, step by step | method
+!svg rx-wdm-pipeline | My sketch of the pipeline described in the paper (not the paper's figure)
+
+1. **Treat the map as a sparse image.** The WDM is a list of defect coordinates on a K × K grid with K = 20,000. Only the defect locations are "active".
+2. **Build a Submanifold Sparse CNN (SSCN).** Each block is: sparse convolution, batch normalization, ReLU, then max-pooling with stride 2. They stack **13 blocks**, then a convolution layer, giving a **128-number latent vector**. A fully connected layer with SoftMax then picks the class. The 13 blocks shrink the map by 2^13 in each direction, much more than the 2^5 of a CNN they cite for bin maps. The network has only **164,077** trainable parameters, far fewer than VGG16, because it skips the big fully connected layers.
+3. **Add novelty detection on the latent space.** After training on known classes, they fit a **GMM with one component per known class** on the latent vectors. The novelty score is the **negative log-likelihood** under this GMM. If the score is above a threshold η, the map is called **Novel**.
+4. **Set the threshold without seeing novelties.** They train the SSCN on 90% of the training data, fit the GMM on another 5%, and use the last 5% to set η as the (1 − α) quantile of the scores, where α is the target false-alarm rate. No examples of novel patterns are needed.
+5. **Design wafer-specific augmentation.** Besides rotations, flips and small shifts, they add two tricks made for wafers. **Noise injection** adds a few random defects, with the count drawn from the real distribution of defect counts on Normal wafers, at uniform polar positions. Every wafer has some random defects, so this never changes the label. **Random mixing** builds new maps for rare classes like BasketBall and Slice by combining randomly cropped parts of maps from the same class. STMicroelectronics engineers could not tell these from real maps.
+6. **Test-time augmentation.** At test time, each map is turned into **N = 250** augmented versions; scores are averaged. Random mixing is not used at test time. The authors also show why these test-time changes cannot turn a novel pattern into a known one.
+7. **Evaluate honestly.** 10-fold cross-validation for classification. For novelty detection, a **leave-one-out** scheme: train 12 models, each time hiding one defect class and treating it as Novel at test time (Normal is always known). They compare against SoftMax, PreSoftMax, OpenMax, SoftMax entropy (SME), Isolation Forest (IFOR) and confidence intervals (CI), all built on the same SSCN so the comparison is fair.
+
+!svg rx-latent | My sketch of the idea: known classes form clusters and a new pattern lands far away (drawn in 2D)
+
+## Key results | results
+**Speed.** Training took about 8 hours for 100 epochs on one Nvidia Titan Xp GPU. Classifying one map took **0.061 ± 0.055 seconds**, including all 250 augmented versions.
+
+**Known-class classification (10-fold cross-validation, all with their augmentation):**
+
+| Metric | SSCN (theirs) | VGG16 | ResNet50 |
+| --- | --- | --- | --- |
+| 1vs1-AUC (not affected by class sizes) | **0.9893** | 0.9846 | 0.9849 |
+| 1vsRest-AUC (weighted by class sizes) | 0.9858 | 0.9818 | **0.9868** |
+| Normal class accuracy | 0.9332 | 0.9132 | 0.9596 |
+| BasketBall accuracy | 0.9545 | 0.9091 | 0.9091 |
+| Slice accuracy | 0.9859 | 0.9437 | 0.9437 |
+
+- SSCN was best on 1vs1-AUC in **all 10 folds**, and the difference was statistically significant.
+- ResNet50 won 1vsRest-AUC mainly because it is very accurate on Normal (about 96%), the biggest class. SSCN beat ResNet50 on **9 of the 12 defect classes**.
+- Most mistakes were between similar classes such as ClusterSmall and Incomplete.
+
+**Augmentation matters a lot.** Without augmentation, SSCN accuracy dropped on every class except Normal. For example, BasketBall accuracy fell by 0.7273 and Slice by 0.4366. Using only standard geometric augmentation also gave a significantly lower 1vs1-AUC for all models, so noise injection and random mixing really help with imbalance.
+
+**Novelty detection (AUC when each defect class is hidden):**
+
+| Hidden (novel) class | SoftMax | PreSoftMax | IFOR | GMM (theirs) |
+| --- | --- | --- | --- | --- |
+| BasketBall | 0.3697 | 0.3234 | 0.9812 | **0.9894** |
+| Ring | 0.4898 | 0.4928 | 0.8590 | **0.9196** |
+| Donut | 0.4692 | 0.8508 | **0.9596** | 0.9515 |
+| ClusterSmall | 0.8672 | **0.9003** | 0.7694 | 0.8227 |
+| Incomplete | 0.8162 | **0.8438** | 0.5752 | 0.7244 |
+| Average rank (all 7 methods) | 4.8333 | 3.7500 | 3.0833 | **1.9167** |
+
+- GMM was best on **8 of the 12** novel classes, 5 of them with statistical significance, and had the best average rank overall.
+- SoftMax confidence alone is a poor novelty detector: novel maps were often classified with high confidence.
+- The hard cases were ClusterSmall and Incomplete. They look alike, so the network is unsure about them anyway, which is why PreSoftMax does well there.
+
+## My take: strengths and limitations | take
+**What I like:**
+
+- **Real industrial data** and a real industrial question, with engineers in the loop (they checked the random-mixing maps).
+- **No binning.** Keeping full resolution is a clean idea, and it comes with a tiny network (164,077 parameters), which is good for deployment.
+- **Threshold without novel examples.** Setting η from known data only matches the real situation, where you have no labelled examples of tomorrow's failure.
+- **Fair evaluation:** leave-one-out novelty tests, AUC that does not depend on class sizes, and statistical tests.
+
+**What I would keep in mind:**
+
+- **The dataset is private.** Results cannot be reproduced on the same data, and the public WM-811K set does not fit because it only has bin maps.
+- **Leave-one-out is a stand-in for real novelty.** A truly new failure could look very different from any of the 12 known classes.
+- **Similar classes stay hard.** Novelty AUC for Incomplete was 0.7244 and for ClusterSmall 0.8227 with the GMM.
+- **Only defect positions are used.** Defect size, type or tool history are not inputs, though in a fab they often help root cause.
+- **Normal accuracy is about 93%.** On a high-volume line, the false alarm rate on Normal wafers decides how much engineers trust the system, and that needs tuning per line.
+
+## What's next | next
+From the paper itself:
+
+- The authors mention deployment of the solution in several STMicroelectronics production sites.
+- They are studying other industrial settings that work with point clouds.
+- They are investigating training the classifier and the GMM **together**, so the latent space is pushed to follow a Gaussian mixture.
+
+My own ideas: once a novel cluster is confirmed by engineers, add it as a new class with few-shot learning; combine defect maps with tool and lot history to point to the root-cause step; and track the novelty score over time as an SPC-style chart.
+
+## What it means for a quality and reliability engineer | engineer
+- **Ask "what if it is new?"** Any classifier you deploy will put a new pattern into some old class unless it has a novelty check. Ask vendors and data teams how unknown patterns are handled.
+- **Do not trust SoftMax confidence as a novelty alarm.** In this paper it was one of the weakest detectors.
+- **Balance matters more than accuracy.** With 20,309 Normal maps and 71 Slice maps, overall accuracy hides the rare classes. Look at per-class accuracy and 1vs1-AUC.
+- **Set alarm thresholds from your false-alarm budget.** The paper sets η from known data with a target false positive rate α. That is the same mindset as setting control limits in [SPC](@vlsi/disposition-spc).
+- **Domain knowledge beats generic tricks.** Noise injection based on real Normal wafers and engineer-checked random mixing gave real gains. Your process knowledge is a model input.
+- **Use it to speed up containment.** A Novel flag is a trigger to hold the lot, check the tools, and start an 8D, before more wafers go through the bad step.
+
+Related lessons on this site: [Metrology and inspection](@vlsi/metrology), [Yield: why some chips fail](@vlsi/yield) and [Clustering and dimensionality reduction](@ai-ml/clustering).
+
+@glossary
+- Wafer Defect Map (WDM) | The list of defect coordinates an inspection tool finds on a wafer; a huge, sparse, binary image.
+- Wafer Bin Map | A small image made by binning a wafer into coarse squares; easy for a CNN but loses detail.
+- Open-set recognition | Classifying known classes while also flagging inputs that belong to none of them.
+- Novelty detection | Spotting inputs unlike anything seen in training.
+- Submanifold sparse convolution | A convolution that only computes at non-zero points and keeps the data sparse.
+- Latent representation | The feature vector a network produces before its last layer; here 128 numbers per map.
+- Gaussian Mixture Model (GMM) | A density made of several bell curves; low likelihood means "unusual".
+- Test-time augmentation | Averaging predictions over several changed copies of the same input.
+
+@quiz
+? What does "open-set recognition" add compared with a normal classifier?
+- It uses more classes
++ It can also say an input belongs to none of the known classes (Novel)
+- It works only on open-source data
+- It trains without labels
+= A closed-set classifier must pick one known class; an open-set one can flag a never-seen pattern as Novel.
+? Why did the authors avoid converting wafer defect maps into small bin maps?
++ Binning is lossy, and the sparse network can process the full-resolution coordinates directly
+- Bin maps are not allowed in fabs
+- Bin maps are too large for a GPU
+- Binning creates new defects
+= A full-resolution map would need almost 3 GB as an image, so others bin it and lose detail; sparse convolutions only work on the defect points.
+? How does their method decide that a map is Novel?
+- When the SoftMax score is above 0.5
+- When it has more than 100 defects
++ When the negative log-likelihood of its latent vector under the GMM is above a threshold
+- When an engineer labels it
+= The GMM is fitted on the 128-number latent vectors of known classes; a high score means the map is far from all of them.
+? Which metric was not affected by the class proportions and showed SSCN as best in all 10 folds?
+- Overall accuracy
+- 1vsRest-AUC
++ 1vs1-AUC
+- Training time
+= The 1vs1-AUC averages over every pair of classes, so the huge Normal class does not dominate it. SSCN scored 0.9893.
+? What was "noise injection" in their data augmentation?
+- Adding Gaussian blur to the image
++ Adding a few random defects, with the count taken from real Normal wafers
+- Removing half of the defects
+- Mixing maps from different classes
+= Every wafer has a few random defects, so adding them never changes the label; it makes the model robust.

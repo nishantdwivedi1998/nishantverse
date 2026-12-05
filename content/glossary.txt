@@ -314,3 +314,31 @@ Popcount | Count of 1 bits | The number of bits set to 1 in a binary number. | i
 XOR | Exclusive OR | A bit operation that gives 1 when the two bits differ. A number XOR itself is 0, which is the base of many tricks. | interviews/coding-xor-arrays
 Floyd cycle detection | Tortoise and hare | A method with a slow and a fast pointer that finds a loop, and also finds a duplicate in an array without extra memory. | interviews/coding-xor-arrays
 Boyer-Moore voting | Majority finder | A one-pass method that finds an element appearing more than half the time by cancelling pairs of different values. | interviews/coding-xor-arrays
+TDDB | Time-dependent dielectric breakdown | The gate insulator slowly wears out under electric field and temperature until a leaky path forms and it breaks down. | research-tddb-nanosheet-self-heating.html#background
+Self-heating effect | Device self-heating | A transistor heating itself through its own current; worse in FinFETs and nanosheets because heat cannot escape easily. | research-tddb-nanosheet-self-heating.html#background
+Percolation path | Chain of defects | A connected chain of defects through an insulator; when it links both sides, the insulator breaks down. | research-tddb-nanosheet-self-heating.html#background
+Kinetic Monte Carlo | kMC simulation | A step-by-step random simulation used to model how traps appear over time and when each sample fails. | research-tddb-nanosheet-self-heating.html#method
+Thermo-chemical model | TC or E-model | A TDDB model where the electric field lowers the energy needed to break weak bonds in the insulator. | research-tddb-nanosheet-self-heating.html#background
+Weibull distribution | Failure-time statistics | The standard distribution for wear-out failure times; plotted as Weibit against log time. | research-tddb-nanosheet-self-heating.html#background
+t63% | Characteristic lifetime | The time by which 63% of samples have failed; the main Weibull lifetime number. | research-tddb-nanosheet-self-heating.html#background
+Weibull slope | Shape parameter β | How spread out failure times are; a change in slope can mean the failure mechanism changed. | research-tddb-nanosheet-self-heating.html#background
+Interfacial layer | IL, thin SiO2 under high-k | The thin SiO2 layer between the silicon channel and the high-k layer; it often sets TDDB life. | research-tddb-nanosheet-self-heating.html#results
+High-k dielectric | High permittivity insulator | An insulator such as HfO2 that gives strong gate control with a physically thicker layer than SiO2. | research-tddb-nanosheet-self-heating.html#background
+Corner rounding | Rounded channel edges | Nanosheet channels have curved corners; the curvature changes the local field and the effective width. | research-tddb-nanosheet-self-heating.html#background
+Field crowding | Field enhancement at edges | Electric field lines bunch at a curved corner, so the field there is higher than on a flat surface. | research-tddb-nanosheet-self-heating.html#background
+TCAD | Technology computer-aided design | Physics simulators that compute fields, currents and temperatures inside devices and processes. | research-tddb-nanosheet-self-heating.html#background
+BTI | Bias temperature instability | Threshold voltage shift that builds up while a transistor is held on at high temperature. | research-tddb-nanosheet-self-heating.html#results
+HCD | Hot carrier degradation | Damage caused by high-energy carriers, mainly while a transistor is switching. | research-tddb-nanosheet-self-heating.html#results
+DPPM | Defective parts per million | How many shipped parts per million fail or are defective; a key quality metric for customers. | research-tddb-nanosheet-self-heating.html#problem
+Wafer Defect Map | WDM | The list of defect coordinates an inspection tool finds on a wafer; a huge, sparse, binary image. | research-wafer-map-open-set.html#background
+Wafer Bin Map | Binned wafer image | A small image made by dividing a wafer into coarse squares; easy for a CNN but loses detail. | research-wafer-map-open-set.html#background
+Open-set recognition | Known classes plus Novel | Classifying known classes while also flagging inputs that belong to none of them. | research-wafer-map-open-set.html#background
+Novelty detection | Spotting the never-seen | Finding inputs that do not look like anything seen during training. | research-wafer-map-open-set.html#method
+Submanifold sparse convolution | SSC | A convolution that only computes at non-zero points and keeps data sparse, so huge sparse images are cheap to process. | research-wafer-map-open-set.html#background
+Latent representation | Feature vector | The vector a network produces before its last layer; similar inputs land close together. | research-wafer-map-open-set.html#background
+Gaussian Mixture Model | GMM | A probability density built from several bell curves; low likelihood means an input is unusual. | research-wafer-map-open-set.html#background
+Data augmentation | Label-preserving changes | Making extra training examples by rotating, flipping or adding noise without changing the label. | research-wafer-map-open-set.html#background
+Test-time augmentation | TTA | Averaging a model's predictions over several changed copies of the same input. | research-wafer-map-open-set.html#method
+Class imbalance | Uneven class sizes | When some classes have far more examples than others, so accuracy can hide poor rare-class results. | research-wafer-map-open-set.html#problem
+AUC | Area under the ROC curve | A threshold-free score for a classifier: 1.0 is perfect, 0.5 is a coin flip. | research-wafer-map-open-set.html#background
+Isolation Forest | Tree-based outlier detector | An outlier detector that isolates unusual points with random splits; used as a baseline in the wafer paper. | research-wafer-map-open-set.html#method

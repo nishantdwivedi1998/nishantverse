@@ -126,6 +126,9 @@ https://nishantdwivedi1998.github.io/nishantverse/programming-python-python-auto
 https://nishantdwivedi1998.github.io/nishantverse/programming-python-python-basics.html
 https://nishantdwivedi1998.github.io/nishantverse/programming.html
 https://nishantdwivedi1998.github.io/nishantverse/projects.html
+https://nishantdwivedi1998.github.io/nishantverse/research-tddb-nanosheet-self-heating.html
+https://nishantdwivedi1998.github.io/nishantverse/research-wafer-map-open-set.html
+https://nishantdwivedi1998.github.io/nishantverse/research.html
 https://nishantdwivedi1998.github.io/nishantverse/roadmap-aiml.html
 https://nishantdwivedi1998.github.io/nishantverse/roadmap-comp-arch.html
 https://nishantdwivedi1998.github.io/nishantverse/roadmap-storage.html
