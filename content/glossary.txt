@@ -46,7 +46,7 @@ JTAG | IEEE 1149.1 test port | A standard test and debug interface used in manuf
 Floorplan | Chip layout plan | The plan for where blocks, memories, I/Os and power grids go. | vlsi/physical-design
 CTS | Clock tree synthesis | Building a balanced network that delivers the clock to all flip-flops. | vlsi/physical-design
 IR drop | Supply voltage loss | Voltage lost in the power grid due to current and resistance. | vlsi/physical-design
-Electromigration | Metal wear-out | Slow movement of metal atoms caused by high current, which can break wires over time. | vlsi/physical-design
+Electromigration | Metal wear-out | Slow movement of metal atoms caused by high current, which can break wires over time. | reliability/electromigration
 DRC | Design rule check | Checking that a layout follows all manufacturing rules. | vlsi/signoff-tapeout
 LVS | Layout versus schematic | Checking that the layout matches the circuit netlist. | vlsi/signoff-tapeout
 Tapeout | Design to fab | Sending the final layout to the foundry to make masks. | vlsi/signoff-tapeout
@@ -167,7 +167,7 @@ IOPS | I/O operations per second | How many small read/write requests a drive co
 Tail latency | Slowest requests | The latency of the slowest requests, like p99 or p99.99. | ssd/ssd-performance
 SLC / MLC / TLC / QLC | Bits per flash cell | Flash storing 1, 2, 3 or 4 bits per cell. | ssd/nand-cell
 P/E cycle | Program/erase cycle | One write-and-erase of a flash block; flash wears out after many. | ssd/nand-reliability
-Read disturb | Read-caused shifts | Repeated reads slightly changing nearby cells. | ssd/nand-reliability
+Read disturb | Read-caused shifts | Repeated reads slightly changing nearby cells. | reliability/endurance-retention
 Garbage collection | Freeing flash blocks | Copying valid data and erasing blocks so they can be reused. | ssd/ftl
 Write amplification | Extra flash writes | The ratio of data written to flash versus data written by the host. | ssd/ftl
 TRIM | Deallocate command | The OS telling the SSD which data is no longer needed. | ssd/ftl
@@ -314,31 +314,83 @@ Popcount | Count of 1 bits | The number of bits set to 1 in a binary number. | i
 XOR | Exclusive OR | A bit operation that gives 1 when the two bits differ. A number XOR itself is 0, which is the base of many tricks. | interviews/coding-xor-arrays
 Floyd cycle detection | Tortoise and hare | A method with a slow and a fast pointer that finds a loop, and also finds a duplicate in an array without extra memory. | interviews/coding-xor-arrays
 Boyer-Moore voting | Majority finder | A one-pass method that finds an element appearing more than half the time by cancelling pairs of different values. | interviews/coding-xor-arrays
-TDDB | Time-dependent dielectric breakdown | The gate insulator slowly wears out under electric field and temperature until a leaky path forms and it breaks down. | research-tddb-nanosheet-self-heating.html#background
-Self-heating effect | Device self-heating | A transistor heating itself through its own current; worse in FinFETs and nanosheets because heat cannot escape easily. | research-tddb-nanosheet-self-heating.html#background
-Percolation path | Chain of defects | A connected chain of defects through an insulator; when it links both sides, the insulator breaks down. | research-tddb-nanosheet-self-heating.html#background
+TDDB | Time-dependent dielectric breakdown | The gate insulator slowly wears out under electric field and temperature until a leaky path forms and it breaks down. | research-tddb-nanosheet-self-heating.html#deep-dive
+Self-heating effect | Device self-heating | A transistor heating itself through its own current; worse in FinFETs and nanosheets because heat cannot escape easily. | research-tddb-nanosheet-self-heating.html#deep-dive
+Percolation path | Chain of defects | A connected chain of defects through an insulator; when it links both sides, the insulator breaks down. | research-tddb-nanosheet-self-heating.html#deep-dive
 Kinetic Monte Carlo | kMC simulation | A step-by-step random simulation used to model how traps appear over time and when each sample fails. | research-tddb-nanosheet-self-heating.html#method
-Thermo-chemical model | TC or E-model | A TDDB model where the electric field lowers the energy needed to break weak bonds in the insulator. | research-tddb-nanosheet-self-heating.html#background
-Weibull distribution | Failure-time statistics | The standard distribution for wear-out failure times; plotted as Weibit against log time. | research-tddb-nanosheet-self-heating.html#background
-t63% | Characteristic lifetime | The time by which 63% of samples have failed; the main Weibull lifetime number. | research-tddb-nanosheet-self-heating.html#background
-Weibull slope | Shape parameter β | How spread out failure times are; a change in slope can mean the failure mechanism changed. | research-tddb-nanosheet-self-heating.html#background
+Thermo-chemical model | TC or E-model | A TDDB model where the electric field lowers the energy needed to break weak bonds in the insulator. | research-tddb-nanosheet-self-heating.html#deep-dive
+Weibull distribution | Failure-time statistics | The standard distribution for wear-out failure times; plotted as Weibit against log time. | reliability/weibull-analysis
+t63% | Characteristic lifetime | The time by which 63% of samples have failed; the main Weibull lifetime number. | research-tddb-nanosheet-self-heating.html#deep-dive
+Weibull slope | Shape parameter β | How spread out failure times are; a change in slope can mean the failure mechanism changed. | research-tddb-nanosheet-self-heating.html#deep-dive
 Interfacial layer | IL, thin SiO2 under high-k | The thin SiO2 layer between the silicon channel and the high-k layer; it often sets TDDB life. | research-tddb-nanosheet-self-heating.html#results
-High-k dielectric | High permittivity insulator | An insulator such as HfO2 that gives strong gate control with a physically thicker layer than SiO2. | research-tddb-nanosheet-self-heating.html#background
-Corner rounding | Rounded channel edges | Nanosheet channels have curved corners; the curvature changes the local field and the effective width. | research-tddb-nanosheet-self-heating.html#background
-Field crowding | Field enhancement at edges | Electric field lines bunch at a curved corner, so the field there is higher than on a flat surface. | research-tddb-nanosheet-self-heating.html#background
-TCAD | Technology computer-aided design | Physics simulators that compute fields, currents and temperatures inside devices and processes. | research-tddb-nanosheet-self-heating.html#background
-BTI | Bias temperature instability | Threshold voltage shift that builds up while a transistor is held on at high temperature. | research-tddb-nanosheet-self-heating.html#results
+High-k dielectric | High permittivity insulator | An insulator such as HfO2 that gives strong gate control with a physically thicker layer than SiO2. | research-tddb-nanosheet-self-heating.html#deep-dive
+Corner rounding | Rounded channel edges | Nanosheet channels have curved corners; the curvature changes the local field and the effective width. | research-tddb-nanosheet-self-heating.html#deep-dive
+Field crowding | Field enhancement at edges | Electric field lines bunch at a curved corner, so the field there is higher than on a flat surface. | research-tddb-nanosheet-self-heating.html#deep-dive
+TCAD | Technology computer-aided design | Physics simulators that compute fields, currents and temperatures inside devices and processes. | research-tddb-nanosheet-self-heating.html#deep-dive
+BTI | Bias temperature instability | Threshold voltage shift that builds up while a transistor is held on at high temperature. | reliability/tddb-bti-hci
 HCD | Hot carrier degradation | Damage caused by high-energy carriers, mainly while a transistor is switching. | research-tddb-nanosheet-self-heating.html#results
 DPPM | Defective parts per million | How many shipped parts per million fail or are defective; a key quality metric for customers. | research-tddb-nanosheet-self-heating.html#problem
-Wafer Defect Map | WDM | The list of defect coordinates an inspection tool finds on a wafer; a huge, sparse, binary image. | research-wafer-map-open-set.html#background
-Wafer Bin Map | Binned wafer image | A small image made by dividing a wafer into coarse squares; easy for a CNN but loses detail. | research-wafer-map-open-set.html#background
-Open-set recognition | Known classes plus Novel | Classifying known classes while also flagging inputs that belong to none of them. | research-wafer-map-open-set.html#background
+Wafer Defect Map | WDM | The list of defect coordinates an inspection tool finds on a wafer; a huge, sparse, binary image. | research-wafer-map-open-set.html#deep-dive
+Wafer Bin Map | Binned wafer image | A small image made by dividing a wafer into coarse squares; easy for a CNN but loses detail. | research-wafer-map-open-set.html#deep-dive
+Open-set recognition | Known classes plus Novel | Classifying known classes while also flagging inputs that belong to none of them. | research-wafer-map-open-set.html#deep-dive
 Novelty detection | Spotting the never-seen | Finding inputs that do not look like anything seen during training. | research-wafer-map-open-set.html#method
-Submanifold sparse convolution | SSC | A convolution that only computes at non-zero points and keeps data sparse, so huge sparse images are cheap to process. | research-wafer-map-open-set.html#background
-Latent representation | Feature vector | The vector a network produces before its last layer; similar inputs land close together. | research-wafer-map-open-set.html#background
-Gaussian Mixture Model | GMM | A probability density built from several bell curves; low likelihood means an input is unusual. | research-wafer-map-open-set.html#background
-Data augmentation | Label-preserving changes | Making extra training examples by rotating, flipping or adding noise without changing the label. | research-wafer-map-open-set.html#background
+Submanifold sparse convolution | SSC | A convolution that only computes at non-zero points and keeps data sparse, so huge sparse images are cheap to process. | research-wafer-map-open-set.html#deep-dive
+Latent representation | Feature vector | The vector a network produces before its last layer; similar inputs land close together. | research-wafer-map-open-set.html#deep-dive
+Gaussian Mixture Model | GMM | A probability density built from several bell curves; low likelihood means an input is unusual. | research-wafer-map-open-set.html#deep-dive
+Data augmentation | Label-preserving changes | Making extra training examples by rotating, flipping or adding noise without changing the label. | research-wafer-map-open-set.html#deep-dive
 Test-time augmentation | TTA | Averaging a model's predictions over several changed copies of the same input. | research-wafer-map-open-set.html#method
 Class imbalance | Uneven class sizes | When some classes have far more examples than others, so accuracy can hide poor rare-class results. | research-wafer-map-open-set.html#problem
-AUC | Area under the ROC curve | A threshold-free score for a classifier: 1.0 is perfect, 0.5 is a coin flip. | research-wafer-map-open-set.html#background
+AUC | Area under the ROC curve | A threshold-free score for a classifier: 1.0 is perfect, 0.5 is a coin flip. | research-wafer-map-open-set.html#deep-dive
 Isolation Forest | Tree-based outlier detector | An outlier detector that isolates unusual points with random splits; used as a baseline in the wafer paper. | research-wafer-map-open-set.html#method
+# Reliability and quality engineering terms
+FIT | Failures in time | Failures per billion (10^9) device-hours; the usual unit for semiconductor failure rates. | reliability/bathtub-fit-mttf
+AFR | Annualized failure rate | The fraction of units expected to fail per year of operation; about FIT × 8760 / 10^9 for small rates. | reliability/bathtub-fit-mttf
+Bathtub curve | Failure rate over life | Failure rate is high early (infant mortality), low and flat in useful life, and rises again at wear-out. | reliability/bathtub-fit-mttf
+Reliability function | R(t) | The probability that a unit still works at time t; it equals 1 minus the cumulative failure fraction. | reliability/what-is-reliability
+Acceleration factor | AF | How many hours of use one hour of stress represents for a given failure mechanism. | reliability/accelerated-life-testing
+Arrhenius model | Temperature acceleration | A model where reaction rate rises exponentially with temperature, set by an activation energy Ea. | reliability/accelerated-life-testing
+Activation energy | Ea | The energy barrier of a failure mechanism, in eV; it sets how strongly temperature speeds it up. | reliability/accelerated-life-testing
+Chi-square method | FIT upper bound | Using the chi-square distribution to turn failures and device-hours into a failure rate upper bound at a chosen confidence. | reliability/confidence-intervals
+Confidence level | How sure the bound is | The probability that a stated upper or lower bound really covers the true value, for example 60% or 90%. | reliability/confidence-intervals
+Success-run testing | Zero-failure sample size | Choosing a sample size so that zero failures demonstrates a reliability R at confidence C: n = ln(1 − C) / ln(R). | reliability/confidence-intervals
+Weibull shape β | Failure-mode indicator | β below 1 means infant mortality, near 1 random failures, above 1 wear-out. | reliability/weibull-analysis
+Characteristic life η | Weibull scale | The time by which 63.2% of a population has failed. | reliability/weibull-analysis
+Black's equation | Electromigration lifetime | MTTF = A · J^(−n) · exp(Ea / kT): electromigration life falls with current density and temperature. | reliability/electromigration
+Stress migration | Stress voiding | Voids that form in metal lines because of mechanical stress, even without current. | reliability/electromigration
+HCI | Hot carrier injection | Damage caused by high-energy carriers near the drain, which shifts transistor parameters over time. | reliability/tddb-bti-hci
+NBTI | Negative bias temperature instability | Threshold voltage shift in PMOS transistors under negative gate bias at high temperature. | reliability/tddb-bti-hci
+Qualification | Proving a product is reliable | A planned set of stress tests and analysis that shows a product meets its reliability targets before release. | reliability/qualification-basics
+JESD47 | JEDEC qualification guideline | The JEDEC standard that lists stress tests for qualifying integrated circuits. | reliability/qualification-basics
+AEC-Q100 | Automotive IC qualification | The Automotive Electronics Council's stress test qualification for integrated circuits. | reliability/qualification-basics
+HTOL | High temperature operating life | A life test that runs devices biased at high temperature to find wear-out and early failures. | reliability/life-tests
+Burn-in | Screening stress | A short stress applied to every unit to remove weak (infant mortality) parts before shipment. | reliability/life-tests
+ELFR | Early life failure rate | The failure rate in the first part of life, measured with a large-sample short stress. | reliability/life-tests
+Temperature cycling | TC | Repeated hot-cold cycles that fatigue solder joints, bond wires and package interfaces. | reliability/environmental-tests
+Coffin-Manson model | Thermal fatigue model | Cycles to failure scale with the temperature swing to a negative power; used to accelerate temperature cycling. | reliability/environmental-tests
+HAST | Highly accelerated stress test | A humidity test at high temperature and pressure (for example 130 °C, 85% RH) that speeds up corrosion. | reliability/environmental-tests
+THB | Temperature humidity bias | A humidity test at 85 °C and 85% RH with bias applied. | reliability/environmental-tests
+Peck model | Humidity acceleration | A model where life depends on relative humidity to a negative power and on temperature through Arrhenius. | reliability/environmental-tests
+ESD | Electrostatic discharge | A sudden discharge of static charge that can damage a chip; tested with HBM and CDM models. | reliability/environmental-tests
+Latch-up | Parasitic thyristor turn-on | A parasitic PNPN path in CMOS that turns on and draws high current until power is removed. | reliability/environmental-tests
+HTSL | High temperature storage life | Unbiased storage at high temperature to check materials and bonds. | reliability/environmental-tests
+Moisture sensitivity level | MSL | How long a package can be exposed to room air before reflow without risk of cracking. | reliability/package-reliability
+Endurance | P/E cycle capability | How many program/erase cycles flash can take while still meeting its error and retention targets. | reliability/endurance-retention
+Data retention | Keeping data unpowered | How long flash keeps data readable without power; it gets shorter with wear and higher temperature. | reliability/endurance-retention
+Program disturb | Write-caused shifts | Programming one cell slightly shifting the charge of neighbouring cells. | reliability/endurance-retention
+RBER | Raw bit error rate | The bit error rate read from flash before ECC correction. | reliability/ecc-rber-uber
+UBER | Uncorrectable bit error rate | Data errors per bit read after ECC; JESD218 asks for ≤1e-15 (client) and ≤1e-16 (enterprise). | reliability/ecc-rber-uber
+JESD218 | SSD endurance standard | The JEDEC standard that defines SSD endurance requirements and how TBW ratings are verified. | reliability/ssd-qualification
+TBW | Terabytes written | The total data an SSD is rated to accept over its life. | reliability/ssd-qualification
+SMART | Self-monitoring health data | Drive health counters; on NVMe the SMART / Health Information log reports temperature, spare, wear and errors. | reliability/smart-health
+Available spare | NVMe health field | The percentage of spare blocks left; a warning is raised when it drops below the threshold. | reliability/smart-health
+MTTF | Mean time to failure | The average time to failure of a population; for a constant failure rate it is 1/λ. | reliability/bathtub-fit-mttf
+Failure analysis | FA | The step-by-step investigation of a failed part, from verification and non-destructive tests to physical analysis. | reliability/fa-workflow
+No trouble found | NTF | A returned part that passes all tests; it still needs a check of the application and test conditions. | reliability/fa-workflow
+8D | Eight disciplines | A structured problem-solving report: team, problem, containment, root cause, corrective action, verification, prevention, closure. | reliability/rca-8d
+Root cause analysis | RCA | Finding the real cause of a problem, not just the symptom, using tools like 5 Whys and fishbone diagrams. | reliability/rca-8d
+Fishbone diagram | Ishikawa diagram | A diagram that groups possible causes into categories such as machine, method, material, man, measurement and environment. | reliability/rca-8d
+FMEA | Failure mode and effects analysis | A table of what can fail, the effect, the cause and the controls, used to rank and reduce risk. | reliability/fmea
+RPN | Risk priority number | Severity × occurrence × detection in classic FMEA; newer AIAG-VDA FMEA uses action priority instead. | reliability/fmea
+Control chart | SPC chart | A time plot of a process measurement with control limits, used to detect when a process changes. | reliability/spc-control-charts
+DOE | Design of experiments | Planning experiments so several factors and their interactions can be studied with few runs. | reliability/doe-statistics
+p-value | Evidence against no-effect | The probability of seeing a result at least this extreme if there were really no effect. | reliability/doe-statistics

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electromigration, Black's equation and stress migration · NishantVerse</title>
+  <meta name="description" content="Electromigration, Black's equation and stress migration — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/reliability-mechanisms-electromigration.html">
+  <meta property="og:title" content="Electromigration, Black's equation and stress migration · NishantVerse">
+  <meta property="og:description" content="Electromigration, Black's equation and stress migration — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/reliability-mechanisms-electromigration.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html" aria-current="page">Reliability</a>
+        <a href="research.html">Research</a>
+        <a href="reliability-labs.html">Labs</a>
+        <a href="learn.html">Learning Hub</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Semiconductor Reliability &amp; Quality</span><span class="toc-progress" data-course-progress="reliability"></span></summary>
+          <a class="toc-overview" href="reliability.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Reliability fundamentals</span><ol class="toc-lessons"><li><a href="reliability-fundamentals-what-is-reliability.html" data-lesson="reliability/what-is-reliability">What is reliability engineering?</a></li><li><a href="reliability-fundamentals-bathtub-fit-mttf.html" data-lesson="reliability/bathtub-fit-mttf">Bathtub curve, MTTF, MTBF, FIT and AFR</a></li><li><a href="reliability-fundamentals-confidence-intervals.html" data-lesson="reliability/confidence-intervals">Probability of failure and confidence intervals</a></li><li><a href="reliability-fundamentals-weibull-analysis.html" data-lesson="reliability/weibull-analysis">Weibull distribution and Weibull analysis</a></li><li><a href="reliability-fundamentals-accelerated-life-testing.html" data-lesson="reliability/accelerated-life-testing">Accelerated life testing and acceleration factors</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Semiconductor failure mechanisms</span><ol class="toc-lessons"><li><a href="reliability-mechanisms-failure-mechanisms.html" data-lesson="reliability/failure-mechanisms">A map of semiconductor failure mechanisms</a></li><li><a href="reliability-mechanisms-electromigration.html" data-lesson="reliability/electromigration" aria-current="page" class="is-current">Electromigration, Black&#x27;s equation and stress migration</a></li><li><a href="reliability-mechanisms-tddb-bti-hci.html" data-lesson="reliability/tddb-bti-hci">Transistor wear-out: TDDB, BTI and HCI</a></li><li><a href="reliability-mechanisms-package-reliability.html" data-lesson="reliability/package-reliability">Package reliability, thermal fatigue, ESD and latch-up</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Reliability testing and qualification</span><ol class="toc-lessons"><li><a href="reliability-qualification-qualification-basics.html" data-lesson="reliability/qualification-basics">Product qualification: the framework</a></li><li><a href="reliability-qualification-life-tests.html" data-lesson="reliability/life-tests">Life tests: HTOL, burn-in and ELFR</a></li><li><a href="reliability-qualification-environmental-tests.html" data-lesson="reliability/environmental-tests">Environmental and package stress tests</a></li><li><a href="reliability-qualification-test-planning.html" data-lesson="reliability/test-planning">Reliability test planning: sample size, duration and criteria</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>NAND and SSD reliability</span><ol class="toc-lessons"><li><a href="reliability-nand-ssd-nand-architecture-rel.html" data-lesson="reliability/nand-architecture-rel">NAND flash architecture through a reliability lens</a></li><li><a href="reliability-nand-ssd-endurance-retention.html" data-lesson="reliability/endurance-retention">Endurance, retention, read disturb and program disturb</a></li><li><a href="reliability-nand-ssd-ecc-rber-uber.html" data-lesson="reliability/ecc-rber-uber">Bad blocks, wear leveling, ECC, RBER and UBER</a></li><li><a href="reliability-nand-ssd-smart-health.html" data-lesson="reliability/smart-health">SMART parameters and SSD health monitoring</a></li><li><a href="reliability-nand-ssd-ssd-qualification.html" data-lesson="reliability/ssd-qualification">SSD qualification and reliability evaluation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Failure analysis and quality engineering</span><ol class="toc-lessons"><li><a href="reliability-fa-quality-fa-workflow.html" data-lesson="reliability/fa-workflow">The failure analysis workflow</a></li><li><a href="reliability-fa-quality-rca-8d.html" data-lesson="reliability/rca-8d">Root cause analysis and 8D problem solving</a></li><li><a href="reliability-fa-quality-fmea.html" data-lesson="reliability/fmea">FMEA and risk priority</a></li><li><a href="reliability-fa-quality-spc-control-charts.html" data-lesson="reliability/spc-control-charts">SPC and control charts</a></li><li><a href="reliability-fa-quality-doe-statistics.html" data-lesson="reliability/doe-statistics">DOE, correlation, regression and hypothesis testing</a></li><li><a href="reliability-fa-quality-python-reliability.html" data-lesson="reliability/python-reliability">Reliability data analysis with Python</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="reliability/electromigration" data-course="reliability">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="reliability.html">Semiconductor Reliability &amp; Quality</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Semiconductor failure mechanisms · Lesson 2</p>
+        <h1>Electromigration, Black&#x27;s equation and stress migration</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p class="lesson-facts"><span><b>Level:</b> Intermediate</span><span><b>Prerequisites:</b> <a href="reliability-mechanisms-failure-mechanisms.html">A map of semiconductor failure mechanisms</a></span><span><b>Type:</b> Educational explanation with a worked example</span></p>
+<h3 id="what-electromigration-is">What electromigration is</h3>
+<p>In a metal wire carrying a high current density, electrons collide with metal atoms and push them in the direction of electron flow (the &quot;electron wind&quot;). Over time atoms pile up in one place (a <strong>hillock</strong>, which can short to a neighbour) and leave a gap in another place (a <strong>void</strong>, which raises resistance or opens the line). Copper interconnects mostly move atoms along the interface between copper and the cap layer above it, so the quality of that interface matters a lot.</p>
+<h3 id="black-s-equation">Black&#x27;s equation</h3>
+<p>James Black proposed in the 1960s that the median time to failure follows:</p>
+<p><code>MTTF = A · J^(−n) · exp(Ea / kT)</code></p>
+<ul><li>J = current density (A/cm²)</li><li>n = current density exponent, around 2 in Black&#x27;s original work (1 to 2 is seen depending on whether void nucleation or growth dominates)</li><li>Ea = activation energy (for copper often around 0.8–1.0 eV, mechanism dependent)</li><li>T = metal temperature in kelvin, which includes Joule self-heating of the wire</li></ul>
+<p>Acceleration between stress (s) and use (u): <code>AF = (J_s / J_u)^n · exp[(Ea/k)(1/T_u − 1/T_s)]</code>.</p>
+<p><strong>Worked example:</strong> stress at 2× the use current density and 300 °C versus 105 °C use, with n = 2 and Ea = 0.9 eV.</p>
+<ul><li>Current part: 2² = 4.</li><li>Temperature part: 1/378.15 − 1/573.15 = 9.0 × 10^-4 K^-1; (0.9 / 8.617 × 10^-5) × 9.0 × 10^-4 ≈ 9.4; e^9.4 ≈ 12,000.</li><li>AF ≈ 4 × 12,000 ≈ 48,000. One hour of stress represents about 5.5 years of use, if the model holds.</li></ul>
+<p>This is why EM tests run on special test structures at very high temperature for a few hundred hours, and why a small error in Ea changes the answer enormously.</p>
+<h3 id="em-statistics">EM statistics</h3>
+<p>EM failure times are usually fitted with a <strong>lognormal</strong> distribution (median t50 and spread σ). Designers then derive a maximum allowed current density per wire width and temperature, often for a target such as 0.1% cumulative failure over 10 years. These limits end up in the <strong>EM rules</strong> that signoff tools check.</p>
+<h3 id="the-blech-effect">The Blech effect</h3>
+<p>In short wires, atoms piling up at one end create a back-stress that pushes them back. Below a critical product of current density and length (the <strong>Blech product</strong>, jL), EM damage does not grow. Designers use this to allow higher currents in short segments.</p>
+<h3 id="stress-migration">Stress migration</h3>
+<p><strong>Stress migration (SM)</strong> forms voids <em>without</em> current. Metal and dielectric shrink differently on cooling after processing, which leaves the metal under tensile stress. Vacancies move to relieve this stress and collect into voids, typically under vias. SM is worst at an intermediate temperature: at low temperature atoms barely move, and at high temperature the stress relaxes. So SM is tested with long bakes at a chosen intermediate temperature and resistance monitoring.</p>
+<h3 id="what-a-reliability-engineer-checks">What a reliability engineer checks</h3>
+<ul><li>EM test structures: upstream and downstream via configurations, line widths, temperatures.</li><li>Resistance shift failure criterion (for example a defined percentage increase).</li><li>Lognormal fit, t50, σ, and extrapolation to the use condition with confidence bounds.</li><li>Signoff: does the design meet EM rules including self-heating?</li></ul>
+<h3 id="references">References</h3>
+<ul><li>J. R. Black, &quot;Electromigration—A Brief Survey and Some Recent Results,&quot; IEEE Transactions on Electron Devices, 1969.</li><li>JEDEC JEP122, section on electromigration.</li><li>JEDEC JESD61, <em>Isothermal Electromigration Test Procedure</em>.</li></ul>
+<h3 id="related-topics">Related topics</h3>
+<p><a href="vlsi-asic-flow-physical-design.html">Physical design and signoff</a> · <a href="reliability-fundamentals-accelerated-life-testing.html">Accelerated life testing</a></p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>EM moves metal atoms with the electron wind, creating voids and hillocks.</li><li>Black&#x27;s equation: MTTF = A·J^(−n)·exp(Ea/kT), n ≈ 1–2.</li><li>EM data is usually lognormal; limits become design rules.</li><li>Stress migration makes voids without current and peaks at intermediate temperature.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> In Black&#x27;s equation, what happens to MTTF if current density doubles and n = 2?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">It doubles</button></li><li><button type="button" class="quiz-opt" data-correct="0">It halves</button></li><li><button type="button" class="quiz-opt" data-correct="1">It drops to one quarter</button></li><li><button type="button" class="quiz-opt" data-correct="0">It stays the same</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It drops to one quarter. MTTF ∝ J^-2, so 2× J gives 1/4 the life.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which distribution is most often used for EM failure times?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Exponential</button></li><li><button type="button" class="quiz-opt" data-correct="1">Lognormal</button></li><li><button type="button" class="quiz-opt" data-correct="0">Uniform</button></li><li><button type="button" class="quiz-opt" data-correct="0">Poisson</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Lognormal. EM test data is classically fitted with a lognormal distribution.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What drives stress migration?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">High current only</button></li><li><button type="button" class="quiz-opt" data-correct="1">Thermo-mechanical stress in the metal</button></li><li><button type="button" class="quiz-opt" data-correct="0">Gate voltage</button></li><li><button type="button" class="quiz-opt" data-correct="0">Read disturb</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Thermo-mechanical stress in the metal. SM voids form from mechanical stress even with no current flowing.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="reliability/electromigration">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="reliability-mechanisms-failure-mechanisms.html"><small>← Previous</small>A map of semiconductor failure mechanisms</a><a class="pager-next" href="reliability-mechanisms-tddb-bti-hci.html"><small>Next →</small>Transistor wear-out: TDDB, BTI and HCI</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
+            <p>Explore. Learn. Build. Share.</p>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
+            <a href="projects.html">Projects</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
+            <a href="search.html">Search</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

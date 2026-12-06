@@ -1,0 +1,22 @@
+title: Semiconductor Reliability & Quality
+icon: shield
+kicker: Knowledge base · Reliability
+level: Beginner to industry level
+blurb: My structured reliability handbook: the statistics of failure, semiconductor failure mechanisms, testing and qualification, NAND and SSD reliability, and failure analysis with quality tools.
+This is the core of NishantVerse. I wrote it as a structured knowledge base, not a set of random articles. A new engineer should be able to start at chapter 1 and reach an industry-level understanding of how chips and storage products fail, how reliability is measured, and how a quality team turns data into decisions.
+
+Every lesson shows its level, prerequisites and type at the top, ends with key takeaways and a quiz, and lists references and related topics. Where it helps, I add a worked calculation or a short Python snippet. Equations always come with their assumptions and units.
+
+!svg rel-qual-flow | A generic, illustrative product qualification flow. A real company's or product's flow can be different.
+
+### How the knowledge base is organised
+
+1. **Reliability fundamentals:** the language and statistics of failure.
+2. **Semiconductor failure mechanisms:** how transistors, wires and packages wear out.
+3. **Reliability testing and qualification:** how stress tests are planned and judged.
+4. **NAND and SSD reliability:** my primary domain.
+5. **Failure analysis and quality engineering:** FA, RCA, 8D, FMEA, SPC, DOE and data analysis.
+
+Want to practise? The [Engineering Labs](reliability-labs.html) have interactive Weibull, FIT, NAND, SMART and failure-analysis tools that run in your browser on synthetic data.
+
+!note Everything here is public, textbook-level knowledge and published standards, explained in my own words. It contains no employer data, internal limits or confidential procedures. Standards are described as concepts only; always use the current official document for real work.

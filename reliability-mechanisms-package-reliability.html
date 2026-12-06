@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Package reliability, thermal fatigue, ESD and latch-up · NishantVerse</title>
+  <meta name="description" content="Package reliability, thermal fatigue, ESD and latch-up — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/reliability-mechanisms-package-reliability.html">
+  <meta property="og:title" content="Package reliability, thermal fatigue, ESD and latch-up · NishantVerse">
+  <meta property="og:description" content="Package reliability, thermal fatigue, ESD and latch-up — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/reliability-mechanisms-package-reliability.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html" aria-current="page">Reliability</a>
+        <a href="research.html">Research</a>
+        <a href="reliability-labs.html">Labs</a>
+        <a href="learn.html">Learning Hub</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Semiconductor Reliability &amp; Quality</span><span class="toc-progress" data-course-progress="reliability"></span></summary>
+          <a class="toc-overview" href="reliability.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Reliability fundamentals</span><ol class="toc-lessons"><li><a href="reliability-fundamentals-what-is-reliability.html" data-lesson="reliability/what-is-reliability">What is reliability engineering?</a></li><li><a href="reliability-fundamentals-bathtub-fit-mttf.html" data-lesson="reliability/bathtub-fit-mttf">Bathtub curve, MTTF, MTBF, FIT and AFR</a></li><li><a href="reliability-fundamentals-confidence-intervals.html" data-lesson="reliability/confidence-intervals">Probability of failure and confidence intervals</a></li><li><a href="reliability-fundamentals-weibull-analysis.html" data-lesson="reliability/weibull-analysis">Weibull distribution and Weibull analysis</a></li><li><a href="reliability-fundamentals-accelerated-life-testing.html" data-lesson="reliability/accelerated-life-testing">Accelerated life testing and acceleration factors</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Semiconductor failure mechanisms</span><ol class="toc-lessons"><li><a href="reliability-mechanisms-failure-mechanisms.html" data-lesson="reliability/failure-mechanisms">A map of semiconductor failure mechanisms</a></li><li><a href="reliability-mechanisms-electromigration.html" data-lesson="reliability/electromigration">Electromigration, Black&#x27;s equation and stress migration</a></li><li><a href="reliability-mechanisms-tddb-bti-hci.html" data-lesson="reliability/tddb-bti-hci">Transistor wear-out: TDDB, BTI and HCI</a></li><li><a href="reliability-mechanisms-package-reliability.html" data-lesson="reliability/package-reliability" aria-current="page" class="is-current">Package reliability, thermal fatigue, ESD and latch-up</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Reliability testing and qualification</span><ol class="toc-lessons"><li><a href="reliability-qualification-qualification-basics.html" data-lesson="reliability/qualification-basics">Product qualification: the framework</a></li><li><a href="reliability-qualification-life-tests.html" data-lesson="reliability/life-tests">Life tests: HTOL, burn-in and ELFR</a></li><li><a href="reliability-qualification-environmental-tests.html" data-lesson="reliability/environmental-tests">Environmental and package stress tests</a></li><li><a href="reliability-qualification-test-planning.html" data-lesson="reliability/test-planning">Reliability test planning: sample size, duration and criteria</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>NAND and SSD reliability</span><ol class="toc-lessons"><li><a href="reliability-nand-ssd-nand-architecture-rel.html" data-lesson="reliability/nand-architecture-rel">NAND flash architecture through a reliability lens</a></li><li><a href="reliability-nand-ssd-endurance-retention.html" data-lesson="reliability/endurance-retention">Endurance, retention, read disturb and program disturb</a></li><li><a href="reliability-nand-ssd-ecc-rber-uber.html" data-lesson="reliability/ecc-rber-uber">Bad blocks, wear leveling, ECC, RBER and UBER</a></li><li><a href="reliability-nand-ssd-smart-health.html" data-lesson="reliability/smart-health">SMART parameters and SSD health monitoring</a></li><li><a href="reliability-nand-ssd-ssd-qualification.html" data-lesson="reliability/ssd-qualification">SSD qualification and reliability evaluation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Failure analysis and quality engineering</span><ol class="toc-lessons"><li><a href="reliability-fa-quality-fa-workflow.html" data-lesson="reliability/fa-workflow">The failure analysis workflow</a></li><li><a href="reliability-fa-quality-rca-8d.html" data-lesson="reliability/rca-8d">Root cause analysis and 8D problem solving</a></li><li><a href="reliability-fa-quality-fmea.html" data-lesson="reliability/fmea">FMEA and risk priority</a></li><li><a href="reliability-fa-quality-spc-control-charts.html" data-lesson="reliability/spc-control-charts">SPC and control charts</a></li><li><a href="reliability-fa-quality-doe-statistics.html" data-lesson="reliability/doe-statistics">DOE, correlation, regression and hypothesis testing</a></li><li><a href="reliability-fa-quality-python-reliability.html" data-lesson="reliability/python-reliability">Reliability data analysis with Python</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="reliability/package-reliability" data-course="reliability">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="reliability.html">Semiconductor Reliability &amp; Quality</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Semiconductor failure mechanisms · Lesson 4</p>
+        <h1>Package reliability, thermal fatigue, ESD and latch-up</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p class="lesson-facts"><span><b>Level:</b> Intermediate</span><span><b>Prerequisites:</b> <a href="reliability-mechanisms-failure-mechanisms.html">A map of semiconductor failure mechanisms</a> and <a href="vlsi-packaging-packaging-basics.html">Packaging basics</a></span><span><b>Type:</b> Educational explanation</span></p>
+<p>A perfect die can still fail because of its package. The package connects the die to the board, protects it from moisture and spreads heat, and every one of those jobs has failure modes.</p>
+<h3 id="thermal-fatigue">Thermal fatigue</h3>
+<p>Silicon, copper, solder, mould compound and the PCB all expand by different amounts when heated (different <strong>CTE</strong>, coefficient of thermal expansion). Every power-on/off or day/night cycle bends the joints a little. After enough cycles, cracks grow in solder balls, bumps or wire bonds. Temperature cycling tests reproduce this, and Coffin–Manson relates test cycles to field cycles (<a href="reliability-fundamentals-accelerated-life-testing.html">see acceleration models</a>).</p>
+<h3 id="moisture-related-failures">Moisture-related failures</h3>
+<ul><li><strong>Popcorn cracking:</strong> moisture absorbed by the plastic package turns to steam during solder reflow and cracks the package. That is why parts have a <strong>Moisture Sensitivity Level (MSL)</strong>, dry-pack and floor-life rules (IPC/JEDEC J-STD-020 and J-STD-033).</li><li><strong>Delamination:</strong> interfaces separate (mould compound from die or lead frame). Scanning acoustic microscopy (CSAM) finds it.</li><li><strong>Corrosion:</strong> moisture plus ionic contamination plus bias corrodes aluminium pads. Tested with THB and HAST.</li></ul>
+<h3 id="wire-bond-and-interconnect-issues">Wire bond and interconnect issues</h3>
+<ul><li>Gold–aluminium bonds form intermetallic compounds over time at high temperature; too much growth leaves voids (Kirkendall voids) and weak bonds. High-temperature storage tests check this.</li><li>Copper wire bonds are cheaper but more sensitive to corrosion and bonding damage.</li><li>Advanced packages (flip chip, 2.5D, 3D, hybrid bonding) add bump fatigue, underfill cracks and warpage.</li></ul>
+<h3 id="esd-electrostatic-discharge">ESD: electrostatic discharge</h3>
+<p>A human body or a machine can carry thousands of volts of static charge. When it discharges through a pin, it can melt metal or rupture the thin gate oxide. Chips have on-chip ESD protection, and they are tested with standard models:</p>
+<ul><li><strong>HBM (human body model):</strong> discharge from a charged person (ANSI/ESDA/JEDEC JS-001).</li><li><strong>CDM (charged device model):</strong> the device itself is charged and then discharges when a pin touches ground, very fast (ANSI/ESDA/JEDEC JS-002). This is the dominant ESD risk in automated factories.</li></ul>
+<p>The result is a <strong>pass level</strong> (for example &quot;passes HBM at a given voltage class&quot;), not a lifetime.</p>
+<h3 id="latch-up">Latch-up</h3>
+<p>A CMOS chip contains parasitic PNPN structures (a thyristor, or SCR). A current injection or overvoltage on a pin can trigger it, creating a low-resistance path from supply to ground that stays on until power is removed. It can destroy the part. Prevention is by layout (guard rings, well taps, spacing). JEDEC JESD78 defines the latch-up test: inject current or apply overvoltage on pins and check that no latch-up occurs, at room and high temperature.</p>
+<h3 id="thermal-design-is-reliability-design">Thermal design is reliability design</h3>
+<p>Almost every mechanism accelerates with temperature, so thermal resistance of the package and the system cooling directly set lifetime. In the nanosheet TDDB paper I reviewed, just changing the package type (face-up versus face-down) changed the insulator temperature rise from up to +88.1 K to up to +66.5 K in the DC case.</p>
+<h3 id="references">References</h3>
+<ul><li>IPC/JEDEC J-STD-020, <em>Moisture/Reflow Sensitivity Classification for Nonhermetic Surface Mount Devices</em>.</li><li>ANSI/ESDA/JEDEC JS-001 (HBM) and JS-002 (CDM).</li><li>JEDEC JESD78, <em>IC Latch-Up Test</em>.</li><li>JEDEC JESD22-A104, <em>Temperature Cycling</em>.</li></ul>
+<h3 id="related-topics">Related topics</h3>
+<p><a href="reliability-qualification-environmental-tests.html">Environmental and package stress tests</a> · <a href="vlsi-packaging-chiplets-2-5d.html">Chiplets and 2.5D packaging</a></p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>CTE mismatch plus temperature cycles cause solder and bump fatigue.</li><li>Moisture causes popcorn cracking, delamination and corrosion; MSL rules control it.</li><li>ESD (HBM, CDM) and latch-up are pass/fail threshold tests, not lifetimes.</li><li>Package thermal resistance directly affects every temperature-driven mechanism.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What causes popcorn cracking?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Electromigration</button></li><li><button type="button" class="quiz-opt" data-correct="1">Absorbed moisture turning to steam during reflow</button></li><li><button type="button" class="quiz-opt" data-correct="0">Gate oxide traps</button></li><li><button type="button" class="quiz-opt" data-correct="0">Too many read operations</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Absorbed moisture turning to steam during reflow. That is why MSL ratings and dry-pack rules exist.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which ESD model is the dominant risk in automated handling?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">HBM</button></li><li><button type="button" class="quiz-opt" data-correct="1">CDM</button></li><li><button type="button" class="quiz-opt" data-correct="0">Machine gun model</button></li><li><button type="button" class="quiz-opt" data-correct="0">Latch-up</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> CDM. In automated lines, the charged device discharging through a pin (CDM) is the main ESD risk.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What is latch-up?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Slow Vth drift</button></li><li><button type="button" class="quiz-opt" data-correct="1">A parasitic thyristor turning on and shorting supply to ground</button></li><li><button type="button" class="quiz-opt" data-correct="0">Solder fatigue</button></li><li><button type="button" class="quiz-opt" data-correct="0">A firmware hang</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A parasitic thyristor turning on and shorting supply to ground. Layout guard rings and well taps prevent it; JESD78 tests it.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="reliability/package-reliability">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="reliability-mechanisms-tddb-bti-hci.html"><small>← Previous</small>Transistor wear-out: TDDB, BTI and HCI</a><a class="pager-next" href="reliability-qualification-qualification-basics.html"><small>Next →</small>Product qualification: the framework</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
+            <p>Explore. Learn. Build. Share.</p>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
+            <a href="projects.html">Projects</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
+            <a href="search.html">Search</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

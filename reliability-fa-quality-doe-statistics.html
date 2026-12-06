@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOE, correlation, regression and hypothesis testing · NishantVerse</title>
+  <meta name="description" content="DOE, correlation, regression and hypothesis testing — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/reliability-fa-quality-doe-statistics.html">
+  <meta property="og:title" content="DOE, correlation, regression and hypothesis testing · NishantVerse">
+  <meta property="og:description" content="DOE, correlation, regression and hypothesis testing — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/reliability-fa-quality-doe-statistics.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html" aria-current="page">Reliability</a>
+        <a href="research.html">Research</a>
+        <a href="reliability-labs.html">Labs</a>
+        <a href="learn.html">Learning Hub</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Semiconductor Reliability &amp; Quality</span><span class="toc-progress" data-course-progress="reliability"></span></summary>
+          <a class="toc-overview" href="reliability.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Reliability fundamentals</span><ol class="toc-lessons"><li><a href="reliability-fundamentals-what-is-reliability.html" data-lesson="reliability/what-is-reliability">What is reliability engineering?</a></li><li><a href="reliability-fundamentals-bathtub-fit-mttf.html" data-lesson="reliability/bathtub-fit-mttf">Bathtub curve, MTTF, MTBF, FIT and AFR</a></li><li><a href="reliability-fundamentals-confidence-intervals.html" data-lesson="reliability/confidence-intervals">Probability of failure and confidence intervals</a></li><li><a href="reliability-fundamentals-weibull-analysis.html" data-lesson="reliability/weibull-analysis">Weibull distribution and Weibull analysis</a></li><li><a href="reliability-fundamentals-accelerated-life-testing.html" data-lesson="reliability/accelerated-life-testing">Accelerated life testing and acceleration factors</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Semiconductor failure mechanisms</span><ol class="toc-lessons"><li><a href="reliability-mechanisms-failure-mechanisms.html" data-lesson="reliability/failure-mechanisms">A map of semiconductor failure mechanisms</a></li><li><a href="reliability-mechanisms-electromigration.html" data-lesson="reliability/electromigration">Electromigration, Black&#x27;s equation and stress migration</a></li><li><a href="reliability-mechanisms-tddb-bti-hci.html" data-lesson="reliability/tddb-bti-hci">Transistor wear-out: TDDB, BTI and HCI</a></li><li><a href="reliability-mechanisms-package-reliability.html" data-lesson="reliability/package-reliability">Package reliability, thermal fatigue, ESD and latch-up</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Reliability testing and qualification</span><ol class="toc-lessons"><li><a href="reliability-qualification-qualification-basics.html" data-lesson="reliability/qualification-basics">Product qualification: the framework</a></li><li><a href="reliability-qualification-life-tests.html" data-lesson="reliability/life-tests">Life tests: HTOL, burn-in and ELFR</a></li><li><a href="reliability-qualification-environmental-tests.html" data-lesson="reliability/environmental-tests">Environmental and package stress tests</a></li><li><a href="reliability-qualification-test-planning.html" data-lesson="reliability/test-planning">Reliability test planning: sample size, duration and criteria</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>NAND and SSD reliability</span><ol class="toc-lessons"><li><a href="reliability-nand-ssd-nand-architecture-rel.html" data-lesson="reliability/nand-architecture-rel">NAND flash architecture through a reliability lens</a></li><li><a href="reliability-nand-ssd-endurance-retention.html" data-lesson="reliability/endurance-retention">Endurance, retention, read disturb and program disturb</a></li><li><a href="reliability-nand-ssd-ecc-rber-uber.html" data-lesson="reliability/ecc-rber-uber">Bad blocks, wear leveling, ECC, RBER and UBER</a></li><li><a href="reliability-nand-ssd-smart-health.html" data-lesson="reliability/smart-health">SMART parameters and SSD health monitoring</a></li><li><a href="reliability-nand-ssd-ssd-qualification.html" data-lesson="reliability/ssd-qualification">SSD qualification and reliability evaluation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Failure analysis and quality engineering</span><ol class="toc-lessons"><li><a href="reliability-fa-quality-fa-workflow.html" data-lesson="reliability/fa-workflow">The failure analysis workflow</a></li><li><a href="reliability-fa-quality-rca-8d.html" data-lesson="reliability/rca-8d">Root cause analysis and 8D problem solving</a></li><li><a href="reliability-fa-quality-fmea.html" data-lesson="reliability/fmea">FMEA and risk priority</a></li><li><a href="reliability-fa-quality-spc-control-charts.html" data-lesson="reliability/spc-control-charts">SPC and control charts</a></li><li><a href="reliability-fa-quality-doe-statistics.html" data-lesson="reliability/doe-statistics" aria-current="page" class="is-current">DOE, correlation, regression and hypothesis testing</a></li><li><a href="reliability-fa-quality-python-reliability.html" data-lesson="reliability/python-reliability">Reliability data analysis with Python</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="reliability/doe-statistics" data-course="reliability">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="reliability.html">Semiconductor Reliability &amp; Quality</a> / <span>Chapter 5</span></nav>
+        <p class="section-kicker">Chapter 5: Failure analysis and quality engineering · Lesson 5</p>
+        <h1>DOE, correlation, regression and hypothesis testing</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p class="lesson-facts"><span><b>Level:</b> Intermediate</span><span><b>Prerequisites:</b> <a href="reliability-fa-quality-spc-control-charts.html">SPC and control charts</a> and <a href="ai-ml-classic-ml-model-evaluation.html">Evaluating models</a></span><span><b>Type:</b> Educational explanation</span></p>
+<p>Quality engineering is full of questions like &quot;did this change make it better?&quot; and &quot;is this factor the cause?&quot;. These four tools answer them properly.</p>
+<h3 id="correlation-vs-causation">Correlation vs causation</h3>
+<p>A correlation between two variables can come from:</p>
+<ol><li>A causes B.</li><li>B causes A.</li><li>A third factor (a <strong>confounder</strong>) causes both.</li><li>Chance, especially when you search through many variables.</li></ol>
+<p><strong>Example:</strong> failures correlate with one tester. Before blaming the tester, check whether that tester only ran parts from one lot. The lot might be the real cause. The only strong way to prove causation is a <strong>controlled experiment</strong> where you change one factor and randomise the rest.</p>
+<h3 id="design-of-experiments-doe">Design of experiments (DOE)</h3>
+<p>Changing one factor at a time is slow and misses <strong>interactions</strong> (when the effect of one factor depends on another). DOE changes several factors together in a planned pattern.</p>
+<ul><li><strong>Full factorial 2^k:</strong> every combination of k factors at two levels. 3 factors = 8 runs.</li><li><strong>Fractional factorial:</strong> a planned subset when there are many factors, accepting that some interactions are mixed up (aliased).</li><li><strong>Response surface designs:</strong> to find an optimum once the key factors are known.</li><li><strong>Principles:</strong> randomise run order, replicate to estimate noise, block known nuisance factors (for example the day or the tool).</li></ul>
+<p>A reliability example: does read disturb error count depend on temperature, P/E cycle count and read count, and do they interact? A 2^3 design with replicates answers this with far fewer runs than testing every combination finely.</p>
+<h3 id="regression">Regression</h3>
+<p>Regression fits a model of a response against factors, for example log(RBER) versus P/E cycles and retention time. Check:</p>
+<ul><li>Residual plots (is the model shape right?).</li><li>Extrapolation risk (a model fitted on 0–3,000 cycles says little about 10,000).</li><li>Multicollinearity (two factors that move together make coefficients unstable).</li></ul>
+<h3 id="hypothesis-testing">Hypothesis testing</h3>
+<p>The logic: assume no effect (the <strong>null hypothesis</strong>), then ask how surprising the data would be. The <strong>p-value</strong> is the probability of seeing a result at least this extreme if the null were true.</p>
+<ul><li><strong>t-test:</strong> compare two means (paired t-test for before/after on the same units, which is very common in stress testing).</li><li><strong>Chi-square test:</strong> compare failure counts or proportions between groups.</li><li><strong>ANOVA:</strong> compare more than two group means, the backbone of DOE analysis.</li><li><strong>Non-parametric tests</strong> (Wilcoxon, Mann–Whitney) when data is not normal. The wafer-map paper I reviewed uses these to compare methods.</li></ul>
+<p>Watch out for:</p>
+<ul><li><strong>Type I error</strong> (false alarm) and <strong>Type II error</strong> (missed effect); small samples have low <strong>power</strong>, so &quot;not significant&quot; does not mean &quot;no effect&quot;.</li><li><strong>Multiple comparisons:</strong> test 20 parameters at p &lt; 0.05 and you expect about one false &quot;significant&quot; result by chance.</li><li><strong>Practical significance:</strong> a tiny shift can be statistically significant with huge samples but irrelevant to reliability.</li></ul>
+<h3 id="references">References</h3>
+<ul><li>D. C. Montgomery, <em>Design and Analysis of Experiments</em>, Wiley.</li><li>NIST/SEMATECH <em>e-Handbook of Statistical Methods</em>, chapters 5 (Process Improvement) and 7 (Product and Process Comparisons).</li></ul>
+<h3 id="related-topics">Related topics</h3>
+<p><a href="reliability-fa-quality-python-reliability.html">Reliability data analysis with Python</a> · <a href="reliability-labs.html#lab-qualdata">Reliability test data analysis lab</a> · <a href="research-wafer-map-open-set.html">Research review: wafer map open-set recognition</a></p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Correlation can come from confounders; controlled experiments prove causation.</li><li>DOE varies factors together, finds interactions and uses randomisation, replication and blocking.</li><li>Check regression residuals and avoid extrapolation.</li><li>p-values need power, multiple-comparison care and practical significance.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Why is changing one factor at a time weak?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">It misses interactions and needs many runs</button></li><li><button type="button" class="quiz-opt" data-correct="0">It is not allowed in fabs</button></li><li><button type="button" class="quiz-opt" data-correct="0">It always gives p = 0.05</button></li><li><button type="button" class="quiz-opt" data-correct="0">It removes noise completely</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> It misses interactions and needs many runs. DOE finds interactions with fewer runs.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Before/after measurements on the same 30 units after stress. Which test fits?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Chi-square test</button></li><li><button type="button" class="quiz-opt" data-correct="1">Paired t-test (or Wilcoxon signed-rank if not normal)</button></li><li><button type="button" class="quiz-opt" data-correct="0">Two independent sample t-test</button></li><li><button type="button" class="quiz-opt" data-correct="0">ANOVA with one group</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Paired t-test (or Wilcoxon signed-rank if not normal). The same units are measured twice, so use a paired test.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> You test 40 parameters at p &lt; 0.05 and find 2 significant. What is the risk?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">None</button></li><li><button type="button" class="quiz-opt" data-correct="1">They may be false positives from multiple comparisons</button></li><li><button type="button" class="quiz-opt" data-correct="0">The sample is too large</button></li><li><button type="button" class="quiz-opt" data-correct="0">p-values are always wrong</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> They may be false positives from multiple comparisons. About 2 false positives are expected by chance among 40 tests.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="reliability/doe-statistics">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="reliability-fa-quality-spc-control-charts.html"><small>← Previous</small>SPC and control charts</a><a class="pager-next" href="reliability-fa-quality-python-reliability.html"><small>Next →</small>Reliability data analysis with Python</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
+            <p>Explore. Learn. Build. Share.</p>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
+            <a href="projects.html">Projects</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
+            <a href="search.html">Search</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

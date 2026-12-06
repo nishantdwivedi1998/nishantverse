@@ -1,0 +1,372 @@
+# Reliability testing and qualification
+> How a reliability engineer plans, runs and judges stress tests, and how qualification decisions are made.
+
+## lesson: Product qualification: the framework | qualification-basics
+!meta Intermediate | [Accelerated life testing](@reliability/accelerated-life-testing) and [Confidence intervals](@reliability/confidence-intervals) | Educational explanation
+
+### What is product qualification?
+
+**Qualification** is the structured evidence that a product, built with the production process, meets its reliability targets for its intended use. It answers: *"Can we ship this to customers and expect it to survive its mission life with an acceptable failure rate?"* The output is a **qualification report** and a release decision.
+
+Qualification is needed for a new product, a new technology, and also for **changes**: a new fab, a new package material, a new firmware with different behaviour. Change qualification is often lighter, based on what the change could affect.
+
+### Qualification vs characterization vs screening
+
+| | Characterization | Qualification | Screening |
+| --- | --- | --- | --- |
+| Goal | Learn how the product behaves, find limits and margins | Prove the product meets reliability targets | Remove weak units before shipment |
+| Units | Small numbers, many conditions | Defined samples from several lots | 100% of production (or a large part) |
+| Stress | Swept until failure, even beyond spec | Defined stress for a defined time | Short, mild stress (for example burn-in) |
+| Output | Models, margins, shmoo plots | Pass/fail decision + report | Shipped population with fewer early failures |
+| Damages units? | Often | Yes, units are not shipped | Should not consume meaningful life |
+
+A mistake I see in discussions is calling everything "qualification". Characterization tells you *where the cliff is*; qualification shows *you are far enough from it*; screening *removes the units that are already near it*.
+
+### Reliability demonstration testing
+
+A reliability demonstration test is designed to show a number, for example "failure rate below X FIT at 60% confidence" or "R ≥ 99% at 90% confidence", using the statistics from chapter 1. The sample size, duration and allowed failures are calculated **before** the test. Running a test first and deciding what it "demonstrates" afterwards is not demonstration.
+
+### Two philosophies of qualification
+
+1. **Stress-test-driven (standards-based):** run a standard set of tests with standard conditions and sample sizes. JEDEC **JESD47**, *Stress-Test-Driven Qualification of Integrated Circuits*, is the common reference for commercial ICs; **AEC-Q100** plays this role for automotive ICs, with tougher conditions and grades.
+2. **Knowledge-based (mechanism-driven):** start from the product's use conditions and the known failure mechanisms, then design tests that target the real risks. JEDEC **JESD94** describes this approach. It is more work but more meaningful, especially for new technologies and demanding uses.
+
+In practice companies combine them: the standard set as a baseline, plus targeted tests for new risks.
+
+### A generic qualification flow
+
+!svg rel-qual-flow | A generic, illustrative qualification flow. Real company or product flows differ.
+
+1. **Product requirements and reliability targets:** mission profile (temperature, voltage, power-on hours, workload), target FIT or failure fraction, lifetime.
+2. **Risk assessment and test plan:** which mechanisms matter (FMEA helps), which tests, conditions, sample sizes and failure criteria.
+3. **Sample selection and baseline characterization:** units from several lots (ideally including process corners), full electrical test before stress.
+4. **Stress testing and monitoring:** run the stresses, log conditions, do interim read-points.
+5. **Post-stress characterization:** retest, compare against baseline and limits, look for drift.
+6. **Failure analysis and statistical evaluation:** every failure gets FA to find its mechanism; compute failure rates with confidence bounds.
+7. **Qualification decision and reliability report:** pass, conditional pass with actions, or fail with root cause and corrective action.
+
+### The standard format I use for every test
+
+When I study a stress test, I describe it with the same ten questions. The next two lessons use this format.
+
+| Field | Question |
+| --- | --- |
+| Objective | What risk is this test checking? |
+| Failure mechanism | Which mechanisms does it accelerate? |
+| Stress condition | Temperature, voltage, humidity, cycles, other variables |
+| Test setup | Devices, boards, sockets, chambers, monitoring |
+| Duration and cycles | How long, and why that long? |
+| Sample size | How many units and lots, and why? |
+| Measurements | What is measured before, during and after? |
+| Failure criteria | What counts as a failure? |
+| Data analysis | How are failures, drift, outliers and trends analysed? |
+| Limitations | Which real-world conditions does it not represent? |
+
+### References
+
+- JEDEC JESD47, *Stress-Test-Driven Qualification of Integrated Circuits*.
+- JEDEC JESD94, *Application Specific Qualification Using Knowledge Based Test Methodology*.
+- AEC-Q100, *Failure Mechanism Based Stress Test Qualification for Integrated Circuits* (Automotive Electronics Council).
+
+### Related topics
+
+[Life tests: HTOL, burn-in and ELFR](@reliability/life-tests) · [Test planning](@reliability/test-planning) · [SSD qualification](@reliability/ssd-qualification)
+
+@takeaways
+- Qualification is structured evidence that a product meets reliability targets for its use.
+- Characterization finds limits, qualification proves margin, screening removes weak units.
+- Stress-test-driven (JESD47, AEC-Q100) and knowledge-based (JESD94) approaches are combined in practice.
+- Describe every test by objective, mechanism, stress, setup, duration, sample, measurements, criteria, analysis and limitations.
+
+@quiz
+? Which activity is applied to 100% of production units?
+- Characterization
+- Qualification
++ Screening
+- Reliability demonstration
+= Screening (such as burn-in) removes weak units from the shipped population.
+? Which JEDEC document describes knowledge-based, mechanism-driven qualification?
+- JESD47
++ JESD94
+- JESD78
+- JS-001
+= JESD94 starts from the use conditions and failure mechanisms.
+? When should the sample size of a demonstration test be decided?
++ Before the test, from the target and confidence level
+- After seeing how many units fail
+- Only if a failure happens
+- It does not matter
+= A demonstration test is designed in advance; deciding afterwards is not demonstration.
+
+## lesson: Life tests: HTOL, burn-in and ELFR | life-tests
+!meta Intermediate | [Product qualification: the framework](@reliability/qualification-basics) | Educational explanation
+
+These tests operate the chip under electrical bias at high temperature. They target the transistor and interconnect mechanisms from chapter 2.
+
+### HTOL: high temperature operating life
+
+| Field | HTOL |
+| --- | --- |
+| Objective | Show the product survives its intrinsic wear-out over the mission life, and estimate the useful-life failure rate. |
+| Failure mechanism | TDDB, BTI, HCI, electromigration and other temperature/voltage-driven mechanisms, all at once. |
+| Stress condition | High junction temperature (125 °C is the classic value) and elevated supply voltage, with the chip exercised (dynamic patterns, toggling, memory accesses). JEDEC JESD22-A108 describes the method. |
+| Test setup | Burn-in boards with sockets inside ovens, drivers supplying patterns, current monitoring per board. |
+| Duration and cycles | 1,000 hours is the commonly quoted baseline, often with read-points (for example 168 and 500 hours). Duration comes from the AF needed to cover the mission life. |
+| Sample size | A commonly quoted baseline is 77 units from each of 3 lots with 0 failures, which demonstrates about 1% at 90% confidence. |
+| Measurements | Full electrical test (functional, parametric, speed) before, at read-points and after. |
+| Failure criteria | Fails functional test or a datasheet limit; significant parametric drift is flagged even if inside limits. |
+| Data analysis | FIT at 60%/90% confidence with Arrhenius (and voltage) acceleration; drift analysis per parameter; FA on any failure. |
+| Limitations | One temperature and voltage point; patterns may not cover all circuits; real workloads, thermal cycling and humidity are not represented; Ea assumptions drive the FIT number. |
+
+### Burn-in (a screen, not a qualification test)
+
+| Field | Burn-in |
+| --- | --- |
+| Objective | Remove units with latent defects (infant mortality) before shipment. |
+| Failure mechanism | Extrinsic defects: weak oxides, marginal vias, particles. |
+| Stress condition | Elevated temperature and voltage, shorter than HTOL. |
+| Test setup | Burn-in boards and ovens, or wafer-level / test-socket burn-in. |
+| Duration and cycles | Hours, chosen from ELFR data so the early-failure tail is removed without using up meaningful life. |
+| Sample size | 100% of units (or a defined fraction). |
+| Measurements | Post-burn-in electrical test. |
+| Failure criteria | Fails functional or parametric test. |
+| Data analysis | Burn-in fallout (%) over time; if fallout is near zero for a long period, a company may reduce or remove burn-in with data. |
+| Limitations | Costly; it does not fix the root cause of defects; it can damage good units if too harsh. |
+
+### ELFR: early life failure rate
+
+ELFR estimates the infant-mortality part of the bathtub on a large sample stressed for a short time, usually in hours, and is calculated as described in JEDEC **JESD74**. The ELFR result is typically expressed in DPPM over the first months of use. It is the data that decides whether burn-in is needed and for how long.
+
+### How I read an HTOL report
+
+1. Check conditions: junction temperature (not just oven temperature, self-heating adds to it), voltage and what was toggled.
+2. Check lots: did units come from different wafers, lots, and process corners?
+3. Check read-points: zero failures at the end but parameter drift growing at each read-point is a warning sign.
+4. Check FA: every failure must have a mechanism. "No trouble found" needs a plan, not a shrug.
+5. Check the math: confidence level, Ea, voltage model, and the use condition assumed.
+
+### References
+
+- JEDEC JESD22-A108, *Temperature, Bias, and Operating Life*.
+- JEDEC JESD47 and JESD74.
+
+### Related topics
+
+[Transistor wear-out](@reliability/tddb-bti-hci) · [Confidence intervals](@reliability/confidence-intervals) · [FIT and acceleration calculator](reliability-labs.html#lab-fit)
+
+@takeaways
+- HTOL stresses operating chips at high temperature and voltage to show wear-out margin and estimate FIT.
+- Burn-in is a 100% screen for latent defects, sized using ELFR data.
+- Read-points and drift trends matter even with zero failures.
+- A FIT number depends on confidence level, Ea and voltage model; check them.
+
+@quiz
+? What is the main purpose of burn-in?
+- To measure Ea
++ To remove units with latent defects before shipment
+- To demonstrate a 10-year life
+- To qualify the package
+= Burn-in screens out infant mortality.
+? Why should a reliability engineer check junction temperature, not only oven temperature?
++ Self-heating makes the junction hotter, which changes the acceleration factor
+- Ovens are always wrong
+- JEDEC forbids oven temperature
+- Junction temperature is always lower
+= AF uses the real junction temperature, which includes self-heating.
+? HTOL shows zero failures but a parameter drifts more at each read-point. What should you do?
+- Ignore it, the test passed
++ Treat it as a warning and analyse the drift trend
+- Repeat the test until it fails
+- Remove the read-point data
+= Growing drift can predict failures beyond the test duration.
+
+## lesson: Environmental and package stress tests | environmental-tests
+!meta Intermediate | [Package reliability](@reliability/package-reliability) | Educational explanation
+
+These tests target the package and the board-level interconnects: temperature swings, humidity and storage.
+
+### Preconditioning comes first
+
+Before package tests, units are usually **preconditioned** (JEDEC JESD22-A113): baked, soaked in moisture according to their MSL, and passed through solder reflow cycles. This reproduces what a part experiences in a customer's factory. Without it, package tests are too optimistic.
+
+### Temperature cycling (TC)
+
+| Field | Temperature cycling |
+| --- | --- |
+| Objective | Show the package and interconnects survive thermal expansion fatigue. |
+| Failure mechanism | Solder/bump fatigue, die cracks, delamination, wire bond lifts, via cracks. |
+| Stress condition | Air-to-air chamber cycling between a low and a high temperature (for example −55 °C to +125 °C), defined ramp and dwell (JESD22-A104). |
+| Test setup | Unpowered units (or daisy-chain boards), thermal chamber with profile control. |
+| Duration and cycles | Hundreds to around a thousand cycles depending on condition and product class. |
+| Sample size | Multiple lots, typically tens of units per lot. |
+| Measurements | Electrical test before/after; daisy-chain resistance; CSAM for delamination; cross-sections. |
+| Failure criteria | Electrical failure or resistance increase beyond a limit; significant delamination. |
+| Data analysis | Weibull of cycles to failure; Coffin–Manson to convert to field cycles. |
+| Limitations | Field profiles are slower and gentler; power cycling heats the die from inside, which TC does not. |
+
+### Power cycling
+
+| Field | Power cycling |
+| --- | --- |
+| Objective | Check fatigue caused by the chip heating itself when it turns on and off. |
+| Failure mechanism | Bond wire lift-off, die attach and solder fatigue near the hot die. |
+| Stress condition | Device power switched on and off, creating a junction temperature swing ΔTj. |
+| Test setup | Powered boards, junction temperature sensing, controlled cooling. |
+| Duration and cycles | Thousands of cycles or more, depending on ΔTj and product. |
+| Sample size | Tens of units per condition. |
+| Measurements | Thermal resistance, on-state voltage or current, functional test. |
+| Failure criteria | Defined increase in thermal resistance or electrical parameter. |
+| Data analysis | Cycles to failure versus ΔTj; Coffin–Manson type fit. |
+| Limitations | Gradients differ from real workloads; important for power devices and high-power chips. |
+
+### Humidity tests: THB and HAST
+
+| Field | THB / HAST |
+| --- | --- |
+| Objective | Check resistance to moisture-driven corrosion and leakage under bias. |
+| Failure mechanism | Corrosion of metal, ionic leakage, delamination paths. |
+| Stress condition | THB: 85 °C / 85% RH with bias (JESD22-A101), often 1,000 hours. HAST: higher temperature (around 110–130 °C) and pressure at 85% RH (JESD22-A110), around 96 hours, as a faster alternative. Unbiased versions exist (uHAST). |
+| Test setup | Humidity chamber or pressurised HAST chamber; biased boards. |
+| Duration and cycles | Set by Peck acceleration to cover field humidity exposure. |
+| Sample size | Multiple lots, typically tens of units per lot. |
+| Measurements | Leakage and functional test after recovery. |
+| Failure criteria | Functional failure or leakage beyond limits. |
+| Data analysis | Pass/fail per lot; Peck model for field equivalence; FA for corrosion sites. |
+| Limitations | Extreme humidity can create mechanisms that never happen in the field; condensation must be avoided. |
+
+### High temperature storage (HTSL / bake)
+
+Units are stored unpowered at high temperature (often 150 °C, JESD22-A103) to check intermetallic growth in wire bonds, material stability and, for memories, **data retention**. For NAND, retention bakes are central and are covered in chapter 4.
+
+### ESD and latch-up
+
+ESD (HBM and CDM) and latch-up (JESD78) are part of qualification too, but they are **threshold tests**: you report the level the part survives. See [package reliability](@reliability/package-reliability).
+
+### References
+
+- JEDEC JESD22-A104 (temperature cycling), JESD22-A101 (THB), JESD22-A110 (HAST), JESD22-A103 (high temperature storage), JESD22-A113 (preconditioning).
+- JEDEC JESD47.
+
+### Related topics
+
+[Accelerated life testing](@reliability/accelerated-life-testing) · [Failure analysis workflow](@reliability/fa-workflow)
+
+@takeaways
+- Precondition units (moisture soak and reflow) before package tests.
+- TC tests external temperature swings; power cycling tests self-heating swings.
+- THB and HAST accelerate humidity failures; Peck converts them to field time.
+- ESD and latch-up are threshold tests reported as pass levels.
+
+@quiz
+? What is the difference between temperature cycling and power cycling?
++ TC heats from outside in a chamber; power cycling heats the die by its own power
+- They are the same test
+- Power cycling uses humidity
+- TC is only for NAND
+= Power cycling creates gradients from the hot die outward, like real operation.
+? Why is preconditioning done before package tests?
+- To burn in the die
++ To reproduce moisture soak and solder reflow seen in customer assembly
+- To measure ESD levels
+- To reduce the sample size
+= Without preconditioning, package tests are too optimistic.
+? HAST mainly accelerates which kind of failure?
+- Electromigration
+- NBTI
++ Moisture-driven corrosion and leakage
+- Read disturb
+= High temperature, humidity and pressure speed up moisture ingress.
+
+## lesson: Reliability test planning: sample size, duration and criteria | test-planning
+!meta Intermediate to advanced | [Confidence intervals](@reliability/confidence-intervals) and [Life tests](@reliability/life-tests) | Educational explanation with worked examples
+
+A good test plan is written so that **any result leads to a clear decision**. If you cannot say beforehand what you will conclude from 0, 1 or 3 failures, the plan is not finished.
+
+### Step 1: start from the mission profile
+
+Write down how the product is used: temperature distribution, voltage, power-on hours per year, workload (for SSDs: data written per day), years of life, and the environment (office, car, data centre). Every stress condition and duration should trace back to this.
+
+### Step 2: pick mechanisms and models
+
+From FMEA and experience, list the mechanisms that matter and their models (Arrhenius Ea, voltage model, Coffin–Manson exponent, Peck exponent). Mark which constants come from data and which are assumptions.
+
+### Step 3: duration from acceleration
+
+Test time = mission time / AF.
+
+Example: 10 years at 55 °C for 50% duty = 43,800 operating hours. With AF = 78 (0.7 eV, 125 °C), test time ≈ 43,800 / 78 ≈ 560 hours. Running 1,000 hours gives extra margin, or covers a lower Ea.
+
+### Step 4: sample size from the target
+
+- Pass/fail with zero failures: `n = ln(1 − C) / ln(R)` (230 units for R = 99%, C = 90%).
+- Allowing c failures needs more units; the binomial (or chi-square for time-based tests) gives the number.
+- More lots beat more units from one lot: lot-to-lot variation is often the bigger risk.
+
+The trade-off: **sample size × duration × AF** together give equivalent device-hours. You can shorten the test with more units, but only if the mechanism does not need long time to appear (wear-out does).
+
+### Step 5: failure criteria, defined before the test
+
+- **Hard failure:** functional fail, open/short, data loss.
+- **Parametric failure:** a parameter crosses its datasheet limit.
+- **Drift criterion:** a parameter shifts more than a defined amount from its own baseline, even inside limits.
+- **For storage:** uncorrectable errors, failure to meet retention, or SMART critical warnings.
+
+Also decide how to treat **non-relevant failures** (test equipment problem, handling damage). They must be proven by FA, not assumed.
+
+### Step 6: exit criteria
+
+The plan should say what happens for each outcome:
+
+| Outcome | Example decision |
+| --- | --- |
+| 0 failures, no significant drift | Pass |
+| Failure with mechanism proven non-relevant (e.g., socket damage) | Replace unit, document, continue |
+| 1 relevant failure | Root cause and corrective action; extend sample or rerun per plan |
+| Systematic drift or multiple failures | Fail; 8D, fix, requalify |
+
+### Step 7: analysis plan
+
+Decide before the test: FIT with which CL, Weibull or lognormal, which drift statistics (paired difference, outliers using robust z-scores), and which comparisons between lots.
+
+### Common planning mistakes
+
+- Stress so high that a new mechanism appears.
+- All units from one "golden" lot.
+- No read-points, so you cannot see trends.
+- No baseline measurement, so drift cannot be computed.
+- Failure criteria decided after the results.
+
+### References
+
+- NIST/SEMATECH *e-Handbook*, section 8.3 (Reliability data collection).
+- JEDEC JESD47 and JESD94.
+
+### Related topics
+
+[Confidence intervals](@reliability/confidence-intervals) · [Reliability test data analysis lab](reliability-labs.html#lab-qualdata)
+
+@takeaways
+- Plan backwards from the mission profile and failure mechanisms.
+- Duration = mission time / AF; sample size from target R and confidence.
+- Define hard, parametric and drift failure criteria before the test.
+- Write exit criteria so every outcome leads to a clear decision.
+
+@quiz
+? Mission is 43,800 hours and AF is 73. Roughly what test time covers it?
+- 43,800 hours
++ 600 hours
+- 73 hours
+- 6,000 hours
+= 43,800 / 73 = 600 hours.
+? Why are several lots preferred over more units from one lot?
++ Lot-to-lot variation is often a bigger risk than unit-to-unit variation
+- It is cheaper
+- One lot cannot be stressed
+- JEDEC forbids single lots
+= Different lots capture process variation the field will see.
+? When must failure criteria be defined?
+- After the first failure
++ Before the test starts
+- Only if the test fails
+- In the final report
+= Defining criteria after results invites bias.

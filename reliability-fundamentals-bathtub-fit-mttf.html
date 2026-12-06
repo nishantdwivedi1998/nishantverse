@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bathtub curve, MTTF, MTBF, FIT and AFR · NishantVerse</title>
+  <meta name="description" content="Bathtub curve, MTTF, MTBF, FIT and AFR — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/reliability-fundamentals-bathtub-fit-mttf.html">
+  <meta property="og:title" content="Bathtub curve, MTTF, MTBF, FIT and AFR · NishantVerse">
+  <meta property="og:description" content="Bathtub curve, MTTF, MTBF, FIT and AFR — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/reliability-fundamentals-bathtub-fit-mttf.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html" aria-current="page">Reliability</a>
+        <a href="research.html">Research</a>
+        <a href="reliability-labs.html">Labs</a>
+        <a href="learn.html">Learning Hub</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Semiconductor Reliability &amp; Quality</span><span class="toc-progress" data-course-progress="reliability"></span></summary>
+          <a class="toc-overview" href="reliability.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Reliability fundamentals</span><ol class="toc-lessons"><li><a href="reliability-fundamentals-what-is-reliability.html" data-lesson="reliability/what-is-reliability">What is reliability engineering?</a></li><li><a href="reliability-fundamentals-bathtub-fit-mttf.html" data-lesson="reliability/bathtub-fit-mttf" aria-current="page" class="is-current">Bathtub curve, MTTF, MTBF, FIT and AFR</a></li><li><a href="reliability-fundamentals-confidence-intervals.html" data-lesson="reliability/confidence-intervals">Probability of failure and confidence intervals</a></li><li><a href="reliability-fundamentals-weibull-analysis.html" data-lesson="reliability/weibull-analysis">Weibull distribution and Weibull analysis</a></li><li><a href="reliability-fundamentals-accelerated-life-testing.html" data-lesson="reliability/accelerated-life-testing">Accelerated life testing and acceleration factors</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Semiconductor failure mechanisms</span><ol class="toc-lessons"><li><a href="reliability-mechanisms-failure-mechanisms.html" data-lesson="reliability/failure-mechanisms">A map of semiconductor failure mechanisms</a></li><li><a href="reliability-mechanisms-electromigration.html" data-lesson="reliability/electromigration">Electromigration, Black&#x27;s equation and stress migration</a></li><li><a href="reliability-mechanisms-tddb-bti-hci.html" data-lesson="reliability/tddb-bti-hci">Transistor wear-out: TDDB, BTI and HCI</a></li><li><a href="reliability-mechanisms-package-reliability.html" data-lesson="reliability/package-reliability">Package reliability, thermal fatigue, ESD and latch-up</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Reliability testing and qualification</span><ol class="toc-lessons"><li><a href="reliability-qualification-qualification-basics.html" data-lesson="reliability/qualification-basics">Product qualification: the framework</a></li><li><a href="reliability-qualification-life-tests.html" data-lesson="reliability/life-tests">Life tests: HTOL, burn-in and ELFR</a></li><li><a href="reliability-qualification-environmental-tests.html" data-lesson="reliability/environmental-tests">Environmental and package stress tests</a></li><li><a href="reliability-qualification-test-planning.html" data-lesson="reliability/test-planning">Reliability test planning: sample size, duration and criteria</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>NAND and SSD reliability</span><ol class="toc-lessons"><li><a href="reliability-nand-ssd-nand-architecture-rel.html" data-lesson="reliability/nand-architecture-rel">NAND flash architecture through a reliability lens</a></li><li><a href="reliability-nand-ssd-endurance-retention.html" data-lesson="reliability/endurance-retention">Endurance, retention, read disturb and program disturb</a></li><li><a href="reliability-nand-ssd-ecc-rber-uber.html" data-lesson="reliability/ecc-rber-uber">Bad blocks, wear leveling, ECC, RBER and UBER</a></li><li><a href="reliability-nand-ssd-smart-health.html" data-lesson="reliability/smart-health">SMART parameters and SSD health monitoring</a></li><li><a href="reliability-nand-ssd-ssd-qualification.html" data-lesson="reliability/ssd-qualification">SSD qualification and reliability evaluation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Failure analysis and quality engineering</span><ol class="toc-lessons"><li><a href="reliability-fa-quality-fa-workflow.html" data-lesson="reliability/fa-workflow">The failure analysis workflow</a></li><li><a href="reliability-fa-quality-rca-8d.html" data-lesson="reliability/rca-8d">Root cause analysis and 8D problem solving</a></li><li><a href="reliability-fa-quality-fmea.html" data-lesson="reliability/fmea">FMEA and risk priority</a></li><li><a href="reliability-fa-quality-spc-control-charts.html" data-lesson="reliability/spc-control-charts">SPC and control charts</a></li><li><a href="reliability-fa-quality-doe-statistics.html" data-lesson="reliability/doe-statistics">DOE, correlation, regression and hypothesis testing</a></li><li><a href="reliability-fa-quality-python-reliability.html" data-lesson="reliability/python-reliability">Reliability data analysis with Python</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="reliability/bathtub-fit-mttf" data-course="reliability">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="reliability.html">Semiconductor Reliability &amp; Quality</a> / <span>Chapter 1</span></nav>
+        <p class="section-kicker">Chapter 1: Reliability fundamentals · Lesson 2</p>
+        <h1>Bathtub curve, MTTF, MTBF, FIT and AFR</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p class="lesson-facts"><span><b>Level:</b> Beginner</span><span><b>Prerequisites:</b> <a href="reliability-fundamentals-what-is-reliability.html">What is reliability engineering?</a></span><span><b>Type:</b> Educational explanation</span></p>
+<h3 id="the-bathtub-curve">The bathtub curve</h3>
+<p>If you plot the <strong>failure rate</strong> (also called hazard rate, the chance of failing in the next hour given the unit is still alive) against time for a large population, you often get a bathtub shape:</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 640 230" role="img" aria-label="Bathtub curve of failure rate versus time" xmlns="http://www.w3.org/2000/svg"><title>Bathtub curve of failure rate versus time</title><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><path class="l" d="M60 20 V190 H620"/><path d="M62 40 C110 150 150 165 220 168 L450 168 C520 166 560 140 610 50" stroke="#f0d48e" stroke-width="3" fill="none"/><path class="l" d="M220 30 V190 M450 30 V190" stroke-dasharray="4 4" opacity="0.5"/><text class="h" x="140" y="40" text-anchor="middle">Infant mortality</text><text class="s" x="140" y="56" text-anchor="middle">falling rate, β &lt; 1</text><text class="h" x="335" y="140" text-anchor="middle">Useful life</text><text class="s" x="335" y="156" text-anchor="middle">low constant rate, β ≈ 1</text><text class="h" x="535" y="40" text-anchor="middle">Wear-out</text><text class="s" x="535" y="56" text-anchor="middle">rising rate, β &gt; 1</text><text class="s" x="340" y="214" text-anchor="middle">time →</text><text class="s" x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle">failure rate</text></svg><figcaption>The bathtub curve: early failures, a flat useful-life region, and wear-out. Drawn for illustration, not to scale.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<ol><li><strong>Infant mortality (early life):</strong> the failure rate starts high and drops, because weak units with defects fail first and are removed from the population.</li><li><strong>Useful life:</strong> a low, roughly constant failure rate. Failures are random, for example from residual defects or overstress events.</li><li><strong>Wear-out:</strong> the failure rate rises as intrinsic mechanisms (oxide wear-out, electromigration, NAND endurance) reach their end of life.</li></ol>
+<p>The goal of a semiconductor company is to <strong>cut off infant mortality</strong> (with process control and screening) and <strong>push wear-out far beyond the product&#x27;s mission life</strong> (with design rules and qualification), so the customer only sees the flat, low part.</p>
+<h3 id="fit-the-unit-of-semiconductor-failure-rate">FIT: the unit of semiconductor failure rate</h3>
+<p><strong>FIT (failures in time)</strong> is the number of failures expected in <strong>10^9 device-hours</strong>. It is used because chip failure rates are tiny.</p>
+<ul><li>1 FIT = 1 failure per billion device-hours.</li><li>10 FIT means: if you run 1,000,000 devices for 1,000 hours (10^9 device-hours), you expect about 10 failures.</li></ul>
+<h3 id="mttf-and-mtbf">MTTF and MTBF</h3>
+<ul><li><strong>MTTF (mean time to failure):</strong> for non-repairable items like a chip. For a constant failure rate λ, <code>MTTF = 1/λ</code>.</li><li><strong>MTBF (mean time between failures):</strong> for repairable systems.</li></ul>
+<p>With FIT: <code>MTTF (hours) = 10^9 / FIT</code>. So 10 FIT gives MTTF = 10^8 hours, about 11,400 years. That does <strong>not</strong> mean one chip lives 11,400 years. It means that in the useful-life region, failures are rare across a big population. Wear-out is a different region and is not described by this number at all. This is the most common misunderstanding of MTTF.</p>
+<h3 id="afr-annualized-failure-rate">AFR: annualized failure rate</h3>
+<p>AFR is the fraction of units expected to fail in one year of operation. For a constant failure rate:</p>
+<p><code>AFR = 1 − exp(−8760 / MTTF)</code>, which is about <code>8760 / MTTF</code> when AFR is small.</p>
+<p>Worked example: 10 FIT → MTTF = 10^8 h → AFR ≈ 8760 / 10^8 = 0.00876% per year. For a fleet of 1,000,000 devices, that is about 88 failures per year.</p>
+<p>SSD makers often quote MTBF in the 1.5–2.5 million hour range on data sheets, which converts to an AFR of roughly 0.35–0.6%. In practice, field AFR depends on workload, temperature and how a &quot;failure&quot; is counted.</p>
+<h3 id="summing-failure-rates">Summing failure rates</h3>
+<p>If a system fails when any one of its parts fails (a &quot;series system&quot;) and failure rates are constant, the FITs add up: a board with 50 chips at 10 FIT each has 500 FIT. This simple rule is why component FIT budgets matter for car electronics and servers.</p>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul><li>Treating MTTF as &quot;expected life&quot; of one unit.</li><li>Using a constant failure rate for a wear-out mechanism.</li><li>Comparing AFRs that use different failure definitions (for example, &quot;drive returned&quot; versus &quot;drive confirmed failed&quot;).</li></ul>
+<h3 id="references">References</h3>
+<ul><li>JEDEC JESD85, <em>Methods for Calculating Failure Rates in Units of FITs</em>.</li><li>JEDEC JESD74, <em>Early Life Failure Rate Calculation Procedure</em>.</li></ul>
+<h3 id="related-topics">Related topics</h3>
+<p><a href="reliability-fundamentals-confidence-intervals.html">Probability of failure and confidence intervals</a> · <a href="ssd-validation-ssd-reliability-metrics.html">SSD reliability metrics</a></p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>The bathtub curve has early failures, a flat useful life, and wear-out.</li><li>FIT = failures per 10^9 device-hours; MTTF = 10^9 / FIT for a constant rate.</li><li>AFR ≈ 8760 / MTTF for small rates.</li><li>MTTF is a population statistic in the flat region, not the life of one unit.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> A part has 20 FIT. What is its MTTF?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">20 million hours</button></li><li><button type="button" class="quiz-opt" data-correct="1">50 million hours</button></li><li><button type="button" class="quiz-opt" data-correct="0">500 million hours</button></li><li><button type="button" class="quiz-opt" data-correct="0">2 billion hours</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 50 million hours. MTTF = 10^9 / 20 = 5 × 10^7 hours.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> Which region of the bathtub curve should a good product&#x27;s mission life sit in?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Infant mortality</button></li><li><button type="button" class="quiz-opt" data-correct="1">Useful life</button></li><li><button type="button" class="quiz-opt" data-correct="0">Wear-out</button></li><li><button type="button" class="quiz-opt" data-correct="0">All three equally</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Useful life. We screen out early failures and push wear-out beyond mission life, so the customer sees the flat region.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> A board has 40 chips of 5 FIT each in series. What is the board FIT?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">5</button></li><li><button type="button" class="quiz-opt" data-correct="0">45</button></li><li><button type="button" class="quiz-opt" data-correct="1">200</button></li><li><button type="button" class="quiz-opt" data-correct="0">8</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> 200. For a series system with constant rates, FITs add: 40 × 5 = 200.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="reliability/bathtub-fit-mttf">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="reliability-fundamentals-what-is-reliability.html"><small>← Previous</small>What is reliability engineering?</a><a class="pager-next" href="reliability-fundamentals-confidence-intervals.html"><small>Next →</small>Probability of failure and confidence intervals</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
+            <p>Explore. Learn. Build. Share.</p>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
+            <a href="projects.html">Projects</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
+            <a href="search.html">Search</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

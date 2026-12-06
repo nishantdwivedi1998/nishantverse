@@ -27,7 +27,7 @@ CONTENT = ROOT / "content"
 IMAGES = json.loads((ROOT / "content_images.json").read_text(encoding="utf-8"))
 UPDATED = "December 2026"
 
-COURSE_ORDER = ["vlsi", "comp-arch", "ai-ml", "ssd", "programming", "interviews", "future"]
+COURSE_ORDER = ["reliability", "vlsi", "comp-arch", "ai-ml", "ssd", "programming", "interviews", "future"]
 
 
 def esc(s):
@@ -211,6 +211,11 @@ def md(text, ctx):
             i += 1; continue
         if st == "!endq":
             flush(); out.append("</section>"); i += 1; continue
+        if st.startswith("!meta "):
+            flush(); parts = [x.strip() for x in st[6:].split(" | ")]
+            assert len(parts) == 3, f"!meta needs level | prerequisites | type: {st}"
+            out.append(f'<p class="lesson-facts"><span><b>Level:</b> {inline(parts[0], ctx)}</span><span><b>Prerequisites:</b> {inline(parts[1], ctx)}</span><span><b>Type:</b> {inline(parts[2], ctx)}</span></p>')
+            i += 1; continue
         if st.startswith("!note ") or st.startswith("!tip "):
             flush(); kind = "note" if st.startswith("!note") else "tip"
             label = "Note" if kind == "note" else "Tip"
@@ -250,6 +255,7 @@ def md(text, ctx):
 
 def plain(text):
     t = re.sub(r"```.*?```", " ", text, flags=re.S)
+    t = re.sub(r"^!meta .*$", " ", t, flags=re.M)
     t = re.sub(r"^!(img|svg|note|tip|q|hint|key)\s+", "", t, flags=re.M)
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
     t = re.sub(r"^!(solution|endq)\s*$", " ", t, flags=re.M)
@@ -323,7 +329,7 @@ def lesson_page(site, course, le, prev, nxt, diagrams, resolver, stats):
         <nav class="pager" aria-label="Lesson navigation">{navlink(prev, "← Previous", "pager-prev")}{navlink(nxt, "Next →", "pager-next")}</nav>
       </article>
     </div>"""
-    site.page(le["file"], le["title"], "Courses", body, f"{le['title']} — a lesson in the {course['title']} course on NishantVerse.")
+    site.page(le["file"], le["title"], site.course_active(course["slug"]), body, f"{le['title']} — a lesson in the {course['title']} course on NishantVerse.")
     return {"t": le["title"], "u": le["file"], "c": course["title"], "h": ctx.headings,
             "x": plain(le["body"])[:2400] + " " + " ".join(le["takeaways"])}
 
@@ -356,7 +362,7 @@ def overview_page(site, course, diagrams, resolver):
     <section class="section"><div class="wrap prose course-intro">{intro}</div></section>
     <section class="section" id="chapters"><div class="wrap"><h2>Chapters and lessons</h2><div class="chapter-grid">{''.join(chapters)}</div></div></section>
     """
-    site.page(f"{course['slug']}.html", course["title"], "Courses", body, f"{course['title']}: {course['blurb']}")
+    site.page(f"{course['slug']}.html", course["title"], site.course_active(course["slug"]), body, f"{course['title']}: {course['blurb']}")
     return {"t": course["title"] + " (course)", "u": f"{course['slug']}.html", "c": "Courses", "h": [c["title"] for c in course["chapters"]], "x": plain(course["intro"])[:1500]}
 
 

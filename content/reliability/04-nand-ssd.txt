@@ -1,0 +1,412 @@
+# NAND and SSD reliability
+> My primary domain: how NAND cells wear out and lose data, how SSDs hide it with ECC and firmware, and how drives are qualified and monitored.
+
+## lesson: NAND flash architecture through a reliability lens | nand-architecture-rel
+!meta Intermediate | [How a NAND flash cell works](@ssd/nand-cell) and [3D NAND](@ssd/3d-nand) | Educational explanation
+
+The SSD course explains how a NAND cell works. Here I look at the same structure and ask: *where does reliability come from, and where is it lost?*
+
+### The hierarchy and why it matters
+
+- **Cell:** stores charge in a floating gate (older planar NAND) or a charge-trap layer (most 3D NAND). The stored charge sets the cell's **threshold voltage (Vt)**.
+- **String:** cells in series on one vertical channel in 3D NAND. Reading one cell means turning on all the others in the string with a **pass voltage**, which is the root of read disturb.
+- **Page:** the unit of program and read (a word line, or part of it).
+- **Block:** the unit of erase, made of many pages. This "program by page, erase by block" asymmetry is why SSDs need an FTL and garbage collection.
+- **Plane and die:** independent units for parallel work; a die failure is the big event that RAID-like schemes in SSDs protect against.
+
+Reliability is managed mostly at **block level**: blocks are retired ("bad blocks"), cycled evenly (wear leveling) and refreshed.
+
+### SLC, MLC, TLC and QLC: the margin story
+
+!svg rel-vt-states | More bits per cell means more Vt states in the same window, so less margin between them. Drawn for illustration.
+
+| Type | Bits per cell | Vt states | Margin between states | Rough, widely quoted endurance |
+| --- | --- | --- | --- | --- |
+| SLC | 1 | 2 | Very large | Tens of thousands of P/E cycles or more |
+| MLC | 2 | 4 | Large | A few thousand |
+| TLC | 3 | 8 | Small | Around one to a few thousand |
+| QLC | 4 | 16 | Very small | Hundreds to around a thousand |
+
+Endurance numbers vary a lot by generation, vendor and how "end of life" is defined, so treat these as orders of magnitude only. The physics is the important part: the Vt window is roughly fixed, so packing 16 states into it leaves very little room. Any small shift (from wear, charge loss or disturb) moves a cell into its neighbour's region and creates a **bit error**.
+
+### Read reference voltages and read retry
+
+The controller reads a cell by comparing its Vt with **read reference voltages** placed in the gaps between states. As distributions shift with retention and wear, the best reference positions move. Controllers use **read retry** (trying shifted references) and calibration tables to track this. A lot of SSD reliability is really about tracking a moving target.
+
+### 3D NAND reliability features
+
+- **Charge-trap cells** are more robust to some disturb effects than floating gates, but show **fast early charge loss** and charge spreading along the channel.
+- **Word-line to word-line variation:** cells at the top and bottom of the stack behave differently, so firmware may apply per-layer settings.
+- **Temperature sensitivity:** programming at one temperature and reading at another ("cross-temperature") shifts Vt distributions and is a key test case.
+
+### References
+
+- R. Micheloni, L. Crippa, A. Marelli, *Inside NAND Flash Memories*, Springer.
+- Y. Cai, S. Ghose, E. F. Haratsch, Y. Luo, O. Mutlu, "Error Characterization, Mitigation, and Recovery in Flash-Memory-Based Solid-State Drives," Proceedings of the IEEE, 2017.
+
+### Related topics
+
+[NAND reliability basics](@ssd/nand-reliability) · [Endurance, retention and disturb](@reliability/endurance-retention)
+
+@takeaways
+- Program by page, erase by block: reliability is managed at block level.
+- More bits per cell means more Vt states and less margin, so lower endurance.
+- Controllers track shifting Vt distributions with read retry and calibration.
+- 3D charge-trap NAND brings early charge loss, layer variation and cross-temperature effects.
+
+@quiz
+? How many Vt states does a QLC cell need?
+- 4
+- 8
++ 16
+- 32
+= 4 bits need 2^4 = 16 states.
+? What is the unit of erase in NAND?
+- Cell
+- Page
++ Block
+- Byte
+= Pages are programmed, but erase happens per block.
+? Why does read retry exist?
++ Vt distributions shift over time, so the best read references move
+- To speed up writes
+- To erase faster
+- To count power cycles
+= Retrying with shifted references recovers data from shifted distributions.
+
+## lesson: Endurance, retention, read disturb and program disturb | endurance-retention
+!meta Intermediate to advanced | [NAND architecture through a reliability lens](@reliability/nand-architecture-rel) and [Accelerated life testing](@reliability/accelerated-life-testing) | Educational explanation
+
+Four mechanisms decide most NAND reliability. They interact, and the worst case is usually the combination: a heavily cycled block, stored hot for a long time, then read many times.
+
+### Endurance: program/erase wear
+
+Every program and erase pushes electrons through the thin tunnel oxide with a high field. Over thousands of **P/E cycles**, this creates traps in the oxide.
+
+Effects:
+- Vt distributions **widen** (more variation), so margins shrink.
+- Programming and erasing take longer or need more pulses.
+- Retention gets worse, because trapped charge escapes and leakage paths form.
+
+**Endurance** is the number of P/E cycles a block can take while still meeting its error rate and retention targets with the product's ECC. It is not "the cycle count where the cell stops working". It is defined together with a retention requirement.
+
+### Data retention: charge loss over time
+
+After programming, charge slowly leaks out (or redistributes), so Vt drifts down. Higher states lose charge faster. After enough time, cells cross a read reference and become bit errors.
+
+- Retention is strongly **temperature-accelerated**, so it is tested with high-temperature bakes and the Arrhenius model. JEDEC's SSD standard JESD218 uses an activation energy of 1.1 eV for retention acceleration.
+- Retention gets much worse with **wear**: a block at the end of its rated P/E cycles retains data for far less time than a fresh one. That is why SSD retention requirements are specified **at end of rated endurance**.
+- 3D charge-trap NAND shows **early retention loss**: a fast shift in the first seconds to hours after programming.
+
+**Worked example (Arrhenius, Ea = 1.1 eV):** baking at 85 °C instead of storing at 40 °C:
+1/313.15 − 1/358.15 = 4.01 × 10^-4 K^-1; (1.1 / 8.617 × 10^-5) × 4.01 × 10^-4 ≈ 5.12; AF ≈ e^5.12 ≈ 167. So 1 week of bake represents roughly 3 years of storage at 40 °C, *if* the 1.1 eV assumption holds for the dominant mechanism.
+
+### Read disturb
+
+To read one page, every other word line in the block gets a **pass voltage** so its cells conduct. This voltage weakly programs those cells a tiny bit each time. After many reads (tens of thousands to millions, depending on the technology), erased and low states creep up and cause errors.
+
+Mitigation: the firmware counts reads per block and **refreshes** (rewrites the data elsewhere, called read reclaim) before errors become uncorrectable. Read-heavy workloads such as boot data or databases make this important.
+
+### Program disturb
+
+When one page is programmed, cells on the same word line or neighbouring strings that should not change see part of the program voltage and get slightly programmed. Cell-to-cell **interference** (coupling from neighbours' charge) also shifts Vt. Programming algorithms (programming order, multi-step programming) are designed to limit these effects.
+
+### How the mechanisms combine
+
+| Mechanism | Driven by | Shifts Vt | Firmware countermeasure |
+| --- | --- | --- | --- |
+| Endurance wear | P/E cycles | Widens distributions | Wear leveling, retire blocks, stronger ECC |
+| Retention | Time, temperature, wear | Down (charge loss) | Read retry, background scan and refresh |
+| Read disturb | Read count per block | Up for erased/low states | Read counters and read reclaim |
+| Program disturb / interference | Neighbour programming | Up | Program order and algorithms |
+
+The [NAND reliability lab](reliability-labs.html#lab-nand) lets you play with these interactions using a synthetic model.
+
+### References
+
+- JEDEC JESD218, *Solid-State Drive (SSD) Requirements and Endurance Test Method*.
+- JEDEC JESD22-A117, *Electrically Erasable Programmable ROM (EEPROM) Program/Erase Endurance and Data Retention Stress Test*.
+- Y. Cai et al., "Error Characterization, Mitigation, and Recovery in Flash-Memory-Based Solid-State Drives," Proceedings of the IEEE, 2017.
+
+### Related topics
+
+[ECC, RBER and UBER](@reliability/ecc-rber-uber) · [SSD qualification](@reliability/ssd-qualification)
+
+@takeaways
+- P/E cycling creates oxide traps, widens distributions and worsens retention.
+- Retention is temperature-accelerated; JESD218 uses Ea = 1.1 eV; requirements apply at end of endurance.
+- Read disturb comes from pass voltages; firmware refreshes blocks after many reads.
+- The worst case is combined: worn block, hot storage, many reads.
+
+@quiz
+? Why is SSD retention specified at end of rated endurance?
++ Worn cells lose charge faster, so that is the worst case
+- Because new cells have no data
+- To make the test shorter
+- It is a marketing rule
+= Wear creates traps and leakage paths that speed up charge loss.
+? What causes read disturb?
+- Erase voltage on the selected block
++ Pass voltage applied to unselected word lines during reads
+- High temperature only
+- Power loss
+= Each read weakly programs the other cells in the block.
+? With Ea = 1.1 eV, roughly what AF does an 85 °C bake give relative to 40 °C?
+- 2
+- 20
++ About 170
+- About 17,000
+= AF = exp[(1.1/k)(1/313.15 − 1/358.15)] ≈ 167.
+
+## lesson: Bad blocks, wear leveling, ECC, RBER and UBER | ecc-rber-uber
+!meta Intermediate | [Endurance, retention and disturb](@reliability/endurance-retention) and [The flash translation layer](@ssd/ftl) | Educational explanation with a worked example
+
+NAND is imperfect by design. An SSD is reliable because the controller and firmware hide the raw errors. This lesson is about that hiding, and how we measure whether it works.
+
+### Bad blocks
+
+- **Factory bad blocks:** marked during NAND testing and never used.
+- **Grown bad blocks:** blocks that fail program, erase or exceed error thresholds during life. The firmware retires them and replaces them from **spare blocks**.
+
+The spare pool is finite. When it runs low, the drive reports it (NVMe "Available Spare" falls toward its threshold) and eventually goes read-only or fails. Tracking grown bad block rate over time is one of the most useful health signals.
+
+### Wear leveling and write amplification
+
+- **Dynamic wear leveling** writes new data to the least-worn free blocks.
+- **Static wear leveling** also moves cold (rarely changed) data off low-wear blocks so they can share the work.
+
+Garbage collection copies valid pages before erasing a block, so the NAND sees more writes than the host sent. **Write amplification factor (WAF)** = NAND writes / host writes. A rough endurance budget is:
+
+`TBW ≈ capacity × rated P/E cycles / WAF`
+
+Example: 1 TB drive, 1,500 P/E cycles, WAF 3 → about 500 TB written. WAF depends heavily on workload (random small writes are worse than sequential) and over-provisioning, which is why endurance ratings always assume a workload.
+
+### ECC: error-correcting codes
+
+Data is stored as **codewords**: user data plus parity. The decoder can correct up to a certain number of bit errors per codeword.
+
+- **BCH codes** were common in older SSDs: a fixed correction capability (t bits per codeword).
+- **LDPC codes** are standard now: they can use **soft information** (extra reads at shifted references tell how confident each bit is) to correct far more errors, at the cost of latency.
+
+A typical recovery ladder: hard-decision decode → read retry with shifted references → soft-decision LDPC → RAID-like parity across dies → report an uncorrectable error.
+
+### RBER and UBER
+
+- **RBER (raw bit error rate):** bit errors before ECC, divided by bits read. It grows with P/E cycles, retention time, read disturb and temperature effects. Typical modern NAND RBER is high enough that ECC is essential.
+- **UBER (uncorrectable bit error rate):** errors that ECC and all recovery steps failed to fix, divided by bits read. This is what the user experiences as data loss.
+
+JESD218 sets UBER requirements of **≤ 10^-15 for client** and **≤ 10^-16 for enterprise** SSDs (in the conditions it defines). These are not RBER numbers; the whole point of ECC is to turn a high RBER into a tiny UBER.
+
+### Margin: the language of a NAND reliability engineer
+
+The key question is: **how far is the worst-case RBER from the ECC correction limit?** If the decoder can handle a certain RBER and the worst block at end of life and end of retention sits well below it, there is margin. Most qualification data is reviewed as "RBER versus P/E cycles, versus retention time, versus reads", compared with the ECC limit.
+
+The [NAND reliability lab](reliability-labs.html#lab-nand) shows this margin on a synthetic model.
+
+### A note on field data
+
+A large published study of flash in production data centres, Schroeder, Lagisetty and Merchant (USENIX FAST 2016), found that RBER grows with wear but is not a good predictor of uncorrectable errors. That is a good reminder: do not assume that a simple lab metric fully predicts field behaviour.
+
+### References
+
+- JEDEC JESD218.
+- B. Schroeder, R. Lagisetty, A. Merchant, "Flash Reliability in Production: The Expected and the Unexpected," USENIX FAST, 2016.
+
+### Related topics
+
+[ECC in SSDs](@ssd/ssd-ecc) · [SMART and health monitoring](@reliability/smart-health)
+
+@takeaways
+- Grown bad blocks consume the spare pool; track their rate.
+- TBW ≈ capacity × P/E cycles / WAF, so endurance depends on workload.
+- LDPC with soft decoding turns high RBER into tiny UBER.
+- Margin = distance between worst-case RBER and the ECC correction limit.
+
+@quiz
+? What does UBER measure?
+- Errors before ECC
++ Errors left after ECC and all recovery steps
+- Bad blocks per die
+- Write amplification
+= UBER is the data-loss rate the user experiences.
+? A 2 TB drive has 1,000 P/E cycles and WAF 4. Roughly what is TBW?
+- 8,000 TB
+- 2,000 TB
++ 500 TB
+- 50 TB
+= 2 TB × 1,000 / 4 = 500 TB.
+? What is the JESD218 UBER requirement for enterprise SSDs?
+- ≤ 10^-12
+- ≤ 10^-15
++ ≤ 10^-16
+- ≤ 10^-20
+= Enterprise ≤ 10^-16, client ≤ 10^-15.
+
+## lesson: SMART parameters and SSD health monitoring | smart-health
+!meta Intermediate | [Bad blocks, wear leveling, ECC, RBER and UBER](@reliability/ecc-rber-uber) and [PCIe and NVMe](@ssd/pcie-nvme) | Educational explanation
+
+SMART (Self-Monitoring, Analysis and Reporting Technology) is how a drive reports its own health. For NVMe drives, the standard place is the **SMART / Health Information log page** (log identifier 02h) defined in the NVMe specification. SATA drives use numbered SMART attributes, many of which are vendor-specific.
+
+### The NVMe health log fields I watch
+
+| Field | What it means | How I read it |
+| --- | --- | --- |
+| Critical Warning | Bit flags: spare below threshold, temperature, reliability degraded, read-only, volatile backup failed | Any bit set is an immediate investigation |
+| Composite Temperature | Current drive temperature (kelvin in the log) | Look at peaks and time spent hot, not one reading |
+| Available Spare | Remaining spare capacity, % | A falling trend matters more than the value |
+| Available Spare Threshold | Level that triggers the critical warning | Compare with Available Spare |
+| Percentage Used | Vendor estimate of life used, based on endurance | Can exceed 100%; it is an estimate, not a failure |
+| Data Units Read / Written | In units of 1,000 × 512 bytes | Convert to TB; compute daily write rate (DWPD) |
+| Host Read / Write Commands | Command counts | Workload shape with data units |
+| Controller Busy Time | Minutes the controller was busy | Workload intensity |
+| Power Cycles | Number of power cycles | Compare with unsafe shutdowns |
+| Power On Hours | Operating hours | The time axis for every rate |
+| Unsafe Shutdowns | Power lost without a proper shutdown notice | Power-loss risk; check data integrity handling |
+| Media and Data Integrity Errors | Unrecovered data integrity errors | Any increase is serious |
+| Number of Error Information Log Entries | Entries in the error log | Rate of change, then read the error log |
+| Warning / Critical Composite Temperature Time | Minutes above thresholds | Thermal stress history |
+
+On SATA, commonly seen attributes include reallocated sectors, power-on hours, power cycle count, reported uncorrectable errors, temperature and interface CRC errors. Attribute meanings and normalised values vary between vendors, so always check the vendor's documentation.
+
+### Health monitoring: think in trends and rates
+
+A single SMART snapshot tells little. What works better:
+
+1. **Rates, not totals:** media errors per TB written, spare used per month, writes per day.
+2. **Change detection:** flag a sudden jump (for example a rolling z-score on daily deltas).
+3. **Correlation:** do errors rise with temperature, or with heavy write days?
+4. **Context:** an interface CRC error usually points to a cable or connector, not NAND.
+5. **Fleet view:** compare one drive with its peers running the same workload.
+
+The [SMART analyzer lab](reliability-labs.html#lab-smart) shows these ideas on a synthetic 120-day log.
+
+### Power loss and data integrity
+
+When power disappears suddenly, data in the drive's volatile cache and the FTL mapping table can be lost, and a page that was being programmed can be left half-written. In multi-bit cells, an interrupted program can even damage data that was written earlier on the same word line.
+
+Defences:
+- **Power-loss protection (PLP):** capacitors hold power long enough to flush cache and metadata (common in enterprise drives).
+- **Journaling and metadata checkpoints** so the FTL can rebuild its mapping.
+- **Flush and FUA commands** honoured correctly, so the host knows what is durable.
+
+Testing: **sudden power-off recovery (SPOR)** tests cut power thousands of times during different operations and then verify every block of data written. The Unsafe Shutdowns counter shows how often this happens in the field.
+
+### My note
+
+SMART parameters and health monitoring are part of my professional exposure to SSD quality and reliability. I explain only public, specification-level information here, with synthetic data in the lab.
+
+### References
+
+- NVM Express Base Specification, SMART / Health Information log page (Log Identifier 02h).
+- B. Schroeder, R. Lagisetty, A. Merchant, "Flash Reliability in Production: The Expected and the Unexpected," USENIX FAST, 2016.
+
+### Related topics
+
+[SSD reliability metrics](@ssd/ssd-reliability-metrics) · [SSD qualification](@reliability/ssd-qualification) · [Deployment and monitoring](@ai-ml/deployment-monitoring)
+
+@takeaways
+- NVMe health data lives in the SMART / Health Information log page (02h).
+- Watch critical warnings, available spare, percentage used, media errors and unsafe shutdowns.
+- Use rates, change detection and correlation instead of single snapshots.
+- Power-loss protection and SPOR testing protect data integrity.
+
+@quiz
+? Percentage Used shows 104%. What does this mean?
+- The drive has failed
++ The vendor's endurance estimate has been exceeded; the drive may still work
+- A firmware bug
+- The drive is 4% over capacity
+= Percentage Used is an estimate that can exceed 100%.
+? Which counter tells you how often power was lost without proper shutdown?
+- Power Cycles
++ Unsafe Shutdowns
+- Controller Busy Time
+- Available Spare
+= Unsafe Shutdowns counts power loss without a shutdown notification.
+? Interface CRC errors increase on a SATA drive. What is the most likely cause?
++ A cable or connector problem
+- NAND wear-out
+- Retention loss
+- Low spare blocks
+= CRC errors happen on the link, not in the flash.
+
+## lesson: SSD qualification and reliability evaluation | ssd-qualification
+!meta Intermediate to advanced | [Product qualification](@reliability/qualification-basics) and the lessons above | Educational explanation
+
+SSD qualification combines component reliability (NAND, controller, DRAM, capacitors, PCB) with **system behaviour**: firmware, workloads, power events and temperature. A drive with perfect NAND can still fail qualification because of a firmware bug in power-loss handling. This area is closest to my own professional exposure, so here I explain the generic, public engineering logic only.
+
+### JESD218: the reference for SSD endurance
+
+JEDEC **JESD218** defines SSD requirements and an endurance test method, and **JESD219** defines the workloads used to measure endurance. JESD218 defines two application classes:
+
+| | Client | Enterprise |
+| --- | --- | --- |
+| Active use (power on) | 40 °C, 8 hours/day | 55 °C, 24 hours/day |
+| Retention (power off) | 30 °C, 1 year | 40 °C, 3 months |
+| Functional failure requirement (FFR) | ≤ 3% | ≤ 3% |
+| UBER | ≤ 10^-15 | ≤ 10^-16 |
+
+**TBW (terabytes written)** is the rated amount of host data that can be written under the specified workload while still meeting these requirements. **DWPD** (drive writes per day) = TBW / (capacity × warranty days).
+
+### The building blocks of SSD qualification
+
+| Area | What is checked (concept) |
+| --- | --- |
+| Endurance | Write the rated TBW (or accelerated equivalent) with the standard workload, then verify UBER and retention |
+| Retention | High-temperature bakes after cycling, then read and check errors; Arrhenius conversion |
+| Read disturb | Repeated reads on targeted data; verify firmware refresh works |
+| Power | Power cycling, sudden power-off recovery (SPOR), brown-outs, PLP capacitor health |
+| Thermal | Operation across the temperature range, thermal throttling behaviour, cross-temperature write/read |
+| Environmental | Temperature cycling, humidity, shock and vibration (form-factor dependent) |
+| Interface and compatibility | PCIe/NVMe compliance, different hosts, OS and BIOS |
+| Firmware | Regression across releases, error injection, update and rollback |
+| Drive-level reliability demonstration | Many drives running for many hours to support MTBF/AFR claims with confidence bounds |
+| Data integrity | End-to-end data protection checks: every byte written is read back and verified |
+
+### Reading an SSD qualification result
+
+1. **Workload realism:** was endurance measured with a JESD219-style workload or a friendly sequential one? WAF can differ by several times.
+2. **Worst case combined:** end of endurance + retention bake + cross-temperature is where margins disappear.
+3. **SMART consistency:** did the health log tell the truth during the test (percentage used, spare, media errors)?
+4. **Failure analysis:** separate NAND, controller, firmware, power and handling causes. In system-level tests, firmware and power-handling issues are a common category, so they need their own debug path.
+5. **Statistics:** report drive-level failures with confidence bounds, not just "0 fails".
+
+### Reliability evaluation after release
+
+Qualification does not end at shipment. Field returns, telemetry (where customers allow it), and ongoing reliability monitoring (periodic sampling from production) feed back into firmware updates and process improvements. Weibull analysis of returns shows whether a problem is early-life or wear-out.
+
+### References
+
+- JEDEC JESD218, *Solid-State Drive (SSD) Requirements and Endurance Test Method*.
+- JEDEC JESD219, *Solid-State Drive (SSD) Endurance Workloads*.
+- NVM Express Base Specification.
+
+### Related topics
+
+[SSD validation](@ssd/ssd-validation) · [fio benchmarking](@ssd/fio-benchmarking) · [SMART and health monitoring](@reliability/smart-health)
+
+@takeaways
+- SSD qualification = component reliability + firmware + system behaviour.
+- JESD218 defines client and enterprise classes, FFR ≤ 3% and UBER limits; JESD219 defines workloads.
+- TBW depends on the workload; DWPD = TBW / (capacity × warranty days).
+- The hardest case combines end of endurance, retention and temperature.
+
+@quiz
+? What are the JESD218 retention conditions for client SSDs?
++ 30 °C for 1 year, power off
+- 40 °C for 3 months, power off
+- 55 °C for 1 year, power on
+- 85 °C for 1 week
+= Client: 30 °C, 1 year. Enterprise: 40 °C, 3 months.
+? A 1 TB drive is rated 600 TBW over a 5-year warranty. What is the DWPD?
+- 0.1
++ About 0.33
+- 1
+- 3
+= 600 / (1 × 1,825) ≈ 0.33 drive writes per day.
+? Why can a drive with excellent NAND still fail qualification?
+- NAND is never tested
++ Firmware, power-loss handling or other system issues can cause failures
+- Qualification ignores firmware
+- Because of DPPM rules
+= SSDs are systems; firmware and power behaviour are major risk areas.

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transistor wear-out: TDDB, BTI and HCI · NishantVerse</title>
+  <meta name="description" content="Transistor wear-out: TDDB, BTI and HCI — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/reliability-mechanisms-tddb-bti-hci.html">
+  <meta property="og:title" content="Transistor wear-out: TDDB, BTI and HCI · NishantVerse">
+  <meta property="og:description" content="Transistor wear-out: TDDB, BTI and HCI — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/reliability-mechanisms-tddb-bti-hci.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html" aria-current="page">Reliability</a>
+        <a href="research.html">Research</a>
+        <a href="reliability-labs.html">Labs</a>
+        <a href="learn.html">Learning Hub</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Semiconductor Reliability &amp; Quality</span><span class="toc-progress" data-course-progress="reliability"></span></summary>
+          <a class="toc-overview" href="reliability.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Reliability fundamentals</span><ol class="toc-lessons"><li><a href="reliability-fundamentals-what-is-reliability.html" data-lesson="reliability/what-is-reliability">What is reliability engineering?</a></li><li><a href="reliability-fundamentals-bathtub-fit-mttf.html" data-lesson="reliability/bathtub-fit-mttf">Bathtub curve, MTTF, MTBF, FIT and AFR</a></li><li><a href="reliability-fundamentals-confidence-intervals.html" data-lesson="reliability/confidence-intervals">Probability of failure and confidence intervals</a></li><li><a href="reliability-fundamentals-weibull-analysis.html" data-lesson="reliability/weibull-analysis">Weibull distribution and Weibull analysis</a></li><li><a href="reliability-fundamentals-accelerated-life-testing.html" data-lesson="reliability/accelerated-life-testing">Accelerated life testing and acceleration factors</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Semiconductor failure mechanisms</span><ol class="toc-lessons"><li><a href="reliability-mechanisms-failure-mechanisms.html" data-lesson="reliability/failure-mechanisms">A map of semiconductor failure mechanisms</a></li><li><a href="reliability-mechanisms-electromigration.html" data-lesson="reliability/electromigration">Electromigration, Black&#x27;s equation and stress migration</a></li><li><a href="reliability-mechanisms-tddb-bti-hci.html" data-lesson="reliability/tddb-bti-hci" aria-current="page" class="is-current">Transistor wear-out: TDDB, BTI and HCI</a></li><li><a href="reliability-mechanisms-package-reliability.html" data-lesson="reliability/package-reliability">Package reliability, thermal fatigue, ESD and latch-up</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Reliability testing and qualification</span><ol class="toc-lessons"><li><a href="reliability-qualification-qualification-basics.html" data-lesson="reliability/qualification-basics">Product qualification: the framework</a></li><li><a href="reliability-qualification-life-tests.html" data-lesson="reliability/life-tests">Life tests: HTOL, burn-in and ELFR</a></li><li><a href="reliability-qualification-environmental-tests.html" data-lesson="reliability/environmental-tests">Environmental and package stress tests</a></li><li><a href="reliability-qualification-test-planning.html" data-lesson="reliability/test-planning">Reliability test planning: sample size, duration and criteria</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>NAND and SSD reliability</span><ol class="toc-lessons"><li><a href="reliability-nand-ssd-nand-architecture-rel.html" data-lesson="reliability/nand-architecture-rel">NAND flash architecture through a reliability lens</a></li><li><a href="reliability-nand-ssd-endurance-retention.html" data-lesson="reliability/endurance-retention">Endurance, retention, read disturb and program disturb</a></li><li><a href="reliability-nand-ssd-ecc-rber-uber.html" data-lesson="reliability/ecc-rber-uber">Bad blocks, wear leveling, ECC, RBER and UBER</a></li><li><a href="reliability-nand-ssd-smart-health.html" data-lesson="reliability/smart-health">SMART parameters and SSD health monitoring</a></li><li><a href="reliability-nand-ssd-ssd-qualification.html" data-lesson="reliability/ssd-qualification">SSD qualification and reliability evaluation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Failure analysis and quality engineering</span><ol class="toc-lessons"><li><a href="reliability-fa-quality-fa-workflow.html" data-lesson="reliability/fa-workflow">The failure analysis workflow</a></li><li><a href="reliability-fa-quality-rca-8d.html" data-lesson="reliability/rca-8d">Root cause analysis and 8D problem solving</a></li><li><a href="reliability-fa-quality-fmea.html" data-lesson="reliability/fmea">FMEA and risk priority</a></li><li><a href="reliability-fa-quality-spc-control-charts.html" data-lesson="reliability/spc-control-charts">SPC and control charts</a></li><li><a href="reliability-fa-quality-doe-statistics.html" data-lesson="reliability/doe-statistics">DOE, correlation, regression and hypothesis testing</a></li><li><a href="reliability-fa-quality-python-reliability.html" data-lesson="reliability/python-reliability">Reliability data analysis with Python</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="reliability/tddb-bti-hci" data-course="reliability">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="reliability.html">Semiconductor Reliability &amp; Quality</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Semiconductor failure mechanisms · Lesson 3</p>
+        <h1>Transistor wear-out: TDDB, BTI and HCI</h1>
+        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p class="lesson-facts"><span><b>Level:</b> Intermediate to advanced</span><span><b>Prerequisites:</b> <a href="vlsi-devices-mosfet.html">How a MOSFET works</a> and <a href="reliability-fundamentals-weibull-analysis.html">Weibull analysis</a></span><span><b>Type:</b> Educational explanation</span></p>
+<p>These three mechanisms age the transistor itself. They are the main reason chips get guard-bands on voltage and frequency.</p>
+<h3 id="tddb-time-dependent-dielectric-breakdown">TDDB: time-dependent dielectric breakdown</h3>
+<p>The gate insulator is only a few nanometres thick, so even normal operation puts a strong field across it. The field and temperature slowly create <strong>traps</strong> (broken bonds) in the oxide. Each trap is harmless alone. When traps happen to line up and form a connected chain from gate to channel (a <strong>percolation path</strong>), current flows through the oxide: breakdown.</p>
+<ul><li><strong>Soft breakdown:</strong> a small leakage increase; a circuit may survive.</li><li><strong>Hard breakdown:</strong> a large, permanent leak; the transistor fails.</li><li><strong>SILC (stress-induced leakage current):</strong> leakage rises before breakdown as traps build up.</li></ul>
+<p>Field acceleration models argue about how to extrapolate: the <strong>E-model</strong> (thermochemical, log life linear in field), the <strong>1/E model</strong> (anode hole injection) and the <strong>power-law voltage model</strong> for thin oxides. They agree at high stress but give very different answers at use voltage, so the model choice is a real engineering decision.</p>
+<p><strong>Area scaling:</strong> a bigger oxide area has more chances to break. For Weibull with slope β: <code>t1 / t2 = (A2 / A1)^(1/β)</code>. That is how results from a small test capacitor are scaled to a full chip with billions of transistors.</p>
+<p>I reviewed a recent paper that simulates TDDB in 3 nm nanosheet transistors, including self-heating and corner rounding: <a href="research-tddb-nanosheet-self-heating.html">read the review</a>.</p>
+<h3 id="bti-bias-temperature-instability">BTI: bias temperature instability</h3>
+<p>When a transistor is held <strong>on</strong> at elevated temperature, charge gets trapped at the interface and in the gate dielectric, and the <strong>threshold voltage (Vth) shifts</strong>. The transistor becomes slower.</p>
+<ul><li><strong>NBTI:</strong> pMOS under negative gate bias. Historically the main one.</li><li><strong>PBTI:</strong> nMOS under positive bias, became important with high-k gate stacks.</li><li><strong>Recovery:</strong> when the stress is removed, part of the shift recovers. So measurements must be fast, or the shift is underestimated.</li><li>ΔVth usually grows as a small power of time (ΔVth ∝ t^n with n well below 1), so it slows down but never fully stops.</li></ul>
+<p>Circuit impact: timing paths get slower over years. Designers use <strong>aging-aware timing</strong> (derating or aged libraries) so the chip still meets frequency at end of life.</p>
+<h3 id="hci-hot-carrier-injection-hot-carrier-degradation">HCI: hot carrier injection (hot carrier degradation)</h3>
+<p>Near the drain, carriers gain high energy from the lateral field. Some hit the silicon/oxide interface and create damage or get trapped. This shifts Vth and reduces drive current. HCI happens mainly <strong>while the transistor switches</strong> (both high current and high drain voltage), so it depends on switching activity and slew rates. In the nanosheet TDDB paper, the authors make the same point: in an inverter, hot carrier degradation dominates during transitions, while TDDB and BTI dominate while the output is held.</p>
+<h3 id="why-it-matters-for-a-quality-and-reliability-engineer">Why it matters for a quality and reliability engineer</h3>
+<ul><li>These mechanisms set the <strong>maximum operating voltage</strong> and the <strong>voltage/temperature guard-bands</strong>.</li><li>HTOL qualification (chapter 3) exercises all three at once, at high voltage and temperature.</li><li>Ring oscillators and test transistors on scribe lines are used to monitor them across lots.</li><li>A frequency drop seen in the field after years can be an aging signature, not a defect.</li></ul>
+<h3 id="references">References</h3>
+<ul><li>J. W. McPherson and H. C. Mogul, &quot;Underlying physics of the thermochemical E model in describing low-field time-dependent dielectric breakdown in SiO2 thin films,&quot; Journal of Applied Physics, 1998.</li><li>R. Degraeve et al., &quot;New insights in the relation between electron trap generation and the statistical properties of oxide breakdown,&quot; IEEE Transactions on Electron Devices, 1998.</li><li>JEDEC JESD92 (TDDB characterisation) and JEP122.</li></ul>
+<h3 id="related-topics">Related topics</h3>
+<p><a href="vlsi-devices-finfet-gaa-cfet.html">FinFET, nanosheets and CFET</a> · <a href="reliability-qualification-life-tests.html">Life tests: HTOL, burn-in and ELFR</a></p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>TDDB: traps form a percolation path through the gate oxide; Weibull statistics with area scaling.</li><li>BTI: Vth shift under bias and temperature, with partial recovery.</li><li>HCI: damage from energetic carriers near the drain during switching.</li><li>Model choice for extrapolation (E, 1/E, power law) is a real engineering decision.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Why must BTI measurements be fast?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="1">Part of the Vth shift recovers when stress is removed</button></li><li><button type="button" class="quiz-opt" data-correct="0">The tester overheats</button></li><li><button type="button" class="quiz-opt" data-correct="0">BTI only lasts a few seconds</button></li><li><button type="button" class="quiz-opt" data-correct="0">It is required by ESD rules</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Part of the Vth shift recovers when stress is removed. Slow measurements let the shift recover and underestimate degradation.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> A bigger gate oxide area at the same stress will have...</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">A longer TDDB life</button></li><li><button type="button" class="quiz-opt" data-correct="1">A shorter TDDB life</button></li><li><button type="button" class="quiz-opt" data-correct="0">The same life</button></li><li><button type="button" class="quiz-opt" data-correct="0">No breakdown</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> A shorter TDDB life. More area means more chances for a weak spot: t1/t2 = (A2/A1)^(1/β).</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> When does HCI mainly happen?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">While the transistor is off</button></li><li><button type="button" class="quiz-opt" data-correct="1">While it switches, with high current and drain voltage</button></li><li><button type="button" class="quiz-opt" data-correct="0">Only during storage</button></li><li><button type="button" class="quiz-opt" data-correct="0">Only during ESD events</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> While it switches, with high current and drain voltage. Hot carriers are created by the high lateral field when current flows.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="reliability/tddb-bti-hci">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="reliability-mechanisms-electromigration.html"><small>← Previous</small>Electromigration, Black&#x27;s equation and stress migration</a><a class="pager-next" href="reliability-mechanisms-package-reliability.html"><small>Next →</small>Package reliability, thermal fatigue, ESD and latch-up</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
+            <p>Explore. Learn. Build. Share.</p>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
+            <a href="projects.html">Projects</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
+            <a href="search.html">Search</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

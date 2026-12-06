@@ -471,3 +471,60 @@ DIAGRAMS["rx-latent"] = _svg("Known classes form clusters in the latent space; a
     '<text class="t" x="130" y="128" text-anchor="middle">Ring</text><text class="t" x="300" y="214" text-anchor="middle">Normal</text><text class="t" x="470" y="120" text-anchor="middle">GeoScratch</text>',
     '<circle cx="545" cy="190" r="7" fill="#ff8a8a"/><text class="h" x="532" y="194" text-anchor="end">new pattern → Novel</text>',
     '<text class="s" x="24" y="30">level curves of the GMM fitted on 128-number latent vectors (drawn in 2D)</text>']))
+
+
+# ---------------------------------------------------------------- Reliability knowledge base
+DIAGRAMS["rel-qual-flow"] = boxes_flow("Generic product qualification flow, illustrative only", [
+    ("Requirements", "mission profile, targets"), ("Risk & test plan", "FMEA, tests, samples"),
+    ("Samples & baseline", "lots, pre-stress test"), ("Stress & monitor", "read-points, logs"),
+    ("Post-stress test", "drift vs baseline"), ("FA & statistics", "mechanism, FIT, CI"),
+    ("Decision & report", "pass, actions, fail")], cols=4, bw=150, gx=22)
+
+DIAGRAMS["rel-bathtub"] = _svg("Bathtub curve of failure rate versus time", 640, 230, "".join([
+    '<path class="l" d="M60 20 V190 H620"/>',
+    '<path d="M62 40 C110 150 150 165 220 168 L450 168 C520 166 560 140 610 50" stroke="#f0d48e" stroke-width="3" fill="none"/>',
+    '<path class="l" d="M220 30 V190 M450 30 V190" stroke-dasharray="4 4" opacity="0.5"/>',
+    '<text class="h" x="140" y="40" text-anchor="middle">Infant mortality</text><text class="s" x="140" y="56" text-anchor="middle">falling rate, β &lt; 1</text>',
+    '<text class="h" x="335" y="140" text-anchor="middle">Useful life</text><text class="s" x="335" y="156" text-anchor="middle">low constant rate, β ≈ 1</text>',
+    '<text class="h" x="535" y="40" text-anchor="middle">Wear-out</text><text class="s" x="535" y="56" text-anchor="middle">rising rate, β &gt; 1</text>',
+    '<text class="s" x="340" y="214" text-anchor="middle">time →</text><text class="s" x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle">failure rate</text>']))
+
+DIAGRAMS["rel-weibull-beta"] = _svg("Weibull hazard rate for beta below, equal to and above one", 640, 220, "".join([
+    '<path class="l" d="M60 20 V180 H620"/>',
+    '<path d="M64 30 C120 120 250 150 610 160" stroke="#8ef0b3" stroke-width="2.5" fill="none"/>',
+    '<path d="M64 120 H610" stroke="#9dc5ff" stroke-width="2.5" fill="none"/>',
+    '<path d="M64 178 C300 170 480 120 610 30" stroke="#f0d48e" stroke-width="2.5" fill="none"/>',
+    '<text class="h" x="200" y="150">β &lt; 1: early failures</text><text class="h" x="400" y="110">β = 1: random</text><text class="h" x="470" y="60">β &gt; 1: wear-out</text>',
+    '<text class="s" x="340" y="205" text-anchor="middle">time →</text><text class="s" x="18" y="100" transform="rotate(-90 18 100)" text-anchor="middle">hazard rate</text>']))
+
+
+def _bumps(y0, n, h, color):
+    w = 560 / n
+    return "".join(f'<path d="M{60+i*w+4} {y0} Q{60+i*w+w/2} {y0-h} {60+(i+1)*w-4} {y0}" stroke="{color}" stroke-width="1.8" fill="none"/>' for i in range(n))
+
+
+DIAGRAMS["rel-vt-states"] = _svg("Threshold voltage states for SLC, TLC and QLC in the same voltage window", 640, 230, "".join([
+    '<text class="t" x="10" y="52">SLC</text>', _bumps(60, 2, 40, "#8ef0b3"),
+    '<text class="t" x="10" y="122">TLC</text>', _bumps(130, 8, 40, "#9dc5ff"),
+    '<text class="t" x="10" y="192">QLC</text>', _bumps(200, 16, 40, "#f0d48e"),
+    '<text class="s" x="340" y="224" text-anchor="middle">threshold voltage window →  (narrower gaps = less margin for drift)</text>']))
+
+DIAGRAMS["rel-fa-flow"] = boxes_flow("Generic failure analysis flow from non-destructive to destructive", [
+    ("History", "symptom, lot, logs"), ("Verify failure", "retest, repeatable?"),
+    ("Non-destructive", "optical, X-ray, CSAM"), ("Electrical", "curve trace, bit maps"),
+    ("Fault isolation", "thermal, emission, OBIRCH"), ("Decap & deprocess", "open, delayer"),
+    ("Physical analysis", "SEM, FIB, TEM, EDX"), ("Root cause", "evidence chain, report")], cols=4, bw=150, gx=22)
+
+DIAGRAMS["rel-8d"] = boxes_flow("The 8D problem-solving steps", [
+    ("D0 Plan", "emergency response"), ("D1 Team", "cross-functional"), ("D2 Describe", "5W2H, is / is-not"),
+    ("D3 Contain", "protect customer"), ("D4 Root cause", "occur + escape"), ("D5 Choose fix", "verify it works"),
+    ("D6 Implement", "validate in production"), ("D7 Prevent", "FMEA, control plan"), ("D8 Recognise", "close the 8D")], cols=3)
+
+_cc = [118, 110, 124, 105, 116, 120, 108, 112, 100, 96, 92, 94, 90, 88, 86]
+DIAGRAMS["rel-control-chart"] = _svg("Control chart where eight points in a row sit on one side of the centre line", 640, 220, "".join([
+    '<path d="M40 40 H620" stroke="#ff8a8a" stroke-dasharray="6 4"/><text class="s" x="622" y="36" text-anchor="end">UCL</text>',
+    '<path d="M40 110 H620" stroke="#9dc5ff"/><text class="s" x="622" y="106" text-anchor="end">centre</text>',
+    '<path d="M40 180 H620" stroke="#ff8a8a" stroke-dasharray="6 4"/><text class="s" x="622" y="196" text-anchor="end">LCL</text>',
+    '<path class="l" d="M' + " L".join(f"{60+i*38} {y}" for i, y in enumerate(_cc)) + '"/>',
+    "".join(f'<circle cx="{60+i*38}" cy="{y}" r="4" fill="{"#f0d48e" if i >= 7 else "#8ef0b3"}"/>' for i, y in enumerate(_cc)),
+    '<text class="h" x="420" y="70">8 points below centre: process shifted</text>']))

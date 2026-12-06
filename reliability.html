@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semiconductor Reliability &amp; Quality · NishantVerse</title>
+  <meta name="description" content="Semiconductor Reliability &amp; Quality: My structured reliability handbook: the statistics of failure, semiconductor failure mechanisms, testing and qualification, NAND and SSD reliability, and failure analysis with quality tools.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/reliability.html">
+  <meta property="og:title" content="Semiconductor Reliability &amp; Quality · NishantVerse">
+  <meta property="og:description" content="Semiconductor Reliability &amp; Quality: My structured reliability handbook: the statistics of failure, semiconductor failure mechanisms, testing and qualification, NAND and SSD reliability, and failure analysis with quality tools.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/reliability.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html" aria-current="page">Reliability</a>
+        <a href="research.html">Research</a>
+        <a href="reliability-labs.html">Labs</a>
+        <a href="learn.html">Learning Hub</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <span>Semiconductor Reliability &amp; Quality</span></nav>
+        <p class="section-kicker">Knowledge base · Reliability</p>
+        <h1>Semiconductor Reliability &amp; Quality</h1>
+        <p class="lede">My structured reliability handbook: the statistics of failure, semiconductor failure mechanisms, testing and qualification, NAND and SSD reliability, and failure analysis with quality tools.</p>
+        <div class="course-stats"><span><b>5</b> chapters</span><span><b>24</b> lessons</span><span><b>~1.4</b> hours of reading</span><span>Level: Beginner to industry level</span></div>
+        <div class="progress-line" data-course-bar="reliability" data-total="24"><span></span></div>
+        <p class="muted progress-text" data-course-text="reliability"></p>
+        <div class="actions"><a class="btn btn-primary" href="reliability-fundamentals-what-is-reliability.html">Start lesson 1</a><a class="btn btn-ghost" href="#chapters">See all chapters</a></div>
+      </div>
+    </section>
+    <section class="section"><div class="wrap prose course-intro"><p>This is the core of NishantVerse. I wrote it as a structured knowledge base, not a set of random articles. A new engineer should be able to start at chapter 1 and reach an industry-level understanding of how chips and storage products fail, how reliability is measured, and how a quality team turns data into decisions.</p>
+<p>Every lesson shows its level, prerequisites and type at the top, ends with key takeaways and a quiz, and lists references and related topics. Where it helps, I add a worked calculation or a short Python snippet. Equations always come with their assumptions and units.</p>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 706 196" role="img" aria-label="Generic product qualification flow, illustrative only" xmlns="http://www.w3.org/2000/svg"><title>Generic product qualification flow, illustrative only</title><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><rect class="a" x="20" y="20" width="150" height="58" rx="10"/><text class="h" x="95.0" y="44" text-anchor="middle">Requirements</text><text class="s" x="95.0" y="63" text-anchor="middle">mission profile, targets</text><rect class="b" x="192" y="20" width="150" height="58" rx="10"/><text class="h" x="267.0" y="44" text-anchor="middle">Risk & test plan</text><text class="s" x="267.0" y="63" text-anchor="middle">FMEA, tests, samples</text><rect class="b" x="364" y="20" width="150" height="58" rx="10"/><text class="h" x="439.0" y="44" text-anchor="middle">Samples & baseline</text><text class="s" x="439.0" y="63" text-anchor="middle">lots, pre-stress test</text><rect class="b" x="536" y="20" width="150" height="58" rx="10"/><text class="h" x="611.0" y="44" text-anchor="middle">Stress & monitor</text><text class="s" x="611.0" y="63" text-anchor="middle">read-points, logs</text><rect class="b" x="536" y="118" width="150" height="58" rx="10"/><text class="h" x="611.0" y="142" text-anchor="middle">Post-stress test</text><text class="s" x="611.0" y="161" text-anchor="middle">drift vs baseline</text><rect class="b" x="364" y="118" width="150" height="58" rx="10"/><text class="h" x="439.0" y="142" text-anchor="middle">FA & statistics</text><text class="s" x="439.0" y="161" text-anchor="middle">mechanism, FIT, CI</text><rect class="a" x="192" y="118" width="150" height="58" rx="10"/><text class="h" x="267.0" y="142" text-anchor="middle">Decision & report</text><text class="s" x="267.0" y="161" text-anchor="middle">pass, actions, fail</text><path class="l" d="M170 49.0 L189 49.0" marker-end="url(#ar)"/><path class="l" d="M342 49.0 L361 49.0" marker-end="url(#ar)"/><path class="l" d="M514 49.0 L533 49.0" marker-end="url(#ar)"/><path class="l" d="M611.0 78 L611.0 115" marker-end="url(#ar)"/><path class="l" d="M536 147.0 L517 147.0" marker-end="url(#ar)"/><path class="l" d="M364 147.0 L345 147.0" marker-end="url(#ar)"/></svg><figcaption>A generic, illustrative product qualification flow. A real company&#x27;s or product&#x27;s flow can be different.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<h3 id="how-the-knowledge-base-is-organised">How the knowledge base is organised</h3>
+<ol><li><strong>Reliability fundamentals:</strong> the language and statistics of failure.</li><li><strong>Semiconductor failure mechanisms:</strong> how transistors, wires and packages wear out.</li><li><strong>Reliability testing and qualification:</strong> how stress tests are planned and judged.</li><li><strong>NAND and SSD reliability:</strong> my primary domain.</li><li><strong>Failure analysis and quality engineering:</strong> FA, RCA, 8D, FMEA, SPC, DOE and data analysis.</li></ol>
+<p>Want to practise? The <a href="reliability-labs.html">Engineering Labs</a> have interactive Weibull, FIT, NAND, SMART and failure-analysis tools that run in your browser on synthetic data.</p>
+<p class="callout callout-note"><strong>Note:</strong> Everything here is public, textbook-level knowledge and published standards, explained in my own words. It contains no employer data, internal limits or confidential procedures. Standards are described as concepts only; always use the current official document for real work.</p></div></section>
+    <section class="section" id="chapters"><div class="wrap"><h2>Chapters and lessons</h2><div class="chapter-grid"><section class="chapter-card"><h3><span class="toc-num">1</span>Reliability fundamentals</h3><p class="muted">The language and statistics of failure: what reliability means, failure rates, confidence, Weibull and acceleration.</p><ol class="lesson-list"><li><a href="reliability-fundamentals-what-is-reliability.html" data-lesson="reliability/what-is-reliability"><span>1.1 What is reliability engineering?</span><small>4 min</small></a></li><li><a href="reliability-fundamentals-bathtub-fit-mttf.html" data-lesson="reliability/bathtub-fit-mttf"><span>1.2 Bathtub curve, MTTF, MTBF, FIT and AFR</span><small>3 min</small></a></li><li><a href="reliability-fundamentals-confidence-intervals.html" data-lesson="reliability/confidence-intervals"><span>1.3 Probability of failure and confidence intervals</span><small>4 min</small></a></li><li><a href="reliability-fundamentals-weibull-analysis.html" data-lesson="reliability/weibull-analysis"><span>1.4 Weibull distribution and Weibull analysis</span><small>4 min</small></a></li><li><a href="reliability-fundamentals-accelerated-life-testing.html" data-lesson="reliability/accelerated-life-testing"><span>1.5 Accelerated life testing and acceleration factors</span><small>4 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">2</span>Semiconductor failure mechanisms</h3><p class="muted">How transistors, wires and packages physically wear out, and the models used to predict their lifetime.</p><ol class="lesson-list"><li><a href="reliability-mechanisms-failure-mechanisms.html" data-lesson="reliability/failure-mechanisms"><span>2.1 A map of semiconductor failure mechanisms</span><small>3 min</small></a></li><li><a href="reliability-mechanisms-electromigration.html" data-lesson="reliability/electromigration"><span>2.2 Electromigration, Black&#x27;s equation and stress migration</span><small>3 min</small></a></li><li><a href="reliability-mechanisms-tddb-bti-hci.html" data-lesson="reliability/tddb-bti-hci"><span>2.3 Transistor wear-out: TDDB, BTI and HCI</span><small>4 min</small></a></li><li><a href="reliability-mechanisms-package-reliability.html" data-lesson="reliability/package-reliability"><span>2.4 Package reliability, thermal fatigue, ESD and latch-up</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">3</span>Reliability testing and qualification</h3><p class="muted">How a reliability engineer plans, runs and judges stress tests, and how qualification decisions are made.</p><ol class="lesson-list"><li><a href="reliability-qualification-qualification-basics.html" data-lesson="reliability/qualification-basics"><span>3.1 Product qualification: the framework</span><small>4 min</small></a></li><li><a href="reliability-qualification-life-tests.html" data-lesson="reliability/life-tests"><span>3.2 Life tests: HTOL, burn-in and ELFR</span><small>3 min</small></a></li><li><a href="reliability-qualification-environmental-tests.html" data-lesson="reliability/environmental-tests"><span>3.3 Environmental and package stress tests</span><small>3 min</small></a></li><li><a href="reliability-qualification-test-planning.html" data-lesson="reliability/test-planning"><span>3.4 Reliability test planning: sample size, duration and criteria</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">4</span>NAND and SSD reliability</h3><p class="muted">My primary domain: how NAND cells wear out and lose data, how SSDs hide it with ECC and firmware, and how drives are qualified and monitored.</p><ol class="lesson-list"><li><a href="reliability-nand-ssd-nand-architecture-rel.html" data-lesson="reliability/nand-architecture-rel"><span>4.1 NAND flash architecture through a reliability lens</span><small>3 min</small></a></li><li><a href="reliability-nand-ssd-endurance-retention.html" data-lesson="reliability/endurance-retention"><span>4.2 Endurance, retention, read disturb and program disturb</span><small>4 min</small></a></li><li><a href="reliability-nand-ssd-ecc-rber-uber.html" data-lesson="reliability/ecc-rber-uber"><span>4.3 Bad blocks, wear leveling, ECC, RBER and UBER</span><small>4 min</small></a></li><li><a href="reliability-nand-ssd-smart-health.html" data-lesson="reliability/smart-health"><span>4.4 SMART parameters and SSD health monitoring</span><small>4 min</small></a></li><li><a href="reliability-nand-ssd-ssd-qualification.html" data-lesson="reliability/ssd-qualification"><span>4.5 SSD qualification and reliability evaluation</span><small>3 min</small></a></li></ol></section><section class="chapter-card"><h3><span class="toc-num">5</span>Failure analysis and quality engineering</h3><p class="muted">From a failed unit to a root cause and a lasting fix: FA, RCA, 8D, FMEA, SPC, DOE and data analysis with Python.</p><ol class="lesson-list"><li><a href="reliability-fa-quality-fa-workflow.html" data-lesson="reliability/fa-workflow"><span>5.1 The failure analysis workflow</span><small>3 min</small></a></li><li><a href="reliability-fa-quality-rca-8d.html" data-lesson="reliability/rca-8d"><span>5.2 Root cause analysis and 8D problem solving</span><small>3 min</small></a></li><li><a href="reliability-fa-quality-fmea.html" data-lesson="reliability/fmea"><span>5.3 FMEA and risk priority</span><small>3 min</small></a></li><li><a href="reliability-fa-quality-spc-control-charts.html" data-lesson="reliability/spc-control-charts"><span>5.4 SPC and control charts</span><small>3 min</small></a></li><li><a href="reliability-fa-quality-doe-statistics.html" data-lesson="reliability/doe-statistics"><span>5.5 DOE, correlation, regression and hypothesis testing</span><small>3 min</small></a></li><li><a href="reliability-fa-quality-python-reliability.html" data-lesson="reliability/python-reliability"><span>5.6 Reliability data analysis with Python</span><small>3 min</small></a></li></ol></section></div></div></section>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
+            <p>Explore. Learn. Build. Share.</p>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
+            <a href="projects.html">Projects</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
+            <a href="search.html">Search</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

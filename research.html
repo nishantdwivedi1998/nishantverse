@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Explained · NishantVerse</title>
-  <meta name="description" content="Industry-level explainers of recent semiconductor research papers on device reliability, quality and yield, written in simple words.">
+  <meta name="description" content="Engineering reviews of semiconductor reliability and quality research papers: problem, gap, method, data, results, limitations and my perspective.">
   <meta name="theme-color" content="#101827">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/research.html">
   <meta property="og:title" content="Research Explained · NishantVerse">
-  <meta property="og:description" content="Industry-level explainers of recent semiconductor research papers on device reliability, quality and yield, written in simple words.">
+  <meta property="og:description" content="Engineering reviews of semiconductor reliability and quality research papers: problem, gap, method, data, results, limitations and my perspective.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/research.html">
   <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
@@ -45,14 +45,12 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
         <nav class="primary" id="site-nav">
         <a href="index.html">Home</a>
-        <a href="explore.html">Courses</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html">Reliability</a>
         <a href="research.html" aria-current="page">Research</a>
-        <a href="news.html">News</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="labs.html">Labs</a>
-        <a href="mock-tests.html">Mock Tests</a>
+        <a href="reliability-labs.html">Labs</a>
+        <a href="learn.html">Learning Hub</a>
         <a href="search.html">Search</a>
-        <a href="projects.html">Projects</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
         </nav>
@@ -62,38 +60,40 @@
       
     <section class="page-hero">
       <div class="wrap prose">
-        <p class="section-kicker">Research Explained · for industry</p>
-        <h1>Research papers, explained simply</h1>
-        <p class="lede">The courses on this site are for students and engineers who are preparing and learning. This section is the industry-level part: I pick real, recent research papers on problems the semiconductor industry is still working on, starting with my own areas, VLSI and quality and reliability, and explain them in plain words.</p>
+        <p class="section-kicker">01 · Engineering Expertise · Research Explained</p>
+        <h1>Research paper reviews</h1>
+        <p class="lede">My goal here is not to summarise papers. It is to read them the way an engineer should: understand the problem, check the method and the data, challenge the results, and ask what it would mean in a real reliability or quality workflow. I prefer fewer papers with deeper analysis.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Reviews</p><h2>Published reviews</h2></div></div>
         <div class="grid grid-2"><a class="card rx-card" href="research-tddb-nanosheet-self-heating.html"><div class="meta"><span class="badge">Device reliability</span> IEEE Access · 2023</div><h3>Why heat and corner shape shorten gate oxide life in 3 nm nanosheet transistors</h3><p>Gate-all-around nanosheets trap heat and have curved channel corners. This paper simulates how both effects shorten the life of the gate insulator, and shows why a DC stress test on one transistor can be far too pessimistic for a real circuit.</p><p class="rx-paper small muted">Paper: Self-Heating and Corner Rounding Effects on Time Dependent Dielectric Breakdown of Stacked Multi-Nanosheet FETs</p></a><a class="card rx-card" href="research-wafer-map-open-set.html"><div class="meta"><span class="badge">ML for quality and yield</span> Pattern Recognition · 2022</div><h3>Catching new defect patterns on wafer maps with deep open-set recognition</h3><p>A real fab problem: sort wafer defect maps into known failure patterns and also flag patterns nobody has seen before. The authors use a sparse CNN on full-resolution defect coordinates and a Gaussian mixture model on its features, tested on 31,893 maps from an STMicroelectronics plant.</p><p class="rx-paper small muted">Paper: Deep Open-Set Recognition for Silicon Wafer Production Monitoring</p></a></div>
       </div>
     </section>
-    <section class="section">
+    <section class="section" id="themes">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Research themes</p><h2>Data-Driven Reliability Engineering for NAND Flash and SSD Systems</h2>
+          <p class="muted">My primary research theme. It joins my practical domain, NAND and SSD reliability, with my supporting skill, data analysis and AI. Track A comes first; Track C is the supporting specialisation.</p></div></div>
+        <div class="grid grid-3"><div class="card track-card"><p class="meta">Track A · primary</p><h3>SSD &amp; NAND Reliability</h3><ul><li>NAND flash retention and data degradation · <a href="reliability-nand-ssd-endurance-retention.html">notes</a></li><li>Read disturb and program disturb · <a href="reliability-nand-ssd-endurance-retention.html">notes</a></li><li>RBER and ECC-based reliability monitoring · <a href="reliability-nand-ssd-ecc-rber-uber.html">notes</a></li><li>Wear-out modelling and endurance prediction · <a href="reliability-labs.html#lab-nand">lab</a></li><li>SSD health monitoring using SMART parameters · <a href="reliability-nand-ssd-smart-health.html">notes</a> · <a href='reliability-labs.html#lab-smart'>lab</a></li><li>Reliability of QLC NAND <span class="badge badge-soon">Planned</span></li></ul></div><div class="card track-card"><p class="meta">Track B</p><h3>Semiconductor Reliability</h3><ul><li>TDDB lifetime modelling · <a href='research-tddb-nanosheet-self-heating.html'>paper review</a> · <a href="reliability-mechanisms-tddb-bti-hci.html">notes</a></li><li>Electromigration and lifetime prediction · <a href="reliability-mechanisms-electromigration.html">notes</a></li><li>Thermal stress and device reliability · <a href="reliability-mechanisms-package-reliability.html">notes</a></li><li>Failure mechanism identification · <a href="reliability-mechanisms-failure-mechanisms.html">notes</a> · <a href='reliability-labs.html#lab-fa'>FA tree</a></li><li>Statistical reliability modelling · <a href="reliability-fundamentals-weibull-analysis.html">notes</a> · <a href='reliability-labs.html#lab-weibull'>lab</a></li></ul></div><div class="card track-card"><p class="meta">Track C · supporting</p><h3>AI for Quality &amp; Reliability</h3><ul><li>Anomaly detection in engineering data · <a href="reliability-labs.html#lab-smart">lab</a></li><li>Wafer map defect classification · <a href="research-wafer-map-open-set.html">paper review</a></li><li>Explainable AI for failure analysis <span class="badge badge-soon">Planned</span></li><li>Predictive maintenance and health monitoring · <a href="reliability-nand-ssd-smart-health.html">notes</a></li><li>LLM-assisted engineering knowledge retrieval <span class="badge badge-soon">Planned</span></li></ul></div></div>
+      </div>
+    </section>
+    <section class="section" id="method">
       <div class="wrap grid grid-2">
         <div class="prose">
-          <h2>How every explainer is built</h2>
+          <h2>How I read a paper: 3 passes</h2>
           <ol>
-            <li>The full citation and a link to the original paper</li>
-            <li>A 3-line TL;DR</li>
-            <li>The background terms, explained simply</li>
-            <li>The problem, and why it matters in industry</li>
-            <li>What the authors did, step by step</li>
-            <li>Key results, using the paper's own numbers</li>
-            <li>My take: strengths and limitations</li>
-            <li>What's next</li>
-            <li>What it means for a quality or reliability engineer</li>
-            <li>A glossary box and a short quiz</li>
+            <li><strong>Pass 1: understand the problem.</strong> Abstract, introduction, conclusion and figures. What problem are the authors solving, and why now?</li>
+            <li><strong>Pass 2: understand the method.</strong> Methodology, equations, experiment setup, datasets and baseline comparisons, in detail.</li>
+            <li><strong>Pass 3: think like an engineer.</strong> Challenge the results. Is the dataset representative? Is the comparison fair? Would it work in production? Is there another explanation?</li>
           </ol>
+          <h3>My rules</h3>
+          <p>I pick peer-reviewed papers, preferably open access so you can read the original too. Numbers come from the paper and I keep them separate from my own opinions and my own synthetic experiments. Every review gives the DOI. Diagrams are my own simple sketches.</p>
         </div>
-        <div class="placeholder">
-          <span class="badge badge-live">My rules</span>
-          <h3>How I choose and explain papers</h3>
-          <p>I pick peer-reviewed papers from the last few years, preferably open access so you can read the original too. I read each paper fully before writing. Numbers come from the paper. Where I give my own opinion or industry context, I say so. Diagrams are my own simple sketches.</p>
-          <p>New to the basics? Start with the <a href="vlsi.html">VLSI &amp; Semiconductors</a> and <a href="ai-ml.html">AI &amp; ML</a> courses, then come back here.</p>
+        <div class="prose">
+          <h2>The review template</h2>
+          <ol class="template-list"><li><strong>Paper information:</strong> title, authors, journal or conference, year and DOI.</li><li><strong>Executive summary:</strong> the main contribution in 3 to 5 lines.</li><li><strong>Industry problem:</strong> why this matters in real production or products.</li><li><strong>Research gap:</strong> what earlier methods could not do.</li><li><strong>Proposed method:</strong> what the authors did that is new.</li><li><strong>Technical deep dive:</strong> the terms, equations, architecture or physics.</li><li><strong>Dataset and experimental setup:</strong> where the data came from, sample size, conditions and baselines.</li><li><strong>Key results:</strong> the paper's actual numbers and what they mean.</li><li><strong>What I learned:</strong> what changed in my own thinking.</li><li><strong>Strengths and Limitations:</strong> what is solid, and what is assumed or missing.</li><li><strong>My engineering perspective:</strong> how it could be used in a real engineering workflow.</li><li><strong>Future work:</strong> the authors' next steps and my own ideas, clearly separated.</li><li><strong>References:</strong> the original paper and supporting sources.</li></ol>
+          <p class="small muted">Each review also ends with a glossary box and a short quiz. New to the basics? Start with the <a href="reliability.html">reliability knowledge base</a>.</p>
         </div>
       </div>
     </section>
@@ -103,28 +103,37 @@
         <div class="footer-grid">
           <div>
             <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
             <p>Explore. Learn. Build. Share.</p>
-            <p>Making complex technology simple for everyone.</p>
           </div>
           <div class="footer-links">
-            <a href="explore.html">All courses</a>
-            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
-            <a href="comp-arch.html">Computer Architecture</a>
-            <a href="ai-ml.html">AI &amp; ML</a>
-            <a href="ssd.html">SSD &amp; Storage</a>
-            <a href="roadmaps.html">Learning roadmaps</a>
-          </div>
-          <div class="footer-links">
-            <a href="about.html">About</a>
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
             <a href="projects.html">Projects</a>
-            <a href="contact.html">Contact</a>
-            <a href="news.html">Tech news</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
             <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
             <a href="search.html">Search</a>
-            <a href="articles.html">Short articles</a>
             <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
         <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
       </div>
     </footer>

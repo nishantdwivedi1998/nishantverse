@@ -15,15 +15,24 @@ BASE = "https://nishantdwivedi1998.github.io/nishantverse"
 TAGLINE = "Explore. Learn. Build. Share."
 ALT_TAGLINE = "Making complex technology simple for everyone."
 POSITIONING = (
-    "NishantVerse is a personal technology and learning platform dedicated to making "
-    "complex engineering topics easier to understand. It brings together AI/ML, VLSI, "
-    "semiconductor technology, SSD storage, programming, interview preparation and "
-    "future innovations — through practical tutorials, roadmaps, projects and research insights."
+    "NishantVerse is my Semiconductor Reliability & Quality Engineering knowledge portfolio. "
+    "SSD and NVM reliability is my primary domain, and data analysis and AI are my supporting skills. "
+    "Alongside it sits a Learning Hub with free courses on VLSI, computer architecture, AI/ML, SSDs, programming and interview preparation."
 )
 INTRO = (
-    "A technology enthusiast exploring AI, Machine Learning, VLSI, "
-    "Semiconductor Engineering and emerging technologies."
+    "I explore how semiconductor devices and storage systems fail, how reliability is evaluated, "
+    "and how engineering data can help identify risks and improve product quality."
 )
+CORE_MESSAGE = (
+    "I don't just learn semiconductor technology. I study how devices fail, how reliability is measured, "
+    "how engineering data reveals patterns, and how research can lead to better engineering decisions."
+)
+DISCLAIMER = (
+    "NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal "
+    "learning, analysis and research interests. It does not represent the views, confidential information or official "
+    "engineering practices of any employer."
+)
+GITHUB = "https://github.com/nishantdwivedi1998"
 FULL_NAME = "Nishant Dwivedi"
 LINKEDIN = "https://www.linkedin.com/in/nishant-dwivedi-4a2036184"
 LOCATION = "Hyderabad, Telangana, India"
@@ -40,17 +49,22 @@ def portrait_html(eager=True):
 
 NAV = [
     ("Home", "index.html"),
-    ("Courses", "explore.html"),
+    ("Expertise", "expertise.html"),
+    ("Reliability", "reliability.html"),
     ("Research", "research.html"),
-    ("News", "news.html"),
-    ("Glossary", "glossary.html"),
-    ("Labs", "labs.html"),
-    ("Mock Tests", "mock-tests.html"),
+    ("Labs", "reliability-labs.html"),
+    ("Learning Hub", "learn.html"),
     ("Search", "search.html"),
-    ("Projects", "projects.html"),
     ("About", "about.html"),
     ("Contact", "contact.html"),
 ]
+# Pages that are not in the top nav highlight their parent section.
+NAV_PARENT = {"Courses": "Learning Hub", "News": "Learning Hub", "Glossary": "Learning Hub", "Mock Tests": "Learning Hub", "Projects": "Expertise"}
+
+
+def course_active(slug):
+    return "Reliability" if slug == "reliability" else "Courses"
+
 
 # Filled in by main() after the course engine runs.
 COURSES = []
@@ -80,6 +94,9 @@ ICON = {
     "code": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 9 4.5 12 8 15M16 9l3.5 3-3.5 3M13 7l-2 10"/></svg>',
     "interview": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 10a4 4 0 1 1 4 4H8z"/><path d="M5 19a5 5 0 0 1 5-4h1"/><path d="M15 11h5l-1.5 2.2L20 15.5H15V11z"/></svg>',
     "future": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/><path d="M19.5 4.5 17 7M4.5 4.5 7 7M4.5 19.5 7 17M19.5 19.5 17 17"/></svg>',
+    "shield": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    "lab": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3"/><path d="M7.5 15h9"/></svg>',
+    "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>',
     "map": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4 3 6v14l5-2 8 2 5-2V4l-5 2-8-2z"/><path d="M8 4v14M16 6v14"/></svg>',
     "news": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h12v14H4zM16 8h4v11a2 2 0 0 1-2 2H6"/><path d="M7 9h6M7 13h6M7 17h3"/></svg>',
     "user": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.3-3.2 3.7-4.8 7-4.8s5.7 1.6 7 4.8"/></svg>',
@@ -132,6 +149,7 @@ def esc(s: str) -> str:
 
 def nav_html(active: str) -> str:
     links = []
+    active = NAV_PARENT.get(active, active)
     for label, href in NAV:
         cur = ' aria-current="page"' if label == active else ""
         links.append(f'<a href="{href}"{cur}>{label}</a>')
@@ -210,28 +228,37 @@ def page(filename, title, active, body, description, extra_head="", scripts=()):
         <div class="footer-grid">
           <div>
             <div class="footer-brand">{SITE_NAME}</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
             <p>{esc(TAGLINE)}</p>
-            <p>{esc(ALT_TAGLINE)}</p>
           </div>
           <div class="footer-links">
-            <a href="explore.html">All courses</a>
-            <a href="vlsi.html">VLSI &amp; Semiconductors</a>
-            <a href="comp-arch.html">Computer Architecture</a>
-            <a href="ai-ml.html">AI &amp; ML</a>
-            <a href="ssd.html">SSD &amp; Storage</a>
-            <a href="roadmaps.html">Learning roadmaps</a>
-          </div>
-          <div class="footer-links">
-            <a href="about.html">About</a>
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
             <a href="projects.html">Projects</a>
-            <a href="contact.html">Contact</a>
-            <a href="news.html">Tech news</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
             <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
             <a href="search.html">Search</a>
-            <a href="articles.html">Short articles</a>
             <a href="{LINKEDIN}" rel="noopener noreferrer">LinkedIn</a>
+            <a href="{GITHUB}" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
+        <p class="disclaimer small">{esc(DISCLAIMER)}</p>
         <p class="copyright">© 2026 {esc(FULL_NAME)} · {esc(SITE_NAME)}.</p>
       </div>
     </footer>
@@ -264,148 +291,6 @@ ARTICLES = [
 ]
 
 
-def build_home():
-    topics = [course_card(c) for c in COURSES]
-    articles = "\n".join(
-        f'''<a class="card article-card" href="{href}">
-          <div class="meta"><span class="badge badge-sample">Sample overview</span> · {cat}</div>
-          <h3>{title}</h3>
-          <p>{desc}</p>
-        </a>'''
-        for title, href, cat, desc in ARTICLES[:4]
-    )
-    body = f"""
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="kicker">Technology • Engineering • Innovation</p>
-          <h1>Hello, I'm {esc(FULL_NAME)}.<span class="accent">Exploring Technology. Sharing Knowledge.</span></h1>
-          <p class="lede">{esc(INTRO)}</p>
-          <div class="chips">
-            <span class="chip">AI / ML</span>
-            <span class="chip">VLSI</span>
-            <span class="chip">Semiconductors</span>
-            <span class="chip">SSD &amp; Storage</span>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="explore.html">Start learning</a>
-            <a class="btn btn-ghost" href="about.html">About me</a>
-            <a class="btn btn-ghost" href="{LINKEDIN}" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-        </div>
-        {portrait_html()}
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Courses</p>
-            <h2>Learn step by step</h2>
-            <p class="muted">Seven free courses, each split into chapters and short lessons with diagrams, key takeaways and a quick quiz. Your progress is saved in your own browser.</p>
-          </div>
-          <a class="btn btn-ghost" href="explore.html">All courses</a>
-        </div>
-        <div class="grid grid-6">{''.join(topics)}</div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">For industry</p>
-            <h2>Research Explained</h2>
-            <p class="muted">The industry-level part of the site: recent research papers on device reliability, quality and yield, explained in simple words with the paper's own numbers.</p>
-          </div>
-          <a class="btn btn-ghost" href="research.html">All papers</a>
-        </div>
-        <div class="grid grid-2">{"".join(research_card(r) for r in RESEARCH)}</div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">What's new</p>
-            <h2>Latest tech news</h2>
-            <p class="muted">Short, dated notes on chips, memory, AI and quantum, each with a link to the original source.</p>
-          </div>
-          <a class="btn btn-ghost" href="news.html">All news</a>
-        </div>
-        <div class="grid grid-3">{latest_news_cards(3)}</div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Build</p>
-            <h2>Featured projects</h2>
-          </div>
-          <a class="btn btn-ghost" href="projects.html">Project gallery</a>
-        </div>
-        <div class="grid grid-3">
-          <a class="card" href="projects.html">
-            <div class="meta">Public project</div>
-            <h3>Machine Learning Based Interference Mitigation for 6G Communication</h3>
-            <p>Distributed dynamic spectrum access using deep reinforcement learning and Q-learning.</p>
-          </a>
-          <a class="card" href="projects.html">
-            <div class="meta">Public project</div>
-            <h3>Smart Attendance System using ARM-7, GSM, RFID</h3>
-            <p>An RFID attendance model on an LPC2148 microcontroller, with alerts for parents and school administration.</p>
-          </a>
-          <a class="card" href="projects.html">
-            <div class="meta">Public project</div>
-            <h3>Performance of DF based Dual-Hop Mixed RF/UWOC System</h3>
-            <p>Listed on the public LinkedIn profile. See the gallery for the current short note.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Learn</p>
-            <h2>Learning roadmaps</h2>
-            <p class="muted">Not sure where to start? Pick a goal and follow the lessons in order.</p>
-          </div>
-          <a class="btn btn-ghost" href="roadmaps.html">All roadmaps</a>
-        </div>
-        <div class="grid grid-3">{"".join(card(r["file"], r["icon"], esc(r["title"]), esc(r["blurb"])) for r in ROADMAPS[:3])}</div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">About</p>
-            <h2>A knowledge hub in progress</h2>
-          </div>
-        </div>
-        <div class="grid grid-2">
-          <div class="prose">
-            <p>{esc(POSITIONING)}</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="about.html">Read about Nishant</a>
-              <a class="btn btn-ghost" href="contact.html">Contact</a>
-            </div>
-          </div>
-          <div class="placeholder">
-            <span class="badge badge-live">Study tools</span>
-            <h3>Built for learning</h3>
-            <p>Every lesson has a reading time, key takeaways and a quick self-check quiz. Mark lessons complete to track progress (saved only in your browser), search the whole site, and look up {len(GLOSSARY_ALL)} terms in the glossary.</p>
-            <div class="actions"><a class="btn btn-ghost" href="search.html">Search the site</a><a class="btn btn-ghost" href="glossary.html">Open glossary</a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    """
-    page("index.html", SITE_NAME, "Home", body,
-         "NishantVerse is a personal knowledge hub for AI/ML, VLSI, computer architecture, semiconductors, interview preparation and emerging technology.")
-
-
 def course_card(c):
     mins = sum(course_engine.minutes(le) for le in c["lessons"])
     return f'''<a class="card course-card" href="{c['slug']}.html">
@@ -427,7 +312,8 @@ def build_explore():
         ("glossary.html", "book", "Tech glossary", f"{len(GLOSSARY_ALL)} terms explained in plain language, linked to lessons."),
         ("articles.html", "book", "Short articles", "Quick standalone overviews on RAG, SSDs, FinFETs, agents and more."),
         ("search.html", "book", "Search", "Find any lesson, heading or topic across the site."),
-        ("projects.html", "proj", "Projects", "Projects and research work."),
+        ("reliability-labs.html", "lab", "Engineering labs", "Interactive reliability tools on synthetic data."),
+        ("labs.html", "lab", "Learning simulators", "Logic gates, caches, pipelines and CMOS curves."),
     ]
     extra = "".join(card(h, i, t, d) for h, i, t, d in more)
     body = f"""
@@ -452,119 +338,6 @@ def build_explore():
     """
     page("explore.html", "Courses", "Courses", body,
          "Free NishantVerse courses on VLSI and semiconductors, AI/ML, SSD storage, programming, interview preparation and future technology.")
-
-
-def build_about():
-    body = f"""
-    <section class="page-hero">
-      <div class="wrap about-layout">
-        {portrait_html()}
-        <div class="prose">
-          <p class="section-kicker">My Journey</p>
-          <h1>About {esc(FULL_NAME)}</h1>
-          <p class="lede">Hello, I'm {esc(FULL_NAME)}. Exploring Technology. Sharing Knowledge.</p>
-          <p class="profile-meta"><span>{esc(LOCATION)}</span><a href="{LINKEDIN}" rel="noopener noreferrer">LinkedIn profile</a></p>
-          <p>{esc(INTRO)}</p>
-          <p>{esc(POSITIONING)}</p>
-        </div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap grid grid-2">
-        <div class="placeholder">
-          <span class="badge badge-placeholder">Placeholder</span>
-          <h3>Education</h3>
-          <p>School and programme names were not clearly readable on the public LinkedIn page, so they are not listed here. Add your education when you want it published — including any degree details from the planning guide.</p>
-        </div>
-        <div class="placeholder">
-          <span class="badge badge-placeholder">Placeholder</span>
-          <h3>Professional experience</h3>
-          <p>Role titles and work history were not clearly readable without a LinkedIn sign-in, so they are not listed here. This site will not name an employer or job title until you provide a version you want published.</p>
-        </div>
-        <div class="card card-live">
-          <h3>Projects</h3>
-          <p>A few public project entries from LinkedIn are listed in the <a href="projects.html">project gallery</a>. Achievements and additional work can be added later.</p>
-        </div>
-        <div class="card card-live">
-          <h3>Certifications</h3>
-          <p>These are listed as they appeared on the public LinkedIn profile, including expiry dates:</p>
-          <ul class="cert-list">
-            <li><strong>Data Science With Python</strong> — Madrid Software Training Solutions, New Delhi. Issued May 2019, expired July 2019.</li>
-            <li><strong>Advance Embedded System (Using ARM)</strong> — CETPA Infotech Pvt. Ltd., Noida. Issued May 2018, expired July 2018.</li>
-          </ul>
-        </div>
-        <div class="placeholder">
-          <span class="badge badge-placeholder">Placeholder</span>
-          <h3>Career transitions and lessons learned</h3>
-          <p>This is a place for a short, first-person story about how your interests have changed and what you would tell your earlier self.</p>
-        </div>
-        <div class="card card-live">
-          <h3>Professional links</h3>
-          <ul class="link-list">
-            <li><strong>LinkedIn:</strong> <a href="{LINKEDIN}" rel="noopener noreferrer">{esc(LINKEDIN.replace("https://", ""))}</a></li>
-            <li><strong>Email:</strong> Add a public email address here.</li>
-            <li><strong>GitHub:</strong> Add your GitHub URL here.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    """
-    page("about.html", "About", "About", body,
-         f"About {FULL_NAME}, the person behind NishantVerse, a personal technology and learning platform.")
-
-
-def build_projects():
-    public_projects = [
-        (
-            "Machine Learning Based Interference Mitigation for 6G Communication",
-            "Work on Distributed Dynamic Spectrum Access using deep reinforcement learning. Applied Q-learning so DSA users could carry out spectrum management individually and intelligently.",
-        ),
-        (
-            "Performance of DF based Dual-Hop Mixed RF/UWOC System",
-            "Listed on the public LinkedIn profile. No further description was visible there.",
-        ),
-        (
-            "Smart Attendance System using ARM-7, GSM, RFID",
-            "A classroom attendance model using an LPC2148 (ARM) microcontroller at the door, matching RFID, with alerts for parents and school administration.",
-        ),
-    ]
-    public_cards = "".join(
-        f'<article class="card card-live"><div class="meta">Public project</div><h3>{t}</h3><p>{d}</p></article>'
-        for t, d in public_projects
-    )
-    items = [
-        ("More AI-powered applications", "Describe the problem, the model or APIs you used, and a public demo or repository link."),
-        ("Python automation projects", "Share scripts that clean data, generate reports or remove repetitive work."),
-        ("Semiconductor data analytics", "Add only public, non-confidential analysis or personal practice projects."),
-        ("Research papers explained", "Write a plain-language walkthrough of a public paper you have studied."),
-        ("GitHub project demonstrations", "Add a repository URL, a short README-style summary and screenshots or a demo."),
-        ("Technical case studies", "Explain a public problem, your approach, the result and what you would do next."),
-    ]
-    cards = "".join(
-        f'<div class="placeholder"><span class="badge badge-placeholder">Placeholder</span><h3>{t}</h3><p>{d}</p></div>'
-        for t, d in items
-    )
-    body = f"""
-    <section class="page-hero">
-      <div class="wrap prose">
-        <p class="section-kicker">Projects &amp; Research</p>
-        <h1>Project gallery</h1>
-        <p class="lede">These first three entries are taken from the public LinkedIn profile, using only the wording that was clearly visible. More project cards remain ready as placeholders.</p>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="grid grid-2">{public_cards}{cards}</div>
-        <div class="placeholder placeholder-follow">
-          <span class="badge badge-soon">Planned</span>
-          <h3>AI learning assistant for this site</h3>
-          <p>A later project can add a chatbot that answers questions using only published public articles, notes and tutorials from NishantVerse, built as a RAG application with an LLM and a vector database.</p>
-        </div>
-      </div>
-    </section>
-    """
-    page("projects.html", "Projects", "Projects", body,
-         "Project gallery for NishantVerse — placeholders for apps, automation, research explainers and GitHub demos.")
 
 
 def build_contact():
@@ -1314,16 +1087,16 @@ def build_labs():
     body = f"""
     <section class="page-hero">
       <div class="wrap">
-        <p class="section-kicker">Labs</p>
-        <h1>Interactive labs</h1>
-        <p class="lede">Small simulators I built to make the hard topics click. Change a setting, press Run, and see what the hardware does. Everything runs in your browser, with nothing to install and no login.</p>
+        <p class="section-kicker">02 · Learning Hub · Simulators</p>
+        <h1>Learning simulators</h1>
+        <p class="lede">For reliability tools (Weibull, FIT, NAND, SMART, test data and FA), see the <a href="reliability-labs.html">engineering labs</a>. These are small simulators I built to make the hard topics click. Change a setting, press Run, and see what the hardware does. Everything runs in your browser, with nothing to install and no login.</p>
         <div class="lab-cards">{cards}</div>
       </div>
     </section>
     <div class="wrap labs">{"".join(sections)}
       <noscript><p class="note">The labs need JavaScript. The lessons linked under each lab explain the same ideas in text.</p></noscript>
     </div>"""
-    page("labs.html", "Labs", "Labs", body, "Interactive simulators for logic gates, number systems, caches, pipelines, branch predictors and CMOS curves.", scripts=("labs-core.js", "labs.js"))
+    page("labs.html", "Learning simulators", "Labs", body, "Interactive simulators for logic gates, number systems, caches, pipelines, branch predictors and CMOS curves.", scripts=("labs-core.js", "labs.js"))
 
 
 # ---------------------------------------------------------------- mock tests
@@ -1415,7 +1188,11 @@ def build_mock_tests():
 
 # ---------------------------------------------------------------- Research Explained
 RESEARCH = []
-RESEARCH_SECTIONS = ["why", "background", "problem", "method", "results", "take", "next", "engineer"]
+RESEARCH_PREREQ = {
+    "tddb-nanosheet-self-heating": [("reliability/weibull-analysis", "Weibull analysis"), ("reliability/tddb-bti-hci", "gate oxide wear-out")],
+    "wafer-map-open-set": [("ai-ml/cnn-rnn", "CNN basics"), ("reliability/spc-control-charts", "SPC")],
+}
+RESEARCH_SECTIONS = ["why", "problem", "gap", "method", "deep-dive", "setup", "results", "learned", "strengths", "limitations", "perspective", "future", "references"]
 
 
 def load_research():
@@ -1487,7 +1264,7 @@ def research_card(r):
 
 def research_citation(r):
     access = course_engine.inline(r["access"], course_engine.Ctx(RESOLVE, DIAGRAMS))
-    return (f'<div class="rx-cite"><p class="rx-cite-label">The paper</p><p class="rx-cite-title"><a href="{esc(r["link"])}" rel="noopener noreferrer">{esc(r["paper"])}</a></p>'
+    return (f'<div class="rx-cite"><p class="rx-cite-label">Paper information</p><p class="rx-cite-title"><a href="{esc(r["link"])}" rel="noopener noreferrer">{esc(r["paper"])}</a></p>'
             f'<p>{esc(r["authors"])}</p><p><em>{esc(r["venue"])}</em>, {esc(r["year"])} · <a href="{esc(r["link"])}" rel="noopener noreferrer">{esc(r["link"].replace("https://", ""))}</a></p>'
             f'<p class="small muted">{access}</p></div>')
 
@@ -1514,15 +1291,16 @@ def build_research_pages():
         <nav class="crumbs" aria-label="Breadcrumb"><a href="research.html">Research Explained</a> / <span>{esc(r['area'])}</span></nav>
         <p class="section-kicker">Research Explained · {esc(r['area'])}</p>
         <h1>{esc(r['title'])}</h1>
-        <p class="lesson-meta"><span>About {mins} min read</span><span>Paper from {esc(r['year'])}</span><span>Written {course_engine.UPDATED}</span></p>
+        <p class="lesson-meta"><span>About {mins} min read</span><span>Paper from {esc(r['year'])}</span><span>Last updated {course_engine.UPDATED}</span></p>
+        <p class="lesson-facts"><span><b>Level</b> Advanced</span><span><b>Prerequisites</b> {", ".join(lesson_link(a, b) for a, b in RESEARCH_PREREQ.get(r["slug"], []))}</span><span><b>Type</b> Paper review</span></p>
         {research_citation(r)}
-        <section class="rx-tldr" aria-labelledby="tldr-h"><h2 id="tldr-h">TL;DR in 3 lines</h2><ol>{tldr}</ol></section>
+        <section class="rx-tldr" aria-labelledby="tldr-h"><h2 id="tldr-h">Executive summary</h2><ol>{tldr}</ol></section>
         <details class="toc-box rx-toc"><summary><span>On this page</span></summary><ol>{''.join(toc)}</ol></details>
         <div class="prose lesson-body">{''.join(secs)}</div>
         <aside class="rx-glossary" id="glossary-box" aria-labelledby="glossary-box-h"><h2 id="glossary-box-h">Glossary box</h2><dl>{gl}</dl>
           <p class="small muted">More terms in the <a href="glossary.html">site glossary</a>.</p></aside>
         {course_engine.quiz_html(r)}
-        <p class="small muted rx-note">This is my own plain-language explanation of the paper. All numbers come from the paper; the diagrams are my own simple sketches, not the paper's figures. For the full details, read the original paper linked above.</p>
+        <p class="small muted rx-note"><strong>Author's note:</strong> this is a paper review, not my own experiment. All numbers in the summary, setup and results come from the paper. "What I learned", "Strengths", "Limitations", "My engineering perspective" and my ideas under "Future work" are my own opinions. The diagrams are my own simple sketches, not the paper's figures. For the full details, read the original paper linked above.</p>
         <section class="section-tight"><h2>More research explained</h2><div class="grid grid-2">{more}</div>
           <p><a class="btn btn-ghost" href="research.html">All papers</a></p></section>
       </article>
@@ -1531,49 +1309,622 @@ def build_research_pages():
         entries.append({"t": r["title"], "u": r["file"], "c": "Research Explained", "h": [s["title"] for s in r["sections"]] + ctx.headings + [r["paper"]],
                         "x": " ".join(r["tldr"]) + " " + " ".join(course_engine.plain(s["body"]) for s in r["sections"])[:2400] + " " + r.get("tags", "")})
     cards = "".join(research_card(r) for r in RESEARCH)
+    tracks = "".join(f'<div class="card track-card"><p class="meta">{esc(k)}</p><h3>{esc(n)}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>' for k, n, items in RESEARCH_TRACKS)
+    template = "".join(f"<li><strong>{a}</strong> {b}</li>" for a, b in [
+        ("Paper information:", "title, authors, journal or conference, year and DOI."),
+        ("Executive summary:", "the main contribution in 3 to 5 lines."),
+        ("Industry problem:", "why this matters in real production or products."),
+        ("Research gap:", "what earlier methods could not do."),
+        ("Proposed method:", "what the authors did that is new."),
+        ("Technical deep dive:", "the terms, equations, architecture or physics."),
+        ("Dataset and experimental setup:", "where the data came from, sample size, conditions and baselines."),
+        ("Key results:", "the paper's actual numbers and what they mean."),
+        ("What I learned:", "what changed in my own thinking."),
+        ("Strengths and Limitations:", "what is solid, and what is assumed or missing."),
+        ("My engineering perspective:", "how it could be used in a real engineering workflow."),
+        ("Future work:", "the authors' next steps and my own ideas, clearly separated."),
+        ("References:", "the original paper and supporting sources."),
+    ])
     body = f"""
     <section class="page-hero">
       <div class="wrap prose">
-        <p class="section-kicker">Research Explained · for industry</p>
-        <h1>Research papers, explained simply</h1>
-        <p class="lede">The courses on this site are for students and engineers who are preparing and learning. This section is the industry-level part: I pick real, recent research papers on problems the semiconductor industry is still working on, starting with my own areas, VLSI and quality and reliability, and explain them in plain words.</p>
+        <p class="section-kicker">01 · Engineering Expertise · Research Explained</p>
+        <h1>Research paper reviews</h1>
+        <p class="lede">My goal here is not to summarise papers. It is to read them the way an engineer should: understand the problem, check the method and the data, challenge the results, and ask what it would mean in a real reliability or quality workflow. I prefer fewer papers with deeper analysis.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Reviews</p><h2>Published reviews</h2></div></div>
         <div class="grid grid-2">{cards}</div>
+      </div>
+    </section>
+    <section class="section" id="themes">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Research themes</p><h2>{esc(RESEARCH_THEME)}</h2>
+          <p class="muted">My primary research theme. It joins my practical domain, NAND and SSD reliability, with my supporting skill, data analysis and AI. Track A comes first; Track C is the supporting specialisation.</p></div></div>
+        <div class="grid grid-3">{tracks}</div>
+      </div>
+    </section>
+    <section class="section" id="method">
+      <div class="wrap grid grid-2">
+        <div class="prose">
+          <h2>How I read a paper: 3 passes</h2>
+          <ol>
+            <li><strong>Pass 1: understand the problem.</strong> Abstract, introduction, conclusion and figures. What problem are the authors solving, and why now?</li>
+            <li><strong>Pass 2: understand the method.</strong> Methodology, equations, experiment setup, datasets and baseline comparisons, in detail.</li>
+            <li><strong>Pass 3: think like an engineer.</strong> Challenge the results. Is the dataset representative? Is the comparison fair? Would it work in production? Is there another explanation?</li>
+          </ol>
+          <h3>My rules</h3>
+          <p>I pick peer-reviewed papers, preferably open access so you can read the original too. Numbers come from the paper and I keep them separate from my own opinions and my own synthetic experiments. Every review gives the DOI. Diagrams are my own simple sketches.</p>
+        </div>
+        <div class="prose">
+          <h2>The review template</h2>
+          <ol class="template-list">{template}</ol>
+          <p class="small muted">Each review also ends with a glossary box and a short quiz. New to the basics? Start with the <a href="reliability.html">reliability knowledge base</a>.</p>
+        </div>
+      </div>
+    </section>"""
+    page("research.html", "Research Explained", "Research", body,
+         "Engineering reviews of semiconductor reliability and quality research papers: problem, gap, method, data, results, limitations and my perspective.")
+    entries.append({"t": "Research Explained", "u": "research.html", "c": "Research Explained", "h": [r["title"] for r in RESEARCH],
+                    "x": "Industry-level explainers of recent research papers on VLSI, reliability, quality and yield."})
+    return entries
+
+
+RESEARCH_THEME = "Data-Driven Reliability Engineering for NAND Flash and SSD Systems"
+# (track label, name, [items]); items are HTML built lazily because lesson links need the course index.
+RESEARCH_TRACKS = []
+
+
+def build_tracks():
+    L = lesson_link
+    planned = '<span class="badge badge-soon">Planned</span>'
+    RESEARCH_TRACKS[:] = [
+        ("Track A · primary", "SSD & NAND Reliability", [
+            f"NAND flash retention and data degradation · {L('reliability/endurance-retention', 'notes')}",
+            f"Read disturb and program disturb · {L('reliability/endurance-retention', 'notes')}",
+            f"RBER and ECC-based reliability monitoring · {L('reliability/ecc-rber-uber', 'notes')}",
+            'Wear-out modelling and endurance prediction · <a href="reliability-labs.html#lab-nand">lab</a>',
+            f"SSD health monitoring using SMART parameters · {L('reliability/smart-health', 'notes')} · <a href='reliability-labs.html#lab-smart'>lab</a>",
+            f"Reliability of QLC NAND {planned}",
+        ]),
+        ("Track B", "Semiconductor Reliability", [
+            f"TDDB lifetime modelling · <a href='research-tddb-nanosheet-self-heating.html'>paper review</a> · {L('reliability/tddb-bti-hci', 'notes')}",
+            f"Electromigration and lifetime prediction · {L('reliability/electromigration', 'notes')}",
+            f"Thermal stress and device reliability · {L('reliability/package-reliability', 'notes')}",
+            f"Failure mechanism identification · {L('reliability/failure-mechanisms', 'notes')} · <a href='reliability-labs.html#lab-fa'>FA tree</a>",
+            f"Statistical reliability modelling · {L('reliability/weibull-analysis', 'notes')} · <a href='reliability-labs.html#lab-weibull'>lab</a>",
+        ]),
+        ("Track C · supporting", "AI for Quality & Reliability", [
+            'Anomaly detection in engineering data · <a href="reliability-labs.html#lab-smart">lab</a>',
+            'Wafer map defect classification · <a href="research-wafer-map-open-set.html">paper review</a>',
+            f"Explainable AI for failure analysis {planned}",
+            f"Predictive maintenance and health monitoring · {L('reliability/smart-health', 'notes')}",
+            f"LLM-assisted engineering knowledge retrieval {planned}",
+        ]),
+    ]
+
+
+def expertise_areas():
+    L = lambda lid: RESOLVE(lid)
+    return [
+        ("shield", "Semiconductor Reliability", "reliability.html",
+         "Bathtub curve, FIT and MTTF, Weibull analysis, Arrhenius acceleration, confidence limits and the main failure mechanisms.",
+         ["reliability/what-is-reliability", "reliability/weibull-analysis", "reliability/accelerated-life-testing", "reliability/failure-mechanisms"]),
+        ("ssd", "NVM & SSD Quality Engineering", L("reliability/nand-architecture-rel"),
+         "NAND endurance, data retention, read disturb, ECC and RBER, SMART health data and SSD qualification.",
+         ["reliability/endurance-retention", "reliability/ecc-rber-uber", "reliability/smart-health", "reliability/ssd-qualification"]),
+        ("lab", "Reliability Testing & Qualification", L("reliability/qualification-basics"),
+         "How a qualification plan is built: HTOL, temperature cycling, humidity, ESD and latch-up, each in a standard 10-field test format.",
+         ["reliability/qualification-basics", "reliability/life-tests", "reliability/environmental-tests", "reliability/test-planning"]),
+        ("search", "Failure Analysis & RCA", L("reliability/fa-workflow"),
+         "The FA workflow from verification to physical analysis, 8D and root cause analysis, FMEA, and an interactive FA decision tree.",
+         ["reliability/fa-workflow", "reliability/rca-8d", "reliability/fmea", "reliability/spc-control-charts"]),
+        ("book", "Research Paper Reviews", "research.html",
+         "Critical reviews of reliability and quality papers in a fixed engineering template, with the paper's own numbers.",
+         []),
+        ("proj", "Engineering Projects & Labs", "reliability-labs.html",
+         "Six interactive labs on synthetic data: Weibull, FIT and sample size, a NAND model, a SMART analyzer, test data analysis and an FA tree.",
+         []),
+        ("code", "Technical Articles", "#articles",
+         "Standalone articles on statistics, data analysis with Python and storage topics that support the reliability work.",
+         ["reliability/python-reliability", "reliability/doe-statistics"]),
+    ]
+
+
+REL_LABS = [
+    ("lab-weibull", "Weibull reliability analysis lab", "Generate failure times, fit β and η, plot R(t) with confidence bands, and compare two populations."),
+    ("lab-fit", "FIT, acceleration and sample size", "Arrhenius AF, chi-square FIT upper bounds, MTTF, AFR and the zero-failure sample size."),
+    ("lab-nand", "NAND reliability simulator", "An educational model of RBER versus P/E cycles, retention, temperature and reads."),
+    ("lab-smart", "SSD SMART health analyzer", "A synthetic NVMe health log with trends, anomaly flags, correlation and an interpretation."),
+    ("lab-qualdata", "Reliability test data analysis", "Pre/post stress data: distribution by lot, outliers, paired and Welch tests, failure rate with confidence."),
+    ("lab-fa", "Failure analysis decision tree", "Step through the questions I ask when a hypothetical failure comes in."),
+]
+
+
+def area_card(a):
+    icon, title, href, text, lessons = a
+    links = "".join(f"<li>{lesson_link(l)}</li>" for l in lessons)
+    return (f'<article class="card area-card"><div class="icon">{ICON[icon]}</div><h3><a href="{href}">{esc(title)}</a></h3><p>{esc(text)}</p>'
+            + (f'<ul class="area-links">{links}</ul>' if links else f'<p><a class="more" href="{href}">Open</a></p>') + '</article>')
+
+
+def build_home():
+    areas = expertise_areas()
+    exp_cards = "".join(card(href, icon, esc(title), esc(text)) for icon, title, href, text, _ in areas if not href.startswith("#"))
+    exp_cards += card("expertise.html#articles", "code", "Technical Articles", esc(areas[-1][3]))
+    lab_cards = "".join(f'<a class="lab-card" href="reliability-labs.html#{lid}"><strong>{esc(t)}</strong><span>{esc(d)}</span></a>' for lid, t, d in REL_LABS)
+    hub = [
+        ("explore.html", "book", "Courses", f"{len(COURSES)} free courses with chapters, short lessons, diagrams, takeaways and quizzes."),
+        ("glossary.html", "book", "Glossary", f"{len(GLOSSARY_ALL)} terms in plain language, linked to lessons and reviews."),
+        ("roadmaps.html", "map", "Learning roadmaps", "Step-by-step paths for VLSI design, verification, validation, storage and AI/ML."),
+        ("mock-tests.html", "interview", "Mock tests", "Timed practice tests with scoring and explanations."),
+        ("programming.html", "code", "Programming & AI/ML", "Python, C, data handling and the AI/ML course."),
+        ("news.html", "news", "Tech news", "Dated, sourced notes on chips, memory, AI and quantum."),
+    ]
+    hub_cards = "".join(card(h, i, t, esc(d)) for h, i, t, d in hub)
+    body = f"""
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">{esc(FULL_NAME)} · Semiconductor Reliability &amp; Quality Engineering</p>
+          <h1>Understanding Semiconductor Reliability.<span class="accent">Engineering Better Quality.</span></h1>
+          <p class="lede">{esc(INTRO)}</p>
+          <div class="chips">
+            <span class="chip">Semiconductor reliability</span>
+            <span class="chip">NVM &amp; SSD quality</span>
+            <span class="chip">Failure analysis</span>
+            <span class="chip">Reliability data analytics</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="expertise.html">Explore my engineering work</a>
+            <a class="btn btn-ghost" href="reliability.html">Reliability knowledge base</a>
+            <a class="btn btn-ghost" href="about.html">About me</a>
+          </div>
+        </div>
+        {portrait_html()}
+      </div>
+    </section>
+    <section class="section-tight">
+      <div class="wrap"><blockquote class="core-quote"><p>{esc(CORE_MESSAGE)}</p></blockquote></div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">01 · Engineering Expertise</p>
+            <h2>Reliability, quality and failure analysis</h2>
+            <p class="muted">My primary domain is SSD and NVM reliability. Each area below is written from an engineering point of view: the physics, the test, the data and the decision.</p>
+          </div>
+          <a class="btn btn-ghost" href="expertise.html">Overview</a>
+        </div>
+        <div class="grid grid-3">{exp_cards}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Research Explained</p>
+            <h2>Paper reviews</h2>
+            <p class="muted">Critical reviews of reliability and quality research. Primary theme: {esc(RESEARCH_THEME)}.</p>
+          </div>
+          <a class="btn btn-ghost" href="research.html">All reviews</a>
+        </div>
+        <div class="grid grid-2">{"".join(research_card(r) for r in RESEARCH)}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Engineering Labs</p>
+            <h2>Interactive reliability tools</h2>
+            <p class="muted">Independent tools that run in your browser on synthetic data. No company data is used anywhere.</p>
+          </div>
+          <a class="btn btn-ghost" href="reliability-labs.html">Open the labs</a>
+        </div>
+        <div class="lab-cards">{lab_cards}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">02 · Learning Hub</p>
+            <h2>Free courses and study tools</h2>
+            <p class="muted">The learning side of NishantVerse: courses on VLSI, computer architecture, AI/ML, SSDs, programming and interview preparation. Your progress is saved only in your own browser.</p>
+          </div>
+          <a class="btn btn-ghost" href="learn.html">Learning Hub</a>
+        </div>
+        <div class="grid grid-3">{hub_cards}</div>
+        <h3 class="sub-h">Latest tech news</h3>
+        <div class="grid grid-3">{latest_news_cards(3)}</div>
       </div>
     </section>
     <section class="section">
       <div class="wrap grid grid-2">
         <div class="prose">
-          <h2>How every explainer is built</h2>
-          <ol>
-            <li>The full citation and a link to the original paper</li>
-            <li>A 3-line TL;DR</li>
-            <li>The background terms, explained simply</li>
-            <li>The problem, and why it matters in industry</li>
-            <li>What the authors did, step by step</li>
-            <li>Key results, using the paper's own numbers</li>
-            <li>My take: strengths and limitations</li>
-            <li>What's next</li>
-            <li>What it means for a quality or reliability engineer</li>
-            <li>A glossary box and a short quiz</li>
-          </ol>
+          <p class="section-kicker">About</p>
+          <h2>About this site</h2>
+          <p>{esc(POSITIONING)}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="about.html">About me</a>
+            <a class="btn btn-ghost" href="contact.html">Contact</a>
+          </div>
         </div>
         <div class="placeholder">
-          <span class="badge badge-live">My rules</span>
-          <h3>How I choose and explain papers</h3>
-          <p>I pick peer-reviewed papers from the last few years, preferably open access so you can read the original too. I read each paper fully before writing. Numbers come from the paper. Where I give my own opinion or industry context, I say so. Diagrams are my own simple sketches.</p>
-          <p>New to the basics? Start with the <a href="vlsi.html">VLSI &amp; Semiconductors</a> and <a href="ai-ml.html">AI &amp; ML</a> courses, then come back here.</p>
+          <span class="badge badge-live">Boundaries</span>
+          <h3>Knowledge, not company artifacts</h3>
+          <p>Everything here is public knowledge, my own analysis or synthetic data. I don't publish internal project names, real device results, proprietary limits, firmware identifiers or screenshots. Opinions are my own.</p>
+          <p class="small muted">{esc(DISCLAIMER)}</p>
         </div>
       </div>
-    </section>"""
-    page("research.html", "Research Explained", "Research", body,
-         "Industry-level explainers of recent semiconductor research papers on device reliability, quality and yield, written in simple words.")
-    entries.append({"t": "Research Explained", "u": "research.html", "c": "Research Explained", "h": [r["title"] for r in RESEARCH],
-                    "x": "Industry-level explainers of recent research papers on VLSI, reliability, quality and yield."})
-    return entries
+    </section>
+    """
+    page("index.html", SITE_NAME, "Home", body,
+         "Nishant Dwivedi's semiconductor reliability and quality engineering portfolio: SSD and NVM reliability, qualification, failure analysis, paper reviews and interactive labs.")
+
+
+def build_expertise():
+    areas = expertise_areas()
+    tracks = "".join(f'<div class="card track-card"><p class="meta">{esc(k)}</p><h3>{esc(n)}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>' for k, n, items in RESEARCH_TRACKS)
+    rel = [c for c in COURSES if c["slug"] == "reliability"][0]
+    art_lessons = ["reliability/python-reliability", "reliability/doe-statistics", "reliability/spc-control-charts", "reliability/confidence-intervals", "reliability/smart-health", "reliability/ssd-qualification"]
+    arts = "".join(f'<li>{lesson_link(l)} <span class="muted small">· reliability knowledge base</span></li>' for l in art_lessons)
+    arts += "".join(f'<li><a href="{h}">{esc(t)}</a> <span class="muted small">· {esc(c)} overview</span></li>' for t, h, c, _ in ARTICLES if c in ("SSD & Storage", "Programming"))
+    log = "".join(f"<tr><td>{d}</td><td>{x}</td></tr>" for d, x in UPDATE_LOG)
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">01 · Engineering Expertise</p>
+        <h1>Engineering expertise</h1>
+        <p class="lede">This is the professional side of NishantVerse. My primary domain is semiconductor and SSD/NVM reliability and quality. Data analysis and AI are the tools I use to investigate reliability problems.</p>
+        <p>The {len(rel["lessons"])} lessons of the <a href="reliability.html">reliability knowledge base</a>, the <a href="research.html">paper reviews</a> and the <a href="reliability-labs.html">engineering labs</a> are the core of this section.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="grid grid-2 area-grid">{"".join(area_card(a) for a in areas)}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">How each page is built</p><h2>Understand, apply, conclude</h2>
+          <p class="muted">Every technical page tries to make three things clear.</p></div></div>
+        <div class="grid grid-3">
+          <div class="card"><h3>What I understand</h3><p>Theory, concepts, equations and engineering principles, with units and assumptions stated.</p></div>
+          <div class="card"><h3>What I applied</h3><p>Python analysis, simulations, public datasets and independent experiments on synthetic data.</p></div>
+          <div class="card"><h3>What I concluded</h3><p>Results, limitations, engineering interpretation and next steps.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="themes">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Research theme</p><h2>{esc(RESEARCH_THEME)}</h2>
+          <p class="muted">I understand semiconductor reliability from an engineering perspective, and I use data analysis and AI to investigate reliability problems. Track A is primary; Track C is the supporting specialisation.</p></div></div>
+        <div class="grid grid-3">{tracks}</div>
+      </div>
+    </section>
+    <section class="section" id="articles">
+      <div class="wrap grid grid-2">
+        <div class="prose">
+          <p class="section-kicker">Technical articles</p>
+          <h2>Articles that support the reliability work</h2>
+          <ul>{arts}</ul>
+        </div>
+        <div class="prose">
+          <p class="section-kicker">Boundaries</p>
+          <h2>What I publish and what I don't</h2>
+          <p><strong>I publish:</strong> engineering knowledge from public standards, textbooks and papers; my own analysis; and independent recreations of methods on synthetic or public data.</p>
+          <p><strong>I don't publish:</strong> internal project names, actual device results, proprietary limits, confidential firmware identifiers or screenshots from any employer.</p>
+          <p class="small muted">{esc(DISCLAIMER)} Opinions are my own.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="standards">
+      <div class="wrap grid grid-2">
+        <div class="prose">
+          <h2>Content standards</h2>
+          <ul>
+            <li>Every article lists its source references; every paper review gives the DOI.</li>
+            <li>Equations state their units and assumptions.</li>
+            <li>A paper's results are kept separate from my own results and opinions.</li>
+            <li>Synthetic data is always labelled as synthetic.</li>
+            <li>Each page shows its level, prerequisites, type and last updated date.</li>
+            <li>Corrections are recorded in the update log below.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Update log</h2>
+          <div class="table-wrap"><table class="log-table"><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>{log}</tbody></table></div>
+        </div>
+      </div>
+    </section>
+    """
+    page("expertise.html", "Engineering Expertise", "Expertise", body,
+         "Semiconductor reliability, NVM and SSD quality, qualification testing, failure analysis, paper reviews and engineering labs by Nishant Dwivedi.")
+    return {"t": "Engineering Expertise", "u": "expertise.html", "c": "Engineering Expertise",
+            "h": [a[1] for a in areas] + ["Research theme", "What I publish and what I don't", "Content standards", "Update log"],
+            "x": "Semiconductor reliability, NVM SSD quality engineering, reliability testing qualification, failure analysis RCA, research paper reviews, engineering labs, technical articles. " + RESEARCH_THEME}
+
+
+UPDATE_LOG = [
+    ("6 Dec 2026", "Repositioned the site as a reliability and quality engineering portfolio. Added the reliability knowledge base, six engineering labs, this page and the Learning Hub. Paper reviews moved to the full review template."),
+    ("5 Dec 2026", "Added Research Explained with two paper reviews, the learning simulators and timed mock tests."),
+]
+
+
+def build_learn():
+    hub = [
+        ("explore.html", "book", "All courses", f"{len(COURSES)} courses, chapters and short lessons with quizzes."),
+        ("glossary.html", "book", "Glossary", f"{len(GLOSSARY_ALL)} terms explained simply."),
+        ("roadmaps.html", "map", "Learning roadmaps", "Pick a goal and follow the lessons in order."),
+        ("mock-tests.html", "interview", "Mock tests", "Timed practice tests with explanations."),
+        ("labs.html", "lab", "Learning simulators", "Logic gates, caches, pipelines, branch predictors and CMOS curves."),
+        ("news.html", "news", "Tech news", "Dated, sourced notes on chips, memory, AI and quantum."),
+        ("articles.html", "book", "Short articles", "Quick overviews on RAG, SSDs, FinFETs, agents and more."),
+        ("search.html", "search", "Search", "Find any lesson, term or review."),
+    ]
+    cards = "".join(card(h, i, t, esc(d)) for h, i, t, d in hub)
+    courses = "".join(course_card(c) for c in COURSES if c["slug"] != "reliability")
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">02 · Learning Hub</p>
+        <h1>Learning Hub</h1>
+        <p class="lede">The learning side of NishantVerse. Free courses on VLSI, computer architecture, AI/ML, SSDs, programming and interview preparation, plus a glossary, roadmaps, mock tests and tech news. Everything is free and needs no login.</p>
+        <p>Looking for reliability engineering? That lives in the <a href="reliability.html">reliability knowledge base</a>, part of my <a href="expertise.html">engineering expertise</a> section.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Courses</p><h2>Learn step by step</h2></div><a class="btn btn-ghost" href="explore.html">All courses</a></div>
+        <div class="grid grid-3">{courses}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Study tools</p><h2>Practice and reference</h2></div></div>
+        <div class="grid grid-3">{cards}</div>
+      </div>
+    </section>
+    """
+    page("learn.html", "Learning Hub", "Learning Hub", body,
+         "Free NishantVerse courses, glossary, roadmaps, mock tests, learning simulators and tech news.")
+    return {"t": "Learning Hub", "u": "learn.html", "c": "Learning Hub", "h": [t for _, _, t, _ in hub],
+            "x": "Courses, glossary, learning roadmaps, mock tests, programming and AI/ML, general technology news."}
+
+
+def build_about():
+    interests = ["Semiconductor reliability physics and failure mechanisms", "NAND flash and SSD reliability: endurance, retention, disturb and ECC",
+                 "Reliability testing and qualification", "Failure analysis and root cause analysis", "Statistical reliability modelling (Weibull, confidence limits, acceleration)",
+                 "Data analysis and AI for quality and reliability"]
+    skills = [
+        ("Reliability engineering", "Reliability testing and qualification concepts, stress-test evaluation, acceleration models, Weibull and life-data analysis, FIT and confidence limits."),
+        ("Storage quality", "SSD qualification concepts, SMART / NVMe health parameters, NAND reliability behaviour (endurance, retention, disturb, RBER)."),
+        ("Investigation", "Failure analysis workflow, engineering data correlation, 8D and root cause analysis, FMEA."),
+        ("Data and tools", "Python for engineering data analysis, statistics, SPC, and the browser tools on this site."),
+    ]
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap about-layout">
+        {portrait_html()}
+        <div class="prose">
+          <p class="section-kicker">Semiconductor Reliability &amp; Quality Engineering</p>
+          <h1>About {esc(FULL_NAME)}</h1>
+          <p class="profile-meta"><span>{esc(LOCATION)}</span><a href="{LINKEDIN}" rel="noopener noreferrer">LinkedIn</a><a href="{GITHUB}" rel="noopener noreferrer">GitHub</a></p>
+          <p class="lede">I am a semiconductor engineering professional interested in understanding how electronic devices and storage systems behave under stress, how reliability is evaluated, and how engineering data can be used to improve product quality.</p>
+          <p>My professional experience has exposed me to quality and reliability activities in the semiconductor industry, particularly in the context of non-volatile memory and storage products.</p>
+          <p>Through NishantVerse, I document my learning in semiconductor reliability, SSD technology, failure analysis, statistical engineering and data-driven quality. I also review research papers and build independent engineering demonstrations using public or synthetic datasets.</p>
+          <p>My goal is to bridge practical engineering knowledge with research, data analysis and modern computational tools.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap grid grid-2">
+        <div class="card card-live">
+          <h2 class="h3">Areas of interest</h2>
+          <ul>{"".join(f"<li>{esc(x)}</li>" for x in interests)}</ul>
+        </div>
+        <div class="card card-live">
+          <h2 class="h3">Professional experience</h2>
+          <ul>
+            <li>Worked on semiconductor product quality and reliability activities involving qualification data analysis, stress-test evaluation and engineering investigation.</li>
+            <li>Developed an understanding of reliability testing, SSD health parameters, engineering data correlation and failure investigation workflows.</li>
+          </ul>
+          <p class="small muted">I describe my experience in general terms on purpose. Nothing on this site comes from an employer's confidential data.</p>
+        </div>
+        <div class="card card-live">
+          <h2 class="h3">Technical skills</h2>
+          <dl class="skill-list">{"".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in skills)}</dl>
+        </div>
+        <div class="card card-live">
+          <h2 class="h3">Selected engineering work</h2>
+          <ul>
+            <li><a href="reliability-labs.html">Engineering labs</a>: Weibull analysis, FIT and sample size, a NAND reliability model, an SSD SMART analyzer, test data analysis and an FA decision tree, all on synthetic data.</li>
+            <li><a href="research.html">Paper reviews</a>: {", ".join(f'<a href="{r["file"]}">{esc(r["title"])}</a>' for r in RESEARCH)}.</li>
+            <li><a href="reliability.html">Reliability knowledge base</a>: fundamentals, mechanisms, qualification, NAND and SSD reliability, FA and quality tools.</li>
+            <li>Earlier academic projects are in the <a href="projects.html">projects</a> page.</li>
+          </ul>
+        </div>
+        <div class="card card-live">
+          <h2 class="h3">Research interests</h2>
+          <p>Primary theme: <strong>{esc(RESEARCH_THEME)}</strong>.</p>
+          <ul><li>SSD and NAND reliability (primary)</li><li>Semiconductor reliability: TDDB, electromigration, thermal stress, statistical modelling</li><li>AI for quality and reliability (supporting)</li></ul>
+          <p><a href="research.html#themes">See the research tracks</a></p>
+        </div>
+        <div class="card card-live">
+          <h2 class="h3">Certifications</h2>
+          <p>As listed on my public LinkedIn profile, including expiry dates:</p>
+          <ul class="cert-list">
+            <li><strong>Data Science With Python</strong>, Madrid Software Training Solutions, New Delhi. Issued May 2019, expired July 2019.</li>
+            <li><strong>Advance Embedded System (Using ARM)</strong>, CETPA Infotech Pvt. Ltd., Noida. Issued May 2018, expired July 2018.</li>
+          </ul>
+        </div>
+        <div class="card card-live">
+          <h2 class="h3">Links and contact</h2>
+          <ul class="link-list">
+            <li><strong>LinkedIn:</strong> <a href="{LINKEDIN}" rel="noopener noreferrer">{esc(LINKEDIN.replace("https://www.", ""))}</a></li>
+            <li><strong>GitHub:</strong> <a href="{GITHUB}" rel="noopener noreferrer">{esc(GITHUB.replace("https://", ""))}</a></li>
+            <li><strong>Contact:</strong> <a href="contact.html">contact page</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 class="h3">Disclaimer</h2>
+          <p>{esc(DISCLAIMER)}</p>
+          <p class="small muted">Opinions are my own. I don't share confidential data.</p>
+        </div>
+      </div>
+    </section>
+    """
+    page("about.html", "About", "About", body,
+         f"About {FULL_NAME}: semiconductor reliability and quality engineering, SSD and NVM reliability, failure analysis and data-driven quality.")
+
+
+def build_projects():
+    public_projects = [
+        ("Machine Learning Based Interference Mitigation for 6G Communication",
+         "Work on Distributed Dynamic Spectrum Access using deep reinforcement learning. Applied Q-learning so DSA users could carry out spectrum management individually and intelligently."),
+        ("Performance of DF based Dual-Hop Mixed RF/UWOC System",
+         "Listed on the public LinkedIn profile. No further description was visible there."),
+        ("Smart Attendance System using ARM-7, GSM, RFID",
+         "A classroom attendance model using an LPC2148 (ARM) microcontroller at the door, matching RFID, with alerts for parents and school administration."),
+    ]
+    public_cards = "".join(f'<article class="card card-live"><div class="meta">Academic project</div><h3>{t}</h3><p>{d}</p></article>' for t, d in public_projects)
+    eng = "".join(f'<a class="lab-card" href="reliability-labs.html#{lid}"><strong>{esc(t)}</strong><span>{esc(d)}</span></a>' for lid, t, d in REL_LABS)
+    planned = [
+        ("End-to-end reliability data project", "A complete analysis on a public or synthetic dataset, from raw data to a written conclusion, with code on GitHub."),
+        ("Reproduce or extend a paper", "Rebuild one published method from Track A or C on public data and compare with the paper's numbers, keeping the two clearly separate."),
+        ("AI learning assistant for this site", "A RAG chatbot that answers only from the public pages of NishantVerse."),
+    ]
+    plan_cards = "".join(f'<div class="placeholder"><span class="badge badge-soon">Planned</span><h3>{t}</h3><p>{d}</p></div>' for t, d in planned)
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">01 · Engineering Expertise</p>
+        <h1>Engineering projects and labs</h1>
+        <p class="lede">Independent engineering work built on public knowledge and synthetic data, plus my earlier academic projects. Company work is not shown here.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Selected engineering work</p><h2>Reliability labs</h2></div><a class="btn btn-ghost" href="reliability-labs.html">Open the labs</a></div>
+        <div class="lab-cards">{eng}</div>
+        <p class="muted small">Paper reviews: {", ".join(f'<a href="{r["file"]}">{esc(r["title"])}</a>' for r in RESEARCH)}.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Academic</p><h2>Earlier projects</h2><p class="muted">Taken from my public LinkedIn profile.</p></div></div>
+        <div class="grid grid-3">{public_cards}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Next</p><h2>Planned work</h2></div></div>
+        <div class="grid grid-3">{plan_cards}</div>
+      </div>
+    </section>
+    """
+    page("projects.html", "Projects", "Projects", body,
+         "Engineering projects and labs by Nishant Dwivedi: reliability tools on synthetic data, paper reviews and earlier academic projects.")
+
+
+def rel_lab(lid, title, intro, controls, outputs, understand, applied, concluded, lessons):
+    links = " · ".join(lesson_link(l) for l in lessons)
+    return f'''
+    <section class="lab" id="{lid}" aria-labelledby="{lid}-h">
+      <h2 id="{lid}-h">{title}</h2>
+      <p>{intro}</p>
+      <div class="lab-box"><p class="synthetic-tag">Synthetic data · educational model</p>{controls}{outputs}</div>
+      <div class="uac">
+        <div><h3>What I understand</h3><p>{understand}</p></div>
+        <div><h3>What I applied</h3><p>{applied}</p></div>
+        <div><h3>What I concluded</h3><p>{concluded}</p></div>
+      </div>
+      <p class="muted small">Theory: {links}</p>
+    </section>'''
+
+
+def build_rel_labs():
+    num = lambda label, attr, val, mn, mx, step="any": f'<label>{label} <input type="number" data-{attr} value="{val}" min="{mn}" max="{mx}" step="{step}" inputmode="decimal"></label>'
+    sel = lambda label, attr, opts: f'<label>{label} <select data-{attr}>' + "".join(f'<option value="{v}"{" selected" if s else ""}>{t}</option>' for v, t, s in opts) + "</select></label>"
+    cards = "".join(f'<a class="lab-card" href="#{lid}"><strong>{esc(t)}</strong><span>{esc(d)}</span></a>' for lid, t, d in REL_LABS)
+    sections = [
+        rel_lab("lab-weibull", "Weibull reliability analysis lab",
+            "I generate failure times from a Weibull distribution, optionally stop the test early (time-censored), and fit the data the way I would fit a real life test: median ranks, Johnson's adjustment for suspended units, and least-squares on the Weibull plot.",
+            '<div class="lab-form">' + num("True β (shape)", "w-beta", 2, 0.3, 8) + num("True η (scale, h)", "w-eta", 1000, 10, 1000000) + num("Units on test", "w-n", 30, 5, 300, 1)
+            + num("Test end (h, 0 = run to failure)", "w-end", 0, 0, 10000000) + num("Random seed", "w-seed", 7, 1, 99999, 1) + '</div>'
+            + '<div class="lab-form"><label class="check"><input type="checkbox" data-w-cmp> Compare a second population</label>' + num("β of B", "w-beta2", 0.7, 0.3, 8) + num("η of B (h)", "w-eta2", 3000, 10, 1000000) + '</div>',
+            '<div data-w-out aria-live="polite"></div><div data-w-plots></div>',
+            "β tells me the failure mode: below 1 is infant mortality, near 1 is random, above 1 is wear-out. η is the time by which 63.2% have failed. A small sample gives a wide confidence band.",
+            "Median-rank regression with Johnson's adjusted ranks for suspensions, and a 300-sample bootstrap for 90% intervals on β, η and R(t). The maths is in a separate, tested file.",
+            "With 10 failures the β interval is wide enough to change the conclusion, so the sample size and test time matter as much as the fit. Rank regression is simple and visual; maximum likelihood is the better choice when there are many suspensions.",
+            ["reliability/weibull-analysis", "reliability/bathtub-fit-mttf"]),
+        rel_lab("lab-fit", "FIT, acceleration and sample size",
+            "A life test runs hot so it finishes in weeks. This calculator turns stress hours into use hours with the Arrhenius model and gives the FIT upper bound with the chi-square method, the way life test results are usually reported.",
+            '<div class="lab-form">' + num("Units", "f-units", 231, 1, 10000000, 1) + num("Hours per unit", "f-hours", 1000, 1, 1000000) + num("Failures", "f-fails", 0, 0, 50, 1)
+            + num("Ea (eV)", "f-ea", 0.7, 0.05, 2) + num("Use temp (°C)", "f-tuse", 55, -40, 200) + num("Stress temp (°C)", "f-tstress", 125, -40, 300) + num("Extra AF (voltage etc.)", "f-extra", 1, 1, 1000000) + '</div>',
+            '<div data-f-out aria-live="polite"></div><h3 class="h4">Zero-failure sample size</h3><div class="lab-form">' + num("Reliability to show", "f-r", 0.99, 0.5, 0.99999) + num("Confidence", "f-c", 0.9, 0.5, 0.999) + '</div><div class="lab-stats" data-f-sr aria-live="polite"></div>',
+            "FIT is failures per billion device-hours. With zero failures I can still state an upper bound, and it depends strongly on the confidence level and on the activation energy I assume.",
+            "Arrhenius AF = exp[(Ea/k)(1/Tuse − 1/Tstress)], FIT upper bound = χ²(CL, 2r+2) / (2 × device-hours × AF) × 10⁹, and the success-run formula n = ln(1 − C) / ln(R).",
+            "The default case (231 units, 1000 h at 125 °C, 0.7 eV, use at 55 °C) gives AF ≈ 78 and about 51 FIT at 60% confidence. Changing Ea from 0.7 to 0.5 eV cuts the AF from about 78 to about 22 and raises the FIT bound about 3.5 times, so the Ea assumption must be justified for each mechanism.",
+            ["reliability/confidence-intervals", "reliability/accelerated-life-testing", "reliability/test-planning"]),
+        rel_lab("lab-nand", "NAND reliability simulator",
+            "A deliberately simple, educational model of how raw bit error rate grows with program/erase wear, retention time, storage temperature and read disturb, for SLC, MLC, TLC and QLC. The numbers are illustrative, not data from any real product.",
+            '<div class="lab-form">' + sel("Cell type", "n-type", [("SLC", "SLC", False), ("MLC", "MLC", False), ("TLC", "TLC", True), ("QLC", "QLC", False)])
+            + '<label>Wear <input type="range" data-n-pe min="0" max="2" step="0.02" value="0.5"><span class="small muted" data-n-pelabel></span></label></div><div class="lab-form">'
+            + num("Retention (days)", "n-days", 365, 0, 3650) + num("Storage temp (°C)", "n-temp", 40, 0, 125) + num("Reads since write", "n-reads", 0, 0, 10000000) + '</div>',
+            '<div data-n-out aria-live="polite"></div><div data-n-plot></div>',
+            "RBER rises with wear because the tunnel oxide traps charge, and worn cells also lose charge faster in retention. Heat speeds up retention loss (Arrhenius, about 1.1 eV in JESD218). Reads add disturb. More bits per cell means smaller margins.",
+            "Model: RBER = base × (1 + 4w²) × (1 + retention term + read term), where w is P/E cycles divided by the model's rated cycles. The retention term grows with the square root of (days × Arrhenius factor) and faster in worn cells; the read term grows linearly with reads. The ECC limit is 25 × the fresh RBER. All constants are my own illustrative choices.",
+            "In this model a fresh TLC block has 25× margin, but at its rated cycles and after a year at 70 °C it crosses the ECC limit. That is why endurance and retention are tested together, and why SSD firmware uses refresh, read-retry and wear levelling.",
+            ["reliability/endurance-retention", "reliability/ecc-rber-uber"]),
+        rel_lab("lab-smart", "SSD SMART health analyzer",
+            "A synthetic 120-day NVMe health log (the fields of the SMART / Health Information log page) for one drive. I compute the derived numbers a quality engineer looks at, flag anomalies, check one correlation, and write a short interpretation.",
+            '<div class="lab-form">' + sel("Scenario", "s-scenario", [("healthy", "Healthy drive", True), ("wearout", "Heavy writes (wear-out)", False), ("thermal", "Thermal problem", False), ("media", "Growing media errors", False)])
+            + num("Capacity (TB)", "s-cap", 1, 0.25, 32) + num("Random seed", "s-seed", 11, 1, 99999, 1) + '</div>',
+            '<div data-s-out aria-live="polite"></div><div data-s-plots></div>',
+            "One SMART value alone says little. Trends and combinations tell the story: spare dropping with media errors rising, temperature spikes with errors, or writes far above the drive's rated DWPD.",
+            "Data Units Written converted to TB (1 unit = 512,000 bytes), DWPD, spare loss per month, a rolling z-score anomaly detector (14-day window, |z| > 3) and a Pearson correlation between temperature and daily media errors.",
+            "In the thermal scenario the anomaly detector catches the hot days and the correlation with media errors stands out. A correlation is a lead for FA, not proof of cause. Real decisions need fleet data, firmware context and the drive's own thresholds.",
+            ["reliability/smart-health", "reliability/ssd-qualification"]),
+        rel_lab("lab-qualdata", "Reliability test data analysis",
+            "A synthetic stress test: units from three lots, leakage measured before and after stress. I look at the distribution by lot, find outliers, test whether the shift is real, and give the failure rate with a confidence interval.",
+            '<div class="lab-form">' + num("Units", "q-n", 150, 30, 600, 1) + num("Extra drift in lot L3 (nA)", "q-drift", 1.5, 0, 4) + num("Failure limit (nA)", "q-limit", 13, 10.5, 30) + num("Random seed", "q-seed", 5, 1, 99999, 1) + '</div>',
+            '<div data-q-out aria-live="polite"></div><div data-q-plot></div><details class="lab-try"><summary>First 12 rows of the data</summary><div class="table-wrap"><table class="lab-table" data-q-table></table></div></details>',
+            "Pre/post data is paired, so the right test is on the differences. Lot-to-lot differences can hide inside an overall pass. Outliers are leads for FA, not points to delete.",
+            "Paired t-test on post − pre, Welch's t-test for the worst lot against the rest, robust z-scores (median and MAD) for outliers, and an exact Clopper–Pearson 90% interval for the failure fraction.",
+            "With 1.5 nA extra drift in L3 the Welch test flags that lot clearly even though most units still pass. In a real review that would trigger a look at the lot history before the qualification decision. One honest catch: picking the worst of three lots and then testing it inflates significance, so even with zero extra drift p can fall below 0.05. A proper analysis would use ANOVA or a multiple-comparison correction.",
+            ["reliability/test-planning", "reliability/doe-statistics"]),
+        rel_lab("lab-fa", "Failure analysis decision tree",
+            "A hypothetical failure comes in. These are the questions I ask, in order, before anyone cuts the part open. Each answer leads to the next diagnostic step.",
+            '<ol class="fa-trail small" data-fa-trail></ol><div class="fa-box" data-fa-box aria-live="polite"></div>',
+            "",
+            "FA starts with verification and non-destructive steps; destructive steps come last because they can't be undone. Population questions (one unit or many?) decide whether this is a defect or a design or process issue.",
+            "A simple yes/no tree that covers repeatability, stress correlation, parametric drift, device versus population, and the next experiment. It is generic engineering reasoning, not any company's procedure.",
+            "Most of the value is in the early questions. Many 'failures' end at no-trouble-found or at a test setup issue, and a drift seen across a whole population points to process or design, not to one bad part.",
+            ["reliability/fa-workflow", "reliability/rca-8d"]),
+    ]
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">01 · Engineering Expertise · Labs</p>
+        <h1>Engineering labs</h1>
+        <p class="lede">Interactive reliability tools that run in your browser. Each one shows what I understand, what I applied and what I concluded. Every dataset is synthetic and every model is educational, so nothing here comes from a real product or an employer.</p>
+        <div class="lab-cards">{cards}</div>
+        <p class="small muted">Looking for the logic gate, cache and pipeline simulators? They are in the Learning Hub as <a href="labs.html">learning simulators</a>.</p>
+      </div>
+    </section>
+    <div class="wrap labs">{"".join(sections)}</div>
+    """
+    page("reliability-labs.html", "Engineering labs", "Labs", body,
+         "Interactive reliability engineering labs on synthetic data: Weibull analysis, FIT and sample size, NAND RBER model, SSD SMART analyzer, test data analysis and FA tree.",
+         scripts=("rel-core.js", "rel-labs.js"))
+    return {"t": "Engineering labs", "u": "reliability-labs.html", "c": "Engineering labs", "h": [t for _, t, _ in REL_LABS],
+            "x": "Weibull analysis lab, FIT chi-square Arrhenius acceleration factor, success run sample size, NAND RBER simulator, SSD SMART analyzer anomaly detection, reliability test data paired t-test, failure analysis decision tree. Synthetic data."}
 
 
 def build_search():
@@ -1636,6 +1987,7 @@ def main():
             LESSON_COURSE[le["id"]] = c["title"]
     COURSES, index, RESOLVE, SEARCH, STATS = course_engine.build_courses(sys.modules[__name__], DIAGRAMS)
     RESEARCH.extend(load_research())
+    build_tracks()
     build_home()
     build_explore()
     build_about()
@@ -1645,6 +1997,7 @@ def main():
     build_news()
     build_articles_index()
     RESEARCH_SEARCH.extend(build_research_pages())
+    RESEARCH_SEARCH.extend([build_expertise(), build_learn(), build_rel_labs()])
     build_glossary()
     build_article_pages()
     build_labs()

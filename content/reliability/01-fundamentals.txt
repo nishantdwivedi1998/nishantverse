@@ -1,0 +1,501 @@
+# Reliability fundamentals
+> The language and statistics of failure: what reliability means, failure rates, confidence, Weibull and acceleration.
+
+## lesson: What is reliability engineering? | what-is-reliability
+!meta Beginner | None, just curiosity | Educational explanation
+
+**Reliability** is the probability that a product performs its intended function, under stated conditions, for a stated period of time. Every word in that sentence matters. "Intended function" defines what counts as a failure. "Stated conditions" means temperature, voltage, workload and environment. "Stated period" means a mission time such as 5 years of use. If any of these three is missing, a reliability number has no meaning.
+
+A **reliability engineer** asks three questions about a product: *How can it fail? How likely is that, over its life? What can we do to make it less likely?* The work mixes physics (why things break), statistics (how often), testing (proving it) and engineering judgement (deciding what is good enough).
+
+### Quality vs reliability vs yield
+
+These three words are often mixed up, so here is how I separate them:
+
+| Term | Question it answers | When it is measured | Typical metric |
+| --- | --- | --- | --- |
+| **Yield** | How many units come out of the factory working? | During manufacturing (wafer sort, final test) | % good dies, defect density |
+| **Quality** | Does the shipped product meet its specification on day 0? | At shipment and early use | DPPM (defective parts per million) |
+| **Reliability** | Does it keep working over time? | Over the product's life | FIT, MTTF, AFR, % failing by year N |
+
+A simple way to remember: **quality is conformance at time zero; reliability is quality over time.** Yield is the factory's view. They are linked: a process with many defects has low yield, and the "almost bad" dies that slip through test often become early field failures.
+
+### Failure, fault, defect and degradation
+
+- **Defect:** a physical imperfection, such as a particle, a void in a metal line or a weak spot in an oxide. A defect may or may not cause a problem.
+- **Fault:** an abnormal condition that can cause an element to fail, for example a stuck-at node in a logic circuit or a shorted bit line.
+- **Failure:** the product no longer does its intended function, as seen by the user or by a test limit.
+- **Degradation:** a slow drift of a parameter, such as threshold voltage shift, leakage increase or bit error rate rise. Degradation becomes a failure when it crosses a **failure criterion**.
+
+This chain (defect → fault → failure, or degradation → failure) is why reliability engineers always ask "what is the failure criterion?" before reading any test result.
+
+### Reliability, availability and maintainability
+
+- **Reliability:** probability of no failure over a time period.
+- **Availability:** fraction of time the system is usable. For repairable systems, `A = MTBF / (MTBF + MTTR)`.
+- **Maintainability:** how quickly a failed system can be restored (MTTR, mean time to repair).
+
+A chip is not repairable, so we mostly talk about reliability and MTTF. A data-centre SSD fleet is repairable at system level (you swap the drive), so availability matters too. Redundancy such as RAID increases availability even when each drive has the same reliability.
+
+### Two kinds of failures
+
+1. **Extrinsic (defect-driven) failures:** caused by manufacturing defects. They show up early and affect a small part of the population. We fight them with process control, screening and burn-in.
+2. **Intrinsic (wear-out) failures:** caused by the physics of the material even in a perfect device: oxide wear-out, electromigration, NAND cell wear. We fight them with design rules, derating and qualification that proves enough lifetime margin.
+
+The next lesson shows how these two kinds appear on the bathtub curve.
+
+### References
+
+- JEDEC JESD74, *Early Life Failure Rate Calculation Procedure for Semiconductor Components* (concept of early failures).
+- P. D. T. O'Connor and A. Kleyner, *Practical Reliability Engineering*, Wiley (a classic textbook).
+
+### Related topics
+
+[Yield: why some chips fail](@vlsi/yield) · [Wafer sort, lot disposition and SPC](@vlsi/disposition-spc) · [SSD reliability metrics](@ssd/ssd-reliability-metrics)
+
+@takeaways
+- Reliability = probability of working as intended, under stated conditions, for a stated time.
+- Yield is the factory view, quality is conformance at time zero, reliability is quality over time.
+- Degradation becomes failure only when it crosses a defined failure criterion.
+- Extrinsic failures come from defects; intrinsic failures come from wear-out physics.
+
+@quiz
+? Which metric best describes quality at shipment?
+- FIT
++ DPPM
+- MTTR
+- Weibull slope
+= DPPM counts defective parts per million shipped, which is a time-zero quality measure.
+? A threshold voltage slowly shifts but the circuit still works. What is this?
+- A failure
++ Degradation
+- A yield loss
+- A fault
+= It becomes a failure only when the shift crosses the failure criterion.
+? Burn-in mainly targets which type of failure?
++ Extrinsic, defect-driven early failures
+- Intrinsic wear-out failures
+- Random cosmic-ray errors
+- Design bugs
+= Burn-in stresses parts briefly so weak, defective units fail in the factory instead of in the field.
+
+## lesson: Bathtub curve, MTTF, MTBF, FIT and AFR | bathtub-fit-mttf
+!meta Beginner | [What is reliability engineering?](@reliability/what-is-reliability) | Educational explanation
+
+### The bathtub curve
+
+If you plot the **failure rate** (also called hazard rate, the chance of failing in the next hour given the unit is still alive) against time for a large population, you often get a bathtub shape:
+
+!svg rel-bathtub | The bathtub curve: early failures, a flat useful-life region, and wear-out. Drawn for illustration, not to scale.
+
+1. **Infant mortality (early life):** the failure rate starts high and drops, because weak units with defects fail first and are removed from the population.
+2. **Useful life:** a low, roughly constant failure rate. Failures are random, for example from residual defects or overstress events.
+3. **Wear-out:** the failure rate rises as intrinsic mechanisms (oxide wear-out, electromigration, NAND endurance) reach their end of life.
+
+The goal of a semiconductor company is to **cut off infant mortality** (with process control and screening) and **push wear-out far beyond the product's mission life** (with design rules and qualification), so the customer only sees the flat, low part.
+
+### FIT: the unit of semiconductor failure rate
+
+**FIT (failures in time)** is the number of failures expected in **10^9 device-hours**. It is used because chip failure rates are tiny.
+
+- 1 FIT = 1 failure per billion device-hours.
+- 10 FIT means: if you run 1,000,000 devices for 1,000 hours (10^9 device-hours), you expect about 10 failures.
+
+### MTTF and MTBF
+
+- **MTTF (mean time to failure):** for non-repairable items like a chip. For a constant failure rate λ, `MTTF = 1/λ`.
+- **MTBF (mean time between failures):** for repairable systems.
+
+With FIT: `MTTF (hours) = 10^9 / FIT`. So 10 FIT gives MTTF = 10^8 hours, about 11,400 years. That does **not** mean one chip lives 11,400 years. It means that in the useful-life region, failures are rare across a big population. Wear-out is a different region and is not described by this number at all. This is the most common misunderstanding of MTTF.
+
+### AFR: annualized failure rate
+
+AFR is the fraction of units expected to fail in one year of operation. For a constant failure rate:
+
+`AFR = 1 − exp(−8760 / MTTF)`, which is about `8760 / MTTF` when AFR is small.
+
+Worked example: 10 FIT → MTTF = 10^8 h → AFR ≈ 8760 / 10^8 = 0.00876% per year. For a fleet of 1,000,000 devices, that is about 88 failures per year.
+
+SSD makers often quote MTBF in the 1.5–2.5 million hour range on data sheets, which converts to an AFR of roughly 0.35–0.6%. In practice, field AFR depends on workload, temperature and how a "failure" is counted.
+
+### Summing failure rates
+
+If a system fails when any one of its parts fails (a "series system") and failure rates are constant, the FITs add up: a board with 50 chips at 10 FIT each has 500 FIT. This simple rule is why component FIT budgets matter for car electronics and servers.
+
+### Common mistakes
+
+- Treating MTTF as "expected life" of one unit.
+- Using a constant failure rate for a wear-out mechanism.
+- Comparing AFRs that use different failure definitions (for example, "drive returned" versus "drive confirmed failed").
+
+### References
+
+- JEDEC JESD85, *Methods for Calculating Failure Rates in Units of FITs*.
+- JEDEC JESD74, *Early Life Failure Rate Calculation Procedure*.
+
+### Related topics
+
+[Probability of failure and confidence intervals](@reliability/confidence-intervals) · [SSD reliability metrics](@ssd/ssd-reliability-metrics)
+
+@takeaways
+- The bathtub curve has early failures, a flat useful life, and wear-out.
+- FIT = failures per 10^9 device-hours; MTTF = 10^9 / FIT for a constant rate.
+- AFR ≈ 8760 / MTTF for small rates.
+- MTTF is a population statistic in the flat region, not the life of one unit.
+
+@quiz
+? A part has 20 FIT. What is its MTTF?
+- 20 million hours
++ 50 million hours
+- 500 million hours
+- 2 billion hours
+= MTTF = 10^9 / 20 = 5 × 10^7 hours.
+? Which region of the bathtub curve should a good product's mission life sit in?
+- Infant mortality
++ Useful life
+- Wear-out
+- All three equally
+= We screen out early failures and push wear-out beyond mission life, so the customer sees the flat region.
+? A board has 40 chips of 5 FIT each in series. What is the board FIT?
+- 5
+- 45
++ 200
+- 8
+= For a series system with constant rates, FITs add: 40 × 5 = 200.
+
+## lesson: Probability of failure and confidence intervals | confidence-intervals
+!meta Intermediate | [Bathtub curve, MTTF, MTBF, FIT and AFR](@reliability/bathtub-fit-mttf) | Educational explanation with worked examples
+
+A reliability test never tests the whole population. We test a sample for a limited time, see a few failures (often zero), and must say something about **all** the units we will ship. That jump from sample to population is why confidence intervals sit at the heart of reliability.
+
+### Point estimate vs upper bound
+
+Suppose 500 devices run 1,000 hours each with 1 failure. The **point estimate** is λ = 1 / (500 × 1000) = 2 × 10^-6 per hour = 2,000 FIT. But with only 1 failure, the true rate could easily be higher. So reliability reports quote an **upper confidence bound**: "the failure rate is below X FIT with 60% (or 90%) confidence."
+
+### The chi-square method
+
+For a constant failure rate (exponential model) and a time-terminated test with r failures and total device-hours T, the one-sided upper bound is:
+
+`λ_upper = χ²(CL; 2r + 2) / (2T)`
+
+where χ²(CL; ν) is the chi-square value at confidence level CL with ν degrees of freedom.
+
+Handy values for zero failures (ν = 2): χ² = 1.83 at 60% and 4.61 at 90%. For one failure (ν = 4): 4.04 at 60% and 7.78 at 90%.
+
+### Worked example with acceleration
+
+A classic qualification: **231 units** (3 lots × 77) run **1,000 hours** of operating life stress at 125 °C with **0 failures**. Assume the use temperature is 55 °C and an activation energy of 0.7 eV. The acceleration factor (next lessons explain it) is about 78.
+
+- Equivalent device-hours: T = 231 × 1,000 × 78 ≈ 1.8 × 10^7 h.
+- 60% upper bound: λ = 1.83 / (2 × 1.8 × 10^7) ≈ 5.1 × 10^-8 per hour ≈ **51 FIT**.
+- 90% upper bound: λ = 4.61 / (2 × 1.8 × 10^7) ≈ 1.28 × 10^-7 per hour ≈ **128 FIT**.
+
+Same data, two very different numbers. That is why a FIT value without its confidence level and its Ea assumption is incomplete. You can try this in the [FIT and acceleration calculator](reliability-labs.html#lab-fit).
+
+### Success-run (zero-failure) sample size
+
+How many units must pass with zero failures to show reliability R with confidence C? For a pass/fail test:
+
+`n = ln(1 − C) / ln(R)`
+
+To show R = 99% at C = 90%: n = ln(0.1) / ln(0.99) ≈ 229.1, so **230 units**. That is close to the 231 used above, which is not a coincidence: 3 lots of 77 units with zero failures demonstrates roughly a 1% maximum failure fraction at 90% confidence for that stress.
+
+### Confidence interval for a failure fraction
+
+If x out of n units fail, the failure fraction p = x / n. For small x, do not use the normal approximation. Use an exact (Clopper–Pearson) binomial interval, or at least the Wilson interval. With 0 failures in n units, a quick rule is the **rule of three**: the 95% upper bound on p is about 3 / n.
+
+### Common mistakes
+
+- Reporting a point estimate from zero failures (it is 0, which is meaningless).
+- Hiding the confidence level or the acceleration model.
+- Using the exponential model for a wear-out mechanism (use Weibull or lognormal instead).
+- Pooling lots that behave differently (check lot-to-lot variation first).
+
+### Python
+
+```python
+from scipy.stats import chi2
+
+def fit_upper(failures, device_hours, cl=0.60):
+    """One-sided upper bound of failure rate in FIT (exponential model)."""
+    lam = chi2.ppf(cl, 2 * failures + 2) / (2 * device_hours)
+    return lam * 1e9
+
+print(round(fit_upper(0, 231 * 1000 * 78, 0.60)))   # about 51
+print(round(fit_upper(0, 231 * 1000 * 78, 0.90)))   # about 128
+```
+
+### References
+
+- JEDEC JESD85, *Methods for Calculating Failure Rates in Units of FITs*.
+- NIST/SEMATECH *e-Handbook of Statistical Methods*, chapter 8 (Assessing Product Reliability).
+
+### Related topics
+
+[Accelerated life testing](@reliability/accelerated-life-testing) · [Test planning: sample size and exit criteria](@reliability/test-planning)
+
+@takeaways
+- Reliability tests report an upper confidence bound, not just a point estimate.
+- λ_upper = χ²(CL; 2r+2) / (2T) for a constant-rate model.
+- Zero failures in 231 units demonstrates about 1% failure fraction at 90% confidence.
+- Always state the confidence level and the acceleration assumptions.
+
+@quiz
+? How many degrees of freedom are used in the chi-square bound for 2 failures?
+- 2
+- 4
++ 6
+- 3
+= ν = 2r + 2 = 6.
+? Why is a 90% upper bound larger than a 60% upper bound for the same data?
++ Higher confidence needs a wider, more conservative bound
+- The 90% test runs longer
+- It uses a different activation energy
+- It is a rounding effect
+= To be more sure the true rate is below the bound, the bound must be higher.
+? Roughly how many zero-failure units show 99% reliability at 90% confidence?
+- 23
+- 99
++ 230
+- 1,000
+= n = ln(0.1)/ln(0.99) ≈ 229.1, so about 230 units.
+
+## lesson: Weibull distribution and Weibull analysis | weibull-analysis
+!meta Intermediate | [Probability of failure and confidence intervals](@reliability/confidence-intervals) and basic logarithms | Educational explanation with Python
+
+Weibull analysis is the workhorse of life-data analysis. In one plot it tells you how fast a population fails and, more importantly, **what kind** of failure you are dealing with.
+
+### Why Weibull?
+
+The exponential model assumes a constant failure rate, which only fits the flat part of the bathtub. Real mechanisms have rising or falling failure rates. The Weibull distribution has a shape parameter that can describe all three regions, and it is the natural "weakest link" distribution: a part fails when its weakest spot fails, which is exactly how oxide breakdown behaves.
+
+### The model
+
+For the 2-parameter Weibull:
+
+- Unreliability (cumulative failure fraction): `F(t) = 1 − exp(−(t/η)^β)`
+- Reliability: `R(t) = exp(−(t/η)^β)`
+- Hazard (failure) rate: `h(t) = (β/η) · (t/η)^(β−1)`
+
+Here t is time (hours, cycles, P/E cycles), **η (eta) is the scale parameter** and **β (beta) is the shape parameter**. A third parameter, a location shift γ, is sometimes added when no failure can occur before time γ.
+
+### What η means
+
+η is the **characteristic life**: the time at which 63.2% of the population has failed, whatever β is. Put t = η in F(t): F = 1 − e^-1 = 0.632. In the TDDB paper I reviewed this is called t63% ([see the review](research-tddb-nanosheet-self-heating.html)).
+
+### What β means
+
+!svg rel-weibull-beta | How the hazard rate changes with β. Drawn for illustration.
+
+| β | Hazard rate | Physical meaning | Typical example |
+| --- | --- | --- | --- |
+| β < 1 | Decreasing | Infant mortality: weak units fail first | Defect-driven early failures, poor screening |
+| β = 1 | Constant | Random failures (Weibull becomes exponential) | Overstress events in useful life |
+| β > 1 | Increasing | Wear-out | Oxide breakdown, electromigration, fatigue |
+
+A large β (for example 5 or more) means failures are bunched tightly around η, which usually signals a well-controlled wear-out mechanism. For gate-oxide breakdown, β also depends on oxide thickness: thinner oxides give smaller β, because fewer traps are needed to form a breakdown path.
+
+### Linearizing: the Weibull plot
+
+Take logs twice: `ln(−ln(1 − F)) = β·ln(t) − β·ln(η)`. So if you plot y = ln(−ln(1 − F)) (the "Weibit") against x = ln(t), Weibull data falls on a straight line with **slope β**. Where the line crosses y = 0, t = η.
+
+To get F for each failure, sort the failure times and use **median ranks** (Bernard's approximation): `F_i ≈ (i − 0.3) / (n + 0.4)` for the i-th failure out of n units.
+
+### Where it is used in semiconductors
+
+- TDDB: Weibull plots of time-to-breakdown at several voltages, then area and voltage scaling to use conditions.
+- Electromigration: often lognormal, but Weibull is also used.
+- NAND endurance: cycles-to-failure of blocks.
+- Field returns: is the return rate falling (β < 1, early-life issue) or rising (β > 1, wear-out has started)?
+- Comparing two populations: a new process versus the old one, or two suppliers.
+
+### Python: fitting Weibull
+
+```python
+import numpy as np
+from scipy.stats import weibull_min
+
+rng = np.random.default_rng(7)
+t = weibull_min.rvs(c=2.0, scale=1000, size=30, random_state=rng)  # synthetic data
+
+# Maximum likelihood fit (location fixed at 0 for a 2-parameter Weibull)
+beta, loc, eta = weibull_min.fit(t, floc=0)
+print(f"beta={beta:.2f} eta={eta:.0f}")
+
+# Median-rank regression, the classic Weibull-paper method
+ts = np.sort(t)
+n = len(ts)
+F = (np.arange(1, n + 1) - 0.3) / (n + 0.4)
+x, y = np.log(ts), np.log(-np.log(1 - F))
+slope, intercept = np.polyfit(x, y, 1)
+print(f"MRR beta={slope:.2f} eta={np.exp(-intercept / slope):.0f}")
+
+# B10 life: time when 10% have failed
+print("B10 =", eta * (-np.log(0.9)) ** (1 / beta))
+```
+
+The [Weibull lab](reliability-labs.html#lab-weibull) does the same in the browser with a bootstrap confidence band.
+
+### Common mistakes when reading Weibull results
+
+- **Mixing mechanisms.** If the plot bends (a "dog-leg"), you likely have two failure modes or two sub-populations. Fitting one straight line hides both. Separate failures by failure analysis first.
+- **Ignoring suspensions.** Units that survived the test are not "missing data". They must be included as censored observations, otherwise η is badly underestimated.
+- **Too few failures.** With 3–5 failures, β is very uncertain. Always show the confidence interval.
+- **Extrapolating far beyond the data.** A fit between 1% and 50% failed says little about the 0.01% point that matters for DPPM, especially if a different mechanism dominates there.
+- **Treating β < 1 as "good" because failures stop.** It means you are shipping a defective sub-population.
+
+### References
+
+- R. B. Abernethy, *The New Weibull Handbook*.
+- NIST/SEMATECH *e-Handbook of Statistical Methods*, section 8.1.6 (Weibull).
+- JEDEC JESD92, *Procedure for Characterizing Time-Dependent Dielectric Breakdown of Ultra-Thin Gate Dielectrics*.
+
+### Related topics
+
+[Transistor wear-out: TDDB, BTI and HCI](@reliability/tddb-bti-hci) · [Research review: TDDB in nanosheet FETs](research-tddb-nanosheet-self-heating.html)
+
+@takeaways
+- F(t) = 1 − exp(−(t/η)^β). η is the 63.2% life; β is the shape.
+- β < 1 early failures, β = 1 random, β > 1 wear-out.
+- On a Weibull plot, the slope is β; use median ranks and include survivors.
+- A bent plot usually means mixed failure modes; separate them with failure analysis.
+
+@quiz
+? At t = η, what fraction of a Weibull population has failed?
+- 50%
++ 63.2%
+- 36.8%
+- It depends on β
+= F(η) = 1 − e^-1 ≈ 0.632 for any β.
+? A field return analysis gives β = 0.6. What does this suggest?
++ An early-life, defect-driven problem
+- Normal wear-out
+- Purely random failures
+- A perfect product
+= β < 1 means a falling hazard rate, typical of a weak sub-population.
+? What does a Weibull plot that bends into two straight segments usually indicate?
+- A plotting error
+- High confidence
++ Two failure modes or sub-populations
+- β exactly equal to 1
+= Separate the failures by mechanism before fitting.
+
+## lesson: Accelerated life testing and acceleration factors | accelerated-life-testing
+!meta Intermediate | [Weibull distribution and Weibull analysis](@reliability/weibull-analysis) | Educational explanation with worked examples
+
+A chip must work for 5–15 years, but nobody can wait 10 years to release a product. **Accelerated life testing (ALT)** stresses units harder than normal (hotter, higher voltage, more humidity, bigger temperature swings) so the same wear-out happens in weeks. Then a physics-based model converts test time to use time. The ratio is the **acceleration factor (AF)**:
+
+`AF = time to fail at use condition / time to fail at stress condition`
+
+### The golden rule
+
+**Acceleration is only valid if the stress speeds up the same failure mechanism that happens in the field, without creating new ones.** Bake a plastic package above its glass transition temperature, or push voltage until the oxide breaks instantly, and you are testing a different physics. Good ALT always confirms the failure mechanism with failure analysis.
+
+### Temperature: the Arrhenius model
+
+Most chemical and diffusion-driven mechanisms speed up exponentially with temperature:
+
+`AF_T = exp[(Ea / k) · (1/T_use − 1/T_stress)]`
+
+- Ea = activation energy in eV (mechanism-specific)
+- k = Boltzmann constant = 8.617 × 10^-5 eV/K
+- T in **kelvin** (°C + 273.15). Forgetting the kelvin conversion is the classic mistake.
+
+**Worked example:** Ea = 0.7 eV, T_use = 55 °C (328.15 K), T_stress = 125 °C (398.15 K).
+1/328.15 − 1/398.15 = 5.36 × 10^-4 K^-1.
+(0.7 / 8.617 × 10^-5) × 5.36 × 10^-4 ≈ 4.35, so AF ≈ e^4.35 ≈ **78**.
+So 1,000 hours at 125 °C represent about 78,000 hours (almost 9 years) at 55 °C, *for a mechanism with Ea = 0.7 eV*.
+
+Ea is not a universal constant. It depends on the mechanism, so the AF can change by orders of magnitude if you pick the wrong one. When the mechanism is unknown, 0.7 eV is a common default in failure rate calculations, but that is an assumption, not physics.
+
+### Voltage acceleration
+
+For oxide wear-out and some other mechanisms, voltage or electric field accelerates failure. Two common forms:
+
+- Exponential: `AF_V = exp[γ · (V_stress − V_use)]`
+- Power law: `AF_V = (V_stress / V_use)^n`
+
+Thin oxides follow the power law better. Choosing the wrong model makes a huge difference when extrapolating far.
+
+### Humidity: Peck's model
+
+For corrosion and moisture-driven failures:
+
+`AF = (RH_stress / RH_use)^n · exp[(Ea / k) · (1/T_use − 1/T_stress)]`
+
+Peck's original work suggested n ≈ 3 and Ea ≈ 0.79 eV for plastic-packaged parts. This is why tests such as THB (85 °C / 85% RH) and HAST (around 130 °C, 85% RH, pressurised) exist.
+
+### Temperature cycling: Coffin–Manson
+
+Solder joints and packages fail by fatigue when materials with different expansion coefficients expand and shrink:
+
+`AF = (ΔT_stress / ΔT_use)^m`
+
+m is about 2 for solder fatigue in many references and higher for brittle cracking, so it is material dependent. Extended versions (Norris–Landzberg) add cycling frequency and maximum temperature.
+
+### Combining stresses
+
+AFs from independent stresses multiply: a test with both higher temperature and higher voltage has AF = AF_T × AF_V, *only if* the model was validated for that combination.
+
+### Statistical side of ALT
+
+1. Test at two or three stress levels.
+2. Fit a life distribution (Weibull or lognormal) at each level and check that β is similar (same mechanism, so similar shape).
+3. Fit the acceleration model (for example ln(η) versus 1/T gives Ea from the slope).
+4. Extrapolate to use condition and report the lower confidence bound on life.
+
+### Common mistakes
+
+- Using °C instead of kelvin.
+- Using one Ea for every mechanism.
+- Stressing so hard that a new mechanism appears.
+- Multiplying AFs without evidence that stresses act independently.
+
+### Python
+
+```python
+import numpy as np
+K = 8.617e-5  # eV/K
+
+def af_arrhenius(ea, t_use_c, t_stress_c):
+    tu, ts = t_use_c + 273.15, t_stress_c + 273.15
+    return np.exp(ea / K * (1 / tu - 1 / ts))
+
+print(round(af_arrhenius(0.7, 55, 125)))  # about 78
+```
+
+### References
+
+- JEDEC JEP122, *Failure Mechanisms and Models for Semiconductor Devices*.
+- D. S. Peck, "Comprehensive Model for Humidity Testing Correlation," IEEE IRPS, 1986.
+- NIST/SEMATECH *e-Handbook*, section 8.1.5 (Acceleration models).
+
+### Related topics
+
+[Life tests: HTOL, burn-in and ELFR](@reliability/life-tests) · [Environmental and package stress tests](@reliability/environmental-tests) · [FIT and acceleration calculator](reliability-labs.html#lab-fit)
+
+@takeaways
+- AF converts stress time to use time, valid only for the same failure mechanism.
+- Arrhenius: AF = exp[(Ea/k)(1/T_use − 1/T_stress)], with T in kelvin.
+- Voltage (exponential or power law), humidity (Peck) and cycling (Coffin–Manson) have their own models.
+- Ea and model constants are mechanism-specific assumptions; state them.
+
+@quiz
+? Why must temperatures be in kelvin in the Arrhenius equation?
++ The model uses absolute temperature
+- Kelvin numbers are larger so AF is safer
+- Because JEDEC requires it for paperwork only
+- It does not matter
+= Arrhenius is based on absolute temperature; °C gives a completely wrong AF.
+? Which model is used for temperature-cycling fatigue?
+- Arrhenius
+- Peck
++ Coffin–Manson
+- Black's equation
+= Coffin–Manson relates cycles to failure to the temperature swing ΔT.
+? What is the main condition for a valid accelerated test?
+- The highest possible stress
++ The stress accelerates the same mechanism seen in the field
+- At least 1,000 units
+- Zero failures
+= If a new mechanism appears, the extrapolation is meaningless.

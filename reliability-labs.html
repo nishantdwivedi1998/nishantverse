@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering labs · NishantVerse</title>
+  <meta name="description" content="Interactive reliability engineering labs on synthetic data: Weibull analysis, FIT and sample size, NAND RBER model, SSD SMART analyzer, test data analysis and FA tree.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/reliability-labs.html">
+  <meta property="og:title" content="Engineering labs · NishantVerse">
+  <meta property="og:description" content="Interactive reliability engineering labs on synthetic data: Weibull analysis, FIT and sample size, NAND RBER model, SSD SMART analyzer, test data analysis and FA tree.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/reliability-labs.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html">Reliability</a>
+        <a href="research.html">Research</a>
+        <a href="reliability-labs.html" aria-current="page">Labs</a>
+        <a href="learn.html">Learning Hub</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <section class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">01 · Engineering Expertise · Labs</p>
+        <h1>Engineering labs</h1>
+        <p class="lede">Interactive reliability tools that run in your browser. Each one shows what I understand, what I applied and what I concluded. Every dataset is synthetic and every model is educational, so nothing here comes from a real product or an employer.</p>
+        <div class="lab-cards"><a class="lab-card" href="#lab-weibull"><strong>Weibull reliability analysis lab</strong><span>Generate failure times, fit β and η, plot R(t) with confidence bands, and compare two populations.</span></a><a class="lab-card" href="#lab-fit"><strong>FIT, acceleration and sample size</strong><span>Arrhenius AF, chi-square FIT upper bounds, MTTF, AFR and the zero-failure sample size.</span></a><a class="lab-card" href="#lab-nand"><strong>NAND reliability simulator</strong><span>An educational model of RBER versus P/E cycles, retention, temperature and reads.</span></a><a class="lab-card" href="#lab-smart"><strong>SSD SMART health analyzer</strong><span>A synthetic NVMe health log with trends, anomaly flags, correlation and an interpretation.</span></a><a class="lab-card" href="#lab-qualdata"><strong>Reliability test data analysis</strong><span>Pre/post stress data: distribution by lot, outliers, paired and Welch tests, failure rate with confidence.</span></a><a class="lab-card" href="#lab-fa"><strong>Failure analysis decision tree</strong><span>Step through the questions I ask when a hypothetical failure comes in.</span></a></div>
+        <p class="small muted">Looking for the logic gate, cache and pipeline simulators? They are in the Learning Hub as <a href="labs.html">learning simulators</a>.</p>
+      </div>
+    </section>
+    <div class="wrap labs">
+    <section class="lab" id="lab-weibull" aria-labelledby="lab-weibull-h">
+      <h2 id="lab-weibull-h">Weibull reliability analysis lab</h2>
+      <p>I generate failure times from a Weibull distribution, optionally stop the test early (time-censored), and fit the data the way I would fit a real life test: median ranks, Johnson's adjustment for suspended units, and least-squares on the Weibull plot.</p>
+      <div class="lab-box"><p class="synthetic-tag">Synthetic data · educational model</p><div class="lab-form"><label>True β (shape) <input type="number" data-w-beta value="2" min="0.3" max="8" step="any" inputmode="decimal"></label><label>True η (scale, h) <input type="number" data-w-eta value="1000" min="10" max="1000000" step="any" inputmode="decimal"></label><label>Units on test <input type="number" data-w-n value="30" min="5" max="300" step="1" inputmode="decimal"></label><label>Test end (h, 0 = run to failure) <input type="number" data-w-end value="0" min="0" max="10000000" step="any" inputmode="decimal"></label><label>Random seed <input type="number" data-w-seed value="7" min="1" max="99999" step="1" inputmode="decimal"></label></div><div class="lab-form"><label class="check"><input type="checkbox" data-w-cmp> Compare a second population</label><label>β of B <input type="number" data-w-beta2 value="0.7" min="0.3" max="8" step="any" inputmode="decimal"></label><label>η of B (h) <input type="number" data-w-eta2 value="3000" min="10" max="1000000" step="any" inputmode="decimal"></label></div><div data-w-out aria-live="polite"></div><div data-w-plots></div></div>
+      <div class="uac">
+        <div><h3>What I understand</h3><p>β tells me the failure mode: below 1 is infant mortality, near 1 is random, above 1 is wear-out. η is the time by which 63.2% have failed. A small sample gives a wide confidence band.</p></div>
+        <div><h3>What I applied</h3><p>Median-rank regression with Johnson's adjusted ranks for suspensions, and a 300-sample bootstrap for 90% intervals on β, η and R(t). The maths is in a separate, tested file.</p></div>
+        <div><h3>What I concluded</h3><p>With 10 failures the β interval is wide enough to change the conclusion, so the sample size and test time matter as much as the fit. Rank regression is simple and visual; maximum likelihood is the better choice when there are many suspensions.</p></div>
+      </div>
+      <p class="muted small">Theory: <a href="reliability-fundamentals-weibull-analysis.html">Weibull distribution and Weibull analysis</a> · <a href="reliability-fundamentals-bathtub-fit-mttf.html">Bathtub curve, MTTF, MTBF, FIT and AFR</a></p>
+    </section>
+    <section class="lab" id="lab-fit" aria-labelledby="lab-fit-h">
+      <h2 id="lab-fit-h">FIT, acceleration and sample size</h2>
+      <p>A life test runs hot so it finishes in weeks. This calculator turns stress hours into use hours with the Arrhenius model and gives the FIT upper bound with the chi-square method, the way life test results are usually reported.</p>
+      <div class="lab-box"><p class="synthetic-tag">Synthetic data · educational model</p><div class="lab-form"><label>Units <input type="number" data-f-units value="231" min="1" max="10000000" step="1" inputmode="decimal"></label><label>Hours per unit <input type="number" data-f-hours value="1000" min="1" max="1000000" step="any" inputmode="decimal"></label><label>Failures <input type="number" data-f-fails value="0" min="0" max="50" step="1" inputmode="decimal"></label><label>Ea (eV) <input type="number" data-f-ea value="0.7" min="0.05" max="2" step="any" inputmode="decimal"></label><label>Use temp (°C) <input type="number" data-f-tuse value="55" min="-40" max="200" step="any" inputmode="decimal"></label><label>Stress temp (°C) <input type="number" data-f-tstress value="125" min="-40" max="300" step="any" inputmode="decimal"></label><label>Extra AF (voltage etc.) <input type="number" data-f-extra value="1" min="1" max="1000000" step="any" inputmode="decimal"></label></div><div data-f-out aria-live="polite"></div><h3 class="h4">Zero-failure sample size</h3><div class="lab-form"><label>Reliability to show <input type="number" data-f-r value="0.99" min="0.5" max="0.99999" step="any" inputmode="decimal"></label><label>Confidence <input type="number" data-f-c value="0.9" min="0.5" max="0.999" step="any" inputmode="decimal"></label></div><div class="lab-stats" data-f-sr aria-live="polite"></div></div>
+      <div class="uac">
+        <div><h3>What I understand</h3><p>FIT is failures per billion device-hours. With zero failures I can still state an upper bound, and it depends strongly on the confidence level and on the activation energy I assume.</p></div>
+        <div><h3>What I applied</h3><p>Arrhenius AF = exp[(Ea/k)(1/Tuse − 1/Tstress)], FIT upper bound = χ²(CL, 2r+2) / (2 × device-hours × AF) × 10⁹, and the success-run formula n = ln(1 − C) / ln(R).</p></div>
+        <div><h3>What I concluded</h3><p>The default case (231 units, 1000 h at 125 °C, 0.7 eV, use at 55 °C) gives AF ≈ 78 and about 51 FIT at 60% confidence. Changing Ea from 0.7 to 0.5 eV cuts the AF from about 78 to about 22 and raises the FIT bound about 3.5 times, so the Ea assumption must be justified for each mechanism.</p></div>
+      </div>
+      <p class="muted small">Theory: <a href="reliability-fundamentals-confidence-intervals.html">Probability of failure and confidence intervals</a> · <a href="reliability-fundamentals-accelerated-life-testing.html">Accelerated life testing and acceleration factors</a> · <a href="reliability-qualification-test-planning.html">Reliability test planning: sample size, duration and criteria</a></p>
+    </section>
+    <section class="lab" id="lab-nand" aria-labelledby="lab-nand-h">
+      <h2 id="lab-nand-h">NAND reliability simulator</h2>
+      <p>A deliberately simple, educational model of how raw bit error rate grows with program/erase wear, retention time, storage temperature and read disturb, for SLC, MLC, TLC and QLC. The numbers are illustrative, not data from any real product.</p>
+      <div class="lab-box"><p class="synthetic-tag">Synthetic data · educational model</p><div class="lab-form"><label>Cell type <select data-n-type><option value="SLC">SLC</option><option value="MLC">MLC</option><option value="TLC" selected>TLC</option><option value="QLC">QLC</option></select></label><label>Wear <input type="range" data-n-pe min="0" max="2" step="0.02" value="0.5"><span class="small muted" data-n-pelabel></span></label></div><div class="lab-form"><label>Retention (days) <input type="number" data-n-days value="365" min="0" max="3650" step="any" inputmode="decimal"></label><label>Storage temp (°C) <input type="number" data-n-temp value="40" min="0" max="125" step="any" inputmode="decimal"></label><label>Reads since write <input type="number" data-n-reads value="0" min="0" max="10000000" step="any" inputmode="decimal"></label></div><div data-n-out aria-live="polite"></div><div data-n-plot></div></div>
+      <div class="uac">
+        <div><h3>What I understand</h3><p>RBER rises with wear because the tunnel oxide traps charge, and worn cells also lose charge faster in retention. Heat speeds up retention loss (Arrhenius, about 1.1 eV in JESD218). Reads add disturb. More bits per cell means smaller margins.</p></div>
+        <div><h3>What I applied</h3><p>Model: RBER = base × (1 + 4w²) × (1 + retention term + read term), where w is P/E cycles divided by the model's rated cycles. The retention term grows with the square root of (days × Arrhenius factor) and faster in worn cells; the read term grows linearly with reads. The ECC limit is 25 × the fresh RBER. All constants are my own illustrative choices.</p></div>
+        <div><h3>What I concluded</h3><p>In this model a fresh TLC block has 25× margin, but at its rated cycles and after a year at 70 °C it crosses the ECC limit. That is why endurance and retention are tested together, and why SSD firmware uses refresh, read-retry and wear levelling.</p></div>
+      </div>
+      <p class="muted small">Theory: <a href="reliability-nand-ssd-endurance-retention.html">Endurance, retention, read disturb and program disturb</a> · <a href="reliability-nand-ssd-ecc-rber-uber.html">Bad blocks, wear leveling, ECC, RBER and UBER</a></p>
+    </section>
+    <section class="lab" id="lab-smart" aria-labelledby="lab-smart-h">
+      <h2 id="lab-smart-h">SSD SMART health analyzer</h2>
+      <p>A synthetic 120-day NVMe health log (the fields of the SMART / Health Information log page) for one drive. I compute the derived numbers a quality engineer looks at, flag anomalies, check one correlation, and write a short interpretation.</p>
+      <div class="lab-box"><p class="synthetic-tag">Synthetic data · educational model</p><div class="lab-form"><label>Scenario <select data-s-scenario><option value="healthy" selected>Healthy drive</option><option value="wearout">Heavy writes (wear-out)</option><option value="thermal">Thermal problem</option><option value="media">Growing media errors</option></select></label><label>Capacity (TB) <input type="number" data-s-cap value="1" min="0.25" max="32" step="any" inputmode="decimal"></label><label>Random seed <input type="number" data-s-seed value="11" min="1" max="99999" step="1" inputmode="decimal"></label></div><div data-s-out aria-live="polite"></div><div data-s-plots></div></div>
+      <div class="uac">
+        <div><h3>What I understand</h3><p>One SMART value alone says little. Trends and combinations tell the story: spare dropping with media errors rising, temperature spikes with errors, or writes far above the drive's rated DWPD.</p></div>
+        <div><h3>What I applied</h3><p>Data Units Written converted to TB (1 unit = 512,000 bytes), DWPD, spare loss per month, a rolling z-score anomaly detector (14-day window, |z| > 3) and a Pearson correlation between temperature and daily media errors.</p></div>
+        <div><h3>What I concluded</h3><p>In the thermal scenario the anomaly detector catches the hot days and the correlation with media errors stands out. A correlation is a lead for FA, not proof of cause. Real decisions need fleet data, firmware context and the drive's own thresholds.</p></div>
+      </div>
+      <p class="muted small">Theory: <a href="reliability-nand-ssd-smart-health.html">SMART parameters and SSD health monitoring</a> · <a href="reliability-nand-ssd-ssd-qualification.html">SSD qualification and reliability evaluation</a></p>
+    </section>
+    <section class="lab" id="lab-qualdata" aria-labelledby="lab-qualdata-h">
+      <h2 id="lab-qualdata-h">Reliability test data analysis</h2>
+      <p>A synthetic stress test: units from three lots, leakage measured before and after stress. I look at the distribution by lot, find outliers, test whether the shift is real, and give the failure rate with a confidence interval.</p>
+      <div class="lab-box"><p class="synthetic-tag">Synthetic data · educational model</p><div class="lab-form"><label>Units <input type="number" data-q-n value="150" min="30" max="600" step="1" inputmode="decimal"></label><label>Extra drift in lot L3 (nA) <input type="number" data-q-drift value="1.5" min="0" max="4" step="any" inputmode="decimal"></label><label>Failure limit (nA) <input type="number" data-q-limit value="13" min="10.5" max="30" step="any" inputmode="decimal"></label><label>Random seed <input type="number" data-q-seed value="5" min="1" max="99999" step="1" inputmode="decimal"></label></div><div data-q-out aria-live="polite"></div><div data-q-plot></div><details class="lab-try"><summary>First 12 rows of the data</summary><div class="table-wrap"><table class="lab-table" data-q-table></table></div></details></div>
+      <div class="uac">
+        <div><h3>What I understand</h3><p>Pre/post data is paired, so the right test is on the differences. Lot-to-lot differences can hide inside an overall pass. Outliers are leads for FA, not points to delete.</p></div>
+        <div><h3>What I applied</h3><p>Paired t-test on post − pre, Welch's t-test for the worst lot against the rest, robust z-scores (median and MAD) for outliers, and an exact Clopper–Pearson 90% interval for the failure fraction.</p></div>
+        <div><h3>What I concluded</h3><p>With 1.5 nA extra drift in L3 the Welch test flags that lot clearly even though most units still pass. In a real review that would trigger a look at the lot history before the qualification decision. One honest catch: picking the worst of three lots and then testing it inflates significance, so even with zero extra drift p can fall below 0.05. A proper analysis would use ANOVA or a multiple-comparison correction.</p></div>
+      </div>
+      <p class="muted small">Theory: <a href="reliability-qualification-test-planning.html">Reliability test planning: sample size, duration and criteria</a> · <a href="reliability-fa-quality-doe-statistics.html">DOE, correlation, regression and hypothesis testing</a></p>
+    </section>
+    <section class="lab" id="lab-fa" aria-labelledby="lab-fa-h">
+      <h2 id="lab-fa-h">Failure analysis decision tree</h2>
+      <p>A hypothetical failure comes in. These are the questions I ask, in order, before anyone cuts the part open. Each answer leads to the next diagnostic step.</p>
+      <div class="lab-box"><p class="synthetic-tag">Synthetic data · educational model</p><ol class="fa-trail small" data-fa-trail></ol><div class="fa-box" data-fa-box aria-live="polite"></div></div>
+      <div class="uac">
+        <div><h3>What I understand</h3><p>FA starts with verification and non-destructive steps; destructive steps come last because they can't be undone. Population questions (one unit or many?) decide whether this is a defect or a design or process issue.</p></div>
+        <div><h3>What I applied</h3><p>A simple yes/no tree that covers repeatability, stress correlation, parametric drift, device versus population, and the next experiment. It is generic engineering reasoning, not any company's procedure.</p></div>
+        <div><h3>What I concluded</h3><p>Most of the value is in the early questions. Many 'failures' end at no-trouble-found or at a test setup issue, and a drift seen across a whole population points to process or design, not to one bad part.</p></div>
+      </div>
+      <p class="muted small">Theory: <a href="reliability-fa-quality-fa-workflow.html">The failure analysis workflow</a> · <a href="reliability-fa-quality-rca-8d.html">Root cause analysis and 8D problem solving</a></p>
+    </section></div>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
+            <p>Explore. Learn. Build. Share.</p>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
+            <a href="projects.html">Projects</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
+            <a href="search.html">Search</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/rel-core.js"></script>
+  <script src="js/rel-labs.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

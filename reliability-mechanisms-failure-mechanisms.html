@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A map of semiconductor failure mechanisms · NishantVerse</title>
+  <meta name="description" content="A map of semiconductor failure mechanisms — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/reliability-mechanisms-failure-mechanisms.html">
+  <meta property="og:title" content="A map of semiconductor failure mechanisms · NishantVerse">
+  <meta property="og:description" content="A map of semiconductor failure mechanisms — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/reliability-mechanisms-failure-mechanisms.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html" aria-current="page">Reliability</a>
+        <a href="research.html">Research</a>
+        <a href="reliability-labs.html">Labs</a>
+        <a href="learn.html">Learning Hub</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Semiconductor Reliability &amp; Quality</span><span class="toc-progress" data-course-progress="reliability"></span></summary>
+          <a class="toc-overview" href="reliability.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Reliability fundamentals</span><ol class="toc-lessons"><li><a href="reliability-fundamentals-what-is-reliability.html" data-lesson="reliability/what-is-reliability">What is reliability engineering?</a></li><li><a href="reliability-fundamentals-bathtub-fit-mttf.html" data-lesson="reliability/bathtub-fit-mttf">Bathtub curve, MTTF, MTBF, FIT and AFR</a></li><li><a href="reliability-fundamentals-confidence-intervals.html" data-lesson="reliability/confidence-intervals">Probability of failure and confidence intervals</a></li><li><a href="reliability-fundamentals-weibull-analysis.html" data-lesson="reliability/weibull-analysis">Weibull distribution and Weibull analysis</a></li><li><a href="reliability-fundamentals-accelerated-life-testing.html" data-lesson="reliability/accelerated-life-testing">Accelerated life testing and acceleration factors</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Semiconductor failure mechanisms</span><ol class="toc-lessons"><li><a href="reliability-mechanisms-failure-mechanisms.html" data-lesson="reliability/failure-mechanisms" aria-current="page" class="is-current">A map of semiconductor failure mechanisms</a></li><li><a href="reliability-mechanisms-electromigration.html" data-lesson="reliability/electromigration">Electromigration, Black&#x27;s equation and stress migration</a></li><li><a href="reliability-mechanisms-tddb-bti-hci.html" data-lesson="reliability/tddb-bti-hci">Transistor wear-out: TDDB, BTI and HCI</a></li><li><a href="reliability-mechanisms-package-reliability.html" data-lesson="reliability/package-reliability">Package reliability, thermal fatigue, ESD and latch-up</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Reliability testing and qualification</span><ol class="toc-lessons"><li><a href="reliability-qualification-qualification-basics.html" data-lesson="reliability/qualification-basics">Product qualification: the framework</a></li><li><a href="reliability-qualification-life-tests.html" data-lesson="reliability/life-tests">Life tests: HTOL, burn-in and ELFR</a></li><li><a href="reliability-qualification-environmental-tests.html" data-lesson="reliability/environmental-tests">Environmental and package stress tests</a></li><li><a href="reliability-qualification-test-planning.html" data-lesson="reliability/test-planning">Reliability test planning: sample size, duration and criteria</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>NAND and SSD reliability</span><ol class="toc-lessons"><li><a href="reliability-nand-ssd-nand-architecture-rel.html" data-lesson="reliability/nand-architecture-rel">NAND flash architecture through a reliability lens</a></li><li><a href="reliability-nand-ssd-endurance-retention.html" data-lesson="reliability/endurance-retention">Endurance, retention, read disturb and program disturb</a></li><li><a href="reliability-nand-ssd-ecc-rber-uber.html" data-lesson="reliability/ecc-rber-uber">Bad blocks, wear leveling, ECC, RBER and UBER</a></li><li><a href="reliability-nand-ssd-smart-health.html" data-lesson="reliability/smart-health">SMART parameters and SSD health monitoring</a></li><li><a href="reliability-nand-ssd-ssd-qualification.html" data-lesson="reliability/ssd-qualification">SSD qualification and reliability evaluation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Failure analysis and quality engineering</span><ol class="toc-lessons"><li><a href="reliability-fa-quality-fa-workflow.html" data-lesson="reliability/fa-workflow">The failure analysis workflow</a></li><li><a href="reliability-fa-quality-rca-8d.html" data-lesson="reliability/rca-8d">Root cause analysis and 8D problem solving</a></li><li><a href="reliability-fa-quality-fmea.html" data-lesson="reliability/fmea">FMEA and risk priority</a></li><li><a href="reliability-fa-quality-spc-control-charts.html" data-lesson="reliability/spc-control-charts">SPC and control charts</a></li><li><a href="reliability-fa-quality-doe-statistics.html" data-lesson="reliability/doe-statistics">DOE, correlation, regression and hypothesis testing</a></li><li><a href="reliability-fa-quality-python-reliability.html" data-lesson="reliability/python-reliability">Reliability data analysis with Python</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="reliability/failure-mechanisms" data-course="reliability">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="reliability.html">Semiconductor Reliability &amp; Quality</a> / <span>Chapter 2</span></nav>
+        <p class="section-kicker">Chapter 2: Semiconductor failure mechanisms · Lesson 1</p>
+        <h1>A map of semiconductor failure mechanisms</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p class="lesson-facts"><span><b>Level:</b> Intermediate</span><span><b>Prerequisites:</b> <a href="reliability-fundamentals-accelerated-life-testing.html">Accelerated life testing</a> and <a href="vlsi-devices-mosfet.html">How a MOSFET works</a></span><span><b>Type:</b> Educational explanation</span></p>
+<p>Before you can test for reliability, you need a mental map of <strong>what can physically break</strong>. I organise mechanisms by <em>where</em> they happen in the chip and <em>what stress</em> drives them.</p>
+<h3 id="where-failures-happen">Where failures happen</h3>
+<div class="table-wrap"><table><thead><tr><th>Location</th><th>Mechanism</th><th>Main accelerating stress</th><th>Usual life model</th></tr></thead><tbody><tr><td>Transistor gate oxide (FEOL)</td><td>TDDB</td><td>Voltage / field, temperature</td><td>Weibull; E, 1/E or power-law V</td></tr><tr><td>Transistor (FEOL)</td><td>BTI (NBTI, PBTI)</td><td>Gate bias, temperature</td><td>Power law in time, Arrhenius</td></tr><tr><td>Transistor (FEOL)</td><td>HCI / hot carrier degradation</td><td>Drain voltage, switching activity</td><td>Power law in time</td></tr><tr><td>Metal interconnect (BEOL)</td><td>Electromigration</td><td>Current density, temperature</td><td>Black&#x27;s equation, lognormal</td></tr><tr><td>Metal interconnect (BEOL)</td><td>Stress migration</td><td>Thermo-mechanical stress, temperature</td><td>Bake tests</td></tr><tr><td>Low-k dielectric between wires (BEOL)</td><td>Intermetal TDDB</td><td>Field, temperature</td><td>Weibull</td></tr><tr><td>Package</td><td>Solder / bump fatigue, cracks</td><td>Temperature cycling</td><td>Coffin–Manson</td></tr><tr><td>Package</td><td>Corrosion, delamination</td><td>Humidity, temperature, bias</td><td>Peck</td></tr><tr><td>Whole chip</td><td>ESD, EOS, latch-up</td><td>Electrical overstress events</td><td>Pass/fail threshold tests</td></tr><tr><td>Memory cells</td><td>Soft errors</td><td>Neutrons, alpha particles</td><td>FIT from beam tests</td></tr><tr><td>NAND flash</td><td>Endurance, retention, disturb</td><td>P/E cycles, temperature, reads</td><td>Chapter 4</td></tr></tbody></table></div>
+<h3 id="intrinsic-vs-extrinsic-again">Intrinsic vs extrinsic, again</h3>
+<p>Each mechanism has an <strong>intrinsic</strong> part (a perfect device still wears out) and an <strong>extrinsic</strong> part (a defect makes one unit fail much earlier). For example, a perfect oxide wears out after many years, but an oxide with a particle or thinning spot can break down in weeks. On a Weibull plot the extrinsic part often appears as a separate, shallow-slope branch at low percentiles. That small branch is what decides DPPM, and it is why screening exists.</p>
+<h3 id="wear-out-vs-overstress">Wear-out vs overstress</h3>
+<ul><li><strong>Wear-out</strong> mechanisms accumulate damage over time under normal conditions (TDDB, BTI, EM).</li><li><strong>Overstress</strong> failures happen instantly when a limit is exceeded: an ESD zap, a power surge (EOS), or latch-up. These are prevented by design (protection circuits) and by handling rules, and tested as thresholds, not as lifetimes.</li></ul>
+<p>When a field return arrives, one of the first FA questions is: <em>was this wear-out or overstress?</em> Melted metal and burnt silicon usually point to EOS, not to a wear-out mechanism.</p>
+<h3 id="why-scaling-makes-it-harder">Why scaling makes it harder</h3>
+<p>Smaller transistors run at higher fields, have thinner oxides, carry higher current density in narrower wires, and trap more heat (FinFETs and nanosheets). New materials (high-k, low-k, cobalt, ruthenium) bring new mechanisms. So the reliability margin that came &quot;for free&quot; in older nodes now has to be designed in.</p>
+<h3 id="jedec-jep122-in-one-paragraph">JEDEC JEP122 in one paragraph</h3>
+<p>JEDEC JEP122, <em>Failure Mechanisms and Models for Semiconductor Devices</em>, is a publication that collects the common mechanisms and their acceleration models, with typical parameter ranges. Engineers use it as a starting point when they need an acceleration model and have no product-specific data yet. It is a reference, not a replacement for your own characterisation.</p>
+<h3 id="references">References</h3>
+<ul><li>JEDEC JEP122, <em>Failure Mechanisms and Models for Semiconductor Devices</em>.</li><li>J. W. McPherson, <em>Reliability Physics and Engineering: Time-to-Failure Modeling</em>, Springer.</li></ul>
+<h3 id="related-topics">Related topics</h3>
+<p><a href="reliability-mechanisms-electromigration.html">Electromigration</a> · <a href="reliability-mechanisms-tddb-bti-hci.html">TDDB, BTI and HCI</a> · <a href="reliability-mechanisms-package-reliability.html">Package reliability</a></p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Map mechanisms by location (FEOL, BEOL, package) and driving stress.</li><li>Each mechanism has intrinsic wear-out and an extrinsic, defect-driven tail.</li><li>Wear-out accumulates over time; overstress fails instantly above a threshold.</li><li>JEP122 collects mechanisms and models as a starting reference.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> Which stress mainly drives electromigration?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Humidity</button></li><li><button type="button" class="quiz-opt" data-correct="1">Current density and temperature</button></li><li><button type="button" class="quiz-opt" data-correct="0">Neutron flux</button></li><li><button type="button" class="quiz-opt" data-correct="0">Gate voltage only</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Current density and temperature. EM is atom movement driven by electron flow, accelerated by temperature.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> A returned part shows melted metal near a pin. Which category is most likely?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Intrinsic wear-out</button></li><li><button type="button" class="quiz-opt" data-correct="1">Electrical overstress</button></li><li><button type="button" class="quiz-opt" data-correct="0">BTI</button></li><li><button type="button" class="quiz-opt" data-correct="0">Data retention</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Electrical overstress. Melting points to an instant overstress event, not gradual wear-out.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> What usually decides DPPM for a mechanism?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The intrinsic wear-out peak</button></li><li><button type="button" class="quiz-opt" data-correct="1">The extrinsic, defect-driven tail at low percentiles</button></li><li><button type="button" class="quiz-opt" data-correct="0">The average life</button></li><li><button type="button" class="quiz-opt" data-correct="0">The β of the main population</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> The extrinsic, defect-driven tail at low percentiles. The few defective units that fail early set the parts-per-million level.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="reliability/failure-mechanisms">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="reliability-fundamentals-accelerated-life-testing.html"><small>← Previous</small>Accelerated life testing and acceleration factors</a><a class="pager-next" href="reliability-mechanisms-electromigration.html"><small>Next →</small>Electromigration, Black&#x27;s equation and stress migration</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
+            <p>Explore. Learn. Build. Share.</p>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
+            <a href="projects.html">Projects</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
+            <a href="search.html">Search</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

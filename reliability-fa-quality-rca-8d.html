@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Root cause analysis and 8D problem solving · NishantVerse</title>
+  <meta name="description" content="Root cause analysis and 8D problem solving — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://nishantverse.goatcounter.com; connect-src 'self' https://nishantverse.goatcounter.com; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://nishantdwivedi1998.github.io/nishantverse/reliability-fa-quality-rca-8d.html">
+  <meta property="og:title" content="Root cause analysis and 8D problem solving · NishantVerse">
+  <meta property="og:description" content="Root cause analysis and 8D problem solving — a lesson in the Semiconductor Reliability &amp; Quality course on NishantVerse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nishantdwivedi1998.github.io/nishantverse/reliability-fa-quality-rca-8d.html">
+  <meta property="og:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Nishant Dwivedi at a table with a coffee, looking at his phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nishantdwivedi1998.github.io/nishantverse/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#101827"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#9DC5FF" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#9DC5FF">NV</text>
+          </svg>
+          <span class="brand-text">NISHANT.DEV<small>NishantVerse</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+        <nav class="primary" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="reliability.html" aria-current="page">Reliability</a>
+        <a href="research.html">Research</a>
+        <a href="reliability-labs.html">Labs</a>
+        <a href="learn.html">Learning Hub</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      
+    <div class="wrap lesson-layout">
+      <aside class="course-sidebar" aria-label="Course contents">
+        <details class="toc-box" open>
+          <summary><span>Semiconductor Reliability &amp; Quality</span><span class="toc-progress" data-course-progress="reliability"></span></summary>
+          <a class="toc-overview" href="reliability.html">Course overview</a>
+          <ol class="toc-chapters"><li><span class="toc-ch"><span class="toc-num">1</span>Reliability fundamentals</span><ol class="toc-lessons"><li><a href="reliability-fundamentals-what-is-reliability.html" data-lesson="reliability/what-is-reliability">What is reliability engineering?</a></li><li><a href="reliability-fundamentals-bathtub-fit-mttf.html" data-lesson="reliability/bathtub-fit-mttf">Bathtub curve, MTTF, MTBF, FIT and AFR</a></li><li><a href="reliability-fundamentals-confidence-intervals.html" data-lesson="reliability/confidence-intervals">Probability of failure and confidence intervals</a></li><li><a href="reliability-fundamentals-weibull-analysis.html" data-lesson="reliability/weibull-analysis">Weibull distribution and Weibull analysis</a></li><li><a href="reliability-fundamentals-accelerated-life-testing.html" data-lesson="reliability/accelerated-life-testing">Accelerated life testing and acceleration factors</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">2</span>Semiconductor failure mechanisms</span><ol class="toc-lessons"><li><a href="reliability-mechanisms-failure-mechanisms.html" data-lesson="reliability/failure-mechanisms">A map of semiconductor failure mechanisms</a></li><li><a href="reliability-mechanisms-electromigration.html" data-lesson="reliability/electromigration">Electromigration, Black&#x27;s equation and stress migration</a></li><li><a href="reliability-mechanisms-tddb-bti-hci.html" data-lesson="reliability/tddb-bti-hci">Transistor wear-out: TDDB, BTI and HCI</a></li><li><a href="reliability-mechanisms-package-reliability.html" data-lesson="reliability/package-reliability">Package reliability, thermal fatigue, ESD and latch-up</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">3</span>Reliability testing and qualification</span><ol class="toc-lessons"><li><a href="reliability-qualification-qualification-basics.html" data-lesson="reliability/qualification-basics">Product qualification: the framework</a></li><li><a href="reliability-qualification-life-tests.html" data-lesson="reliability/life-tests">Life tests: HTOL, burn-in and ELFR</a></li><li><a href="reliability-qualification-environmental-tests.html" data-lesson="reliability/environmental-tests">Environmental and package stress tests</a></li><li><a href="reliability-qualification-test-planning.html" data-lesson="reliability/test-planning">Reliability test planning: sample size, duration and criteria</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">4</span>NAND and SSD reliability</span><ol class="toc-lessons"><li><a href="reliability-nand-ssd-nand-architecture-rel.html" data-lesson="reliability/nand-architecture-rel">NAND flash architecture through a reliability lens</a></li><li><a href="reliability-nand-ssd-endurance-retention.html" data-lesson="reliability/endurance-retention">Endurance, retention, read disturb and program disturb</a></li><li><a href="reliability-nand-ssd-ecc-rber-uber.html" data-lesson="reliability/ecc-rber-uber">Bad blocks, wear leveling, ECC, RBER and UBER</a></li><li><a href="reliability-nand-ssd-smart-health.html" data-lesson="reliability/smart-health">SMART parameters and SSD health monitoring</a></li><li><a href="reliability-nand-ssd-ssd-qualification.html" data-lesson="reliability/ssd-qualification">SSD qualification and reliability evaluation</a></li></ol></li><li><span class="toc-ch"><span class="toc-num">5</span>Failure analysis and quality engineering</span><ol class="toc-lessons"><li><a href="reliability-fa-quality-fa-workflow.html" data-lesson="reliability/fa-workflow">The failure analysis workflow</a></li><li><a href="reliability-fa-quality-rca-8d.html" data-lesson="reliability/rca-8d" aria-current="page" class="is-current">Root cause analysis and 8D problem solving</a></li><li><a href="reliability-fa-quality-fmea.html" data-lesson="reliability/fmea">FMEA and risk priority</a></li><li><a href="reliability-fa-quality-spc-control-charts.html" data-lesson="reliability/spc-control-charts">SPC and control charts</a></li><li><a href="reliability-fa-quality-doe-statistics.html" data-lesson="reliability/doe-statistics">DOE, correlation, regression and hypothesis testing</a></li><li><a href="reliability-fa-quality-python-reliability.html" data-lesson="reliability/python-reliability">Reliability data analysis with Python</a></li></ol></li></ol>
+        </details>
+      </aside>
+      <article class="lesson" data-lesson-id="reliability/rca-8d" data-course="reliability">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="reliability.html">Semiconductor Reliability &amp; Quality</a> / <span>Chapter 5</span></nav>
+        <p class="section-kicker">Chapter 5: Failure analysis and quality engineering · Lesson 2</p>
+        <h1>Root cause analysis and 8D problem solving</h1>
+        <p class="lesson-meta"><span>About 3 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <div class="prose lesson-body"><p class="lesson-facts"><span><b>Level:</b> Beginner to intermediate</span><span><b>Prerequisites:</b> <a href="reliability-fa-quality-fa-workflow.html">The failure analysis workflow</a></span><span><b>Type:</b> Educational explanation</span></p>
+<p>FA tells you what broke. <strong>Root cause analysis (RCA)</strong> asks why the system allowed it, and <strong>8D</strong> is the structured way companies run the whole response, from containment to prevention.</p>
+<h3 id="tools-for-finding-root-cause">Tools for finding root cause</h3>
+<ul><li><strong>5 Whys:</strong> keep asking &quot;why?&quot; until you reach a cause you can act on. Good for simple chains, weak for problems with several interacting causes.</li><li><strong>Fishbone (Ishikawa) diagram:</strong> brainstorm causes by category, for example Man, Machine, Method, Material, Measurement, Environment.</li><li><strong>Is / Is-not analysis:</strong> what is affected and what is <em>not</em> (which lots, testers, dates, firmware versions). The boundary is often the best clue.</li><li><strong>Fault tree analysis:</strong> top event broken down by logic gates (AND/OR) into basic causes.</li><li><strong>Data:</strong> stratify failures by lot, tool, chamber, time, position on the wafer. Correlation points where to look; experiments confirm.</li></ul>
+<h3 id="two-root-causes-not-one">Two root causes, not one</h3>
+<p>For a quality problem I always look for two causes:</p>
+<ol><li><strong>Occurrence root cause:</strong> why was the defect created?</li><li><strong>Escape root cause:</strong> why did our tests and inspections not catch it?</li></ol>
+<p>Fixing only the first leaves the detection gap open for the next problem.</p>
+<h3 id="the-8d-steps">The 8D steps</h3>
+<figure class="figure figure-svg"><svg class="diagram" viewBox="0 0 618 294" role="img" aria-label="The 8D problem-solving steps" xmlns="http://www.w3.org/2000/svg"><title>The 8D problem-solving steps</title><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9dc5ff"/></marker></defs><rect class="a" x="20" y="20" width="170" height="58" rx="10"/><text class="h" x="105.0" y="44" text-anchor="middle">D0 Plan</text><text class="s" x="105.0" y="63" text-anchor="middle">emergency response</text><rect class="b" x="224" y="20" width="170" height="58" rx="10"/><text class="h" x="309.0" y="44" text-anchor="middle">D1 Team</text><text class="s" x="309.0" y="63" text-anchor="middle">cross-functional</text><rect class="b" x="428" y="20" width="170" height="58" rx="10"/><text class="h" x="513.0" y="44" text-anchor="middle">D2 Describe</text><text class="s" x="513.0" y="63" text-anchor="middle">5W2H, is / is-not</text><rect class="b" x="428" y="118" width="170" height="58" rx="10"/><text class="h" x="513.0" y="142" text-anchor="middle">D3 Contain</text><text class="s" x="513.0" y="161" text-anchor="middle">protect customer</text><rect class="b" x="224" y="118" width="170" height="58" rx="10"/><text class="h" x="309.0" y="142" text-anchor="middle">D4 Root cause</text><text class="s" x="309.0" y="161" text-anchor="middle">occur + escape</text><rect class="b" x="20" y="118" width="170" height="58" rx="10"/><text class="h" x="105.0" y="142" text-anchor="middle">D5 Choose fix</text><text class="s" x="105.0" y="161" text-anchor="middle">verify it works</text><rect class="b" x="20" y="216" width="170" height="58" rx="10"/><text class="h" x="105.0" y="240" text-anchor="middle">D6 Implement</text><text class="s" x="105.0" y="259" text-anchor="middle">validate in production</text><rect class="b" x="224" y="216" width="170" height="58" rx="10"/><text class="h" x="309.0" y="240" text-anchor="middle">D7 Prevent</text><text class="s" x="309.0" y="259" text-anchor="middle">FMEA, control plan</text><rect class="a" x="428" y="216" width="170" height="58" rx="10"/><text class="h" x="513.0" y="240" text-anchor="middle">D8 Recognise</text><text class="s" x="513.0" y="259" text-anchor="middle">close the 8D</text><path class="l" d="M190 49.0 L221 49.0" marker-end="url(#ar)"/><path class="l" d="M394 49.0 L425 49.0" marker-end="url(#ar)"/><path class="l" d="M513.0 78 L513.0 115" marker-end="url(#ar)"/><path class="l" d="M428 147.0 L397 147.0" marker-end="url(#ar)"/><path class="l" d="M224 147.0 L193 147.0" marker-end="url(#ar)"/><path class="l" d="M105.0 176 L105.0 213" marker-end="url(#ar)"/><path class="l" d="M190 245.0 L221 245.0" marker-end="url(#ar)"/><path class="l" d="M394 245.0 L425 245.0" marker-end="url(#ar)"/></svg><figcaption>The 8D problem-solving steps.<span class="credit">Diagram drawn for NishantVerse</span></figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th></tr></thead><tbody><tr><td>D0 Plan</td><td>Decide an 8D is needed; emergency response if customers are at risk</td></tr><tr><td>D1 Team</td><td>Cross-functional team with the right skills (FA, process, test, design, quality)</td></tr><tr><td>D2 Describe the problem</td><td>Clear, measurable description: what, where, when, how many (5W2H, is/is-not)</td></tr><tr><td>D3 Interim containment</td><td>Protect the customer now: hold lots, extra screening, sorting</td></tr><tr><td>D4 Root cause</td><td>Occurrence and escape root causes, verified with data or experiments</td></tr><tr><td>D5 Permanent corrective actions</td><td>Choose fixes and prove they remove the cause</td></tr><tr><td>D6 Implement and validate</td><td>Put fixes in production, remove containment, confirm results</td></tr><tr><td>D7 Prevent recurrence</td><td>Update FMEA, control plans, design rules, test coverage, lessons learned</td></tr><tr><td>D8 Recognise the team</td><td>Close and recognise the work</td></tr></tbody></table></div>
+<h3 id="what-makes-an-8d-convincing">What makes an 8D convincing</h3>
+<ul><li>The root cause can <strong>turn the problem on and off</strong>: if you reintroduce the cause, the failure comes back; remove it and it goes away.</li><li>Every claim has evidence: FA images, data plots, experiment results.</li><li>Containment is time-bound and removed only after the fix is proven.</li><li>D7 actually changes documents and systems, not just a slide.</li></ul>
+<h3 id="a-generic-example">A generic example</h3>
+<p><em>Hypothetical:</em> HTOL shows 2 failures at 500 hours. FA finds gate oxide breakdown at the same circuit in both. Is/is-not shows both units come from one wafer lot and one furnace. D3: hold that lot. D4: the furnace had a temperature controller issue during the oxide step (occurrence), and inline oxide thickness sampling was too sparse to catch it (escape). D5/D6: fix the controller, add a furnace alarm, increase sampling. D7: update the FMEA and control plan.</p>
+<h3 id="references">References</h3>
+<ul><li>Ford Motor Company, <em>Global 8D</em> problem-solving method (origin of the 8D approach).</li><li>K. Ishikawa, <em>Guide to Quality Control</em>.</li></ul>
+<h3 id="related-topics">Related topics</h3>
+<p><a href="reliability-fa-quality-fmea.html">FMEA and risk priority</a> · <a href="reliability-fa-quality-spc-control-charts.html">SPC and control charts</a></p></div>
+        <section class="takeaways"><h2>Key takeaways</h2><ul><li>Use 5 Whys, fishbone, is/is-not, fault trees and data together.</li><li>Find both the occurrence and the escape root cause.</li><li>8D: plan, team, describe, contain, root cause, correct, validate, prevent, recognise.</li><li>A real root cause can turn the problem on and off.</li></ul></section>
+        <section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Quick self-check</h2><p class="muted">Tap an answer. You will see right away if it is correct, with a short explanation.</p><div class="quiz-q"><p class="quiz-question"><span>Q1.</span> What is the purpose of D3 in an 8D?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Find the root cause</button></li><li><button type="button" class="quiz-opt" data-correct="1">Protect the customer with interim containment</button></li><li><button type="button" class="quiz-opt" data-correct="0">Recognise the team</button></li><li><button type="button" class="quiz-opt" data-correct="0">Update the FMEA</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Protect the customer with interim containment. Containment protects customers while the root cause is found.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q2.</span> What is an escape root cause?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">Why the defect was created</button></li><li><button type="button" class="quiz-opt" data-correct="1">Why tests and inspections did not catch the defect</button></li><li><button type="button" class="quiz-opt" data-correct="0">Why the customer complained</button></li><li><button type="button" class="quiz-opt" data-correct="0">Why the 8D was late</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Why tests and inspections did not catch the defect. Escape analysis closes detection gaps.</p></div><div class="quiz-q"><p class="quiz-question"><span>Q3.</span> Which is the strongest evidence of a verified root cause?</p><ul class="quiz-opts"><li><button type="button" class="quiz-opt" data-correct="0">The team agrees</button></li><li><button type="button" class="quiz-opt" data-correct="0">It is listed in the fishbone</button></li><li><button type="button" class="quiz-opt" data-correct="1">Reintroducing the cause brings the failure back, removing it stops it</button></li><li><button type="button" class="quiz-opt" data-correct="0">It appears in many past 8Ds</button></li></ul><p class="quiz-exp" hidden><strong>Answer:</strong> Reintroducing the cause brings the failure back, removing it stops it. Turning the problem on and off proves causality.</p></div><p class="quiz-score muted" aria-live="polite"></p><noscript><p class="muted">Turn on JavaScript to check your answers.</p></noscript></section>
+        <div class="complete-row"><button class="btn btn-primary mark-done" type="button" data-lesson="reliability/rca-8d">Mark lesson as complete</button></div>
+        <nav class="pager" aria-label="Lesson navigation"><a class="pager-prev" href="reliability-fa-quality-fa-workflow.html"><small>← Previous</small>The failure analysis workflow</a><a class="pager-next" href="reliability-fa-quality-fmea.html"><small>Next →</small>FMEA and risk priority</a></nav>
+      </article>
+    </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">NishantVerse</div>
+            <p>Semiconductor Reliability &amp; Quality Engineering</p>
+            <p>Explore. Learn. Build. Share.</p>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Engineering Expertise</span>
+            <a href="expertise.html">Overview</a>
+            <a href="reliability.html">Reliability knowledge base</a>
+            <a href="research.html">Research Explained</a>
+            <a href="reliability-labs.html">Engineering labs</a>
+            <a href="projects.html">Projects</a>
+            <a href="articles.html">Technical articles</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">Learning Hub</span>
+            <a href="learn.html">Overview</a>
+            <a href="explore.html">All courses</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="mock-tests.html">Mock tests</a>
+            <a href="news.html">Tech news</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-h">About</span>
+            <a href="about.html">About me</a>
+            <a href="contact.html">Contact</a>
+            <a href="search.html">Search</a>
+            <a href="https://www.linkedin.com/in/nishant-dwivedi-4a2036184" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/nishantdwivedi1998" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="disclaimer small">NishantVerse is an independent educational and engineering knowledge platform. The content represents my personal learning, analysis and research interests. It does not represent the views, confidential information or official engineering practices of any employer.</p>
+        <p class="copyright">© 2026 Nishant Dwivedi · NishantVerse.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+  <script data-goatcounter="https://nishantverse.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

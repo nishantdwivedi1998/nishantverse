@@ -1,0 +1,311 @@
+# Semiconductor failure mechanisms
+> How transistors, wires and packages physically wear out, and the models used to predict their lifetime.
+
+## lesson: A map of semiconductor failure mechanisms | failure-mechanisms
+!meta Intermediate | [Accelerated life testing](@reliability/accelerated-life-testing) and [How a MOSFET works](@vlsi/mosfet) | Educational explanation
+
+Before you can test for reliability, you need a mental map of **what can physically break**. I organise mechanisms by *where* they happen in the chip and *what stress* drives them.
+
+### Where failures happen
+
+| Location | Mechanism | Main accelerating stress | Usual life model |
+| --- | --- | --- | --- |
+| Transistor gate oxide (FEOL) | TDDB | Voltage / field, temperature | Weibull; E, 1/E or power-law V |
+| Transistor (FEOL) | BTI (NBTI, PBTI) | Gate bias, temperature | Power law in time, Arrhenius |
+| Transistor (FEOL) | HCI / hot carrier degradation | Drain voltage, switching activity | Power law in time |
+| Metal interconnect (BEOL) | Electromigration | Current density, temperature | Black's equation, lognormal |
+| Metal interconnect (BEOL) | Stress migration | Thermo-mechanical stress, temperature | Bake tests |
+| Low-k dielectric between wires (BEOL) | Intermetal TDDB | Field, temperature | Weibull |
+| Package | Solder / bump fatigue, cracks | Temperature cycling | Coffin–Manson |
+| Package | Corrosion, delamination | Humidity, temperature, bias | Peck |
+| Whole chip | ESD, EOS, latch-up | Electrical overstress events | Pass/fail threshold tests |
+| Memory cells | Soft errors | Neutrons, alpha particles | FIT from beam tests |
+| NAND flash | Endurance, retention, disturb | P/E cycles, temperature, reads | Chapter 4 |
+
+### Intrinsic vs extrinsic, again
+
+Each mechanism has an **intrinsic** part (a perfect device still wears out) and an **extrinsic** part (a defect makes one unit fail much earlier). For example, a perfect oxide wears out after many years, but an oxide with a particle or thinning spot can break down in weeks. On a Weibull plot the extrinsic part often appears as a separate, shallow-slope branch at low percentiles. That small branch is what decides DPPM, and it is why screening exists.
+
+### Wear-out vs overstress
+
+- **Wear-out** mechanisms accumulate damage over time under normal conditions (TDDB, BTI, EM).
+- **Overstress** failures happen instantly when a limit is exceeded: an ESD zap, a power surge (EOS), or latch-up. These are prevented by design (protection circuits) and by handling rules, and tested as thresholds, not as lifetimes.
+
+When a field return arrives, one of the first FA questions is: *was this wear-out or overstress?* Melted metal and burnt silicon usually point to EOS, not to a wear-out mechanism.
+
+### Why scaling makes it harder
+
+Smaller transistors run at higher fields, have thinner oxides, carry higher current density in narrower wires, and trap more heat (FinFETs and nanosheets). New materials (high-k, low-k, cobalt, ruthenium) bring new mechanisms. So the reliability margin that came "for free" in older nodes now has to be designed in.
+
+### JEDEC JEP122 in one paragraph
+
+JEDEC JEP122, *Failure Mechanisms and Models for Semiconductor Devices*, is a publication that collects the common mechanisms and their acceleration models, with typical parameter ranges. Engineers use it as a starting point when they need an acceleration model and have no product-specific data yet. It is a reference, not a replacement for your own characterisation.
+
+### References
+
+- JEDEC JEP122, *Failure Mechanisms and Models for Semiconductor Devices*.
+- J. W. McPherson, *Reliability Physics and Engineering: Time-to-Failure Modeling*, Springer.
+
+### Related topics
+
+[Electromigration](@reliability/electromigration) · [TDDB, BTI and HCI](@reliability/tddb-bti-hci) · [Package reliability](@reliability/package-reliability)
+
+@takeaways
+- Map mechanisms by location (FEOL, BEOL, package) and driving stress.
+- Each mechanism has intrinsic wear-out and an extrinsic, defect-driven tail.
+- Wear-out accumulates over time; overstress fails instantly above a threshold.
+- JEP122 collects mechanisms and models as a starting reference.
+
+@quiz
+? Which stress mainly drives electromigration?
+- Humidity
++ Current density and temperature
+- Neutron flux
+- Gate voltage only
+= EM is atom movement driven by electron flow, accelerated by temperature.
+? A returned part shows melted metal near a pin. Which category is most likely?
+- Intrinsic wear-out
++ Electrical overstress
+- BTI
+- Data retention
+= Melting points to an instant overstress event, not gradual wear-out.
+? What usually decides DPPM for a mechanism?
+- The intrinsic wear-out peak
++ The extrinsic, defect-driven tail at low percentiles
+- The average life
+- The β of the main population
+= The few defective units that fail early set the parts-per-million level.
+
+## lesson: Electromigration, Black's equation and stress migration | electromigration
+!meta Intermediate | [A map of semiconductor failure mechanisms](@reliability/failure-mechanisms) | Educational explanation with a worked example
+
+### What electromigration is
+
+In a metal wire carrying a high current density, electrons collide with metal atoms and push them in the direction of electron flow (the "electron wind"). Over time atoms pile up in one place (a **hillock**, which can short to a neighbour) and leave a gap in another place (a **void**, which raises resistance or opens the line). Copper interconnects mostly move atoms along the interface between copper and the cap layer above it, so the quality of that interface matters a lot.
+
+### Black's equation
+
+James Black proposed in the 1960s that the median time to failure follows:
+
+`MTTF = A · J^(−n) · exp(Ea / kT)`
+
+- J = current density (A/cm²)
+- n = current density exponent, around 2 in Black's original work (1 to 2 is seen depending on whether void nucleation or growth dominates)
+- Ea = activation energy (for copper often around 0.8–1.0 eV, mechanism dependent)
+- T = metal temperature in kelvin, which includes Joule self-heating of the wire
+
+Acceleration between stress (s) and use (u): `AF = (J_s / J_u)^n · exp[(Ea/k)(1/T_u − 1/T_s)]`.
+
+**Worked example:** stress at 2× the use current density and 300 °C versus 105 °C use, with n = 2 and Ea = 0.9 eV.
+- Current part: 2² = 4.
+- Temperature part: 1/378.15 − 1/573.15 = 9.0 × 10^-4 K^-1; (0.9 / 8.617 × 10^-5) × 9.0 × 10^-4 ≈ 9.4; e^9.4 ≈ 12,000.
+- AF ≈ 4 × 12,000 ≈ 48,000. One hour of stress represents about 5.5 years of use, if the model holds.
+
+This is why EM tests run on special test structures at very high temperature for a few hundred hours, and why a small error in Ea changes the answer enormously.
+
+### EM statistics
+
+EM failure times are usually fitted with a **lognormal** distribution (median t50 and spread σ). Designers then derive a maximum allowed current density per wire width and temperature, often for a target such as 0.1% cumulative failure over 10 years. These limits end up in the **EM rules** that signoff tools check.
+
+### The Blech effect
+
+In short wires, atoms piling up at one end create a back-stress that pushes them back. Below a critical product of current density and length (the **Blech product**, jL), EM damage does not grow. Designers use this to allow higher currents in short segments.
+
+### Stress migration
+
+**Stress migration (SM)** forms voids *without* current. Metal and dielectric shrink differently on cooling after processing, which leaves the metal under tensile stress. Vacancies move to relieve this stress and collect into voids, typically under vias. SM is worst at an intermediate temperature: at low temperature atoms barely move, and at high temperature the stress relaxes. So SM is tested with long bakes at a chosen intermediate temperature and resistance monitoring.
+
+### What a reliability engineer checks
+
+- EM test structures: upstream and downstream via configurations, line widths, temperatures.
+- Resistance shift failure criterion (for example a defined percentage increase).
+- Lognormal fit, t50, σ, and extrapolation to the use condition with confidence bounds.
+- Signoff: does the design meet EM rules including self-heating?
+
+### References
+
+- J. R. Black, "Electromigration—A Brief Survey and Some Recent Results," IEEE Transactions on Electron Devices, 1969.
+- JEDEC JEP122, section on electromigration.
+- JEDEC JESD61, *Isothermal Electromigration Test Procedure*.
+
+### Related topics
+
+[Physical design and signoff](@vlsi/physical-design) · [Accelerated life testing](@reliability/accelerated-life-testing)
+
+@takeaways
+- EM moves metal atoms with the electron wind, creating voids and hillocks.
+- Black's equation: MTTF = A·J^(−n)·exp(Ea/kT), n ≈ 1–2.
+- EM data is usually lognormal; limits become design rules.
+- Stress migration makes voids without current and peaks at intermediate temperature.
+
+@quiz
+? In Black's equation, what happens to MTTF if current density doubles and n = 2?
+- It doubles
+- It halves
++ It drops to one quarter
+- It stays the same
+= MTTF ∝ J^-2, so 2× J gives 1/4 the life.
+? Which distribution is most often used for EM failure times?
+- Exponential
++ Lognormal
+- Uniform
+- Poisson
+= EM test data is classically fitted with a lognormal distribution.
+? What drives stress migration?
+- High current only
++ Thermo-mechanical stress in the metal
+- Gate voltage
+- Read disturb
+= SM voids form from mechanical stress even with no current flowing.
+
+## lesson: Transistor wear-out: TDDB, BTI and HCI | tddb-bti-hci
+!meta Intermediate to advanced | [How a MOSFET works](@vlsi/mosfet) and [Weibull analysis](@reliability/weibull-analysis) | Educational explanation
+
+These three mechanisms age the transistor itself. They are the main reason chips get guard-bands on voltage and frequency.
+
+### TDDB: time-dependent dielectric breakdown
+
+The gate insulator is only a few nanometres thick, so even normal operation puts a strong field across it. The field and temperature slowly create **traps** (broken bonds) in the oxide. Each trap is harmless alone. When traps happen to line up and form a connected chain from gate to channel (a **percolation path**), current flows through the oxide: breakdown.
+
+- **Soft breakdown:** a small leakage increase; a circuit may survive.
+- **Hard breakdown:** a large, permanent leak; the transistor fails.
+- **SILC (stress-induced leakage current):** leakage rises before breakdown as traps build up.
+
+Field acceleration models argue about how to extrapolate: the **E-model** (thermochemical, log life linear in field), the **1/E model** (anode hole injection) and the **power-law voltage model** for thin oxides. They agree at high stress but give very different answers at use voltage, so the model choice is a real engineering decision.
+
+**Area scaling:** a bigger oxide area has more chances to break. For Weibull with slope β: `t1 / t2 = (A2 / A1)^(1/β)`. That is how results from a small test capacitor are scaled to a full chip with billions of transistors.
+
+I reviewed a recent paper that simulates TDDB in 3 nm nanosheet transistors, including self-heating and corner rounding: [read the review](research-tddb-nanosheet-self-heating.html).
+
+### BTI: bias temperature instability
+
+When a transistor is held **on** at elevated temperature, charge gets trapped at the interface and in the gate dielectric, and the **threshold voltage (Vth) shifts**. The transistor becomes slower.
+
+- **NBTI:** pMOS under negative gate bias. Historically the main one.
+- **PBTI:** nMOS under positive bias, became important with high-k gate stacks.
+- **Recovery:** when the stress is removed, part of the shift recovers. So measurements must be fast, or the shift is underestimated.
+- ΔVth usually grows as a small power of time (ΔVth ∝ t^n with n well below 1), so it slows down but never fully stops.
+
+Circuit impact: timing paths get slower over years. Designers use **aging-aware timing** (derating or aged libraries) so the chip still meets frequency at end of life.
+
+### HCI: hot carrier injection (hot carrier degradation)
+
+Near the drain, carriers gain high energy from the lateral field. Some hit the silicon/oxide interface and create damage or get trapped. This shifts Vth and reduces drive current. HCI happens mainly **while the transistor switches** (both high current and high drain voltage), so it depends on switching activity and slew rates. In the nanosheet TDDB paper, the authors make the same point: in an inverter, hot carrier degradation dominates during transitions, while TDDB and BTI dominate while the output is held.
+
+### Why it matters for a quality and reliability engineer
+
+- These mechanisms set the **maximum operating voltage** and the **voltage/temperature guard-bands**.
+- HTOL qualification (chapter 3) exercises all three at once, at high voltage and temperature.
+- Ring oscillators and test transistors on scribe lines are used to monitor them across lots.
+- A frequency drop seen in the field after years can be an aging signature, not a defect.
+
+### References
+
+- J. W. McPherson and H. C. Mogul, "Underlying physics of the thermochemical E model in describing low-field time-dependent dielectric breakdown in SiO2 thin films," Journal of Applied Physics, 1998.
+- R. Degraeve et al., "New insights in the relation between electron trap generation and the statistical properties of oxide breakdown," IEEE Transactions on Electron Devices, 1998.
+- JEDEC JESD92 (TDDB characterisation) and JEP122.
+
+### Related topics
+
+[FinFET, nanosheets and CFET](@vlsi/finfet-gaa-cfet) · [Life tests: HTOL, burn-in and ELFR](@reliability/life-tests)
+
+@takeaways
+- TDDB: traps form a percolation path through the gate oxide; Weibull statistics with area scaling.
+- BTI: Vth shift under bias and temperature, with partial recovery.
+- HCI: damage from energetic carriers near the drain during switching.
+- Model choice for extrapolation (E, 1/E, power law) is a real engineering decision.
+
+@quiz
+? Why must BTI measurements be fast?
++ Part of the Vth shift recovers when stress is removed
+- The tester overheats
+- BTI only lasts a few seconds
+- It is required by ESD rules
+= Slow measurements let the shift recover and underestimate degradation.
+? A bigger gate oxide area at the same stress will have...
+- A longer TDDB life
++ A shorter TDDB life
+- The same life
+- No breakdown
+= More area means more chances for a weak spot: t1/t2 = (A2/A1)^(1/β).
+? When does HCI mainly happen?
+- While the transistor is off
++ While it switches, with high current and drain voltage
+- Only during storage
+- Only during ESD events
+= Hot carriers are created by the high lateral field when current flows.
+
+## lesson: Package reliability, thermal fatigue, ESD and latch-up | package-reliability
+!meta Intermediate | [A map of semiconductor failure mechanisms](@reliability/failure-mechanisms) and [Packaging basics](@vlsi/packaging-basics) | Educational explanation
+
+A perfect die can still fail because of its package. The package connects the die to the board, protects it from moisture and spreads heat, and every one of those jobs has failure modes.
+
+### Thermal fatigue
+
+Silicon, copper, solder, mould compound and the PCB all expand by different amounts when heated (different **CTE**, coefficient of thermal expansion). Every power-on/off or day/night cycle bends the joints a little. After enough cycles, cracks grow in solder balls, bumps or wire bonds. Temperature cycling tests reproduce this, and Coffin–Manson relates test cycles to field cycles ([see acceleration models](@reliability/accelerated-life-testing)).
+
+### Moisture-related failures
+
+- **Popcorn cracking:** moisture absorbed by the plastic package turns to steam during solder reflow and cracks the package. That is why parts have a **Moisture Sensitivity Level (MSL)**, dry-pack and floor-life rules (IPC/JEDEC J-STD-020 and J-STD-033).
+- **Delamination:** interfaces separate (mould compound from die or lead frame). Scanning acoustic microscopy (CSAM) finds it.
+- **Corrosion:** moisture plus ionic contamination plus bias corrodes aluminium pads. Tested with THB and HAST.
+
+### Wire bond and interconnect issues
+
+- Gold–aluminium bonds form intermetallic compounds over time at high temperature; too much growth leaves voids (Kirkendall voids) and weak bonds. High-temperature storage tests check this.
+- Copper wire bonds are cheaper but more sensitive to corrosion and bonding damage.
+- Advanced packages (flip chip, 2.5D, 3D, hybrid bonding) add bump fatigue, underfill cracks and warpage.
+
+### ESD: electrostatic discharge
+
+A human body or a machine can carry thousands of volts of static charge. When it discharges through a pin, it can melt metal or rupture the thin gate oxide. Chips have on-chip ESD protection, and they are tested with standard models:
+
+- **HBM (human body model):** discharge from a charged person (ANSI/ESDA/JEDEC JS-001).
+- **CDM (charged device model):** the device itself is charged and then discharges when a pin touches ground, very fast (ANSI/ESDA/JEDEC JS-002). This is the dominant ESD risk in automated factories.
+
+The result is a **pass level** (for example "passes HBM at a given voltage class"), not a lifetime.
+
+### Latch-up
+
+A CMOS chip contains parasitic PNPN structures (a thyristor, or SCR). A current injection or overvoltage on a pin can trigger it, creating a low-resistance path from supply to ground that stays on until power is removed. It can destroy the part. Prevention is by layout (guard rings, well taps, spacing). JEDEC JESD78 defines the latch-up test: inject current or apply overvoltage on pins and check that no latch-up occurs, at room and high temperature.
+
+### Thermal design is reliability design
+
+Almost every mechanism accelerates with temperature, so thermal resistance of the package and the system cooling directly set lifetime. In the nanosheet TDDB paper I reviewed, just changing the package type (face-up versus face-down) changed the insulator temperature rise from up to +88.1 K to up to +66.5 K in the DC case.
+
+### References
+
+- IPC/JEDEC J-STD-020, *Moisture/Reflow Sensitivity Classification for Nonhermetic Surface Mount Devices*.
+- ANSI/ESDA/JEDEC JS-001 (HBM) and JS-002 (CDM).
+- JEDEC JESD78, *IC Latch-Up Test*.
+- JEDEC JESD22-A104, *Temperature Cycling*.
+
+### Related topics
+
+[Environmental and package stress tests](@reliability/environmental-tests) · [Chiplets and 2.5D packaging](@vlsi/chiplets-2-5d)
+
+@takeaways
+- CTE mismatch plus temperature cycles cause solder and bump fatigue.
+- Moisture causes popcorn cracking, delamination and corrosion; MSL rules control it.
+- ESD (HBM, CDM) and latch-up are pass/fail threshold tests, not lifetimes.
+- Package thermal resistance directly affects every temperature-driven mechanism.
+
+@quiz
+? What causes popcorn cracking?
+- Electromigration
++ Absorbed moisture turning to steam during reflow
+- Gate oxide traps
+- Too many read operations
+= That is why MSL ratings and dry-pack rules exist.
+? Which ESD model is the dominant risk in automated handling?
+- HBM
++ CDM
+- Machine gun model
+- Latch-up
+= In automated lines, the charged device discharging through a pin (CDM) is the main ESD risk.
+? What is latch-up?
+- Slow Vth drift
++ A parasitic thyristor turning on and shorting supply to ground
+- Solder fatigue
+- A firmware hang
+= Layout guard rings and well taps prevent it; JESD78 tests it.

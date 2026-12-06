@@ -18,22 +18,16 @@ summary: Gate-all-around nanosheets trap heat and have curved channel corners. T
 ## Why I picked this paper | why
 TDDB is one of the classic front-end reliability mechanisms that every reliability engineer has to qualify. Nanosheet (gate-all-around) transistors are the device of the 3 nm and 2 nm era, so the old FinFET intuition is not enough anymore. This paper connects three things I care about at work: device physics (traps and fields), thermal behaviour, and how we should set test conditions without being too optimistic or too pessimistic. It is also open access, so anyone can read the original.
 
-## Background: the terms you need | background
-Before the paper makes sense, a few simple ideas:
-
-- **Gate insulator (gate dielectric).** The very thin layer between the gate and the channel. In modern transistors it is a stack: a thin **SiO2 interfacial layer** on the silicon, and a **high-k** layer (here HfO2) on top. Learn the transistor basics in [How a MOSFET works](@vlsi/mosfet).
-- **TDDB (time-dependent dielectric breakdown).** Even at normal voltage, the electric field slowly breaks weak bonds in the insulator and creates defects called **traps**. One day enough traps line up to form a leaky path from gate to channel, and the insulator "breaks down". It is a wear-out failure: it depends on time, voltage and temperature.
-- **Percolation path.** Picture the insulator as a 3D grid of tiny cubes. Each cube can become "defective". When defective cubes touch each other all the way from one side to the other, current can hop through. That chain is the percolation path, and that moment is breakdown.
-- **Thermo-chemical (TC) model.** A physics model that says the field lowers the energy needed to break a weak bond, so bonds break faster at high field and high temperature. The paper uses this model for the 3 nm device.
-- **Kinetic Monte Carlo (kMC).** A simulation that rolls dice step by step in time: in each time step, each cube gets a trap with some probability. Run many samples and you get a spread of failure times, like a real test lot.
-- **Weibull plot, t63% and β.** Failure times are plotted on a Weibull scale. **t63%** is the time when 63% of samples have failed (a standard lifetime number). **β (Weibull slope)** tells how spread out the failures are.
-- **Self-heating (SH).** Current flowing in the channel makes heat (Joule heating). In FinFETs and nanosheets the channel is wrapped by insulators and the heat cannot escape easily, so the channel gets hotter than the ambient.
-- **Corner rounding and field crowding.** A nanosheet channel is not a perfect rectangle. Its corners are rounded. At a curved edge the electric field lines bunch together, so the field in the insulator there is higher than on the flat part.
-- **TCAD.** Technology computer-aided design: physics simulators that compute field, current and temperature inside a device. The paper uses Synopsys Sentaurus.
-
-## The problem and why industry cares | problem
+## Industry problem | problem
 As transistors shrink, the supply voltage does not drop as fast as the insulator thickness, so the field across the gate insulator keeps rising. At the same time, 3D devices like nanosheets trap heat. So the insulator sees **two stresses at once: higher field and higher temperature**, and both of them change from place to place inside the device.
 
+Why this matters in industry (my explanation, not numbers from the paper):
+
+- **Field failures.** TDDB is a hard failure. A broken-down gate leaks, and a logic path or SRAM cell can stop working in the field, long after the part passed final test.
+- **DPPM and qualification.** Reliability qualification stresses parts at high voltage and temperature and extrapolates to use conditions. If the model is too optimistic, field returns and DPPM go up. If it is too pessimistic, the design team is forced into lower voltage, lower frequency or extra guard-band, which costs performance and money.
+- **Process choices.** If the corner shape changes TDDB life, then an etch or trim step in the fab becomes a reliability knob, not just a performance knob.
+
+## Research gap | gap
 Older TDDB simulation studies used kMC or cell-based models but, as the authors note, did not properly include dynamic self-heating or channel corner rounding. That leaves two practical questions open:
 
 1. **How much does self-heating really hurt TDDB life?** If we take the hot DC temperature of a single transistor and apply it to the whole chip, we may get a lifetime that looks terrible.
@@ -45,18 +39,42 @@ Why this matters in industry (my explanation, not numbers from the paper):
 - **DPPM and qualification.** Reliability qualification stresses parts at high voltage and temperature and extrapolates to use conditions. If the model is too optimistic, field returns and DPPM go up. If it is too pessimistic, the design team is forced into lower voltage, lower frequency or extra guard-band, which costs performance and money.
 - **Process choices.** If the corner shape changes TDDB life, then an etch or trim step in the fab becomes a reliability knob, not just a performance knob.
 
-## What they did, step by step | method
+## Proposed method | method
 !svg rx-tddb-flow | My sketch of the simulation flow described in the paper (not the paper's figure)
 
+In one line: turn local field and temperature into a trap generation rate, grow traps randomly in a 3D grid until a leaky chain forms, and read the lifetime from a Weibull plot.
+
 1. **Built their own TDDB simulator.** It has three parts: a calculator for the trap generation probability in each insulator layer, a kMC percolation path analyzer, and a lifetime analyzer that uses Weibull statistics.
-2. **Trap generation physics (TC model).** The local field is `Eloc = (1 + L·χ)·Eox`, with Lorentz factor L ≈ 1/3. The field lowers the bond-breaking energy: `ΔH = ΔH0 − Peff·Eloc`, with ΔH0 ≈ 1.0 eV. The bond-breaking rate is `k = ν0·exp(−ΔH / kB·T)` with ν0 = 10^13 per second. Because **T is different at each location** (self-heating), every part of the insulator ages at its own speed.
-3. **From rate to defective cells.** Trap density grows as `N(t) = N0·(1 − exp(−k·t))`, with N0 about 5% of the SiO2 bonds. For each small cube of the insulator, the chance of being defective is `1 − e^(−b)`, where b is the expected number of traps in that cube (Poisson statistics).
-4. **kMC percolation check.** At each time step, new defective cubes are added. For each defective cube, its 26 neighbours are checked. If defective cubes connect anode to cathode, that sample has failed and its breakdown time is recorded. They ran at least 500 samples.
-5. **Lifetime numbers.** Failure times are put on a Weibull plot using `W = ln[−ln(1 − F)]`. Where W = 0 gives t63%, and the slope gives β.
-6. **Calibration with measured data.** SiO2 and HfO2 were calibrated separately so that the simulated t63% and β matched measured TDDB data at different fields and temperatures. As expected, higher temperature and higher field both reduce t63%. β changed little with temperature in SiO2 but more in HfO2.
-7. **Device simulation in TCAD.** A 3 nm-node device with **three vertically stacked GAA nanosheet channels** was simulated in Sentaurus to get the field and the lattice temperature at every point. They looked at two package types (face-up and face-down), because the package changes how heat escapes.
-8. **From DC to real circuits.** To see the temperature in real operation, they simulated CMOS inverter ring oscillators (fan-out = 3) with different numbers of stages, which gives different switching frequencies.
-9. **Corner rounding sweep.** They built five channel shapes with corner curvature of 0%, 25%, 50%, 75% and 100%, and fed the field maps into the TDDB simulator.
+2. **kMC percolation check.** At each time step, new defective cubes are added. For each defective cube, its 26 neighbours are checked. If defective cubes connect anode to cathode, that sample has failed and its breakdown time is recorded. They ran at least 500 samples.
+3. **Lifetime numbers.** Failure times are put on a Weibull plot using `W = ln[−ln(1 − F)]`. Where W = 0 gives t63%, and the slope gives β.
+
+The physics behind each step is in the deep dive below.
+
+## Technical deep dive: terms and physics | deep-dive
+The terms you need first:
+
+- **Gate insulator (gate dielectric).** The very thin layer between the gate and the channel. In modern transistors it is a stack: a thin **SiO2 interfacial layer** on the silicon, and a **high-k** layer (here HfO2) on top. Learn the transistor basics in [How a MOSFET works](@vlsi/mosfet).
+- **TDDB (time-dependent dielectric breakdown).** Even at normal voltage, the electric field slowly breaks weak bonds in the insulator and creates defects called **traps**. One day enough traps line up to form a leaky path from gate to channel, and the insulator "breaks down". It is a wear-out failure: it depends on time, voltage and temperature.
+- **Percolation path.** Picture the insulator as a 3D grid of tiny cubes. Each cube can become "defective". When defective cubes touch each other all the way from one side to the other, current can hop through. That chain is the percolation path, and that moment is breakdown.
+- **Thermo-chemical (TC) model.** A physics model that says the field lowers the energy needed to break a weak bond, so bonds break faster at high field and high temperature. The paper uses this model for the 3 nm device.
+- **Kinetic Monte Carlo (kMC).** A simulation that rolls dice step by step in time: in each time step, each cube gets a trap with some probability. Run many samples and you get a spread of failure times, like a real test lot.
+- **Weibull plot, t63% and β.** Failure times are plotted on a Weibull scale. **t63%** is the time when 63% of samples have failed (a standard lifetime number). **β (Weibull slope)** tells how spread out the failures are.
+- **Self-heating (SH).** Current flowing in the channel makes heat (Joule heating). In FinFETs and nanosheets the channel is wrapped by insulators and the heat cannot escape easily, so the channel gets hotter than the ambient.
+- **Corner rounding and field crowding.** A nanosheet channel is not a perfect rectangle. Its corners are rounded. At a curved edge the electric field lines bunch together, so the field in the insulator there is higher than on the flat part.
+- **TCAD.** Technology computer-aided design: physics simulators that compute field, current and temperature inside a device. The paper uses Synopsys Sentaurus.
+
+### The trap generation equations
+**Trap generation physics (TC model).** The local field is `Eloc = (1 + L·χ)·Eox`, with Lorentz factor L ≈ 1/3. The field lowers the bond-breaking energy: `ΔH = ΔH0 − Peff·Eloc`, with ΔH0 ≈ 1.0 eV. The bond-breaking rate is `k = ν0·exp(−ΔH / kB·T)` with ν0 = 10^13 per second. Because **T is different at each location** (self-heating), every part of the insulator ages at its own speed.
+
+**From rate to defective cells.** Trap density grows as `N(t) = N0·(1 − exp(−k·t))`, with N0 about 5% of the SiO2 bonds. For each small cube of the insulator, the chance of being defective is `1 − e^(−b)`, where b is the expected number of traps in that cube (Poisson statistics).
+
+## Dataset and experimental setup | setup
+1. **Calibration with measured data.** SiO2 and HfO2 were calibrated separately so that the simulated t63% and β matched measured TDDB data at different fields and temperatures. As expected, higher temperature and higher field both reduce t63%. β changed little with temperature in SiO2 but more in HfO2.
+2. **Device simulation in TCAD.** A 3 nm-node device with **three vertically stacked GAA nanosheet channels** was simulated in Sentaurus to get the field and the lattice temperature at every point. They looked at two package types (face-up and face-down), because the package changes how heat escapes.
+3. **From DC to real circuits.** To see the temperature in real operation, they simulated CMOS inverter ring oscillators (fan-out = 3) with different numbers of stages, which gives different switching frequencies.
+4. **Corner rounding sweep.** They built five channel shapes with corner curvature of 0%, 25%, 50%, 75% and 100%, and fed the field maps into the TDDB simulator.
+
+The DC self-heating case used VGS = VDS = 0.7 V on a single device. Each lifetime point comes from at least 500 kMC samples.
 
 ## Key results | results
 **Self-heating at DC (single device, VGS = VDS = 0.7 V).** A hot spot forms in the channel near the drain end, where most power is dissipated. Numbers from the paper:
@@ -99,31 +117,26 @@ The result: t63% is **best at 0% (rectangular)**, gets worse up to **75%**, and 
 
 One more useful point: in an SiO2 + HfO2 stack, TDDB life of the whole insulator is mainly set by the **SiO2 interfacial layer**, because traps form much faster in HfO2, so HfO2 is effectively "already leaky" before SiO2 breaks. Their kMC runs agreed with this.
 
-## My take: strengths and limitations | take
-**What I like:**
+## What I learned | learned
+- **Same mechanism, different stress, very different answer.** The DC and circuit cases differ only in how hot the device runs, yet the lifetime loss goes from more than 90% to about half. This made the "is my stress condition representative?" question very concrete for me.
+- **Average field can matter more than peak field.** I used to look only at the peak field at a corner. The 100% rounding case, with a lower lifetime loss than 75% even though its edge region is wider, showed me why the field over the whole weak region counts.
+- **In a stack, look for the layer that limits life.** The SiO2 interfacial layer sets TDDB life even though traps form faster in HfO2.
+- **The chain is simple enough to rebuild.** Rate, then trap density, then percolation, then a Weibull plot. I rebuilt the Weibull part with synthetic data in my [Weibull lab](reliability-labs.html#lab-weibull), and the statistics are explained in [Weibull analysis](@reliability/weibull-analysis).
 
+## Strengths | strengths
 - It links device physics to **circuit reality**. The DC-versus-circuit comparison is a lesson every reliability engineer should remember.
 - The simulator is **calibrated to measured TDDB data** for both SiO2 and HfO2, not just tuned by hand.
 - The corner study gives a clear, physical story (width versus field) that a process engineer can act on.
 - The method is simple enough to understand and rebuild: TC model, Poisson traps, percolation, Weibull.
 
-**What I would keep in mind:**
-
+## Limitations | limitations
 - It is a **simulation study**. The TDDB calibration uses measured data, but the 3 nm nanosheet results themselves are not checked against measured nanosheet lifetimes in the paper.
 - The circuit study uses **ring oscillators**. Real products have idle blocks, bursts and power gating, so the temperature profile can differ.
 - Only **TDDB** is simulated. The paper itself says HCD and BTI matter in other phases of operation, and in real life these mechanisms interact.
 - One sentence in the corner section says the peak field at 100% is larger than at 75%, but the numbers listed in the same paper show 5.86 MV/cm at 75% and 3.51 MV/cm at 100%. I go by the numbers.
 - The device is a **single 3 nm design point** with three sheets. Other sheet widths, thicknesses or more sheets could change the picture.
 
-## What's next | next
-The paper does not list future work, so these are my own thoughts on where this should go:
-
-- **Validate on silicon:** compare the simulated corner and self-heating trends with measured TDDB on nanosheet test structures.
-- **Use real workload temperature profiles** (from activity and thermal maps) instead of a single ring oscillator frequency.
-- **Combine mechanisms:** run TDDB together with BTI and HCD in one aging flow, since all three share the same temperature and field maps.
-- **Look at newer structures** such as forksheet and CFET, and backside power, which change where heat goes.
-
-## What it means for a quality and reliability engineer | engineer
+## My engineering perspective | perspective
 - **Check the stress temperature you assume.** In the paper, DC single-device self-heating cut TDDB life by more than 90%, while realistic circuit self-heating cut it by about half. Ask: is my stress condition representative of how the part actually runs?
 - **But never ignore self-heating.** Even in the realistic case about half the lifetime is gone, so the junction temperature used in lifetime models must include it.
 - **Package is a reliability parameter.** Face-down versus face-up changed the insulator temperature rise a lot (for example +88.1 K versus +66.5 K at the maximum). Thermal design and reliability sign-off should talk to each other.
@@ -131,7 +144,24 @@ The paper does not list future work, so these are my own thoughts on where this 
 - **Watch the interfacial layer.** In a high-k stack, the SiO2 interfacial layer usually decides when the gate breaks down.
 - **Read Weibull plots with both numbers:** t63% for the typical life and β for the spread. A change in β can be a sign that the failure mechanism changed.
 
-Related lessons on this site: [FinFET, nanosheets and CFET](@vlsi/finfet-gaa-cfet) and [Yield: why some chips fail](@vlsi/yield).
+Related lessons on this site: [Gate oxide, BTI and HCI](@reliability/tddb-bti-hci), [FinFET, nanosheets and CFET](@vlsi/finfet-gaa-cfet) and [Yield: why some chips fail](@vlsi/yield).
+
+## Future work | future
+The paper does not list future work, so these are my own thoughts on where this should go:
+
+- **Validate on silicon:** compare the simulated corner and self-heating trends with measured TDDB on nanosheet test structures.
+- **Use real workload temperature profiles** (from activity and thermal maps) instead of a single ring oscillator frequency.
+- **Combine mechanisms:** run TDDB together with BTI and HCD in one aging flow, since all three share the same temperature and field maps.
+- **Look at newer structures** such as forksheet and CFET, and backside power, which change where heat goes.
+
+## References | references
+1. J. W. Lim, C. Yoo, K. Park and J. Jeon, "Self-Heating and Corner Rounding Effects on Time Dependent Dielectric Breakdown of Stacked Multi-Nanosheet FETs," *IEEE Access*, vol. 11, pp. 82208–82215, 2023. DOI: [10.1109/ACCESS.2023.3297493](https://doi.org/10.1109/ACCESS.2023.3297493)
+
+Supporting background reading (not part of the paper's results):
+
+- J. W. McPherson and H. C. Mogul, "Underlying physics of the thermochemical E model in describing low-field time-dependent dielectric breakdown in SiO2 thin films," *Journal of Applied Physics*, vol. 84, 1998.
+- R. Degraeve et al., "New insights in the relation between electron trap generation and the statistical properties of oxide breakdown," *IEEE Transactions on Electron Devices*, vol. 45, 1998.
+- JEDEC JESD92, *Procedure for Characterizing Time-Dependent Dielectric Breakdown of Ultra-Thin Gate Dielectrics*.
 
 @glossary
 - TDDB | Time-dependent dielectric breakdown: the gate insulator slowly wears out under field and temperature until it leaks.

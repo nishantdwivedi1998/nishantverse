@@ -1,0 +1,516 @@
+# Failure analysis and quality engineering
+> From a failed unit to a root cause and a lasting fix: FA, RCA, 8D, FMEA, SPC, DOE and data analysis with Python.
+
+## lesson: The failure analysis workflow | fa-workflow
+!meta Intermediate | [A map of semiconductor failure mechanisms](@reliability/failure-mechanisms) | Educational explanation
+
+Failure analysis (FA) answers one question: **what physically failed, and why?** The golden rule is to go from **non-destructive to destructive**, because every destructive step removes evidence you can never get back.
+
+!svg rel-fa-flow | A generic FA flow from non-destructive to destructive steps. Real labs adapt it to each case.
+
+### Step by step
+
+1. **Collect the history.** Where did it fail (test, qualification, field)? Which stress, how long, what symptoms, how many units? Lot, date code, firmware version, SMART logs for drives. Half of FA is good information.
+2. **Verify the failure.** Retest to confirm the failure is real and repeatable. A failure that cannot be reproduced ("no trouble found") is a result in itself and needs its own investigation path (intermittent contact, temperature dependence, test escape).
+3. **Non-destructive inspection.** External visual and optical microscopy, **X-ray** (wire bonds, voids, solder), **scanning acoustic microscopy (CSAM)** for delamination and cracks.
+4. **Electrical characterisation.** Curve tracing of pins (shorts, opens, leakage), parametric tests, comparing with known-good units. For memories, **bit maps** show whether failing bits form a line (word line or bit line), a cluster, or are random.
+5. **Fault isolation.** Locate the defect on the die: thermal imaging or lock-in thermography (hot spots), photon emission microscopy (light from leaking junctions or oxides), laser-based techniques such as OBIRCH (resistance changes), and scan or logic diagnosis for digital failures.
+6. **Decapsulation and deprocessing.** Remove mould compound (chemically or with a laser), then remove layers one by one to reach the suspected location.
+7. **Physical analysis.** SEM imaging, **FIB** cross-sections at the exact spot, TEM for nanometre detail, and **EDX** to identify elements (for example a contaminant or corrosion product).
+8. **Root cause and report.** Connect the physical evidence to a mechanism and a cause in design, process, test, handling or application. The report should show the evidence chain, not just a conclusion.
+
+### FA for SSDs is layered
+
+For a returned SSD, the FA starts at **system level**: reproduce the symptom, read SMART and internal logs, check firmware version and error history. Then it narrows down: controller, DRAM, power circuit, or a specific NAND die (via error maps and bit-level reads). Only then does component-level physical FA start. Many SSD issues end at firmware or system level without any physical defect.
+
+### Common traps
+
+- Destroying evidence too early.
+- Stopping at the "what" (a void) without the "why" (which process step created it).
+- Looking only at the failing unit: comparing with good units from the same lot often reveals the difference.
+- Confirmation bias: deciding the cause before the evidence.
+
+The [FA decision tree lab](reliability-labs.html#lab-fa) walks through these questions interactively.
+
+### References
+
+- ASM International, *Microelectronics Failure Analysis Desk Reference*.
+- EDFAS (Electronic Device Failure Analysis Society) publications on FA techniques.
+
+### Related topics
+
+[Root cause analysis and 8D](@reliability/rca-8d) · [Debug, characterization and shmoo plots](@vlsi/debug-characterization) · [Metrology and inspection](@vlsi/metrology)
+
+@takeaways
+- Go from non-destructive to destructive; evidence lost is lost forever.
+- Verify the failure first; "no trouble found" needs its own path.
+- Fault isolation (thermal, photon emission, OBIRCH, bit maps) narrows the location before cutting.
+- SSD FA is layered: system and firmware first, then components.
+
+@quiz
+? Which technique finds delamination inside a package without opening it?
+- FIB cross-section
++ Scanning acoustic microscopy (CSAM)
+- EDX
+- Decapsulation
+= Acoustic waves reflect strongly at delaminated interfaces.
+? A memory bit map shows failing bits in one straight column. What does it suggest?
++ A bit-line related defect
+- Random cosmic-ray errors
+- Package delamination
+- ESD on a power pin
+= A line pattern points to a shared bit line or its circuitry.
+? Why compare with known-good units from the same lot?
+- To increase the sample size for FIT
++ To see what is different about the failing unit
+- Because JEDEC requires it
+- To save cost
+= Differences between good and failing units point toward the root cause.
+
+## lesson: Root cause analysis and 8D problem solving | rca-8d
+!meta Beginner to intermediate | [The failure analysis workflow](@reliability/fa-workflow) | Educational explanation
+
+FA tells you what broke. **Root cause analysis (RCA)** asks why the system allowed it, and **8D** is the structured way companies run the whole response, from containment to prevention.
+
+### Tools for finding root cause
+
+- **5 Whys:** keep asking "why?" until you reach a cause you can act on. Good for simple chains, weak for problems with several interacting causes.
+- **Fishbone (Ishikawa) diagram:** brainstorm causes by category, for example Man, Machine, Method, Material, Measurement, Environment.
+- **Is / Is-not analysis:** what is affected and what is *not* (which lots, testers, dates, firmware versions). The boundary is often the best clue.
+- **Fault tree analysis:** top event broken down by logic gates (AND/OR) into basic causes.
+- **Data:** stratify failures by lot, tool, chamber, time, position on the wafer. Correlation points where to look; experiments confirm.
+
+### Two root causes, not one
+
+For a quality problem I always look for two causes:
+1. **Occurrence root cause:** why was the defect created?
+2. **Escape root cause:** why did our tests and inspections not catch it?
+
+Fixing only the first leaves the detection gap open for the next problem.
+
+### The 8D steps
+
+!svg rel-8d | The 8D problem-solving steps.
+
+| Step | What happens |
+| --- | --- |
+| D0 Plan | Decide an 8D is needed; emergency response if customers are at risk |
+| D1 Team | Cross-functional team with the right skills (FA, process, test, design, quality) |
+| D2 Describe the problem | Clear, measurable description: what, where, when, how many (5W2H, is/is-not) |
+| D3 Interim containment | Protect the customer now: hold lots, extra screening, sorting |
+| D4 Root cause | Occurrence and escape root causes, verified with data or experiments |
+| D5 Permanent corrective actions | Choose fixes and prove they remove the cause |
+| D6 Implement and validate | Put fixes in production, remove containment, confirm results |
+| D7 Prevent recurrence | Update FMEA, control plans, design rules, test coverage, lessons learned |
+| D8 Recognise the team | Close and recognise the work |
+
+### What makes an 8D convincing
+
+- The root cause can **turn the problem on and off**: if you reintroduce the cause, the failure comes back; remove it and it goes away.
+- Every claim has evidence: FA images, data plots, experiment results.
+- Containment is time-bound and removed only after the fix is proven.
+- D7 actually changes documents and systems, not just a slide.
+
+### A generic example
+
+*Hypothetical:* HTOL shows 2 failures at 500 hours. FA finds gate oxide breakdown at the same circuit in both. Is/is-not shows both units come from one wafer lot and one furnace. D3: hold that lot. D4: the furnace had a temperature controller issue during the oxide step (occurrence), and inline oxide thickness sampling was too sparse to catch it (escape). D5/D6: fix the controller, add a furnace alarm, increase sampling. D7: update the FMEA and control plan.
+
+### References
+
+- Ford Motor Company, *Global 8D* problem-solving method (origin of the 8D approach).
+- K. Ishikawa, *Guide to Quality Control*.
+
+### Related topics
+
+[FMEA and risk priority](@reliability/fmea) · [SPC and control charts](@reliability/spc-control-charts)
+
+@takeaways
+- Use 5 Whys, fishbone, is/is-not, fault trees and data together.
+- Find both the occurrence and the escape root cause.
+- 8D: plan, team, describe, contain, root cause, correct, validate, prevent, recognise.
+- A real root cause can turn the problem on and off.
+
+@quiz
+? What is the purpose of D3 in an 8D?
+- Find the root cause
++ Protect the customer with interim containment
+- Recognise the team
+- Update the FMEA
+= Containment protects customers while the root cause is found.
+? What is an escape root cause?
+- Why the defect was created
++ Why tests and inspections did not catch the defect
+- Why the customer complained
+- Why the 8D was late
+= Escape analysis closes detection gaps.
+? Which is the strongest evidence of a verified root cause?
+- The team agrees
+- It is listed in the fishbone
++ Reintroducing the cause brings the failure back, removing it stops it
+- It appears in many past 8Ds
+= Turning the problem on and off proves causality.
+
+## lesson: FMEA and risk priority | fmea
+!meta Intermediate | [Root cause analysis and 8D](@reliability/rca-8d) | Educational explanation
+
+**FMEA (Failure Mode and Effects Analysis)** is a structured way to think about failures *before* they happen. A team lists how each function or process step can fail, what the effect would be, what causes it, and what controls exist, then ranks the risks.
+
+### Types
+
+- **Design FMEA (DFMEA):** failure modes of the product design (a circuit, a firmware function, a package).
+- **Process FMEA (PFMEA):** failure modes of the manufacturing or test process (a fab step, an assembly step, a test program).
+
+### The classic columns
+
+| Column | Example (generic SSD firmware) |
+| --- | --- |
+| Function | Save mapping table on power loss |
+| Failure mode | Mapping table not fully saved |
+| Effect | Data loss or drive not mounting after power loss |
+| Severity (S) | 9 |
+| Cause | Hold-up capacitor degraded below needed energy |
+| Occurrence (O) | 3 |
+| Current controls | Capacitor health check at power-on; SPOR testing in qualification |
+| Detection (D) | 4 |
+| RPN = S × O × D | 108 |
+| Action | Add periodic capacitor health test and SMART warning |
+
+Each of S, O and D is scored from 1 to 10 using defined tables. The **Risk Priority Number (RPN)** = S × O × D ranks items. Then actions reduce O (prevent the cause) or D (detect it better). Severity usually only changes with a design change.
+
+### Limits of RPN and the newer approach
+
+RPN has known problems: very different risks can give the same number (S = 10, O = 2, D = 2 gives 40, the same as S = 2, O = 5, D = 4), and teams can "game" scores. The **AIAG–VDA FMEA Handbook (2019)** replaced RPN with **Action Priority (AP)** tables, which put more weight on severity first, then occurrence, then detection. Whatever method is used, a high-severity item should never be ignored just because its product is small.
+
+### FMEA in a reliability programme
+
+- It drives the **qualification test plan**: high-risk failure modes get targeted tests.
+- It is updated in **8D step D7** when a new failure mode is discovered.
+- It connects to the **control plan**, which lists what is measured in production and how often.
+
+A good FMEA is a living document, not a one-time form.
+
+### References
+
+- AIAG and VDA, *FMEA Handbook*, 2019.
+- IEC 60812, *Failure modes and effects analysis (FMEA and FMECA)*.
+
+### Related topics
+
+[Product qualification](@reliability/qualification-basics) · [SPC and control charts](@reliability/spc-control-charts)
+
+@takeaways
+- FMEA lists failure modes, effects, causes and controls before failures happen.
+- RPN = Severity × Occurrence × Detection, each scored 1–10.
+- RPN can hide high-severity risks; AIAG–VDA uses Action Priority instead.
+- FMEA feeds test plans and control plans, and is updated after every 8D.
+
+@quiz
+? What is the RPN for S = 8, O = 3, D = 5?
+- 16
+- 40
++ 120
+- 85
+= 8 × 3 × 5 = 120.
+? Which action usually lowers the Severity score?
+- More inspection
++ A design change that removes or reduces the effect
+- More operator training
+- A better control chart
+= Detection and occurrence can change with process controls; severity needs a design change.
+? Why did the AIAG–VDA handbook move to Action Priority?
++ RPN can rank very different risks equally and underweight severity
+- RPN is too hard to calculate
+- Severity is no longer used
+- To remove detection from FMEA
+= AP looks at severity first, then occurrence and detection.
+
+## lesson: SPC and control charts | spc-control-charts
+!meta Intermediate | [Wafer sort, lot disposition and SPC](@vlsi/disposition-spc) | Educational explanation with Python
+
+**Statistical Process Control (SPC)** watches a process over time and separates normal variation (**common cause**) from unusual events (**special cause**). Its main tool is the control chart.
+
+### Control limits are not spec limits
+
+- **Specification limits** come from the customer or design: what is acceptable.
+- **Control limits** come from the process data itself: usually the mean ± 3σ of the stable process. They show what the process normally does.
+
+A process can be in control but out of spec (consistently bad), or in spec but out of control (unstable, a warning before it goes out of spec). Both need attention for different reasons.
+
+### Which chart?
+
+| Data | Chart |
+| --- | --- |
+| Individual measurements (one value per lot or day) | I-MR (individuals and moving range) |
+| Subgroups of measurements (for example 5 sites per wafer) | X-bar and R, or X-bar and S |
+| Fraction defective | p-chart |
+| Count of defects per unit | c-chart or u-chart |
+
+For I-MR, σ is estimated from the average moving range: σ ≈ MR-bar / 1.128.
+
+### Rules for special causes (Western Electric rules)
+
+!svg rel-control-chart | A control chart with a special-cause signal. Drawn for illustration.
+
+1. One point beyond 3σ.
+2. Two of three consecutive points beyond 2σ on the same side.
+3. Four of five consecutive points beyond 1σ on the same side.
+4. Eight consecutive points on the same side of the centre line.
+
+More rules catch more shifts but also give more false alarms. Pick a set and use it consistently.
+
+### Process capability: Cp and Cpk
+
+- `Cp = (USL − LSL) / 6σ`: how wide the spec is compared with the process spread.
+- `Cpk = min(USL − μ, μ − LSL) / 3σ`: the same, but penalises an off-centre process.
+
+Cpk = 1.33 is a common minimum target, with 1.67 often required for critical characteristics. Capability is only meaningful for a stable (in-control) process.
+
+### SPC in reliability work
+
+- Monitor wafer-level reliability test structures (oxide breakdown voltage, EM test lines) lot by lot.
+- Burn-in fallout and HTOL drift per lot.
+- For SSDs: grown bad block rate or RBER at a fixed condition across production samples.
+
+### Python
+
+```python
+import numpy as np
+
+x = np.array([10.1, 9.9, 10.0, 10.2, 9.8, 10.1, 10.0, 10.6, 10.7, 10.8])
+mr = np.abs(np.diff(x))
+sigma = mr.mean() / 1.128
+center = x.mean()
+ucl, lcl = center + 3 * sigma, center - 3 * sigma
+print(f"CL={center:.2f} UCL={ucl:.2f} LCL={lcl:.2f}")
+print("beyond 3 sigma:", np.where((x > ucl) | (x < lcl))[0])
+```
+
+In real use, compute the limits from a stable baseline period, then apply them to new data; do not recompute limits from data that includes the shift you are trying to find.
+
+### References
+
+- D. C. Montgomery, *Introduction to Statistical Quality Control*, Wiley.
+- Western Electric Company, *Statistical Quality Control Handbook*, 1956.
+
+### Related topics
+
+[DOE and statistics](@reliability/doe-statistics) · [Reliability data analysis with Python](@reliability/python-reliability)
+
+@takeaways
+- Control limits come from process data; spec limits come from requirements.
+- Choose I-MR, X-bar/R, p or c/u charts by data type.
+- Western Electric rules detect special causes beyond single 3σ points.
+- Cpk measures centred capability; compute it only for a stable process.
+
+@quiz
+? A process is stable but its mean sits close to the upper spec limit. What is true?
++ It can be in control but have poor Cpk
+- It must be out of control
+- Cp and Cpk are equal
+- Control limits equal spec limits
+= Cpk penalises an off-centre process even when it is stable.
+? Eight consecutive points are just above the centre line, all inside the limits. Is there a signal?
+- No, all are inside 3σ
++ Yes, it suggests a shift in the process mean
+- Only if one point is beyond 3σ
+- Only for p-charts
+= Eight in a row on one side is a Western Electric rule.
+? Which chart fits "number of defects per wafer"?
+- X-bar and R
+- I-MR
++ c-chart or u-chart
+- p-chart
+= Counts of defects use c or u charts.
+
+## lesson: DOE, correlation, regression and hypothesis testing | doe-statistics
+!meta Intermediate | [SPC and control charts](@reliability/spc-control-charts) and [Evaluating models](@ai-ml/model-evaluation) | Educational explanation
+
+Quality engineering is full of questions like "did this change make it better?" and "is this factor the cause?". These four tools answer them properly.
+
+### Correlation vs causation
+
+A correlation between two variables can come from:
+1. A causes B.
+2. B causes A.
+3. A third factor (a **confounder**) causes both.
+4. Chance, especially when you search through many variables.
+
+**Example:** failures correlate with one tester. Before blaming the tester, check whether that tester only ran parts from one lot. The lot might be the real cause. The only strong way to prove causation is a **controlled experiment** where you change one factor and randomise the rest.
+
+### Design of experiments (DOE)
+
+Changing one factor at a time is slow and misses **interactions** (when the effect of one factor depends on another). DOE changes several factors together in a planned pattern.
+
+- **Full factorial 2^k:** every combination of k factors at two levels. 3 factors = 8 runs.
+- **Fractional factorial:** a planned subset when there are many factors, accepting that some interactions are mixed up (aliased).
+- **Response surface designs:** to find an optimum once the key factors are known.
+- **Principles:** randomise run order, replicate to estimate noise, block known nuisance factors (for example the day or the tool).
+
+A reliability example: does read disturb error count depend on temperature, P/E cycle count and read count, and do they interact? A 2^3 design with replicates answers this with far fewer runs than testing every combination finely.
+
+### Regression
+
+Regression fits a model of a response against factors, for example log(RBER) versus P/E cycles and retention time. Check:
+- Residual plots (is the model shape right?).
+- Extrapolation risk (a model fitted on 0–3,000 cycles says little about 10,000).
+- Multicollinearity (two factors that move together make coefficients unstable).
+
+### Hypothesis testing
+
+The logic: assume no effect (the **null hypothesis**), then ask how surprising the data would be. The **p-value** is the probability of seeing a result at least this extreme if the null were true.
+
+- **t-test:** compare two means (paired t-test for before/after on the same units, which is very common in stress testing).
+- **Chi-square test:** compare failure counts or proportions between groups.
+- **ANOVA:** compare more than two group means, the backbone of DOE analysis.
+- **Non-parametric tests** (Wilcoxon, Mann–Whitney) when data is not normal. The wafer-map paper I reviewed uses these to compare methods.
+
+Watch out for:
+- **Type I error** (false alarm) and **Type II error** (missed effect); small samples have low **power**, so "not significant" does not mean "no effect".
+- **Multiple comparisons:** test 20 parameters at p < 0.05 and you expect about one false "significant" result by chance.
+- **Practical significance:** a tiny shift can be statistically significant with huge samples but irrelevant to reliability.
+
+### References
+
+- D. C. Montgomery, *Design and Analysis of Experiments*, Wiley.
+- NIST/SEMATECH *e-Handbook of Statistical Methods*, chapters 5 (Process Improvement) and 7 (Product and Process Comparisons).
+
+### Related topics
+
+[Reliability data analysis with Python](@reliability/python-reliability) · [Reliability test data analysis lab](reliability-labs.html#lab-qualdata) · [Research review: wafer map open-set recognition](research-wafer-map-open-set.html)
+
+@takeaways
+- Correlation can come from confounders; controlled experiments prove causation.
+- DOE varies factors together, finds interactions and uses randomisation, replication and blocking.
+- Check regression residuals and avoid extrapolation.
+- p-values need power, multiple-comparison care and practical significance.
+
+@quiz
+? Why is changing one factor at a time weak?
++ It misses interactions and needs many runs
+- It is not allowed in fabs
+- It always gives p = 0.05
+- It removes noise completely
+= DOE finds interactions with fewer runs.
+? Before/after measurements on the same 30 units after stress. Which test fits?
+- Chi-square test
++ Paired t-test (or Wilcoxon signed-rank if not normal)
+- Two independent sample t-test
+- ANOVA with one group
+= The same units are measured twice, so use a paired test.
+? You test 40 parameters at p < 0.05 and find 2 significant. What is the risk?
+- None
++ They may be false positives from multiple comparisons
+- The sample is too large
+- p-values are always wrong
+= About 2 false positives are expected by chance among 40 tests.
+
+## lesson: Reliability data analysis with Python | python-reliability
+!meta Intermediate | [Python basics](@programming/python-basics) and [NumPy and Pandas](@programming/numpy-pandas) | Educational explanation with code, synthetic data only
+
+This lesson ties the chapter together into one small, reproducible analysis. All data is **synthetic**: generated in code, so you can rerun it and nothing comes from any real product.
+
+### 1. Make a synthetic qualification dataset
+
+```python
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(42)
+n = 120
+df = pd.DataFrame({
+    "device_id": [f"D{i:03d}" for i in range(n)],
+    "lot": rng.choice(["L1", "L2", "L3"], n),
+    "stress": rng.choice(["HTOL_125C", "TC_B"], n),
+    "pre_leak_nA": rng.normal(10, 1.0, n),
+})
+# Lot L3 drifts more (a built-in "story" to find)
+drift = np.where(df.lot == "L3", rng.normal(1.5, 0.6, n), rng.normal(0.4, 0.4, n))
+df["post_leak_nA"] = df.pre_leak_nA + drift
+df["fail"] = df.post_leak_nA > 13.0   # failure criterion defined up front
+```
+
+### 2. Drift, outliers and a paired test
+
+```python
+from scipy import stats
+
+df["delta"] = df.post_leak_nA - df.pre_leak_nA
+print(df.groupby("lot").delta.describe())
+
+# Robust z-score for outliers (median and MAD)
+med = df.delta.median()
+mad = stats.median_abs_deviation(df.delta, scale="normal")
+df["robust_z"] = (df.delta - med) / mad
+print(df[df.robust_z.abs() > 3.5][["device_id", "lot", "delta"]])
+
+# Did stress shift leakage? Paired test on the same units
+print(stats.ttest_rel(df.post_leak_nA, df.pre_leak_nA))
+# Is lot L3 different? Compare deltas between groups
+print(stats.mannwhitneyu(df[df.lot == "L3"].delta, df[df.lot != "L3"].delta))
+```
+
+### 3. Failure fraction with a confidence interval
+
+```python
+from statsmodels.stats.proportion import proportion_confint
+
+x, n = int(df.fail.sum()), len(df)
+lo, hi = proportion_confint(x, n, alpha=0.10, method="beta")  # Clopper-Pearson, 90%
+print(f"{x}/{n} failed, 90% CI {lo:.3f} to {hi:.3f}")
+```
+
+### 4. Weibull and FIT
+
+```python
+from scipy.stats import weibull_min, chi2
+
+t_fail = weibull_min.rvs(c=2.2, scale=1800, size=25, random_state=rng)
+beta, _, eta = weibull_min.fit(t_fail, floc=0)
+print(f"beta={beta:.2f}, eta={eta:.0f} h")
+
+def fit_upper(r, device_hours, cl=0.6):
+    return chi2.ppf(cl, 2 * r + 2) / (2 * device_hours) * 1e9
+
+print("FIT@60% for 0 fails, 231 units, 1000 h, AF 78:", round(fit_upper(0, 231 * 1000 * 78)))
+```
+
+### 5. Write the conclusion like an engineer
+
+A good conclusion from this analysis would read: *"Leakage increased after stress in all lots (paired test). Lot L3 drifted significantly more than L1 and L2, and contains all outliers. The overall failure fraction is X with a 90% interval of A to B. Limitations: synthetic data, one stress condition, the failure criterion is an assumption. Next step: FA on L3 outliers and check L3 process history."*
+
+That structure, **what I understand, what I applied, what I concluded**, is the same one I use on the [Engineering Labs](reliability-labs.html) page.
+
+### References
+
+- SciPy documentation: `scipy.stats.weibull_min`, `scipy.stats.chi2`, `scipy.stats.ttest_rel`.
+- statsmodels documentation: `proportion_confint`.
+
+### Related topics
+
+[Weibull analysis](@reliability/weibull-analysis) · [Confidence intervals](@reliability/confidence-intervals) · [DOE and statistics](@reliability/doe-statistics)
+
+@takeaways
+- Label synthetic data as synthetic, and fix the random seed for reproducibility.
+- Analyse drift with paired tests and robust outlier scores.
+- Report failure fractions and FIT with confidence intervals.
+- End with conclusions, limitations and the next experiment.
+
+@quiz
+? Why use a robust z-score (median and MAD) for outliers?
++ Outliers do not distort the median and MAD as much as the mean and standard deviation
+- It is faster to compute
+- It always finds more outliers
+- It is required for Weibull
+= Robust statistics stay stable when outliers are present.
+? Why fix the random seed in a synthetic analysis?
+- To make data more realistic
++ So anyone can rerun it and get the same result
+- To reduce sample size
+- To avoid using SciPy
+= Reproducibility is the point of a public lab.
+? Which method gives an exact binomial confidence interval?
+- Normal approximation
++ Clopper–Pearson (method="beta")
+- Rule of thumb
+- Black's equation
+= Clopper–Pearson uses the beta distribution and is exact.
