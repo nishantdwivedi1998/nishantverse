@@ -252,6 +252,7 @@ def page(filename, title, active, body, description, extra_head="", scripts=()):
           <div class="footer-links">
             <span class="footer-h">About</span>
             <a href="about.html">About me</a>
+            <a href="whats-new.html">What's new</a>
             <a href="contact.html">Contact</a>
             <a href="search.html">Search</a>
             <a href="{LINKEDIN}" rel="noopener noreferrer">LinkedIn</a>
@@ -497,6 +498,85 @@ def build_roadmaps():
 
 
 NEWS = json.loads((ROOT / "content" / "news.json").read_text(encoding="utf-8"))
+
+
+def load_changelog():
+    """Parse content/changelog.txt. Dates must be real YYYY-MM-DD publish dates."""
+    raw = (ROOT / "content" / "changelog.txt").read_text(encoding="utf-8")
+    items = []
+    for block in raw.split("\n---\n"):
+        lines = [ln for ln in block.strip().splitlines() if not ln.startswith("#")]
+        if not any(ln.strip() for ln in lines):
+            continue
+        meta, i = {}, 0
+        while i < len(lines):
+            if not lines[i].strip():
+                i += 1
+                continue
+            key, sep, val = lines[i].partition(":")
+            if not sep or key.strip() not in ("date", "title", "link"):
+                break
+            meta[key.strip()] = val.strip()
+            i += 1
+        body = "\n".join(lines[i:]).strip()
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta.get("date", "")), f"changelog: bad or missing date in {block[:80]!r}"
+        assert meta.get("title"), "changelog: every entry needs a title"
+        assert body, f"changelog: empty body for {meta['title']}"
+        slug = re.sub(r"[^a-z0-9]+", "-", meta["title"].lower()).strip("-")
+        items.append(dict(meta, body=body, slug=slug))
+    # Newest first; on the same date, keep the file order (stable sort).
+    items.sort(key=lambda x: x["date"], reverse=True)
+    return items
+
+
+CHANGELOG = load_changelog()
+
+
+def changelog_links(text):
+    """Escape text and turn [label](href) into links."""
+    def link(m):
+        label, url = m.group(1), m.group(2)
+        attrs = ' rel="noopener noreferrer"' if url.startswith("http") else ""
+        return f'<a href="{esc(url)}"{attrs}>{esc(label)}</a>'
+    out = []
+    for para in text.split("\n\n"):
+        out.append("<p>" + re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, esc(para)) + "</p>")
+    return "".join(out)
+
+
+def changelog_entry_html(e, heading="h2"):
+    title = esc(e["title"])
+    if e.get("link"):
+        title = f'<a href="{esc(e["link"])}">{title}</a>'
+    body = changelog_links(e["body"])
+    return (
+        f'<article class="changelog-entry" id="u-{e["slug"]}">'
+        f'<time datetime="{e["date"]}">{fmt_date(e["date"])}</time>'
+        f'<{heading}>{title}</{heading}>{body}</article>'
+    )
+
+
+def build_whats_new():
+    entries = "".join(changelog_entry_html(e) for e in CHANGELOG)
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap prose">
+        <p class="section-kicker">Updates</p>
+        <h1>What's new</h1>
+        <p class="lede">A dated record of what I have added to NishantVerse. Each date is the day that work was actually published. I will keep adding a short note here as the site grows.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="changelog">{entries}</div>
+      </div>
+    </section>
+    """
+    page("whats-new.html", "What's new", "What's new", body,
+         "What's new on NishantVerse: dated updates to the reliability knowledge base, research reviews, labs, courses and news.")
+    return {"t": "What's new", "u": "whats-new.html", "c": "What's new",
+            "h": [e["title"] for e in CHANGELOG],
+            "x": " ".join(e["title"] + " " + e["body"] for e in CHANGELOG)}
 
 
 def fmt_date(d):
@@ -1464,6 +1544,12 @@ def build_home():
         ("news.html", "news", "Tech news", "Dated, sourced notes on chips, memory, AI and quantum."),
     ]
     hub_cards = "".join(card(h, i, t, esc(d)) for h, i, t, d in hub)
+    latest = CHANGELOG[:3]
+    updates_strip = "".join(
+        f'<li><time datetime="{e["date"]}">{fmt_date(e["date"])}</time>'
+        f'<a href="whats-new.html#u-{e["slug"]}">{esc(e["title"])}</a></li>'
+        for e in latest
+    )
     body = f"""
     <section class="hero">
       <div class="wrap hero-grid">
@@ -1541,6 +1627,18 @@ def build_home():
         <div class="grid grid-3">{hub_cards}</div>
         <h3 class="sub-h">Latest tech news</h3>
         <div class="grid grid-3">{latest_news_cards(3)}</div>
+      </div>
+    </section>
+    <section class="section-tight" id="latest-updates">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">What's new</p>
+            <h2>Latest updates</h2>
+          </div>
+          <a class="btn btn-ghost" href="whats-new.html">All updates</a>
+        </div>
+        <ol class="update-strip">{updates_strip}</ol>
       </div>
     </section>
     <section class="section">
@@ -1941,6 +2039,9 @@ def build_search():
         entries.append({"t": title, "u": f"labs.html#{lid}", "c": "Labs", "h": ["simulator", "interactive"], "x": desc})
     entries.append({"t": "Mock tests", "u": "mock-tests.html", "c": "Practice", "h": ["Aptitude", "Logical Reasoning", "Digital Logic and VLSI", "Computer Architecture", "AI and ML"],
                     "x": "Timed mock tests with random questions, answers and explanations, and your best score saved in the browser."})
+    entries.append({"t": "What's new", "u": "whats-new.html", "c": "What's new",
+                    "h": [e["title"] for e in CHANGELOG],
+                    "x": " ".join(e["title"] + " " + e["body"] for e in CHANGELOG)})
     (ROOT / "search-index.json").write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     body = """
     <section class="page-hero">
@@ -1995,6 +2096,7 @@ def main():
     build_contact()
     build_roadmaps()
     build_news()
+    RESEARCH_SEARCH.append(build_whats_new())
     build_articles_index()
     RESEARCH_SEARCH.extend(build_research_pages())
     RESEARCH_SEARCH.extend([build_expertise(), build_learn(), build_rel_labs()])

@@ -967,3 +967,20 @@ svg.diagram .l { stroke: #9dc5ff; stroke-width: 1.5; fill: none; }
 @media (max-width: 560px) {
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* What's new */
+.changelog { display: grid; gap: 1.25rem; max-width: 46rem; }
+.changelog-entry { border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--bg-elev); padding: 1.1rem 1.2rem 1.15rem; }
+.changelog-entry time { display: block; color: var(--text-soft); font-size: 0.88rem; font-family: var(--font-mono); margin-bottom: 0.25rem; }
+.changelog-entry h2 { margin: 0 0 0.45rem; font-size: 1.2rem; }
+.changelog-entry h2 a { color: var(--white); text-decoration: none; }
+.changelog-entry h2 a:hover { color: var(--accent); }
+.changelog-entry p { margin: 0; }
+.update-strip { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.update-strip li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.6rem 1rem; align-items: baseline; padding: 0.7rem 0.9rem; border: 1px solid var(--line-soft); border-radius: var(--radius-sm); background: var(--bg-elev); }
+.update-strip time { color: var(--text-soft); font-size: 0.88rem; font-family: var(--font-mono); }
+.update-strip a { color: var(--white); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+.update-strip a:hover { color: var(--accent); }
+@media (max-width: 560px) {
+  .update-strip li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+}
