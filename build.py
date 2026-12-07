@@ -563,7 +563,7 @@ def build_whats_new():
       <div class="wrap prose">
         <p class="section-kicker">Updates</p>
         <h1>What's new</h1>
-        <p class="lede">A dated record of what I have added to NishantVerse. Each date is the day that work was actually published. I will keep adding a short note here as the site grows.</p>
+        <p class="lede">New lessons, papers and practice material, added as I go.</p>
       </div>
     </section>
     <section class="section">
@@ -573,7 +573,7 @@ def build_whats_new():
     </section>
     """
     page("whats-new.html", "What's new", "What's new", body,
-         "What's new on NishantVerse: dated updates to the reliability knowledge base, research reviews, labs, courses and news.")
+         "What's new on NishantVerse: new lessons, papers and practice material.")
     return {"t": "What's new", "u": "whats-new.html", "c": "What's new",
             "h": [e["title"] for e in CHANGELOG],
             "x": " ".join(e["title"] + " " + e["body"] for e in CHANGELOG)}

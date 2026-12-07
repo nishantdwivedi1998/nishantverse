@@ -1,10 +1,10 @@
 # What's new on NishantVerse.
 # One entry per block, separated by a line of ---.
 # Fields:
-#   date:  YYYY-MM-DD  — the real date this was published (no backdating)
+#   date:  YYYY-MM-DD  — the real date this work appeared (no backdating)
 #   title: short heading
 #   link:  optional page the title should point to
-# Then a short body. Use [label](page.html) for links.
+# Then one or two short lines on what a reader can now use. [label](page.html) for links.
 # The page sorts entries newest first; on the same date, this file's order is kept.
 # To add a weekly update, put a new block at the top.
 
@@ -12,58 +12,32 @@ date: 2026-12-07
 title: Weekly tech news
 link: news.html
 
-I added sourced notes for the week of 1–7 December 2026 to the [tech news](news.html) page.
+I added this week's notes to [tech news](news.html): TSMC's fifth Arizona fab, first High-NA EUV wafers in Albany, AWS Trainium3SR, NAND market figures and the UK ProQure quantum programme.
 
 ---
 date: 2026-12-06
-title: Portrait update
-
-I updated the site portrait so the hoodie is plain, with no brand logo.
-
----
-date: 2026-12-06
-title: Reliability knowledge base
+title: Reliability lessons and labs
 link: reliability.html
 
-I repositioned NishantVerse as a Semiconductor Reliability & Quality Engineering portfolio. This added a [reliability knowledge base](reliability.html), six [engineering labs](reliability-labs.html) that run on synthetic data, an [expertise](expertise.html) overview and a [Learning Hub](learn.html). The [paper reviews](research.html) now follow a fuller review template.
+Added 24 lessons on [semiconductor reliability](reliability.html): failure mechanisms, acceleration models, Weibull analysis and SSD qualification. There are also six [engineering labs](reliability-labs.html) you can run in the browser, on synthetic data: Weibull, FIT, a NAND model, SMART data, test data and an FA tree.
 
 ---
 date: 2026-12-05
 title: Research Explained
 link: research.html
 
-I added [Research Explained](research.html), with two paper reviews written for engineers: one on time-dependent dielectric breakdown in nanosheet transistors, and one on spotting new defect patterns on wafer maps.
+New in [Research Explained](research.html): a TDDB paper on nanosheet transistors, and a paper on catching new defect patterns on wafer maps, both broken down simply.
 
 ---
 date: 2026-12-05
-title: Labs and mock tests
+title: Labs, mock tests and interview practice
 link: labs.html
 
-I added interactive [learning simulators](labs.html) — logic gates, caches, pipelines, branch predictors and CMOS curves — and timed [mock tests](mock-tests.html).
-
----
-date: 2026-12-05
-title: Interview practice
-link: interviews.html
-
-I added logical reasoning, aptitude and puzzle practice to the [Interviews](interviews.html) course.
-
----
-date: 2026-12-05
-title: Computer Architecture course
-link: comp-arch.html
-
-I added a [Computer Architecture](comp-arch.html) course: 14 chapters, 50 lessons, worked examples and a learning roadmap.
+Added [labs](labs.html) for logic gates, caches, pipelines, branch predictors and CMOS curves, timed [mock tests](mock-tests.html), and reasoning, aptitude and puzzle practice in the [Interviews](interviews.html) course.
 
 ---
 date: 2026-12-05
 title: Courses, glossary and news
 link: learn.html
 
-I expanded the site into a full learning platform: six courses with short lessons and quizzes, a [glossary](glossary.html), short articles, [tech news](news.html) and a new illustrated portrait.
-
----
-date: 2026-11-22
-title: Site launched
-
-NishantVerse went live as a personal static site on GitHub Pages.
+Added courses on VLSI, AI/ML, SSD storage, programming, interview preparation and future technologies, then a 50-lesson [Computer Architecture](comp-arch.html) course, plus a [glossary](glossary.html) and a [tech news](news.html) page.
