@@ -1,6 +1,6 @@
 {
   "_how_to_edit": "Add one object per news item. Fields: date (YYYY-MM-DD, or YYYY-MM if only the month is known), title, summary (1-3 plain sentences, facts only), topic (one of: Semiconductors, Lithography, Memory & Storage, AI, Quantum, India, Interfaces, Computer Architecture), sources (list of {name, url}), and optional lesson (a course/lesson-slug id to link a related lesson). Never add an item without a real source link. The page sorts items newest first automatically.",
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "items": [
     {
       "date": "2025-02-19",
@@ -381,6 +381,92 @@
         }
       ],
       "lesson": "comp-arch/architecture-trends"
+    },
+    {
+      "date": "2026-12-04",
+      "topic": "Semiconductors",
+      "title": "TSMC breaks ground on its fifth Arizona fab",
+      "summary": "TSMC started construction of the fifth fab at its Phoenix, Arizona campus and announced another US$100 billion of US investment, taking its total planned US investment to US$265 billion. TSMC CEO C.C. Wei said the campus is expected to create 18,000 direct jobs.",
+      "sources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html"
+        },
+        {
+          "name": "Taipei Times",
+          "url": "https://www.taipeitimes.com/News/front/archives/2026/12/06/2003868958"
+        }
+      ],
+      "lesson": "vlsi/fab-loop"
+    },
+    {
+      "date": "2026-12-02",
+      "topic": "Lithography",
+      "title": "First wafers exposed on the High-NA EUV scanner in Albany, New York",
+      "summary": "NY Creates, IBM and ASML reached first light and the first wafer exposure on the ASML High-NA EUV system at the Albany NanoTech Complex. High-NA raises the optics' numerical aperture from 0.33 to 0.55 for finer patterns, and the tool will now be calibrated for research on future chip generations.",
+      "sources": [
+        {
+          "name": "IBM Research blog",
+          "url": "https://research.ibm.com/blog/first-light-brings-high-na-euv-research-to-albany"
+        }
+      ],
+      "lesson": "vlsi/lithography"
+    },
+    {
+      "date": "2026-12-01",
+      "topic": "AI",
+      "title": "AWS unveils Trainium3SR, pairing Trainium3 with an SRAM-based decode chip",
+      "summary": "Amazon announced Trainium3SR, an inference system where Trainium3 handles the compute-heavy prefill step and a new SRAM-based chip handles token-by-token decode, which is limited by memory bandwidth. Amazon also said Trainium4 is on track for a 2027 launch with 10x the compute of Trainium3.",
+      "sources": [
+        {
+          "name": "About Amazon",
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+        }
+      ],
+      "lesson": "ai-ml/ai-hardware"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "Memory & Storage",
+      "title": "Micron says it is now essentially out of mobile NAND",
+      "summary": "Micron CEO Sanjay Mehrotra said the company is \"pretty much out of mobile NAND\" and is focusing its 3D NAND output on data-centre SSDs, the high-growth, high-margin part of the NAND market. This follows Micron's December 2025 exit from its Crucial retail business.",
+      "sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6"
+        }
+      ],
+      "lesson": "ssd/3d-nand"
+    },
+    {
+      "date": "2026-12-02",
+      "topic": "Memory & Storage",
+      "title": "TrendForce: top five NAND suppliers' revenue up 25.2% in 3Q26",
+      "summary": "TrendForce reported that combined revenue of the top five NAND flash suppliers passed US$86.25 billion in 3Q26, up 25.2% from the previous quarter, driven by AI inference demand for enterprise TLC and QLC SSDs. Broad price increases helped Kioxia take back third place.",
+      "sources": [
+        {
+          "name": "TrendForce",
+          "url": "https://www.trendforce.com/presscenter/news/20261202-13336.html"
+        }
+      ],
+      "lesson": "ssd/3d-nand"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "Quantum",
+      "title": "UK ProQure programme picks Quantinuum and Infleqtion",
+      "summary": "Under the UK's ProQure programme, Quantinuum will build a trapped-ion development platform with Nu Quantum and Riverlane as a first step toward a fault-tolerant UK quantum computer. Infleqtion won a £14 million Phase 1 contract to build a 1,000-physical-qubit neutral-atom system.",
+      "sources": [
+        {
+          "name": "Quantinuum",
+          "url": "https://www.quantinuum.com/press-releases/uk-government-selects-quantinuum-to-advance-fault-tolerant-quantum-computing"
+        },
+        {
+          "name": "Infleqtion",
+          "url": "https://infleqtion.com/newsroom/announcements/uk-selects-infleqtion-for-proqure-quantum-computing/"
+        }
+      ],
+      "lesson": "vlsi/quantum-hardware"
     }
   ]
 }
