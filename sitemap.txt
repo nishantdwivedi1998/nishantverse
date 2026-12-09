@@ -109,6 +109,7 @@ https://nishantdwivedi1998.github.io/nishantverse/interviews-reasoning-reasoning
 https://nishantdwivedi1998.github.io/nishantverse/interviews-reasoning-reasoning-series-coding.html
 https://nishantdwivedi1998.github.io/nishantverse/interviews-technical-ai-ml-questions.html
 https://nishantdwivedi1998.github.io/nishantverse/interviews-technical-dv-validation-questions.html
+https://nishantdwivedi1998.github.io/nishantverse/interviews-technical-reliability-questions.html
 https://nishantdwivedi1998.github.io/nishantverse/interviews-technical-vlsi-questions.html
 https://nishantdwivedi1998.github.io/nishantverse/interviews.html
 https://nishantdwivedi1998.github.io/nishantverse/labs.html

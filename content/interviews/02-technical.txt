@@ -1,5 +1,5 @@
 # Technical questions with answers
-> Frequently asked questions for VLSI design, verification and validation, and AI/ML roles.
+> Frequently asked questions for VLSI design, verification and validation, reliability and quality, and AI/ML roles.
 
 ## lesson: VLSI design interview questions | vlsi-questions
 Here are questions that commonly come up for digital design and physical design roles, with short answers. Use them to check yourself, then go back to the lessons for depth.
@@ -102,6 +102,75 @@ These questions come up for design verification (DV) and post-silicon validation
 - Ship the chip anyway
 - Change the RTL immediately
 = Characterize before guessing the root cause.
+
+## lesson: Reliability and quality interview questions | reliability-questions
+These questions come up for reliability, quality and failure analysis roles, including NAND and SSD quality teams. The answers are short on purpose. Each one links to the lesson that explains it properly.
+
+### Basics
+
+1. **What is the difference between quality and reliability?** Quality asks whether a part meets its spec when it ships (time zero, measured in DPPM). Reliability asks whether it keeps meeting the spec over time under real use. ([What is reliability](@reliability/what-is-reliability))
+2. **Explain the bathtub curve.** Early life has a falling failure rate from defects (infant mortality), then a long, roughly flat period of random failures, then a rising rate as wear-out starts. Burn-in screens the first part; qualification shows the third part starts well after the product's life. ([Bathtub curve and FIT](@reliability/bathtub-fit-mttf))
+3. **What does 10 FIT mean?** 10 failures per 10^9 device-hours. Run 1,000,000 devices for 1,000 hours and you expect about 10 failures.
+4. **A drive has an MTBF of 2,000,000 hours. Will it last 228 years?** No. MTBF describes the failure rate of a population during its useful life, not the life of one drive. With a constant rate, AFR ≈ 8,766 / 2,000,000 ≈ 0.44% per year. Wear-out is a separate question.
+5. **What does the Weibull shape parameter β tell you?** β < 1: falling failure rate (early-life defects). β ≈ 1: constant rate (random). β > 1: wear-out. The scale η is the time by which 63.2% of the population has failed. ([Weibull analysis](@reliability/weibull-analysis))
+6. **A test ends with zero failures. What can you claim?** Not a failure rate of zero. Use the chi-square upper bound: λ ≤ χ²(CL; 2) / (2 × device-hours), with χ² = 1.83 at 60% and 4.61 at 90%. Always state the confidence level and the acceleration model. ([Confidence intervals](@reliability/confidence-intervals))
+
+### Acceleration and mechanisms
+
+7. **Calculate an Arrhenius acceleration factor.** AF = exp[(Ea/k)(1/T_use − 1/T_stress)], with T in kelvin. For Ea = 0.7 eV, 55 °C use and 125 °C stress: 1/328.15 − 1/398.15 ≈ 5.36 × 10^-4; (0.7 / 8.617 × 10^-5) × 5.36 × 10^-4 ≈ 4.35; e^4.35 ≈ 78. So 1,000 hours of stress covers about 78,000 hours (about 8.9 years) of use, if the model and Ea are right. ([Accelerated life testing](@reliability/accelerated-life-testing))
+8. **Why is a wrong activation energy dangerous?** Ea sits in an exponent. In the example above, using 0.9 eV instead of 0.7 eV raises the AF from about 78 to about 270, so a small error in Ea can make a weak product look safe.
+9. **What is electromigration and how do designers limit it?** Current pushes metal atoms along a wire, leaving voids and hillocks. Designers keep current density under EM rules, widen high-current wires and use the Blech effect in short segments. ([Electromigration](@reliability/electromigration))
+10. **TDDB, BTI and HCI in one line each?** TDDB: the gate dielectric slowly builds a leakage path and breaks down. BTI: the threshold voltage shifts under gate bias at high temperature, and partly recovers when the stress is removed. HCI: high-energy carriers near the drain damage the oxide interface. ([TDDB, BTI and HCI](@reliability/tddb-bti-hci))
+11. **Why must BTI measurements be fast?** Part of the shift recovers within microseconds to seconds after stress is removed, so a slow measurement underestimates the damage.
+12. **What is popcorn cracking and how is it prevented?** Moisture absorbed by the plastic package turns to steam during reflow and cracks it. Parts get a moisture sensitivity level (J-STD-020) and are dry-packed and baked as per J-STD-033. ([Package reliability](@reliability/package-reliability))
+
+### Qualification
+
+13. **What is HTOL and what does it show?** High temperature operating life (JESD22-A108): parts run biased at high temperature, commonly 125 °C for 1,000 hours, with electrical tests at read points. It shows early-life and wear-out behaviour under operating stress. ([Life tests](@reliability/life-tests))
+14. **Why 77 units from 3 lots?** Zero failures in 231 units demonstrates roughly a 1% maximum failure fraction at 90% confidence (n = ln(0.1) / ln(0.99) ≈ 230). Three lots show the result is not a lucky lot. ([Test planning](@reliability/test-planning))
+15. **THB vs HAST?** THB runs at 85 °C / 85% RH with bias for about 1,000 hours (JESD22-A101). HAST uses higher temperature and pressure to get the same moisture damage in far fewer hours (JESD22-A110 biased, A118 unbiased). ([Environmental tests](@reliability/environmental-tests))
+
+### NAND and SSD
+
+16. **Endurance vs retention?** Endurance is how many program/erase cycles a block survives before errors exceed what ECC can fix. Retention is how long data stays readable with the power off. Retention gets worse after cycling and at higher temperature. ([Endurance and retention](@reliability/endurance-retention))
+17. **RBER vs UBER?** RBER is the raw bit error rate before ECC. UBER counts errors left after ECC and all recovery steps, per bit read. JESD218 sets UBER ≤ 10^-15 for client and ≤ 10^-16 for enterprise SSDs. ([ECC, RBER and UBER](@reliability/ecc-rber-uber))
+18. **Which SMART fields would you watch on an NVMe drive?** Critical Warning, Available Spare against its threshold, Percentage Used, Media and Data Integrity Errors, temperature and unsafe shutdowns. ([SMART and SSD health](@reliability/smart-health))
+19. **Work out DWPD.** DWPD = TBW ÷ (capacity × 365 × warranty years). A 1 TB drive rated 1,825 TBW over 5 years is 1,825 ÷ (1 × 365 × 5) = 1 DWPD. ([SSD qualification](@reliability/ssd-qualification))
+
+### Failure analysis and quality tools
+
+20. **Walk me through a failure analysis.** Confirm the failure electrically, then go non-destructive first (X-ray, acoustic microscopy), isolate the fault (thermal or emission imaging), then deprocess and look (SEM, FIB, TEM), and finish with a root cause and a corrective action. Never destroy evidence before you have recorded it. ([FA workflow](@reliability/fa-workflow))
+21. **What are the 8 disciplines in 8D?** D1 team, D2 describe the problem, D3 containment, D4 root cause, D5 choose permanent corrective actions, D6 implement and validate, D7 prevent recurrence, D8 recognise the team. ([RCA and 8D](@reliability/rca-8d))
+22. **What is wrong with RPN in FMEA?** RPN = S × O × D can give the same number to very different risks and can hide a high-severity item. The AIAG–VDA handbook uses Action Priority instead. ([FMEA](@reliability/fmea))
+23. **A process is in control. Is it capable?** Not necessarily. In control means only common-cause variation; capability compares that variation to the spec limits. Cpk = min(USL − μ, μ − LSL) / 3σ, and 1.33 is a common minimum. ([SPC and control charts](@reliability/spc-control-charts))
+
+!tip Interviewers in quality roles often follow up with "what would you do next?" Practise ending each answer with the next concrete step: which test, which data, which person you would loop in.
+
+@takeaways
+- Know FIT, MTBF, AFR and the bathtub curve well enough to do the numbers out loud.
+- Zero failures never means zero rate: quote an upper bound with its confidence level and Ea.
+- Be able to explain the main mechanisms (EM, TDDB, BTI, HCI, moisture) and the test that targets each.
+- For SSD roles: endurance vs retention, RBER vs UBER, JESD218 limits, SMART fields and DWPD.
+- For FA and quality: non-destructive before destructive, 8D steps, FMEA limits and Cpk.
+
+@quiz
+? A drive's MTBF is 2,000,000 hours. Roughly what annual failure rate does that suggest during useful life?
+- 4.4%
++ 0.44%
+- 0.044%
+- It means each drive lasts 228 years
+= AFR ≈ 8,766 h / 2,000,000 h ≈ 0.44% per year, for a constant failure rate.
+? A qualification lot shows zero failures. What should you report?
+- A failure rate of 0 FIT
++ An upper bound on the failure rate, with its confidence level and acceleration model
+- Nothing, the test is invalid
+= With zero failures the point estimate is meaningless; the chi-square upper bound is what you can defend.
+? Which test targets moisture-driven corrosion under bias in far fewer hours than THB?
+- HTOL
++ Biased HAST
+- Burn-in
+- ESD HBM
+= HAST raises temperature and pressure to speed up moisture effects; JESD22-A110 is the biased version.
 
 ## lesson: AI/ML interview questions | ai-ml-questions
 Common questions for ML engineer, data scientist and applied AI roles, with short answers.
