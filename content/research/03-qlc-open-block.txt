@@ -1,0 +1,189 @@
+title: Why half-written blocks confuse read voltage calibration in 3D QLC NAND
+slug: qlc-open-block-read-calibration
+area: NAND and SSD reliability
+tags: QLC, 3D NAND, read voltage calibration, open block, RBER, data retention, read disturb, page grouping
+paper: Open Block Characterization and Read Voltage Calibration of 3D QLC NAND Flash
+authors: Nikolaos Papandreou, Haralampos Pozidis, Nikolas Ioannou, Thomas Parnell, Roman Pletka, Milos Stanisavljevic, Radu Stoica, Sasa Tomic, Patrick Breen, Gary Tressler, Aaron Fry, Timothy Fisher, Andrew Walls (IBM Research Zurich and IBM Systems)
+venue: 2020 IEEE International Reliability Physics Symposium (IRPS), pp. 1–6
+year: 2020
+link: https://doi.org/10.1109/IRPS45951.2020.9129620
+access: Author copy on [Roman Pletka's publications page](http://roman.pletka.ch/publications/papandreou2020open_block_irps.pdf)
+summary: QLC NAND stores 4 bits per cell in 16 voltage levels, so the controller has to keep tuning its read voltages. To save metadata it tunes one set of voltages for a whole group of pages. This paper measures what goes wrong when a block is only half written, sits for a while, and is finished later: the pages in one group no longer behave alike, and group calibration can push the error rate up a lot.
+---
+@tldr
+- 3D QLC NAND packs 16 threshold voltage levels into the same window where TLC has 8, so it starts with a higher raw bit error rate (RBER) and needs read voltages tuned to the stress the block has seen (cycling, retention, read disturb).
+- To keep metadata small, controllers tune one set of read voltage offsets for a group of similar pages. If programming of a block stops part-way (an open block) and resumes later, the pages in the boundary layer get different retention or read disturb histories, and their threshold voltage distributions shift apart.
+- In IBM's measurements, per-page calibration kept boundary-layer RBER close to the normal case, but one set of offsets per page group raised it substantially. Their advice: close open blocks quickly and use finer calibration for such pages.
+
+## Why I picked this paper | why
+QLC is how SSD makers push capacity up and cost per bit down, and its weak point is margin: 16 levels in one voltage window leave very little room between them. This paper sits right where NAND physics meets controller firmware, which is the part of SSD reliability I care about most. It shows real measurements on a state-of-the-art 3D QLC device, and it picks a very practical case that a simple qualification test can miss: a block that is written in two goes. It is also short and readable, and the authors' own copy is free to download.
+
+## Industry problem | problem
+A NAND cell stores data as a threshold voltage (Vt). QLC stores **4 bits per cell**, so it needs **16 Vt levels (L0 to L15)** and **15 read voltages (V1 to V15)** to tell them apart. TLC needs 8 levels and 7 read voltages. With twice the levels in a similar window, the gaps between neighbouring levels are smaller.
+
+Over a drive's life, P/E cycling, data retention (charge loss) and read disturb **shift and widen** these Vt distributions. When two neighbouring distributions overlap a fixed read voltage, bits flip and RBER rises. Modern controllers fight this with **read voltage calibration**: they periodically find better read voltage offsets for each block or page.
+
+The catch is cost. The paper's own comparison, going from 64-layer TLC to 96-layer QLC:
+
+| Calibration parameter | 64-layer TLC | 96-layer QLC |
+| --- | --- | --- |
+| Read voltages per word line | 7 | 15 |
+| Pages per block | baseline | 100% more |
+| Read voltage offsets per block | baseline | 220% more |
+
+Why this matters in industry (my explanation, not numbers from the paper):
+
+- **Latency.** If the stored offsets are wrong, the controller has to fall back to read-retry, which costs read latency. Enterprise customers notice tail latency long before they notice a failed drive.
+- **Metadata and DRAM.** Every offset the controller keeps per page takes memory and background reads. Grouping pages is the standard way to keep this under control.
+- **UBER.** If calibration leaves RBER too high for the ECC to handle, a correctable error becomes an uncorrectable one. That is a field failure and a qualification risk.
+
+## Research gap | gap
+Page grouping only works if the pages in a group **really behave alike**. The usual assumption is that pages in neighbouring layers of a block have a similar error profile, so one set of offsets fits them all.
+
+QLC blocks are large. With a light write workload, a block is often not filled in one go: the controller writes part of it, leaves it **open**, and finishes it hours later. The pages written before the pause then carry extra retention time or extra read disturb that the later pages do not have. Earlier work by the same group ([7] in the paper) studied calibration overhead and grouping in 3D TLC. This paper asks the open question for QLC: **what happens to group calibration when a group is split by a program pause?**
+
+## Proposed method | method
+This is a characterization paper, not a new algorithm. In one line: write blocks in two ways, normal and paused, stress them the same way, read them with a full read voltage sweep, and compare how different calibration choices do on the pages at the pause point.
+
+1. **Baseline readout.** Erase the block, program all pages, then read all pages at regular intervals over a period T.
+2. **Open block readout.** Erase the block, program pages only up to a chosen word line WLk in layer Lm (the **boundary layer**), read those pages over T/2, then program the rest of the block and read all pages for another T/2.
+3. **Read voltage sweep.** Every readout sweeps the read voltages. This gives the Vt distributions and lets them compute the RBER for any choice of read voltages after the fact.
+4. **Three calibration choices compared.** (a) the default read voltages from the manufacturer, (b) voltages optimized separately for each page, and (c) one set of voltages optimized for each **page group**, where a group is pages of the same type in one or more neighbouring layers.
+
+In the boundary layer, one group now contains two subsets: pages written before the pause and pages written after it. That is the case the paper is built to expose.
+
+## Technical deep dive: terms and physics | deep-dive
+The terms you need first:
+
+- **Threshold voltage (Vt) and levels.** The gate voltage at which a cell starts to conduct. Programming adds charge to the charge-trap layer and raises Vt. In QLC, the 16 Vt ranges are the 16 levels. See [How a NAND flash cell works](@ssd/nand-cell) and [3D NAND](@ssd/3d-nand).
+- **Page types B0 to B3.** One QLC word line holds four pages, one per bit. B0 holds the least significant bit and B3 the most significant. Each page type is decoded with its own subset of the 15 read voltages (the exact mapping is vendor dependent).
+- **RBER.** Raw bit error rate: the fraction of bits that read wrong before ECC. The paper reports the **maximum page RBER**, which is the number ECC has to survive. More in [ECC, RBER and UBER](@reliability/ecc-rber-uber).
+- **Data retention and charge loss.** Over time, trapped charge leaks out, so Vt distributions move left (lower). That is why retention needs **negative** read voltage offsets.
+- **Early retention loss.** In 3D charge-trap NAND, much of the shift happens soon after programming. The paper sees an abrupt RBER rise in early retention, as others reported for 2- and 3-bit 3D NAND.
+- **Read disturb.** Reading one word line puts a pass voltage on the other word lines in the string, which slowly adds charge to them. Background in [Endurance, retention and disturb](@reliability/endurance-retention).
+- **Read voltage calibration.** Finding offsets to the default read voltages that minimise errors for the block's current state. Done in the background, triggered by things like retention time, P/E count or read count.
+- **Page grouping.** Sharing one set of offsets across many similar pages to save metadata. It trades a small RBER penalty for a big saving.
+- **Open block and boundary layer.** A block that is only partly programmed. The boundary layer is the layer where programming stopped, so some of its word lines are written and some are not.
+
+### Why a small offset error hurts QLC so much
+With 15 read voltages in the same window, each read voltage sits in a narrow valley between two distributions. If two sets of pages have Vt distributions shifted relative to each other, there is no single read voltage that sits in the middle of both valleys. The paper's point is direct: for QLC, **small deviations from the optimal offsets can cause a high number of bit errors**.
+
+## Dataset and experimental setup | setup
+1. **Devices.** State-of-the-art 3D QLC and 3D TLC NAND (the paper does not name the vendor). The overhead table compares 64-layer TLC with 96-layer QLC.
+2. **QLC versus TLC baseline test.** P/E cycling (reported in normalized cycles, 0X to 3X), then data retention equivalent to **3 months at 40 °C** (shown as 12 weeks). The whole sequence ran at elevated temperature to speed up retention and charge-loss recovery effects. Results are maximum page RBER, averaged over multiple blocks.
+3. **Open block retention test.** Repeated phases of **1X P/E cycles followed by 4 hours retention at 65 °C**. Boundary-layer pages written before the pause saw 2 + 2 = 4 hours at 65 °C. Pages written after the pause saw 2 hours.
+4. **Open block read disturb test.** Same idea, but instead of idle time, the written pages got the equivalent of **1K block read cycles** before programming resumed, and another 1K after. (One block read cycle means reading as many pages as the block holds.) So the boundary layer had a subset with 2K block reads and a subset with 1K.
+
+Note: P/E cycles and Vt are given in normalized or arbitrary units, so the paper does not reveal the device's absolute endurance or voltages.
+
+## Key results | results
+**QLC starts worse than TLC.** QLC shows higher RBER from the start of cycling, because it has more and more tightly packed Vt distributions. During retention, RBER rises a lot for both QLC and TLC, with an abrupt jump early on. Optimized read voltages are needed to keep RBER **below 10⁻²** in retention. (The paper notes the default voltages are set by the manufacturer for different targets in QLC and TLC, which is why TLC with default voltages looks worse in retention.)
+
+**Where calibration helps.** For one QLC block:
+
+- At the end of cycling (1X P/E), the **default read voltages were already fine for many pages**. B0 pages gained the most from optimized voltages.
+- After 1X P/E plus 12 weeks of retention, **almost every page, of every type, improved RBER by more than 50%** with optimized voltages.
+- The gain is different from page to page and page type to page type. The authors link this to how each stress affects each page type and to **process variation between layers and areas of the block**, which they expect to grow as layer counts go up.
+
+**Normal (baseline) blocks.** Default voltages gave high RBER **even within 4 hours at 65 °C**. Per-page and per-group calibration performed **similarly**, with the group version slightly higher, since one set of offsets never fits every member perfectly.
+
+**Open blocks, retention case.** Looking only at the boundary layer:
+
+| Calibration choice | Boundary-layer RBER after programming resumes |
+| --- | --- |
+| Per page | Improved a lot, similar to the baseline block |
+| One set per page group | Increased substantially |
+
+The measured Vt distributions explain it. After 2X P/E cycles and 4 hours retention, the word lines written before the pause (4 h retention) and after it (2 h retention) show a **clear relative shift**, and their optimal read voltages differ. Using offsets taken from one subset for the whole group misreads the other subset.
+
+**Open blocks, read disturb case.** The same thing happened when the difference was read disturb (2K versus 1K block reads) instead of retention: group calibration in the boundary layer could give high RBER.
+
+**Authors' recommendation.** Complete programming of open blocks as soon as possible, and use finer-grained calibration for pages in such situations.
+
+## What I learned | learned
+- **Same block, different history.** I used to think of retention or read disturb as something that happens to a block. This paper made me think of it per page: two word lines in the same layer can be hours apart in "age".
+- **Calibration is a reliability function.** The NAND did not get worse here. The RBER rise came from the controller applying the wrong offsets. Firmware choices can create or remove an RBER problem.
+- **Grouping has an assumption, and workloads can break it.** Page grouping is safe only while the group stays uniform. A light, bursty write workload is exactly what breaks it.
+- **Default read voltages are not a lifetime answer.** They were fine for many pages right after cycling, but in retention almost every page needed new offsets.
+
+## Strengths | strengths
+- **Real silicon data** on a current 3D QLC device, with TLC measured the same way for comparison.
+- It isolates a **realistic, workload-driven case** (open blocks) that a standard "write the whole block, then bake" test would never show.
+- The experiment design is clean: same block, same stress, with only the program pause changed, and both retention and read disturb versions.
+- Measuring with a **full read voltage sweep** lets the authors compare calibration schemes on the same data, and show the Vt distributions that explain the result.
+
+## Limitations | limitations
+- P/E cycles and Vt are **normalized or in arbitrary units**, and the device vendor is not named. You cannot read absolute endurance or voltage numbers from it.
+- Most results are **plots of one or a few blocks**, and the key open block result is described qualitatively ("increased substantially") rather than with a number in the text.
+- The open block stress is short (2 to 4 hours at 65 °C, and 1K to 2K block reads). Longer pauses and real field temperatures are not covered.
+- It shows the problem and gives a direction (close blocks quickly, calibrate finer), but it **does not propose or test a specific algorithm** to detect split groups.
+- Only one pause point per test; the effect of where in the block programming stops is not studied.
+
+## My engineering perspective | perspective
+- **Add open blocks to qualification and characterization plans.** If a drive's firmware can leave blocks open, test RBER on blocks written in two passes, with retention or reads in between, not only on fully written blocks.
+- **Track when each part of a block was written.** A controller that records the program pause point can treat the boundary layer separately instead of trusting the group offsets there.
+- **Watch the boundary layer in failure analysis.** If read-retry or high-RBER events cluster at one layer of partly written blocks, an open block calibration mismatch is a good first suspect.
+- **Retention test conditions matter.** The paper's baseline retention is equivalent to 3 months at 40 °C. That matches the enterprise power-off retention condition in JEDEC JESD218 (my note; the paper does not say it chose it for that reason). See [SSD qualification](@reliability/ssd-qualification).
+- **Look at max page RBER, not average.** ECC has to handle the worst page. The paper reports max page RBER throughout, and that is the right habit.
+
+Related lessons on this site: [NAND architecture through a reliability lens](@reliability/nand-architecture-rel), [Endurance, retention and disturb](@reliability/endurance-retention), [ECC, RBER and UBER](@reliability/ecc-rber-uber) and [SMART and health monitoring](@reliability/smart-health).
+
+## Future work | future
+The paper does not list future work, so these are my own thoughts on where this should go:
+
+- **Detect split groups automatically,** for example by checking whether calibration results inside one group disagree, and splitting the group only when they do.
+- **Study longer pauses and real temperatures,** and how far from the pause point the effect reaches.
+- **Repeat on newer, taller stacks.** The authors expect layer-to-layer variation to grow with more layers, which would make uniform groups harder to keep.
+- **Measure the latency side:** how many extra read-retries an open block mismatch causes under a real workload.
+
+## References | references
+1. N. Papandreou, H. Pozidis, N. Ioannou, T. Parnell, R. Pletka, M. Stanisavljevic, R. Stoica, S. Tomic, P. Breen, G. Tressler, A. Fry, T. Fisher and A. Walls, "Open Block Characterization and Read Voltage Calibration of 3D QLC NAND Flash," *2020 IEEE International Reliability Physics Symposium (IRPS)*, pp. 1–6, 2020. DOI: [10.1109/IRPS45951.2020.9129620](https://doi.org/10.1109/IRPS45951.2020.9129620)
+
+Supporting background reading (not part of the paper's results):
+
+- N. Papandreou et al., "Characterization and Analysis of Bit Errors in 3D TLC NAND Flash Memory," *2019 IEEE International Reliability Physics Symposium (IRPS)*, 2019.
+- Y. Luo, S. Ghose, Y. Cai, E. F. Haratsch and O. Mutlu, "Improving 3D NAND Flash Memory Lifetime by Tolerating Early Retention Loss and Process Variation," *Proc. ACM Meas. Anal. Comput. Syst.*, vol. 2, no. 3, 2018.
+- R. Pletka et al., "Management of Next-Generation NAND Flash to Achieve Enterprise-Level Endurance and Latency Targets," *ACM Transactions on Storage*, vol. 14, no. 4, 2018.
+- JEDEC JESD218, *Solid-State Drive (SSD) Requirements and Endurance Test Method*.
+
+@glossary
+- QLC | Quad-level cell: NAND that stores 4 bits per cell using 16 threshold voltage levels.
+- Read voltage calibration | Finding offsets to the default read voltages that give the fewest bit errors for a block's current state.
+- Page grouping | Using one set of read voltage offsets for many pages with similar behaviour, to save controller metadata.
+- Open block | A block that has been only partly programmed and will be finished later.
+- Boundary layer | The layer of a block where programming stopped, so it holds pages written before and after the pause.
+- RBER | Raw bit error rate: the fraction of bits read wrong before ECC.
+- Read-retry | Reading a page again with different read voltages after ECC fails; it costs latency.
+- Early retention loss | The fast charge loss soon after programming in 3D charge-trap NAND.
+
+@quiz
+? Why does QLC NAND need more careful read voltage calibration than TLC?
+- Because QLC cells are physically larger
++ Because QLC fits 16 Vt levels and 15 read voltages in the window where TLC has 8 levels and 7 read voltages, so margins are smaller
+- Because QLC has no data retention problem
+- Because QLC does not use ECC
+= Smaller gaps between levels mean small Vt shifts or small offset errors cause many bit errors.
+? In the open block test, what makes the pages in the boundary layer different from each other?
+- They were written with different data patterns
+- They are in different blocks
++ Pages written before the pause had extra retention time or read disturb compared with pages written after it
+- They are different page types
+= In the retention test the two subsets saw 4 hours versus 2 hours at 65 °C; in the read disturb test, 2K versus 1K block reads.
+? Which calibration choice gave a substantial RBER increase in the boundary layer of an open block?
+- Per-page optimized read voltages
++ One set of optimized offsets for the whole page group
+- Read voltages swept for every readout
+- None; all choices performed the same
+= Per-page calibration stayed close to the baseline block, but one set of offsets per group misread one of the two shifted subsets.
+? After 1X P/E cycles plus 12 weeks of retention, how much did optimized read voltages help most QLC pages?
+- Less than 5%
+- About 20%
++ More than 50% RBER improvement for almost every page
+- No improvement, default voltages were best
+= Right after cycling the default voltages were fine for many pages, but in retention almost every page improved by more than 50%.
+? What did the authors recommend for open blocks?
+- Never use read voltage calibration
+- Always use larger page groups
++ Finish programming open blocks as soon as possible and use finer-grained calibration for those pages
+- Increase the default read voltages
+= Closing the block quickly limits the history difference, and finer calibration avoids applying one subset's offsets to the other.

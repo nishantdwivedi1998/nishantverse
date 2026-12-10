@@ -8,6 +8,14 @@
 # The page sorts entries newest first; on the same date, this file's order is kept.
 # To add a weekly update, put a new block at the top.
 
+date: 2026-12-10
+title: Research Explained: open blocks in 3D QLC NAND
+link: research-qlc-open-block-read-calibration.html
+
+I added a [paper explainer](research-qlc-open-block-read-calibration.html) on why half-written blocks confuse read voltage calibration in 3D QLC NAND, from an IBM IRPS 2020 paper: the problem, the test method, results, limitations and what it means for SSD reliability.
+
+---
+
 date: 2026-12-09
 title: Reliability interview questions
 link: interviews-technical-reliability-questions.html

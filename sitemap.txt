@@ -155,6 +155,7 @@ https://nishantdwivedi1998.github.io/nishantverse/reliability-qualification-life
 https://nishantdwivedi1998.github.io/nishantverse/reliability-qualification-qualification-basics.html
 https://nishantdwivedi1998.github.io/nishantverse/reliability-qualification-test-planning.html
 https://nishantdwivedi1998.github.io/nishantverse/reliability.html
+https://nishantdwivedi1998.github.io/nishantverse/research-qlc-open-block-read-calibration.html
 https://nishantdwivedi1998.github.io/nishantverse/research-tddb-nanosheet-self-heating.html
 https://nishantdwivedi1998.github.io/nishantverse/research-wafer-map-open-set.html
 https://nishantdwivedi1998.github.io/nishantverse/research.html
