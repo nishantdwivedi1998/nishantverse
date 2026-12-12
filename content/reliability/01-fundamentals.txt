@@ -425,6 +425,14 @@ For corrosion and moisture-driven failures:
 
 Peck's original work suggested n ≈ 3 and Ea ≈ 0.79 eV for plastic-packaged parts. This is why tests such as THB (85 °C / 85% RH) and HAST (around 130 °C, 85% RH, pressurised) exist.
 
+**Worked example:** a 1,000-hour THB test at 85 °C / 85% RH. Assume the part sees 30 °C / 60% RH in the field, and use Peck's n = 3 and Ea = 0.79 eV.
+
+- Humidity term: (85 / 60)^3 = 1.417^3 ≈ 2.84.
+- Temperature term: 1/303.15 − 1/358.15 = 5.07 × 10^-4 K^-1; (0.79 / 8.617 × 10^-5) × 5.07 × 10^-4 ≈ 4.64; e^4.64 ≈ 104.
+- AF ≈ 2.84 × 104 ≈ **296**, so 1,000 test hours ≈ 296,000 field hours, about 34 years at 30 °C / 60% RH.
+
+Change the field assumption to 80% RH and the humidity term drops to (85 / 80)^3 ≈ 1.20, so AF falls to about 125 (about 14 years). The field humidity you assume moves the answer as much as the model does, so write it down next to the AF.
+
 ### Temperature cycling: Coffin–Manson
 
 Solder joints and packages fail by fatigue when materials with different expansion coefficients expand and shrink:
@@ -432,6 +440,8 @@ Solder joints and packages fail by fatigue when materials with different expansi
 `AF = (ΔT_stress / ΔT_use)^m`
 
 m is about 2 for solder fatigue in many references and higher for brittle cracking, so it is material dependent. Extended versions (Norris–Landzberg) add cycling frequency and maximum temperature.
+
+**Worked example:** 1,000 cycles from −40 °C to 125 °C (ΔT = 165 °C) against a field swing of 40 °C, with m = 2: AF = (165 / 40)^2 ≈ 17.0. So 1,000 test cycles ≈ 17,000 field cycles, about 47 years at one 40 °C cycle per day. With m = 4 the same test gives AF = (165 / 40)^4 ≈ 290, which is why the exponent has to come from data for that material and joint.
 
 ### Combining stresses
 
@@ -462,6 +472,12 @@ def af_arrhenius(ea, t_use_c, t_stress_c):
     return np.exp(ea / K * (1 / tu - 1 / ts))
 
 print(round(af_arrhenius(0.7, 55, 125)))  # about 78
+
+def af_peck(rh_use, rh_stress, n, ea, t_use_c, t_stress_c):
+    return (rh_stress / rh_use) ** n * af_arrhenius(ea, t_use_c, t_stress_c)
+
+print(round(af_peck(60, 85, 3, 0.79, 30, 85)))  # about 296
+print(round((165 / 40) ** 2, 1))                # Coffin-Manson, m = 2: about 17.0
 ```
 
 ### References

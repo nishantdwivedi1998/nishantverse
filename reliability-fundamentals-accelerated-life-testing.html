@@ -70,7 +70,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="reliability.html">Semiconductor Reliability &amp; Quality</a> / <span>Chapter 1</span></nav>
         <p class="section-kicker">Chapter 1: Reliability fundamentals · Lesson 5</p>
         <h1>Accelerated life testing and acceleration factors</h1>
-        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <p class="lesson-meta"><span>About 5 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
         <div class="prose lesson-body"><p class="lesson-facts"><span><b>Level:</b> Intermediate</span><span><b>Prerequisites:</b> <a href="reliability-fundamentals-weibull-analysis.html">Weibull distribution and Weibull analysis</a></span><span><b>Type:</b> Educational explanation with worked examples</span></p>
 <p>A chip must work for 5–15 years, but nobody can wait 10 years to release a product. <strong>Accelerated life testing (ALT)</strong> stresses units harder than normal (hotter, higher voltage, more humidity, bigger temperature swings) so the same wear-out happens in weeks. Then a physics-based model converts test time to use time. The ratio is the <strong>acceleration factor (AF)</strong>:</p>
 <p><code>AF = time to fail at use condition / time to fail at stress condition</code></p>
@@ -90,10 +90,14 @@
 <p>For corrosion and moisture-driven failures:</p>
 <p><code>AF = (RH_stress / RH_use)^n · exp[(Ea / k) · (1/T_use − 1/T_stress)]</code></p>
 <p>Peck&#x27;s original work suggested n ≈ 3 and Ea ≈ 0.79 eV for plastic-packaged parts. This is why tests such as THB (85 °C / 85% RH) and HAST (around 130 °C, 85% RH, pressurised) exist.</p>
+<p><strong>Worked example:</strong> a 1,000-hour THB test at 85 °C / 85% RH. Assume the part sees 30 °C / 60% RH in the field, and use Peck&#x27;s n = 3 and Ea = 0.79 eV.</p>
+<ul><li>Humidity term: (85 / 60)^3 = 1.417^3 ≈ 2.84.</li><li>Temperature term: 1/303.15 − 1/358.15 = 5.07 × 10^-4 K^-1; (0.79 / 8.617 × 10^-5) × 5.07 × 10^-4 ≈ 4.64; e^4.64 ≈ 104.</li><li>AF ≈ 2.84 × 104 ≈ <strong>296</strong>, so 1,000 test hours ≈ 296,000 field hours, about 34 years at 30 °C / 60% RH.</li></ul>
+<p>Change the field assumption to 80% RH and the humidity term drops to (85 / 80)^3 ≈ 1.20, so AF falls to about 125 (about 14 years). The field humidity you assume moves the answer as much as the model does, so write it down next to the AF.</p>
 <h3 id="temperature-cycling-coffin-manson">Temperature cycling: Coffin–Manson</h3>
 <p>Solder joints and packages fail by fatigue when materials with different expansion coefficients expand and shrink:</p>
 <p><code>AF = (ΔT_stress / ΔT_use)^m</code></p>
 <p>m is about 2 for solder fatigue in many references and higher for brittle cracking, so it is material dependent. Extended versions (Norris–Landzberg) add cycling frequency and maximum temperature.</p>
+<p><strong>Worked example:</strong> 1,000 cycles from −40 °C to 125 °C (ΔT = 165 °C) against a field swing of 40 °C, with m = 2: AF = (165 / 40)^2 ≈ 17.0. So 1,000 test cycles ≈ 17,000 field cycles, about 47 years at one 40 °C cycle per day. With m = 4 the same test gives AF = (165 / 40)^4 ≈ 290, which is why the exponent has to come from data for that material and joint.</p>
 <h3 id="combining-stresses">Combining stresses</h3>
 <p>AFs from independent stresses multiply: a test with both higher temperature and higher voltage has AF = AF_T × AF_V, <em>only if</em> the model was validated for that combination.</p>
 <h3 id="statistical-side-of-alt">Statistical side of ALT</h3>
@@ -108,7 +112,13 @@ def af_arrhenius(ea, t_use_c, t_stress_c):
     tu, ts = t_use_c + 273.15, t_stress_c + 273.15
     return np.exp(ea / K * (1 / tu - 1 / ts))
 
-print(round(af_arrhenius(0.7, 55, 125)))  # about 78</code></pre>
+print(round(af_arrhenius(0.7, 55, 125)))  # about 78
+
+def af_peck(rh_use, rh_stress, n, ea, t_use_c, t_stress_c):
+    return (rh_stress / rh_use) ** n * af_arrhenius(ea, t_use_c, t_stress_c)
+
+print(round(af_peck(60, 85, 3, 0.79, 30, 85)))  # about 296
+print(round((165 / 40) ** 2, 1))                # Coffin-Manson, m = 2: about 17.0</code></pre>
 <h3 id="references">References</h3>
 <ul><li>JEDEC JEP122, <em>Failure Mechanisms and Models for Semiconductor Devices</em>.</li><li>D. S. Peck, &quot;Comprehensive Model for Humidity Testing Correlation,&quot; IEEE IRPS, 1986.</li><li>NIST/SEMATECH <em>e-Handbook</em>, section 8.1.5 (Acceleration models).</li></ul>
 <h3 id="related-topics">Related topics</h3>
