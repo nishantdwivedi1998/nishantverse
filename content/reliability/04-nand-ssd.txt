@@ -111,6 +111,8 @@ Mitigation: the firmware counts reads per block and **refreshes** (rewrites the 
 
 When one page is programmed, cells on the same word line or neighbouring strings that should not change see part of the program voltage and get slightly programmed. Cell-to-cell **interference** (coupling from neighbours' charge) also shifts Vt. Programming algorithms (programming order, multi-step programming) are designed to limit these effects.
 
+!svg rel-vt-shift | Four states of a 2-bit cell with read references R1–R3. Retention pulls programmed states down (higher states lose more charge), read disturb pushes the erased state up, and wear widens every distribution. Drawn for illustration, not to scale.
+
 ### How the mechanisms combine
 
 | Mechanism | Driven by | Shifts Vt | Firmware countermeasure |

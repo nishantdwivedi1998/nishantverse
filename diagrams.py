@@ -528,3 +528,26 @@ DIAGRAMS["rel-control-chart"] = _svg("Control chart where eight points in a row 
     '<path class="l" d="M' + " L".join(f"{60+i*38} {y}" for i, y in enumerate(_cc)) + '"/>',
     "".join(f'<circle cx="{60+i*38}" cy="{y}" r="4" fill="{"#f0d48e" if i >= 7 else "#8ef0b3"}"/>' for i, y in enumerate(_cc)),
     '<text class="h" x="420" y="70">8 points below centre: process shifted</text>']))
+
+
+def _gauss(cx, sigma, peak, y0=190, color="#9dc5ff", dashed=False):
+    import math
+    pts = [f"{cx + k * sigma / 4:.1f} {y0 - peak * math.exp(-((k / 4) ** 2) / 2):.1f}" for k in range(-12, 13)]
+    dash = ' stroke-dasharray="5 4"' if dashed else ""
+    return f'<path d="M{" L".join(pts)}" stroke="{color}" stroke-width="2" fill="none"{dash}/>'
+
+
+DIAGRAMS["rel-vt-shift"] = _svg("Vt distributions before and after stress: retention shifts programmed states down, read disturb shifts the erased state up", 640, 260, "".join([
+    '<path class="l" d="M40 190 H620"/>',
+    "".join(f'<path d="M{x} 40 V190" stroke="#ff8a8a" stroke-width="1.2" stroke-dasharray="3 4"/><text class="s" x="{x}" y="34" text-anchor="middle">{n}</text>'
+            for x, n in ((195, "R1"), (335, "R2"), (475, "R3"))),
+    "".join(_gauss(cx, 14, 120) for cx in (120, 265, 405, 545)),
+    _gauss(145, 18, 95, color="#f0d48e", dashed=True),
+    "".join(_gauss(cx, s, p, color="#f0d48e", dashed=True) for cx, s, p in ((250, 20, 88), (382, 22, 80), (512, 24, 72))),
+    '<path class="l" d="M110 60 H142" marker-end="url(#ar)"/><text class="s" x="126" y="52" text-anchor="middle">read disturb</text>',
+    '<path class="l" d="M555 60 H515" marker-end="url(#ar)"/><text class="s" x="535" y="52" text-anchor="middle">retention</text>',
+    '<text class="t" x="120" y="208" text-anchor="middle">Erased</text><text class="t" x="265" y="208" text-anchor="middle">P1</text>',
+    '<text class="t" x="405" y="208" text-anchor="middle">P2</text><text class="t" x="545" y="208" text-anchor="middle">P3</text>',
+    '<path d="M60 236 H84" stroke="#9dc5ff" stroke-width="2"/><text class="s" x="90" y="240">fresh, just programmed</text>',
+    '<path d="M250 236 H274" stroke="#f0d48e" stroke-width="2" stroke-dasharray="5 4"/><text class="s" x="280" y="240">after stress: shifted and wider; tails past R1–R3 are bit errors</text>',
+    '<text class="s" x="610" y="182" text-anchor="end">Vt →</text>']))

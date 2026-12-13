@@ -8,6 +8,14 @@
 # The page sorts entries newest first; on the same date, this file's order is kept.
 # To add a weekly update, put a new block at the top.
 
+date: 2026-12-13
+title: Diagram of NAND Vt shifts
+link: reliability-nand-ssd-endurance-retention.html
+
+I added a diagram to the [endurance and retention lesson](reliability-nand-ssd-endurance-retention.html) that shows how retention pulls programmed Vt states down, read disturb pushes the erased state up, and the tails crossing the read references become bit errors.
+
+---
+
 date: 2026-12-12
 title: Worked Peck and Coffin–Manson examples
 link: reliability-fundamentals-accelerated-life-testing.html
