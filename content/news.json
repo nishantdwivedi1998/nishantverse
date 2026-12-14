@@ -1,6 +1,6 @@
 {
   "_how_to_edit": "Add one object per news item. Fields: date (YYYY-MM-DD, or YYYY-MM if only the month is known), title, summary (1-3 plain sentences, facts only), topic (one of: Semiconductors, Lithography, Memory & Storage, AI, Quantum, India, Interfaces, Computer Architecture), sources (list of {name, url}), and optional lesson (a course/lesson-slug id to link a related lesson). Never add an item without a real source link. The page sorts items newest first automatically.",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "items": [
     {
       "date": "2025-02-19",
@@ -467,6 +467,88 @@
         }
       ],
       "lesson": "vlsi/quantum-hardware"
+    },
+    {
+      "date": "2026-12-11",
+      "topic": "AI",
+      "title": "OpenAI launches GPT-6.3 Astra with a 'persistent mode'",
+      "summary": "OpenAI released GPT-6.3 Astra, its new flagship model for coding, visual design and professional work. A new persistent mode lets it keep working on a single problem for more than a day, and it can understand audio and video directly instead of relying on transcripts or still frames.",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "name": "Business Standard (Reuters)",
+          "url": "https://www.business-standard.com/technology/tech-news/openai-launches-gpt-6-3-astra-with-ability-to-work-autonomously-for-a-day-126121300183_1.html"
+        }
+      ],
+      "lesson": "ai-ml/latest-ai"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "Memory & Storage",
+      "title": "Huawei to present a 4,096-bit custom HBM at ISSCC 2027",
+      "summary": "Huawei will present a paper at ISSCC 2027 in February on a custom HBM with 64 channels, a 4,096-bit interface, built-in memory controllers and five wafer-on-wafer hybrid-bonded layers. That interface is twice as wide as standard HBM4, a wide-and-slow approach that can reach high bandwidth at lower data rates. Capacity, speed and power have not been disclosed yet.",
+      "sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/dram/huawei-to-detail-new-64-channel-4-096-bit-custom-hbm-at-trade-show-5-layer-hybrid-bonded-design-doubles-hbm4-width-to-bypass-chinas-process-limits"
+        }
+      ],
+      "lesson": "vlsi/dram-hbm"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "Memory & Storage",
+      "title": "Counterpoint: Samsung narrows the HBM gap with SK hynix to 9 points",
+      "summary": "According to Counterpoint Research, Samsung held 35% of global HBM revenue in Q3 2026, up from 23% a year earlier, while SK hynix fell from 56% to 44% and Micron stayed at 21%. Early mass production of HBM4 helped Samsung's gains.",
+      "sources": [
+        {
+          "name": "BusinessKorea",
+          "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283610"
+        }
+      ],
+      "lesson": "vlsi/dram-hbm"
+    },
+    {
+      "date": "2026-12-10",
+      "topic": "Semiconductors",
+      "title": "Synopsys announces Sentaurus II, its next-generation TCAD platform",
+      "summary": "Synopsys introduced Sentaurus II, a TCAD platform that combines its process and device simulation with Ansys multiphysics, physics-AI surrogate models, agentic workflows and GPU acceleration for simulation from device to package. Synopsys claims up to 100x larger design-space exploration and up to 10x faster time to results, and named Atomera, GlobalFoundries and Samsung Electronics as early users.",
+      "sources": [
+        {
+          "name": "Synopsys",
+          "url": "https://news.synopsys.com/2026-12-10-Synopsys-Announces-Next-Generation-TCAD-Platform-to-Advance-Semiconductor-R-D-and-Manufacturing"
+        }
+      ],
+      "lesson": "vlsi/fab-loop"
+    },
+    {
+      "date": "2026-12-08",
+      "topic": "Quantum",
+      "title": "EeroQ tapes out its Maple Lake quantum chip",
+      "summary": "EeroQ announced the December 2026 tapeout of Maple Lake, a chip designed to control more than 16,000 individual electrons with feature sizes down to 200 nm. It will be made with standard CMOS processes at Sandia National Laboratories and adds the microwave circuitry needed for qubit readout.",
+      "sources": [
+        {
+          "name": "The Quantum Insider",
+          "url": "https://thequantuminsider.com/2026/12/08/eeroq-announces-2026-tapeout-of-largest-quantum-computing-architecture/"
+        }
+      ],
+      "lesson": "vlsi/quantum-hardware"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "Semiconductors",
+      "title": "Custom AI chips lift Taiwan's ASIC design houses to record revenue",
+      "summary": "MediaTek, Alchip and Global Unichip each reported record monthly revenue for November 2026 as custom AI accelerators for cloud providers moved into volume production. Their combined revenue rose 73% from a year earlier, with Alchip up 521%, Global Unichip up 119% and MediaTek up 52%.",
+      "sources": [
+        {
+          "name": "TVBS World Taiwan",
+          "url": "https://t.media/3284855"
+        }
+      ],
+      "lesson": "comp-arch/domain-specific-architecture"
     }
   ]
 }
