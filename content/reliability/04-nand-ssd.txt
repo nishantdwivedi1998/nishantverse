@@ -282,6 +282,29 @@ A single SMART snapshot tells little. What works better:
 
 The [SMART analyzer lab](reliability-labs.html#lab-smart) shows these ideas on a synthetic 120-day log.
 
+### Worked example: reading one health log
+
+Here is a made-up health log for a 1.92 TB NVMe drive, the kind of snapshot I would pull with `nvme smart-log`. The numbers are example data, not from a real product.
+
+| Field | Raw value |
+| --- | --- |
+| Critical Warning | 0 |
+| Composite Temperature | 318 K |
+| Available Spare / Threshold | 100% / 10% |
+| Percentage Used | 21% |
+| Data Units Written | 1,000,000,000 |
+| Power On Hours | 8,760 |
+| Power Cycles / Unsafe Shutdowns | 410 / 37 |
+| Media and Data Integrity Errors | 0 |
+
+1. **Temperature:** 318 K − 273 ≈ **45 °C**. Fine for one reading; the warning and critical temperature time counters tell the real thermal story.
+2. **Total host writes:** one data unit is 1,000 × 512 bytes = 512,000 bytes, so 1,000,000,000 units = 5.12 × 10^14 bytes = **512 TB**.
+3. **Write rate:** 8,760 power-on hours is 365 days. 512 TB / 365 ≈ 1.40 TB per day, and 1.40 / 1.92 ≈ **0.73 drive writes per day (DWPD)**.
+4. **Life projection:** 21% used in 365 days. If the workload stays the same, 100% comes at about 365 / 0.21 ≈ 1,740 days, or **about 4.8 years**. This is a straight-line guess, so I redo it every month.
+5. **Cross-check with the rating:** say the drive is rated 1 DWPD for 5 years, which is 1.92 × 365 × 5 ≈ 3,504 TB written. 512 TB is only about **14.6%** of that, yet Percentage Used says 21%. The gap is the interesting part. Percentage Used usually follows NAND wear, which includes write amplification from garbage collection and wear leveling, while the TBW rating assumes a reference workload (JEDEC JESD219). A workload with more small random writes than the reference wears the NAND faster per host TB. Here that is about 21 / 14.6 ≈ 1.4 times faster.
+6. **Power loss:** 37 unsafe shutdowns out of 410 power cycles is about 9%. On a server that is high and worth asking about (power events, forced reboots); on a laptop it is less surprising.
+7. **Spare and errors:** spare at 100% and zero media errors, so nothing points to a failing drive. The action items are the wear rate and the unsafe shutdowns, not the drive itself.
+
 ### Power loss and data integrity
 
 When power disappears suddenly, data in the drive's volatile cache and the FTL mapping table can be lost, and a page that was being programmed can be left half-written. In multi-bit cells, an interrupted program can even damage data that was written earlier on the same word line.
@@ -301,6 +324,7 @@ SMART parameters and health monitoring are part of my professional exposure to S
 
 - NVM Express Base Specification, SMART / Health Information log page (Log Identifier 02h).
 - B. Schroeder, R. Lagisetty, A. Merchant, "Flash Reliability in Production: The Expected and the Unexpected," USENIX FAST, 2016.
+- JEDEC JESD218, *Solid-State Drive (SSD) Requirements and Endurance Test Method*, and JESD219, *Solid-State Drive (SSD) Endurance Workloads*.
 
 ### Related topics
 
@@ -310,6 +334,7 @@ SMART parameters and health monitoring are part of my professional exposure to S
 - NVMe health data lives in the SMART / Health Information log page (02h).
 - Watch critical warnings, available spare, percentage used, media errors and unsafe shutdowns.
 - Use rates, change detection and correlation instead of single snapshots.
+- Convert raw fields before judging them: data units to TB, writes to DWPD, Percentage Used to a dated projection.
 - Power-loss protection and SPOR testing protect data integrity.
 
 @quiz
