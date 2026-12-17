@@ -70,7 +70,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="explore.html">Courses</a> / <a href="reliability.html">Semiconductor Reliability &amp; Quality</a> / <span>Chapter 2</span></nav>
         <p class="section-kicker">Chapter 2: Semiconductor failure mechanisms · Lesson 3</p>
         <h1>Transistor wear-out: TDDB, BTI and HCI</h1>
-        <p class="lesson-meta"><span>About 4 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
+        <p class="lesson-meta"><span>About 5 min read</span><span>Updated December 2026</span><span class="done-flag" hidden>✓ Completed</span></p>
         <div class="prose lesson-body"><p class="lesson-facts"><span><b>Level:</b> Intermediate to advanced</span><span><b>Prerequisites:</b> <a href="vlsi-devices-mosfet.html">How a MOSFET works</a> and <a href="reliability-fundamentals-weibull-analysis.html">Weibull analysis</a></span><span><b>Type:</b> Educational explanation</span></p>
 <p>These three mechanisms age the transistor itself. They are the main reason chips get guard-bands on voltage and frequency.</p>
 <h3 id="tddb-time-dependent-dielectric-breakdown">TDDB: time-dependent dielectric breakdown</h3>
@@ -78,6 +78,11 @@
 <ul><li><strong>Soft breakdown:</strong> a small leakage increase; a circuit may survive.</li><li><strong>Hard breakdown:</strong> a large, permanent leak; the transistor fails.</li><li><strong>SILC (stress-induced leakage current):</strong> leakage rises before breakdown as traps build up.</li></ul>
 <p>Field acceleration models argue about how to extrapolate: the <strong>E-model</strong> (thermochemical, log life linear in field), the <strong>1/E model</strong> (anode hole injection) and the <strong>power-law voltage model</strong> for thin oxides. They agree at high stress but give very different answers at use voltage, so the model choice is a real engineering decision.</p>
 <p><strong>Area scaling:</strong> a bigger oxide area has more chances to break. For Weibull with slope β: <code>t1 / t2 = (A2 / A1)^(1/β)</code>. That is how results from a small test capacitor are scaled to a full chip with billions of transistors.</p>
+<p><strong>Worked example: from a test capacitor to a chip.</strong> The numbers here are assumed, to show the method. Say the test capacitor is 100 µm × 100 µm (1 × 10^-4 cm²), and the total gate oxide area of all transistors on the chip is 0.1 cm². The area ratio is 0.1 / 10^-4 = 1,000.</p>
+<ul><li>With β = 1.5: η_chip = η_cap / 1,000^(1/1.5) = η_cap / 100.</li><li>With β = 3: η_chip = η_cap / 1,000^(1/3) = η_cap / 10.</li></ul>
+<p>The spec is usually not on η (63.2% failed) but on a low percentile, say 100 ppm (F = 10^-4) in 10 years. From the Weibull CDF, <code>t_F = η · [−ln(1 − F)]^(1/β)</code>.</p>
+<ul><li>β = 1.5: (10^-4)^(1/1.5) ≈ 0.00215, so η_chip must be at least 10 / 0.00215 ≈ 4,600 years, and η_cap at the use condition at least about 460,000 years.</li><li>β = 3: (10^-4)^(1/3) ≈ 0.046, so η_chip ≥ about 215 years and η_cap ≥ about 2,150 years.</li></ul>
+<p>Two things to take from this. The test capacitor has to look almost immortal at use conditions before the chip passes. And β enters twice, in area scaling and in the step down to a low percentile, so a small error in the fitted slope moves the answer by orders of magnitude. That is why TDDB data is fitted with confidence bounds on β, not only on η.</p>
 <p>I reviewed a recent paper that simulates TDDB in 3 nm nanosheet transistors, including self-heating and corner rounding: <a href="research-tddb-nanosheet-self-heating.html">read the review</a>.</p>
 <h3 id="bti-bias-temperature-instability">BTI: bias temperature instability</h3>
 <p>When a transistor is held <strong>on</strong> at elevated temperature, charge gets trapped at the interface and in the gate dielectric, and the <strong>threshold voltage (Vth) shifts</strong>. The transistor becomes slower.</p>
