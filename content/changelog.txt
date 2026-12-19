@@ -8,6 +8,14 @@
 # The page sorts entries newest first; on the same date, this file's order is kept.
 # To add a weekly update, put a new block at the top.
 
+date: 2026-12-19
+title: More reliability, SSD and FA terms in the glossary
+link: glossary.html
+
+I added 19 terms to the [tech glossary](glossary.html) covering failure analysis tools (CSAM, OBIRCH, EMMI, SEM, FIB, EDX), SSD reliability (wear leveling, over-provisioning, PLP, SPOR, JESD219, open block) and qualification basics (PBTI, CDM, B10 life, censored data, thermal shock).
+
+---
+
 date: 2026-12-17
 title: Worked example: TDDB area scaling
 link: reliability-mechanisms-tddb-bti-hci.html

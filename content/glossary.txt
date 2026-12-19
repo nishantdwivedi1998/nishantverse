@@ -394,3 +394,22 @@ RPN | Risk priority number | Severity × occurrence × detection in classic FMEA
 Control chart | SPC chart | A time plot of a process measurement with control limits, used to detect when a process changes. | reliability/spc-control-charts
 DOE | Design of experiments | Planning experiments so several factors and their interactions can be studied with few runs. | reliability/doe-statistics
 p-value | Evidence against no-effect | The probability of seeing a result at least this extreme if there were really no effect. | reliability/doe-statistics
+PBTI | Positive bias temperature instability | Threshold voltage shift in NMOS transistors under positive gate bias at high temperature, especially in high-k/metal-gate stacks. | reliability/tddb-bti-hci
+Censored data | Incomplete life observations | Life-test data where some units have not failed when the test stops (right-censored) or failed between inspections; Weibull analysis still uses their survivor hours. | reliability/weibull-analysis
+B10 life | 10% failure percentile | The time or cycles by which 10% of a population is expected to fail; B1 and B0.1 are used for tighter reliability targets. | reliability/weibull-analysis
+CDM | Charged device model | An ESD test model where a chip builds up static charge and discharges rapidly when a pin touches a grounded conductor. | reliability/environmental-tests
+Thermal shock | Fast hot-cold cycling | Rapid temperature swings, often liquid-to-liquid, that create steep thermal gradients and stress solder joints, die attach and package interfaces. | reliability/environmental-tests
+Wear leveling | Spreading NAND writes | Firmware algorithms that distribute program/erase cycles across flash blocks so heavily rewritten data does not wear out a few blocks early. | reliability/ecc-rber-uber
+Over-provisioning | Extra spare flash capacity | NAND capacity held back by an SSD controller for garbage collection, wear leveling and bad-block replacement, which lowers write amplification. | reliability/ecc-rber-uber
+Grown bad block | Retired flash block | A NAND block that fails program, erase or error-rate checks during use and is retired by the controller in favour of a spare block. | reliability/ecc-rber-uber
+PLP | Power-loss protection | Hold-up capacitors and firmware routines on an SSD that keep power up long enough during a sudden outage to flush cached data and FTL metadata to flash. | reliability/smart-health
+SPOR | Sudden power-off recovery | Qualification testing that cuts power to an SSD thousands of times during active reads, writes and housekeeping to verify that committed data and metadata survive. | reliability/smart-health
+JESD219 | SSD endurance workload standard | The JEDEC standard that defines the client and enterprise write workloads used with JESD218 to measure SSD endurance and TBW. | reliability/ssd-qualification
+Open block | Partly written NAND block | A flash block whose pages have been only partly programmed; open blocks can lose charge faster and shift read thresholds compared with closed blocks. | research-qlc-open-block-read-calibration.html#deep-dive
+CSAM | C-mode scanning acoustic microscopy | Non-destructive ultrasound imaging used in failure analysis to spot delamination, cracks and voids inside an IC package. | reliability/fa-workflow
+OBIRCH | Optical beam induced resistance change | A laser fault-isolation technique that scans a powered die to find shorts, voids and high-resistance defects from local current changes. | reliability/fa-workflow
+EMMI | Emission microscopy | A fault-isolation method that detects faint light emitted by leaking junctions, gate oxide breakdown or latch-up sites on a powered die. | reliability/fa-workflow
+Decapsulation | Opening an IC package | Removing package mould compound chemically or with a laser to expose the silicon die and bond wires for physical failure analysis. | reliability/fa-workflow
+SEM | Scanning electron microscope | An electron microscope used in failure analysis to inspect tiny surface features, cracks and cross-sections far beyond optical limits. | reliability/fa-workflow
+FIB | Focused ion beam | A beam of ions used in failure analysis to mill precise microscopic cross-sections through a defect site or edit metal lines on a die. | reliability/fa-workflow
+EDX | Energy-dispersive X-ray spectroscopy | An elemental analysis method paired with an SEM to identify what materials or contaminants are present at a failure site. | reliability/fa-workflow
